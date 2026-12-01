@@ -52,13 +52,13 @@ const zh: Record<string, string> = {
   'course.toolchainSubtitle.m6':
     'SenseCraft Robotics 完成开箱遥操演示，Python + Pinocchio + Motorbridge 实现真机空间抓取，LeRobot 与 Isaac Sim 补齐具身智能与仿真验证。',
   'course.kitsSubtitle':
-    '完整版人手一套三件；短形态只发对应的那一件。子套件按硬件平台划分，不代表 L1／L2／L3 的掌握深度。',
+    '完整版人手一套三件；短形态只发对应的那一件。子套件按硬件平台划分，不代表深浅等级。',
 
-  'course.ladderTitle': '三档深度，各学到哪一步',
+  'course.ladderTitle': '两档：先判断，再交付',
 
   'courseMatrix.swipeHint': '← 左右滑动查看完整矩阵 →',
   'courseMatrix.srCaption':
-    '学习矩阵：横轴为 L1–L3 三个层级，纵轴为 M0–M6 七个模块；每格列出该模块在该层级的模块标题、时长与产出。',
+    '学习矩阵：横轴为 L1 体验与交付、L2 实战与交付两档，纵轴为 M0–M6 七个模块；每格列出该模块在该档的标题、时长与产出。M0 与 M3 以整行说明呈现。',
   'courseMatrix.srHeader': '模块 / 层级',
 
   'partnership.features': '包含什么',

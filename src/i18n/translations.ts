@@ -50,7 +50,7 @@ const zh: TranslationDict = {
   // Courses
   'courses.title': '学习体系',
   'courses.description':
-    '七个模块（M0–M6），每个模块分 L1 / L2 / L3 三档深度。每行是一个模块，每列是一档深度；格子内部是这一档的课名、天数和一句话内容，点任意一格看这门课的详情。',
+    '七个模块（M0–M6）。M1–M6 分 L1 体验与决策、L2 实战与交付两档：L1 半天看懂该不该做，L2 一到三天亲手交付一套系统。每行是一个模块，每列是一档；格子内部是这一档的课名、时长和一句话内容，点任意一格看这门课的详情。M0 按硬件平台分三条路线，M3 仅海外交付。',
 
   // Course detail
   'course.complianceBoundary': '能力边界与合规约束',
@@ -86,7 +86,7 @@ const zh: TranslationDict = {
   'cta.about': '关于学园',
   'course.direction': '所属方向',
   'course.nav.aria': '本页目录',
-  'course.nav.levels': '三档深度',
+  'course.nav.levels': '两档：体验与交付',
   'course.nav.outcomes': '学完能做什么',
   'course.nav.equipment': '设备',
   'course.nav.syllabus': '大纲与排课',

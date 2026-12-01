@@ -21,8 +21,8 @@ export const GET: APIRoute = (context) => {
   );
   lines.push('');
   lines.push(
-    '学习体系是 M0–M6 × L1/L2/L3 的矩阵：七个模块（M0 为零基础入门，M1–M6 各对应一类现场问题，可单独开课）' +
-      '× 三档深度（L1 展示层 / L2 顾问层 / L3 设计层），按目标分为三个方向（用 AI 造物 / 造 AI 的物 / 解决方案）。' +
+    '学习体系是 M0–M6 × L1/L2 的矩阵：七个模块（M0 为零基础入门、按硬件平台分三条路线，M1–M6 各对应一类现场问题，可单独开课）' +
+      '× 两档（L1 体验与决策：半天看懂该不该做；L2 实战与交付：一到三天亲手交付一套系统）。M3 仅海外交付、不进两档矩阵。' +
       '合作对象有三类（高校 / 集成商 / 企业），合作形态有四种（A 裸硬件 / B 标准教学 / C 全托交付 / D 师资培训）。' +
       '开课预算根据班级规模、目标模块与硬件配置核算；合作意向通过邮件 ' +
       contactEmail +
@@ -44,7 +44,7 @@ export const GET: APIRoute = (context) => {
   }
   lines.push('');
 
-  lines.push('## 学习深度（L1 / L2 / L3）');
+  lines.push('## 两档：L1 体验与决策 / L2 实战与交付');
   lines.push('');
   for (const lid of levels) {
     const meta = levelMeta[lid];
@@ -90,7 +90,7 @@ export const GET: APIRoute = (context) => {
   lines.push('## Optional');
   lines.push('');
   lines.push(`- [学园首页](${base}/): 课程矩阵总览与入口`);
-  lines.push(`- [学习体系](${base}/courses): M0–M6 × L1/L2/L3 完整矩阵与三个方向`);
+  lines.push(`- [学习体系](${base}/courses): M0–M6 × L1/L2 两档完整矩阵与三个方向`);
   lines.push(`- [关于学园](${base}/about): 学园来历与负责人`);
   lines.push(
     `- [合作咨询](${base}/contact): 三类合作对象与四种合作形态，邮件 ${contactEmail} 联系`,

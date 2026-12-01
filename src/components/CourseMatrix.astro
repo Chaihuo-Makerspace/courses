@@ -10,7 +10,7 @@ import type { Locale } from '../i18n';
 import { localizePath } from '../i18n';
 import { deepTranslate } from '../i18n/module-translations';
 
-// 全站唯一的 M × L 矩阵，也是 L1 / L2 / L3 的唯一图例（列头）。
+// 全站唯一的 M × L 矩阵，也是 L1 / L2 两档的唯一图例（列头）。
 // full：/courses 的完整矩阵（每格带一句话内容）；compact：首页 hero（每格只有标题与天数）。
 // 每一格、每个模块名都是进入该课程详情页的入口；产出等细节只在详情页讲。
 // 传入 tracks 时按方向分组（/courses），方向行带锚点 #track-<id>。
@@ -37,11 +37,10 @@ const level = (lvl: LevelId) => {
   return { name, description: deepTranslate(levelMeta[lvl].description, locale) };
 };
 
-// 深度越深、黄色越浓：L1 淡黄 → L2 中黄 → L3 亮黄。
+// 档位越高、黄色越浓：L1 淡黄 → L2 中黄。
 const cellBg: Record<LevelId, string> = {
   L1: 'bg-level-1',
   L2: 'bg-level-2',
-  L3: 'bg-level-3',
 };
 ---
 
@@ -150,39 +149,58 @@ const cellBg: Record<LevelId, string> = {
                   />
                 </a>
               </th>
-              {levels.map((lvl) => {
-                const cell = m.cells[lvl];
-                return (
-                  <td
-                    class:list={[
-                      'relative transition-shadow hover:ring-2 hover:ring-inset hover:ring-foreground/60 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-inset has-[a:focus-visible]:ring-ring',
-                      cellBg[lvl],
-                      isFull ? 'p-3 align-top' : 'px-2 py-2.5 align-middle md:px-3',
-                    ]}
+              {m.matrixNote ? (
+                <td
+                  colspan={levels.length}
+                  class="border-t border-neutral-3 bg-neutral-1 px-3 py-3 align-middle"
+                >
+                  <a
+                    href={`${href}#levels`}
+                    class="focus-ring text-xs leading-relaxed text-neutral-8 underline decoration-neutral-4 underline-offset-4 transition-colors hover:text-primary-ink hover:decoration-primary-ink md:text-sm"
                   >
-                    <a
-                      href={`${href}#levels`}
-                      aria-label={`${m.code} ${lvl} · ${cell.title} · ${cell.durationDays}d`}
-                      class="flex items-start justify-between gap-2 outline-none after:absolute after:inset-0"
+                    {m.matrixNote}
+                  </a>
+                </td>
+              ) : (
+                levels.map((lvl) => {
+                  const cell = m.cells?.[lvl];
+                  if (!cell) {
+                    return <td class:list={['border-t border-neutral-3', cellBg[lvl]]} />;
+                  }
+                  return (
+                    <td
+                      class:list={[
+                        'relative transition-shadow hover:ring-2 hover:ring-inset hover:ring-foreground/60 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-inset has-[a:focus-visible]:ring-ring',
+                        cellBg[lvl],
+                        isFull ? 'p-3 align-top' : 'px-2 py-2.5 align-middle md:px-3',
+                      ]}
                     >
-                      <span
-                        class:list={[
-                          'font-semibold leading-tight text-foreground',
-                          isFull ? 'text-sm' : 'hidden text-[13px] md:block',
-                        ]}
+                      <a
+                        href={`${href}#levels`}
+                        aria-label={`${m.code} ${lvl} · ${cell.title} · ${cell.durationLabel ?? `${cell.durationDays}d`}`}
+                        class="flex items-start justify-between gap-2 outline-none after:absolute after:inset-0"
                       >
-                        {cell.title}
-                      </span>
-                      <span class="shrink-0 font-mono text-xs font-semibold text-foreground/70">
-                        {cell.durationDays}d
-                      </span>
-                    </a>
-                    {isFull && (
-                      <p class="mt-1.5 text-xs leading-snug text-foreground/70">{cell.subtitle}</p>
-                    )}
-                  </td>
-                );
-              })}
+                        <span
+                          class:list={[
+                            'font-semibold leading-tight text-foreground',
+                            isFull ? 'text-sm' : 'hidden text-[13px] md:block',
+                          ]}
+                        >
+                          {cell.title}
+                        </span>
+                        <span class="shrink-0 font-mono text-xs font-semibold text-foreground/70">
+                          {cell.durationLabel ?? `${cell.durationDays}d`}
+                        </span>
+                      </a>
+                      {isFull && (
+                        <p class="mt-1.5 text-xs leading-snug text-foreground/70">
+                          {cell.subtitle}
+                        </p>
+                      )}
+                    </td>
+                  );
+                })
+              )}
               {isFull && (
                 <td class="border-t border-neutral-3 px-3 py-3 align-top">
                   <ul class="space-y-1.5">

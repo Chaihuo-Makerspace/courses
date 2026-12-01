@@ -12,7 +12,6 @@ const { level, label, size = 'sm' } = Astro.props as Props;
 const classMap: Record<LevelId, string> = {
   L1: 'level-badge--l1',
   L2: 'level-badge--l2',
-  L3: 'level-badge--l3',
 };
 
 const sizeClass = size === 'md' ? 'text-sm px-3 py-1' : 'text-xs px-2.5 py-0.5';

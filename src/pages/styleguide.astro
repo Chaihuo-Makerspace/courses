@@ -53,7 +53,7 @@ const usage: [string, string][] = [
   ['.flame-rule', '内页 hero 底边发丝线 + 红黄品牌短线'],
   ['.closing-cta', '页尾 CTA 的品牌短线'],
   ['.module-tile', '模块代号：矩阵、方向列表、详情页 hero'],
-  ['.level-badge', 'L1 / L2 / L3：矩阵列头、详情页三档深度'],
+  ['.level-badge', 'L1 / L2：矩阵列头、详情页两档'],
   ['.card-hairline', '详情页折叠区里的带图设备卡'],
   ['.highlight', '详情页一句话里的强调、「写给老师」标题里的强调'],
 ];
@@ -181,12 +181,10 @@ const usage: [string, string][] = [
           <div class="mt-4 flex flex-wrap items-center gap-2">
             <LevelBadge level="L1" />
             <LevelBadge level="L2" />
-            <LevelBadge level="L3" />
           </div>
-          <div class="mt-4 grid max-w-sm grid-cols-3 gap-1 text-center font-mono text-xs font-semibold text-foreground/70">
-            <span class="rounded-sm bg-level-1 py-2">1d</span>
-            <span class="rounded-sm bg-level-2 py-2">3d</span>
-            <span class="rounded-sm bg-level-3 py-2">5d</span>
+          <div class="mt-4 grid max-w-sm grid-cols-2 gap-1 text-center font-mono text-xs font-semibold text-foreground/70">
+            <span class="rounded-sm bg-level-1 py-2">半天</span>
+            <span class="rounded-sm bg-level-2 py-2">1–3 天</span>
           </div>
           <p class="mt-2 text-xs text-neutral-6">矩阵列底：level-1 → level-2 → level-3。</p>
         </div>
