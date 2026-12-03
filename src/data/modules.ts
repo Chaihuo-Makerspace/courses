@@ -123,6 +123,31 @@ export interface TeacherNotes {
   openings: { no: string; title: string; body: string }[];
 }
 
+export interface CourseFieldLink {
+  label: string;
+  href: string; // 站内路径或完整外部 URL
+}
+
+export interface CourseFieldCase {
+  image: string; // 绝对 URL（files.seeedstudio.com）
+  alt: string; // 具体描述真实课堂或作品画面
+  eyebrow: string; // 交付形态 + 学段
+  title: string; // 以学员成果为核心，而非活动名称
+  meta: string; // 时间 + 地点 + 授课主体
+  description: string;
+  outcomes: string[]; // 可核验的硬件、人数、成果或交付方式
+  link: CourseFieldLink;
+}
+
+export interface CourseFieldEvidence {
+  intro: string;
+  journeyTitle: string;
+  journeyText: string;
+  journeyStats: { value: string; label: string }[]; // MCV 整体口径，不混作 M0 数据
+  journeyLink: CourseFieldLink;
+  cases: CourseFieldCase[];
+}
+
 export interface Module {
   id: ModuleId;
   slug: string;
@@ -178,8 +203,8 @@ export interface Module {
   deliverablesIntro?: string;
   /** 写给老师。 */
   teacherNotes?: TeacherNotes;
-  /** 上课现场的真实照片。图片放在文件服务器上，不进仓库；每张的说明只陈述时间、地点和事件。 */
-  fieldPhotos?: { src: string; caption: string }[];
+  /** 上课现场：真实课堂、学员成果和在地交付链接组成证据链。图片放在文件服务器上，不进仓库。 */
+  fieldEvidence?: CourseFieldEvidence;
   /** 能力边界与合规约束。 */
   complianceBoundary?: {
     principles?: string[];
@@ -662,18 +687,61 @@ export const modules: Module[] = [
       { title: '结课证书', body: '柴火创客学园 M0 结业认证（体验课为参与证明）。' },
     ],
 
-    // 出处：飞书《基地车出差纪要｜2026.05.05–05.07 贵阳三日》。两场都是基地车带 M0 内容做的体验课 / 工作坊，
-    // 不是完整版课程。owner 2026-10-03 同意先放，有肖像或授权问题时移除。
-    fieldPhotos: [
-      {
-        src: 'https://files.seeedstudio.com/wiki/solution/images/chaihuo-m0-workshop-guiyang-no8-middle-school-202605.jpg',
-        caption: '2026 年 5 月，贵阳第八中学，AI 编程硬件体验课。',
-      },
-      {
-        src: 'https://files.seeedstudio.com/wiki/solution/images/chaihuo-m0-workshop-guizhou-education-university-202605.jpg',
-        caption: '2026 年 5 月，贵州师范学院，研究生工作坊结束后合影。',
-      },
-    ],
+    // 案例事实：先锋官活动提交表（WEBB LAB、CRADLE-X）与《AI时代科创课程的实践与思考》（深大）。
+    // 基地车数据采用 mcv.chaihuo.org 的 MCV 整体口径，不写成 M0 授课场次或人数。
+    fieldEvidence: {
+      intro:
+        '从基地车全国巡游，到先锋官与基地在地开课。这里不看“活动办过没有”，只看学生做出了什么、怎样修改，以及课程能否在本地继续开下去。',
+      journeyTitle: '基地车把课带过去，先锋官与基地把课留下来',
+      journeyText:
+        '从全国巡回到本地常态化开课，课程在不同城市、设备与课堂条件下持续验证和调整。以下数据为柴火基地车整个项目的公开旅程记录。',
+      journeyStats: [
+        { value: '207 天', label: '全国旅程' },
+        { value: '70 城', label: '实地到访' },
+        { value: '32,712 km', label: '行驶里程' },
+      ],
+      journeyLink: { label: '查看基地车完整旅程', href: 'https://mcv.chaihuo.org' },
+      cases: [
+        {
+          image:
+            'https://files.seeedstudio.com/wiki/solution/images/chaihuo-m0-webb-lab-guiyang-20260923.jpg',
+          alt: '贵阳 WEBB LAB 课堂上，学员双手操作 Wio Terminal，屏幕显示自己完成的作品。',
+          eyebrow: '先锋官在地开课 · 职业院校',
+          title: '59 名中职学生，不写一行代码，让硬件按自己的想法运行',
+          meta: '2026.09.23 · 贵阳市女子职业学校 · WEBB LAB 陆志荣',
+          description:
+            '学生描述需求、观察运行、反馈修改。有人做小游戏与屏幕动画，有人体验图像识别，有人读取传感器数据。',
+          outcomes: ['Grove / Wio Terminal / XIAO', '59 名学员', '本地先锋官授课'],
+          link: { label: '了解先锋官计划', href: '/pioneer' },
+        },
+        {
+          image:
+            'https://files.seeedstudio.com/wiki/solution/images/chaihuo-m0-cradle-x-k12-20260911.jpg',
+          alt: 'CRADLE-X 课堂上，一名学生手持 Wio Terminal 测试自己的作品。',
+          eyebrow: '基地常态化开课 · K12',
+          title: '50 名六年级学生，完成自己的第一件交互作品',
+          meta: '2026.09.11 · 华阳中学附属学校 · CRADLE-X',
+          description: '从连接设备、描述需求，到按键计数、切换画面，再尝试加入自己的玩法。',
+          outcomes: ['Wio Terminal', '50 名学员', '图像 + 按键 + 文字'],
+          link: { label: '了解基地计划', href: '/base' },
+        },
+        {
+          image:
+            'https://files.seeedstudio.com/wiki/solution/images/chaihuo-m0-shenzhen-university-202604.jpg',
+          alt: '深圳大学工业设计系训练营的真实课堂，以及学生完成的番茄钟和互动硬件原型。',
+          eyebrow: '完整项目训练 · 高校',
+          title: '从零基础到完整项目，不只是“跑通一次”',
+          meta: '2026.03–04 · 深圳大学工业设计系 · 两轮训练营',
+          description:
+            '设计系学生从想法出发，做出智能番茄钟、老人智能提醒装置、创意互动感应灯等交互原型，并完成演示。',
+          outcomes: ['10 人小班 → 30 人大班', '零编程基础', '原型 + 演示'],
+          link: {
+            label: '查看深大试点先导课',
+            href: 'https://docs.google.com/presentation/d/1xUgMwToGPJl51eXItfxX7kskIHICg-GJ3q0o184Seck/edit?usp=sharing',
+          },
+        },
+      ],
+    },
     teacherNotes: {
       heading: '我们希望你把它改成我们认不出来的样子',
       emphasis: '我们认不出来的样子',

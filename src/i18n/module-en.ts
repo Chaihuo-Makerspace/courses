@@ -1949,8 +1949,53 @@ export const enDict: Record<string, string> = {
     'Does not promise specific grasping success rates for particular scenarios (affected by lighting conditions, object material reflectivity, and placement pose; acceptance criteria are based on on-site measured records)',
   '机械臂含精密减速器，转场与收纳须使用定制减震箱固定位姿，避免运输冲击损坏关节齿轮':
     'The robotic arm contains precision reducers; during transition and storage, a custom shock-absorbing case must be used to fix the pose, avoiding transport impact damage to joint gears',
-  '2026 年 5 月，贵阳第八中学，AI 编程硬件体验课。':
-    'May 2026, Guiyang No. 8 Middle School: an AI-coding hardware taster session.',
-  '2026 年 5 月，贵州师范学院，研究生工作坊结束后合影。':
-    'May 2026, Guizhou Education University: group photo after a workshop for graduate students.',
+  // ── M0 上课现场：真实课堂证据链 ──
+  '从基地车全国巡游，到先锋官与基地在地开课。这里不看“活动办过没有”，只看学生做出了什么、怎样修改，以及课程能否在本地继续开下去。':
+    'From the Mobile Base Vehicle’s national tour to classes run locally by Pioneers and partner bases. The question is not whether an event took place, but what learners made, how they improved it, and whether the course can continue locally.',
+  '基地车把课带过去，先锋官与基地把课留下来':
+    'The Mobile Base Vehicle brings the course; Pioneers and partner bases keep it running locally',
+  '从全国巡回到本地常态化开课，课程在不同城市、设备与课堂条件下持续验证和调整。以下数据为柴火基地车整个项目的公开旅程记录。':
+    'From a national tour to regular local classes, the course is continually tested and adjusted across cities, devices and classroom conditions. These figures describe the Mobile Base Vehicle project’s public journey as a whole.',
+  '207 天': '207 days',
+  全国旅程: 'National journey',
+  '70 城': '70 cities',
+  实地到访: 'Places visited',
+  行驶里程: 'Distance travelled',
+  查看基地车完整旅程: 'Explore the full Mobile Base Vehicle journey',
+  '贵阳 WEBB LAB 课堂上，学员双手操作 Wio Terminal，屏幕显示自己完成的作品。':
+    'In a WEBB LAB class in Guiyang, a learner operates a Wio Terminal displaying their own project.',
+  '先锋官在地开课 · 职业院校': 'Pioneer-led local class · Vocational education',
+  '59 名中职学生，不写一行代码，让硬件按自己的想法运行':
+    '59 vocational students make hardware follow their ideas without writing a line of code',
+  '2026.09.23 · 贵阳市女子职业学校 · WEBB LAB 陆志荣':
+    '23 Sep 2026 · Guiyang Women’s Vocational School · Lu Zhirong, WEBB LAB',
+  '学生描述需求、观察运行、反馈修改。有人做小游戏与屏幕动画，有人体验图像识别，有人读取传感器数据。':
+    'Learners describe requirements, observe the result and request changes. Some create games and screen animations, others try image recognition or read sensor data.',
+  '59 名学员': '59 learners',
+  本地先锋官授课: 'Taught by a local Pioneer',
+  了解先锋官计划: 'Explore the Pioneer programme',
+  'CRADLE-X 课堂上，一名学生手持 Wio Terminal 测试自己的作品。':
+    'At CRADLE-X, a learner holds a Wio Terminal while testing their project.',
+  '基地常态化开课 · K12': 'Regular classes at a partner base · K12',
+  '50 名六年级学生，完成自己的第一件交互作品':
+    '50 Grade 6 learners complete their first interactive hardware project',
+  '2026.09.11 · 华阳中学附属学校 · CRADLE-X':
+    '11 Sep 2026 · The School Affiliated to Huayang Middle School · CRADLE-X',
+  '从连接设备、描述需求，到按键计数、切换画面，再尝试加入自己的玩法。':
+    'From connecting the device and describing requirements to button counting and screen switching, then adding their own ideas.',
+  '50 名学员': '50 learners',
+  '图像 + 按键 + 文字': 'Images + buttons + text',
+  了解基地计划: 'Explore the partner base programme',
+  '深圳大学工业设计系训练营的真实课堂，以及学生完成的番茄钟和互动硬件原型。':
+    'A real Industrial Design bootcamp at Shenzhen University and learner-built Pomodoro timers and interactive hardware prototypes.',
+  '完整项目训练 · 高校': 'Complete project training · Higher education',
+  '从零基础到完整项目，不只是“跑通一次”':
+    'From complete beginner to a complete project — not just a one-off demo',
+  '2026.03–04 · 深圳大学工业设计系 · 两轮训练营':
+    'Mar–Apr 2026 · Industrial Design, Shenzhen University · Two bootcamps',
+  '设计系学生从想法出发，做出智能番茄钟、老人智能提醒装置、创意互动感应灯等交互原型，并完成演示。':
+    'Design students turn ideas into interactive prototypes, including a smart Pomodoro timer, a reminder device for older adults and a creative interactive sensor light, then present their work.',
+  '10 人小班 → 30 人大班': '10-learner pilot → 30-learner class',
+  '原型 + 演示': 'Prototype + presentation',
+  查看深大试点先导课: 'View the Shenzhen University pilot introduction',
 };

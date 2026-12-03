@@ -2012,8 +2012,53 @@ export const ptDict: Record<string, string> = {
     'Não garante taxa de sucesso de captura específica para cenários determinados (sujeita a condições de iluminação, reflexo do material do objeto e postura de posicionamento; os critérios de aceitação baseiam-se em registros de medição no local)',
   '机械臂含精密减速器，转场与收纳须使用定制减震箱固定位姿，避免运输冲击损坏关节齿轮':
     'O braço robótico contém redutores de precisão; na transição entre locais e no armazenamento, deve-se utilizar caixa de amortecimento personalizada para fixar a pose, evitando danos às engrenagens das juntas por impacto durante o transporte',
-  '2026 年 5 月，贵阳第八中学，AI 编程硬件体验课。':
-    'Maio de 2026, Escola Secundária n.º 8 de Guiyang: aula experimental de hardware com programação assistida por IA.',
-  '2026 年 5 月，贵州师范学院，研究生工作坊结束后合影。':
-    'Maio de 2026, Universidade de Educação de Guizhou: foto de grupo após uma oficina para pós-graduandos.',
+  // ── M0 上课现场：真实课堂证据链 ──
+  '从基地车全国巡游，到先锋官与基地在地开课。这里不看“活动办过没有”，只看学生做出了什么、怎样修改，以及课程能否在本地继续开下去。':
+    'Da turnê nacional do Veículo Base Móvel às aulas locais com Pioneiros e bases parceiras. O que importa não é apenas realizar um evento, mas o que os alunos criam, como melhoram e se o curso pode continuar na cidade.',
+  '基地车把课带过去，先锋官与基地把课留下来':
+    'O Veículo Base Móvel leva o curso; Pioneiros e bases mantêm as aulas na cidade',
+  '从全国巡回到本地常态化开课，课程在不同城市、设备与课堂条件下持续验证和调整。以下数据为柴火基地车整个项目的公开旅程记录。':
+    'Da turnê nacional às aulas locais regulares, o curso é testado e ajustado em diferentes cidades, equipamentos e condições de sala. Estes números correspondem à jornada pública de todo o projeto do Veículo Base Móvel.',
+  '207 天': '207 dias',
+  全国旅程: 'Jornada nacional',
+  '70 城': '70 cidades',
+  实地到访: 'Locais visitados',
+  行驶里程: 'Distância percorrida',
+  查看基地车完整旅程: 'Ver a jornada completa do Veículo Base Móvel',
+  '贵阳 WEBB LAB 课堂上，学员双手操作 Wio Terminal，屏幕显示自己完成的作品。':
+    'Em uma aula do WEBB LAB em Guiyang, um aluno opera um Wio Terminal que exibe seu próprio projeto.',
+  '先锋官在地开课 · 职业院校': 'Aula local com Pioneiro · Educação profissional',
+  '59 名中职学生，不写一行代码，让硬件按自己的想法运行':
+    '59 estudantes do ensino profissional fazem o hardware seguir suas ideias sem escrever uma linha de código',
+  '2026.09.23 · 贵阳市女子职业学校 · WEBB LAB 陆志荣':
+    '23 set 2026 · Escola Profissional Feminina de Guiyang · Lu Zhirong, WEBB LAB',
+  '学生描述需求、观察运行、反馈修改。有人做小游戏与屏幕动画，有人体验图像识别，有人读取传感器数据。':
+    'Os alunos descrevem requisitos, observam o resultado e pedem alterações. Alguns criam jogos e animações, outros testam reconhecimento de imagem ou leem dados de sensores.',
+  '59 名学员': '59 alunos',
+  本地先锋官授课: 'Ministrada por um Pioneiro local',
+  了解先锋官计划: 'Conhecer o Programa de Pioneiros',
+  'CRADLE-X 课堂上，一名学生手持 Wio Terminal 测试自己的作品。':
+    'Na CRADLE-X, um aluno segura um Wio Terminal enquanto testa seu projeto.',
+  '基地常态化开课 · K12': 'Aulas regulares em uma base · K12',
+  '50 名六年级学生，完成自己的第一件交互作品':
+    '50 alunos do 6.º ano concluem seu primeiro projeto interativo',
+  '2026.09.11 · 华阳中学附属学校 · CRADLE-X':
+    '11 set 2026 · Escola Anexa à Huayang Middle School · CRADLE-X',
+  '从连接设备、描述需求，到按键计数、切换画面，再尝试加入自己的玩法。':
+    'Da conexão do dispositivo e descrição dos requisitos à contagem de botões e troca de telas, até acrescentar suas próprias ideias.',
+  '50 名学员': '50 alunos',
+  '图像 + 按键 + 文字': 'Imagens + botões + texto',
+  了解基地计划: 'Conhecer o Programa de Bases',
+  '深圳大学工业设计系训练营的真实课堂，以及学生完成的番茄钟和互动硬件原型。':
+    'Uma aula real de Desenho Industrial na Universidade de Shenzhen e protótipos de timers Pomodoro e hardware interativo feitos pelos alunos.',
+  '完整项目训练 · 高校': 'Projeto completo · Ensino superior',
+  '从零基础到完整项目，不只是“跑通一次”':
+    'Do zero ao projeto completo — muito além de uma demonstração única',
+  '2026.03–04 · 深圳大学工业设计系 · 两轮训练营':
+    'Mar–abr 2026 · Desenho Industrial, Universidade de Shenzhen · Dois bootcamps',
+  '设计系学生从想法出发，做出智能番茄钟、老人智能提醒装置、创意互动感应灯等交互原型，并完成演示。':
+    'Estudantes de design transformam ideias em protótipos interativos, como um timer Pomodoro inteligente, um lembrete para idosos e uma luminária com sensor, e depois os apresentam.',
+  '10 人小班 → 30 人大班': 'Turma-piloto de 10 → turma de 30',
+  '原型 + 演示': 'Protótipo + apresentação',
+  查看深大试点先导课: 'Ver a aula introdutória do piloto da Universidade de Shenzhen',
 };
