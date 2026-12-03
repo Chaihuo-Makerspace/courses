@@ -155,7 +155,7 @@ const en: TranslationDict = {
 
   'courses.title': 'Learning System',
   'courses.description':
-    "Seven modules (M0–M6), each offered at three depths: L1, L2 and L3. Each row is a module and each column a depth; a cell gives that level's course title, length in days and a one-line summary. Select any cell to open the course.",
+    'Seven modules (M0–M6). M1–M6 run in two tiers: L1 experience & judgement and L2 hands-on delivery — L1 spends half a day deciding whether to do it, L2 spends one to three days delivering a working system yourself. Each row is a module and each column a tier; a cell gives the course title, length and a one-line summary at that tier. Select any cell to open the course. M0 splits into three hardware-platform routes; M3 is delivered only outside mainland China.',
 
   'course.complianceBoundary': 'Scope Boundaries & Compliance',
   'course.compliance.applicable': 'In Scope',
@@ -254,7 +254,7 @@ const ja: TranslationDict = {
 
   'courses.title': '学習体系',
   'courses.description':
-    '7つのモジュール（M0〜M6）を、それぞれL1・L2・L3の3段階の深さで提供します。行がモジュール、列が深さで、各セルにはそのレベルの講座名、日数、ひとことの内容を記載しています。セルを選ぶと講座の詳細を確認できます。',
+    '7つのモジュール（M0〜M6）。M1〜M6 は L1 体験と判断・L2 実戦と納品の2档：L1 は半日で「やるべきか」を判断し、L2 は1〜3日で自分の手でシステムを1式納品。行がモジュール、列が档で、各セルにはその档の講座名、所要時間、ひとことの内容を記載。セルを選ぶと講座の詳細を開く。M0 はハードウェアプラットフォーム別の3ルート、M3 は海外のみ交付。',
 
   'course.complianceBoundary': '能力範囲とコンプライアンス',
   'course.compliance.applicable': '適用範囲',
@@ -355,7 +355,7 @@ const es: TranslationDict = {
 
   'courses.title': 'Sistema de Aprendizaje',
   'courses.description':
-    'Siete módulos (M0–M6), cada uno en tres niveles de profundidad: L1, L2 y L3. Cada fila es un módulo y cada columna un nivel; la celda indica el título del curso, su duración en días y un resumen de una línea. Seleccione cualquier celda para abrir el curso.',
+    'Siete módulos (M0–M6). M1–M6 se ofrecen en dos niveles: L1 experiencia y juicio, y L2 práctica y entrega: L1 dedica media jornada a decidir si conviene hacerlo; L2 dedica de uno a tres días a entregar un sistema funcionando con sus propias manos. Cada fila es un módulo y cada columna un nivel; la celda indica el título del curso, su duración y un resumen de una línea en ese nivel. Seleccione cualquier celda para abrir el curso. M0 se divide en tres rutas por plataforma de hardware; M3 se imparte solo fuera de China continental.',
 
   'course.complianceBoundary': 'Límites de Alcance y Cumplimiento',
   'course.compliance.applicable': 'Alcance',
@@ -456,7 +456,7 @@ const ptBR: TranslationDict = {
 
   'courses.title': 'Sistema de Aprendizagem',
   'courses.description':
-    'Sete módulos (M0–M6), cada um em três níveis de profundidade: L1, L2 e L3. Cada linha é um módulo e cada coluna um nível; a célula traz o título do curso, a duração em dias e um resumo de uma linha. Selecione qualquer célula para abrir o curso.',
+    'Sete módulos (M0–M6). M1–M6 têm dois níveis: L1 experiência e julgamento, e L2 prática e entrega: L1 usa meio dia para decidir se convém fazer; L2 usa de um a três dias para entregar um sistema funcionando com as próprias mãos. Cada linha é um módulo e cada coluna um nível; a célula traz o título do curso, a duração e um resumo de uma linha naquele nível. Selecione qualquer célula para abrir o curso. M0 se divide em três rotas por plataforma de hardware; M3 é entregue apenas fora da China continental.',
 
   'course.complianceBoundary': 'Limites de Escopo e Conformidade',
   'course.compliance.applicable': 'No Escopo',
