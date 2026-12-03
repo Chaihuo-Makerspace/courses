@@ -33,21 +33,21 @@ const zh: Record<string, string> = {
   'course.toolchainTitle': 'Codecraft 帮你"敢做"，aily-blockly 帮你"做完"',
   'course.toolchainSubtitle':
     'M0 不用 Arduino IDE 手写 C++，而是采用 Seeed Studio（矽递科技）自研的双平台接力工具链。前半程零安装、5 分钟见效；后半程把作品搬回自己的电脑，变成能带走、能继续演进的工程。',
-  'course.toolchainTitle.m1': 'ESPHome 把设备接进来，Node-RED 把业务串起来',
+  'course.toolchainTitle.m1': 'Solution CLI 出方案，HA 接设备，E1003 把状态放到桌面',
   'course.toolchainSubtitle.m1':
-    '先用 ESPHome + HA OS 完成设备固件烧录与统一接入，再用 Node-RED 做跨系统业务编排——从单平台联动走向业务集成。',
-  'course.toolchainTitle.m2': '从云端多模态配置到本地离线部署',
+    '先让 AI 出方案与设备清单，人回官方页面逐条核对；再在 RK3576 的 Home Assistant 里接入温湿度表与三色灯，用 E1003 电子纸面板看状态、按按钮。',
+  'course.toolchainTitle.m2': 'Solution CLI 出方案，Watcher 做体验，三种部署看数据放哪',
   'course.toolchainSubtitle.m2':
-    'SenseCraft AI 负责快速配置与验证，MCP 桥接把业务数据留在局域网，Jetson 离线管线彻底切断公网依赖。',
+    '用 solution-cli 把语音与多模态需求变成方案与清单；Watcher 负责亲手体验；云端、数据存本地、完全离线三种部署，对应不同硬件与合规要求。',
   'course.toolchainTitle.m3': 'Meshtastic 组网，Node-RED 上云，PlatformIO 定制',
   'course.toolchainSubtitle.m3':
     '先用 Meshtastic 打通离网通信，再经 Node-RED 接入公网与监控大屏，最后用 PlatformIO 裁剪自己的终端固件。',
-  'course.toolchainTitle.m4': 'reCamera 端侧推理，Frigate 多路汇聚，YOLO 自训模型',
+  'course.toolchainTitle.m4': 'Solution CLI 出方案，reCamera 装应用，边缘主机接多路',
   'course.toolchainSubtitle.m4':
-    '从单点位即插即用的端侧检测，到多路 NVR 集中分析与自定义模型量化部署，覆盖视觉方案的三级深度。',
-  'course.toolchainTitle.m5': 'SenseCAP 上云，Modbus 接线，Open API 私有化',
+    '单点位用 reCamera 一体机即装即用；几路以内接 RK3576 轻量主机；很多路或跑大模型才上 J40 高算力主机。模型训练与量化部署不在课程内。',
+  'course.toolchainTitle.m5': 'Solution CLI 出方案，Wio 搭气象站，LoRaWAN 接工业节点',
   'course.toolchainSubtitle.m5':
-    '工业传感器开箱接入云端看板，RS485 总线并联多传感器，再用 Open API 与 Grafana 搭私有化数据看板。',
+    'L1 用 Wio Terminal 套件搭模拟气象站看数据上屏；L2 用 S210x 节点加 M2 网关走通到看板的链路。频段与防护等级是采购决策，不是配置项。',
   'course.toolchainTitle.m6': '从零代码遥操到确定性工程抓取',
   'course.toolchainSubtitle.m6':
     'SenseCraft Robotics 完成开箱遥操演示，Python + Pinocchio + Motorbridge 实现真机空间抓取，LeRobot 与 Isaac Sim 补齐具身智能与仿真验证。',
