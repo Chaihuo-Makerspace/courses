@@ -141,10 +141,11 @@ export interface CourseFieldCase {
 
 export interface CourseFieldEvidence {
   intro: string;
-  journeyTitle: string;
-  journeyText: string;
-  journeyStats: { value: string; label: string }[]; // MCV 整体口径，不混作 M0 数据
-  journeyLink: CourseFieldLink;
+  impactTitle: string;
+  impactText: string;
+  impactStats: { value: string; label: string }[];
+  impactBreakdown: string[]; // 108 场公益工作坊的场景分布，合计须等于总场次
+  backgroundLink: CourseFieldLink; // 仅作项目背景，不作为工作坊统计的来源链接
   cases: CourseFieldCase[];
 }
 
@@ -688,19 +689,20 @@ export const modules: Module[] = [
     ],
 
     // 案例事实：先锋官活动提交表（WEBB LAB、CRADLE-X）与《AI时代科创课程的实践与思考》（深大）。
-    // 基地车数据采用 mcv.chaihuo.org 的 MCV 整体口径，不写成 M0 授课场次或人数。
+    // 工作坊规模与场景分布采用用户 2026-12-03 提供的统计图；MCV 链接仅作项目背景。
     fieldEvidence: {
       intro:
         '从基地车全国巡游，到先锋官与基地在地开课。这里不看“活动办过没有”，只看学生做出了什么、怎样修改，以及课程能否在本地继续开下去。',
-      journeyTitle: '基地车把课带过去，先锋官与基地把课留下来',
-      journeyText:
-        '从全国巡回到本地常态化开课，课程在不同城市、设备与课堂条件下持续验证和调整。以下数据为柴火基地车整个项目的公开旅程记录。',
-      journeyStats: [
-        { value: '207 天', label: '全国旅程' },
-        { value: '70 城', label: '实地到访' },
-        { value: '32,712 km', label: '行驶里程' },
+      impactTitle: '从公益工作坊到本地开课，课程在真实场景中迭代',
+      impactText:
+        '工作坊覆盖教育、社区、科普与产业场景，含国际 Fab 合作；Codecraft 氛围编程聚焦零基础自然语言控制硬件。',
+      impactStats: [
+        { value: '108 场', label: '公益工作坊' },
+        { value: '89 场', label: 'Codecraft 氛围编程' },
+        { value: '2,116', label: '参与人次' },
       ],
-      journeyLink: { label: '查看基地车完整旅程', href: 'https://mcv.chaihuo.org' },
+      impactBreakdown: ['教育 54 场', '社区 28 场', '科普 20 场', '产业/其他 6 场'],
+      backgroundLink: { label: '相关背景：柴火基地车完整旅程', href: 'https://mcv.chaihuo.org' },
       cases: [
         {
           image:

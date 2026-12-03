@@ -2015,16 +2015,20 @@ export const ptDict: Record<string, string> = {
   // ── M0 上课现场：真实课堂证据链 ──
   '从基地车全国巡游，到先锋官与基地在地开课。这里不看“活动办过没有”，只看学生做出了什么、怎样修改，以及课程能否在本地继续开下去。':
     'Da turnê nacional do Veículo Base Móvel às aulas locais com Pioneiros e bases parceiras. O que importa não é apenas realizar um evento, mas o que os alunos criam, como melhoram e se o curso pode continuar na cidade.',
-  '基地车把课带过去，先锋官与基地把课留下来':
-    'O Veículo Base Móvel leva o curso; Pioneiros e bases mantêm as aulas na cidade',
-  '从全国巡回到本地常态化开课，课程在不同城市、设备与课堂条件下持续验证和调整。以下数据为柴火基地车整个项目的公开旅程记录。':
-    'Da turnê nacional às aulas locais regulares, o curso é testado e ajustado em diferentes cidades, equipamentos e condições de sala. Estes números correspondem à jornada pública de todo o projeto do Veículo Base Móvel.',
-  '207 天': '207 dias',
-  全国旅程: 'Jornada nacional',
-  '70 城': '70 cidades',
-  实地到访: 'Locais visitados',
-  行驶里程: 'Distância percorrida',
-  查看基地车完整旅程: 'Ver a jornada completa do Veículo Base Móvel',
+  '从公益工作坊到本地开课，课程在真实场景中迭代':
+    'De oficinas de interesse social a aulas locais regulares, o curso evolui em contextos reais',
+  '工作坊覆盖教育、社区、科普与产业场景，含国际 Fab 合作；Codecraft 氛围编程聚焦零基础自然语言控制硬件。':
+    'As oficinas abrangem educação, comunidade, divulgação científica e indústria, incluindo colaborações Fab internacionais. O Codecraft vibe coding ajuda iniciantes a controlar hardware com linguagem natural.',
+  '108 场': '108',
+  公益工作坊: 'Oficinas de interesse social',
+  '89 场': '89',
+  'Codecraft 氛围编程': 'Oficinas de Codecraft vibe coding',
+  参与人次: 'Participações acumuladas',
+  '教育 54 场': 'Educação · 54',
+  '社区 28 场': 'Comunidade · 28',
+  '科普 20 场': 'Divulgação científica · 20',
+  '产业/其他 6 场': 'Indústria / outros · 6',
+  '相关背景：柴火基地车完整旅程': 'Contexto: jornada completa do Veículo Base Móvel',
   '贵阳 WEBB LAB 课堂上，学员双手操作 Wio Terminal，屏幕显示自己完成的作品。':
     'Em uma aula do WEBB LAB em Guiyang, um aluno opera um Wio Terminal que exibe seu próprio projeto.',
   '先锋官在地开课 · 职业院校': 'Aula local com Pioneiro · Educação profissional',

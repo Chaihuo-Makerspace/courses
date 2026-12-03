@@ -1952,16 +1952,20 @@ export const enDict: Record<string, string> = {
   // ── M0 上课现场：真实课堂证据链 ──
   '从基地车全国巡游，到先锋官与基地在地开课。这里不看“活动办过没有”，只看学生做出了什么、怎样修改，以及课程能否在本地继续开下去。':
     'From the Mobile Base Vehicle’s national tour to classes run locally by Pioneers and partner bases. The question is not whether an event took place, but what learners made, how they improved it, and whether the course can continue locally.',
-  '基地车把课带过去，先锋官与基地把课留下来':
-    'The Mobile Base Vehicle brings the course; Pioneers and partner bases keep it running locally',
-  '从全国巡回到本地常态化开课，课程在不同城市、设备与课堂条件下持续验证和调整。以下数据为柴火基地车整个项目的公开旅程记录。':
-    'From a national tour to regular local classes, the course is continually tested and adjusted across cities, devices and classroom conditions. These figures describe the Mobile Base Vehicle project’s public journey as a whole.',
-  '207 天': '207 days',
-  全国旅程: 'National journey',
-  '70 城': '70 cities',
-  实地到访: 'Places visited',
-  行驶里程: 'Distance travelled',
-  查看基地车完整旅程: 'Explore the full Mobile Base Vehicle journey',
+  '从公益工作坊到本地开课，课程在真实场景中迭代':
+    'From public-interest workshops to regular local classes, the course evolves in real-world settings',
+  '工作坊覆盖教育、社区、科普与产业场景，含国际 Fab 合作；Codecraft 氛围编程聚焦零基础自然语言控制硬件。':
+    'The workshops span education, community, science popularisation and industry, including international Fab collaborations. Codecraft vibe coding helps complete beginners control hardware with natural language.',
+  '108 场': '108',
+  公益工作坊: 'Public-interest workshops',
+  '89 场': '89',
+  'Codecraft 氛围编程': 'Codecraft vibe-coding workshops',
+  参与人次: 'Participant attendances',
+  '教育 54 场': 'Education · 54',
+  '社区 28 场': 'Community · 28',
+  '科普 20 场': 'Science popularisation · 20',
+  '产业/其他 6 场': 'Industry / other · 6',
+  '相关背景：柴火基地车完整旅程': 'Background: full Mobile Base Vehicle journey',
   '贵阳 WEBB LAB 课堂上，学员双手操作 Wio Terminal，屏幕显示自己完成的作品。':
     'In a WEBB LAB class in Guiyang, a learner operates a Wio Terminal displaying their own project.',
   '先锋官在地开课 · 职业院校': 'Pioneer-led local class · Vocational education',

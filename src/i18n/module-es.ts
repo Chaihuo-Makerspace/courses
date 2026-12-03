@@ -2040,16 +2040,20 @@ export const esDict: Record<string, string> = {
   // ── M0 上课现场：真实课堂证据链 ──
   '从基地车全国巡游，到先锋官与基地在地开课。这里不看“活动办过没有”，只看学生做出了什么、怎样修改，以及课程能否在本地继续开下去。':
     'Del recorrido nacional del Vehículo Base Móvil a las clases locales de Pioneros y bases asociadas. No se trata de celebrar un evento, sino de ver qué crea el alumnado, cómo lo mejora y si el curso puede continuar en su localidad.',
-  '基地车把课带过去，先锋官与基地把课留下来':
-    'El Vehículo Base Móvil lleva el curso; los Pioneros y las bases lo mantienen activo',
-  '从全国巡回到本地常态化开课，课程在不同城市、设备与课堂条件下持续验证和调整。以下数据为柴火基地车整个项目的公开旅程记录。':
-    'Del recorrido nacional a las clases locales periódicas, el curso se prueba y ajusta en distintas ciudades, equipos y condiciones de aula. Estas cifras corresponden al recorrido público de todo el proyecto del Vehículo Base Móvil.',
-  '207 天': '207 días',
-  全国旅程: 'Recorrido nacional',
-  '70 城': '70 ciudades',
-  实地到访: 'Lugares visitados',
-  行驶里程: 'Distancia recorrida',
-  查看基地车完整旅程: 'Ver el recorrido completo del Vehículo Base Móvil',
+  '从公益工作坊到本地开课，课程在真实场景中迭代':
+    'De talleres de interés social a clases locales periódicas: el curso evoluciona en contextos reales',
+  '工作坊覆盖教育、社区、科普与产业场景，含国际 Fab 合作；Codecraft 氛围编程聚焦零基础自然语言控制硬件。':
+    'Los talleres abarcan educación, comunidad, divulgación científica e industria, incluidas colaboraciones Fab internacionales. Codecraft vibe coding ayuda a principiantes a controlar hardware con lenguaje natural.',
+  '108 场': '108',
+  公益工作坊: 'Talleres de interés social',
+  '89 场': '89',
+  'Codecraft 氛围编程': 'Talleres de Codecraft vibe coding',
+  参与人次: 'Participaciones acumuladas',
+  '教育 54 场': 'Educación · 54',
+  '社区 28 场': 'Comunidad · 28',
+  '科普 20 场': 'Divulgación científica · 20',
+  '产业/其他 6 场': 'Industria / otros · 6',
+  '相关背景：柴火基地车完整旅程': 'Contexto: recorrido completo del Vehículo Base Móvil',
   '贵阳 WEBB LAB 课堂上，学员双手操作 Wio Terminal，屏幕显示自己完成的作品。':
     'En una clase de WEBB LAB en Guiyang, un estudiante maneja una Wio Terminal que muestra su propio proyecto.',
   '先锋官在地开课 · 职业院校': 'Clase local de un Pionero · Formación profesional',
