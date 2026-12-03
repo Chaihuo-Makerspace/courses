@@ -125,6 +125,32 @@ export interface TeacherNotes {
   openings: { no: string; title: string; body: string }[];
 }
 
+export interface CourseFieldLink {
+  label: string;
+  href: string; // 站内路径或完整外部 URL
+}
+
+export interface CourseFieldCase {
+  image: string; // 仓库 public/illustrations 路径或绝对 URL
+  alt: string; // 具体描述真实课堂或作品画面
+  eyebrow: string; // 交付形态 + 学段
+  title: string; // 以学员成果为核心，而非活动名称
+  meta: string; // 时间 + 地点 + 授课主体
+  description: string;
+  outcomes: string[]; // 可核验的硬件、人数、成果或交付方式
+  link: CourseFieldLink;
+}
+
+export interface CourseFieldEvidence {
+  intro: string;
+  impactTitle: string;
+  impactText: string;
+  impactStats: { value: string; label: string }[];
+  impactBreakdown: string[]; // 108 场公益工作坊的场景分布，合计须等于总场次
+  backgroundLink: CourseFieldLink; // 仅作项目背景，不作为工作坊统计的来源链接
+  cases: CourseFieldCase[];
+}
+
 export interface Module {
   id: ModuleId;
   slug: string;
@@ -189,8 +215,8 @@ export interface Module {
   deliverablesIntro?: string;
   /** 写给老师。 */
   teacherNotes?: TeacherNotes;
-  /** 上课现场的真实照片。图片放在文件服务器上，不进仓库；每张的说明只陈述时间、地点和事件。 */
-  fieldPhotos?: { src: string; caption: string }[];
+  /** 上课现场：真实课堂、学员成果和在地交付链接组成证据链。案例图随仓库 public/illustrations，不依赖外部上传进度。 */
+  fieldEvidence?: CourseFieldEvidence;
   /** 能力边界与合规约束。 */
   complianceBoundary?: {
     principles?: string[];
@@ -643,18 +669,59 @@ export const modules: Module[] = [
       { title: '结课证书', body: '柴火创客学园 M0 结业认证（体验课为参与证明）。' },
     ],
 
-    // 出处：飞书《基地车出差纪要｜2026.05.05–05.07 贵阳三日》。两场都是基地车带 M0 内容做的体验课 / 工作坊，
-    // 不是完整版课程。owner 2026-10-03 同意先放，有肖像或授权问题时移除。
-    fieldPhotos: [
-      {
-        src: 'https://files.seeedstudio.com/wiki/solution/images/chaihuo-m0-workshop-guiyang-no8-middle-school-202605.jpg',
-        caption: '2026 年 5 月，贵阳第八中学，AI 编程硬件体验课。',
-      },
-      {
-        src: 'https://files.seeedstudio.com/wiki/solution/images/chaihuo-m0-workshop-guizhou-education-university-202605.jpg',
-        caption: '2026 年 5 月，贵州师范学院，研究生工作坊结束后合影。',
-      },
-    ],
+    // 案例事实：先锋官活动提交表（WEBB LAB、CRADLE-X）与《AI时代科创课程的实践与思考》（深大）。
+    // 工作坊规模与场景分布采用用户 2026-12-03 提供的统计图；MCV 链接仅作项目背景。
+    fieldEvidence: {
+      intro:
+        '从基地车全国巡游，到先锋官与基地在地开课。这里不看“活动办过没有”，只看学生做出了什么、怎样修改，以及课程能否在本地继续开下去。',
+      impactTitle: '从公益工作坊到本地开课，课程在真实场景中迭代',
+      impactText:
+        '工作坊覆盖教育、社区、科普与产业场景，含国际 Fab 合作；Codecraft 氛围编程聚焦零基础自然语言控制硬件。',
+      impactStats: [
+        { value: '108 场', label: '公益工作坊' },
+        { value: '89 场', label: 'Codecraft 氛围编程' },
+        { value: '2,116', label: '参与人次' },
+      ],
+      impactBreakdown: ['教育 54 场', '社区 28 场', '科普 20 场', '产业/其他 6 场'],
+      backgroundLink: { label: '相关背景：柴火基地车完整旅程', href: 'https://mcv.chaihuo.org' },
+      cases: [
+        {
+          image: '/illustrations/m0-case-webb-lab.jpg',
+          alt: '贵阳 WEBB LAB 课堂上，学员双手操作 Wio Terminal，屏幕显示自己完成的作品。',
+          eyebrow: '先锋官在地开课 · 职业院校',
+          title: '59 名中职学生，不写一行代码，让硬件按自己的想法运行',
+          meta: '2026.09.23 · 贵阳市女子职业学校 · WEBB LAB 陆志荣',
+          description:
+            '学生描述需求、观察运行、反馈修改。有人做小游戏与屏幕动画，有人体验图像识别，有人读取传感器数据。',
+          outcomes: ['Grove / Wio Terminal / XIAO', '59 名学员', '本地先锋官授课'],
+          link: { label: '了解先锋官计划', href: '/pioneer' },
+        },
+        {
+          image: '/illustrations/m0-case-cradle-x.jpg',
+          alt: 'CRADLE-X 课堂上，一名学生手持 Wio Terminal 测试自己的作品。',
+          eyebrow: '基地常态化开课 · K12',
+          title: '50 名六年级学生，完成自己的第一件交互作品',
+          meta: '2026.09.11 · 华阳中学附属学校 · CRADLE-X',
+          description: '从连接设备、描述需求，到按键计数、切换画面，再尝试加入自己的玩法。',
+          outcomes: ['Wio Terminal', '50 名学员', '图像 + 按键 + 文字'],
+          link: { label: '了解基地计划', href: '/base' },
+        },
+        {
+          image: '/illustrations/m0-case-szu.jpg',
+          alt: '深圳大学工业设计系训练营的真实课堂，以及学生完成的番茄钟和互动硬件原型。',
+          eyebrow: '完整项目训练 · 高校',
+          title: '从零基础到完整项目，不只是“跑通一次”',
+          meta: '2026.03–04 · 深圳大学工业设计系 · 两轮训练营',
+          description:
+            '设计系学生从想法出发，做出智能番茄钟、老人智能提醒装置、创意互动感应灯等交互原型，并完成演示。',
+          outcomes: ['10 人小班 → 30 人大班', '零编程基础', '原型 + 演示'],
+          link: {
+            label: '查看深大试点先导课',
+            href: 'https://docs.google.com/presentation/d/1xUgMwToGPJl51eXItfxX7kskIHICg-GJ3q0o184Seck/edit?usp=sharing',
+          },
+        },
+      ],
+    },
     teacherNotes: {
       heading: '我们希望你把它改成我们认不出来的样子',
       emphasis: '我们认不出来的样子',

@@ -625,10 +625,6 @@ export const esDict: Record<string, string> = {
   自然语言到物理执行断层: 'Brecha entre el lenguaje natural y la ejecución física',
   视觉与执行协同调试复杂: 'Depuración conjunta compleja entre visión y ejecución',
   现场运行安全风险: 'Riesgos de seguridad en la operación en sitio',
-  '2026 年 5 月，贵阳第八中学，AI 编程硬件体验课。':
-    'Mayo de 2026, Escuela Secundaria n.º 8 de Guiyang: sesión de iniciación a hardware con programación asistida por IA.',
-  '2026 年 5 月，贵州师范学院，研究生工作坊结束后合影。':
-    'Mayo de 2026, Universidad de Educación de Guizhou: foto de grupo tras un taller para estudiantes de posgrado.',
 
   // ── 2026-12 定稿课程补译（M1/M2/M4/M5） ──
   // M1
@@ -1758,4 +1754,59 @@ export const esDict: Record<string, string> = {
     'No se promete parada automática cuando alguien entra en el radio de trabajo',
   '本地 LeRobot 录制与策略路径不作兜底；兜底只有预训模型与录屏':
     'La grabación local con LeRobot y las rutas de política no son respaldo; los únicos respaldos son modelos preentrenados y grabaciones de pantalla',
+  'M0 不按 L1/L2 分级，而是三条硬件平台路线：A 感知（Grove × Codecraft）/ B 交互（Wio Terminal × BMAD）/ C 视觉（XIAO ESP32S3 Sense），各约 1 天。':
+    'M0 no se divide en niveles L1/L2, sino en tres rutas de plataforma de hardware: A percepción (Grove × Codecraft) / B interacción (Wio Terminal × BMAD) / C visión (XIAO ESP32S3 Sense), alrededor de un día cada una.',
+  // ── M0 上课现场：真实课堂证据链 ──
+  '从基地车全国巡游，到先锋官与基地在地开课。这里不看“活动办过没有”，只看学生做出了什么、怎样修改，以及课程能否在本地继续开下去。':
+    'Del recorrido nacional del Vehículo Base Móvil a las clases locales de Pioneros y bases asociadas. No se trata de celebrar un evento, sino de ver qué crea el alumnado, cómo lo mejora y si el curso puede continuar en su localidad.',
+  '从公益工作坊到本地开课，课程在真实场景中迭代':
+    'De talleres de interés social a clases locales periódicas: el curso evoluciona en contextos reales',
+  '工作坊覆盖教育、社区、科普与产业场景，含国际 Fab 合作；Codecraft 氛围编程聚焦零基础自然语言控制硬件。':
+    'Los talleres abarcan educación, comunidad, divulgación científica e industria, incluidas colaboraciones Fab internacionales. Codecraft vibe coding ayuda a principiantes a controlar hardware con lenguaje natural.',
+  '108 场': '108',
+  公益工作坊: 'Talleres de interés social',
+  '89 场': '89',
+  'Codecraft 氛围编程': 'Talleres de Codecraft vibe coding',
+  参与人次: 'Participaciones acumuladas',
+  '教育 54 场': 'Educación · 54',
+  '社区 28 场': 'Comunidad · 28',
+  '科普 20 场': 'Divulgación científica · 20',
+  '产业/其他 6 场': 'Industria / otros · 6',
+  '相关背景：柴火基地车完整旅程': 'Contexto: recorrido completo del Vehículo Base Móvil',
+  '贵阳 WEBB LAB 课堂上，学员双手操作 Wio Terminal，屏幕显示自己完成的作品。':
+    'En una clase de WEBB LAB en Guiyang, un estudiante maneja una Wio Terminal que muestra su propio proyecto.',
+  '先锋官在地开课 · 职业院校': 'Clase local de un Pionero · Formación profesional',
+  '59 名中职学生，不写一行代码，让硬件按自己的想法运行':
+    '59 estudiantes de formación profesional hacen realidad sus ideas en hardware sin escribir una línea de código',
+  '2026.09.23 · 贵阳市女子职业学校 · WEBB LAB 陆志荣':
+    '23 sep 2026 · Escuela de Formación Profesional Femenina de Guiyang · Lu Zhirong, WEBB LAB',
+  '学生描述需求、观察运行、反馈修改。有人做小游戏与屏幕动画，有人体验图像识别，有人读取传感器数据。':
+    'El alumnado describe requisitos, observa el resultado y pide cambios. Unos crean juegos y animaciones, otros prueban el reconocimiento de imágenes o leen datos de sensores.',
+  '59 名学员': '59 participantes',
+  本地先锋官授课: 'Impartida por un Pionero local',
+  了解先锋官计划: 'Conocer el programa de Pioneros',
+  'CRADLE-X 课堂上，一名学生手持 Wio Terminal 测试自己的作品。':
+    'En CRADLE-X, un estudiante sostiene una Wio Terminal mientras prueba su proyecto.',
+  '基地常态化开课 · K12': 'Clases periódicas en una base · K12',
+  '50 名六年级学生，完成自己的第一件交互作品':
+    '50 estudiantes de sexto grado completan su primer proyecto interactivo',
+  '2026.09.11 · 华阳中学附属学校 · CRADLE-X':
+    '11 sep 2026 · Escuela Adscrita a Huayang Middle School · CRADLE-X',
+  '从连接设备、描述需求，到按键计数、切换画面，再尝试加入自己的玩法。':
+    'Desde conectar el dispositivo y describir requisitos hasta contar pulsaciones, cambiar pantallas y añadir sus propias ideas.',
+  '50 名学员': '50 participantes',
+  '图像 + 按键 + 文字': 'Imágenes + botones + texto',
+  了解基地计划: 'Conocer el programa de bases',
+  '深圳大学工业设计系训练营的真实课堂，以及学生完成的番茄钟和互动硬件原型。':
+    'Una clase real de Diseño Industrial en la Universidad de Shenzhen y prototipos de temporizadores Pomodoro y hardware interactivo creados por el alumnado.',
+  '完整项目训练 · 高校': 'Proyecto completo · Educación superior',
+  '从零基础到完整项目，不只是“跑通一次”':
+    'De principiante a proyecto completo: mucho más que una demostración aislada',
+  '2026.03–04 · 深圳大学工业设计系 · 两轮训练营':
+    'Mar–abr 2026 · Diseño Industrial, Universidad de Shenzhen · Dos bootcamps',
+  '设计系学生从想法出发，做出智能番茄钟、老人智能提醒装置、创意互动感应灯等交互原型，并完成演示。':
+    'Estudiantes de diseño convierten ideas en prototipos interactivos, como un temporizador Pomodoro inteligente, un recordatorio para personas mayores y una lámpara con sensor, y después los presentan.',
+  '10 人小班 → 30 人大班': 'Grupo piloto de 10 → clase de 30',
+  '原型 + 演示': 'Prototipo + presentación',
+  查看深大试点先导课: 'Ver la introducción del piloto de la Universidad de Shenzhen',
 };
