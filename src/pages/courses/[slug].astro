@@ -6,6 +6,7 @@ import CourseDetailHero from '../../components/sections/courses/CourseDetailHero
 import CourseFieldPhotos from '../../components/sections/courses/CourseFieldPhotos.astro';
 import CourseEquipment from '../../components/sections/courses/CourseEquipment.astro';
 import CourseLevels from '../../components/sections/courses/CourseLevels.astro';
+import CourseModuleNav from '../../components/sections/courses/CourseModuleNav.astro';
 import CourseProjects from '../../components/sections/courses/CourseProjects.astro';
 import CourseSectionNav from '../../components/sections/courses/CourseSectionNav.astro';
 import CourseSyllabus from '../../components/sections/courses/CourseSyllabus.astro';
@@ -113,6 +114,7 @@ const courseJsonLdSafe = JSON.stringify(courseJsonLd).replace(/</g, '\\u003c');
     is:inline
     set:html={courseJsonLdSafe}
   />
+  <CourseModuleNav currentId={module.id} locale={locale} />
   <CourseDetailHero module={module} tracks={relatedTracks} locale={locale} />
   <CourseSectionNav module={module} locale={locale} />
   <CourseLevels module={module} locale={locale} />
