@@ -648,7 +648,7 @@ export const enDict: Record<string, string> = {
   'L1 约 3 小时 / L2 1–2 天': 'L1 ~3 hours / L2 1–2 days',
   'L2 实战与交付': 'L2 Hands-on & Delivery',
   'Lab（可选）：网关与边缘工作台': 'Lab (optional): gateway and edge workbench',
-  'M1 不是让学员重复配置智能家居，而是走完「AI 出方案 → 人核对 → 真机部署 → 留下证据」的闭环。两台现场 RS485 设备（一读一写）构成最小可交付链路，讲师可按现场工况替换场景，但验证环节不能省。':
+  'M1 不是让学员重复配置智能家居，而是走完「AI 出方案 → 人核对 → 真机部署 → 留下证据」全过程。两台现场 RS485 设备（一读一写）构成最小可交付链路，讲师可按现场工况替换场景，但验证环节不能省。':
     'M1 is not about re-configuring smart home gear; it walks the loop AI produces a solution → human checks → real-device deployment → evidence left behind. Two field RS485 devices (one read, one write) form the minimum deliverable chain; instructors may swap scenarios to site conditions, but the verification step cannot be skipped.',
   'Modbus RTU 实操：温湿度进 HA': 'Modbus RTU hands-on: temperature/humidity into HA',
   'XIAO + RS485 接现场设备': 'XIAO + RS485 to field devices',
@@ -875,7 +875,7 @@ export const enDict: Record<string, string> = {
     'AI can produce a solution and BOM quickly, but whether a part is discontinued, whether interfaces suffice, whether the cost order of magnitude is absurd — only checking line by line against the official solution and product pages tells you. Humans cannot skip this step.',
   'AI 需求卡与 AI 产出核对记录': 'AI requirements card and check record of AI output',
   'AI 需求卡与产出核对记录': 'AI requirements card and output check record',
-  'BOM 选型与兼容性核对 → 部署与 MCP 桥接 → 项目闭环与复盘':
+  'BOM 选型与兼容性核对 → 部署与 MCP 桥接 → 项目收尾与复盘':
     'BOM selection and compatibility check → deployment and MCP bridging → project close-out and review',
   'BOM 选型与防呆': 'BOM selection and fool-proofing',
   'Day 2（可选）· 4–6h': 'Day 2 (optional) · 4–6h',
@@ -1063,12 +1063,12 @@ export const enDict: Record<string, string> = {
   部署与验证记录: 'Deployment and verification record',
   '集摄像头、麦克风、扬声器与屏幕于一体，课前预装好应用。学员用它体验「说一句话就办成一件事」，不需要自己配置设备。':
     'Camera, microphone, speaker and screen in one unit, with apps pre-installed before class. Students use it to experience getting one thing done with one spoken sentence, without configuring devices themselves.',
-  '需求 → 方案 → BOM → 部署 → 验证的完整闭环':
+  '需求 → 方案 → BOM → 部署 → 验证，五步走完':
     'The full loop of requirements → solution → BOM → deployment → verification',
   需求工程: 'Requirements engineering',
-  '项目分享、扫码带走学员手册、预告 L2 的交付闭环':
+  '项目分享、扫码带走学员手册、预告 L2 的交付安排':
     "Project sharing, scan to take the student handbook, preview of L2's delivery loop",
-  '项目闭环 + 复盘': 'Project close-out + retrospective',
+  '项目收尾 + 复盘': 'Project close-out + retrospective',
   // M4
   '2–3 天': '2–3 days',
   '2–3 天 · 单路部署 + 参数热改 + 多路汇聚':
@@ -1137,7 +1137,7 @@ export const enDict: Record<string, string> = {
     'Single-channel deployment flow, verify_required, exit codes and troubleshooting limits',
   '参数分层、可热改项与必须重启的项，人机分工的护栏':
     'Parameter layers, hot-changeable items versus restart-required items, and human-machine guardrails',
-  '参数热改与护栏 → 多路 RTSP 汇聚 → 项目闭环与复盘':
+  '参数热改与护栏 → 多路 RTSP 汇聚 → 项目收尾与复盘':
     'Hot parameter changes and guardrails → multi-channel RTSP aggregation → project close-out and review',
   参数热改与管理: 'Hot parameter changes and management',
   '另配 PoE 交换机、千兆路由器、便携显示器与 Cat6 跳线；场景模拟物料包（工件、安全帽标贴、文字卡、二维码）用于搭建检测场景。':
@@ -1154,7 +1154,7 @@ export const enDict: Record<string, string> = {
     'Full description of scenario, operating conditions, constraints and acceptance, plus golden follow-ups: indoor/outdoor, lighting, distance, reuse of existing gear',
   '多机位主力 · PoE 单线供电推流': 'Multi-camera workhorse · PoE single-cable power and streaming',
   '多机位主力，PoE 单线供电推流': 'Multi-camera workhorse, PoE single-cable power and streaming',
-  '多路 RTSP 接入边缘主机、码率与算力取舍，最后提交自己项目的闭环复盘':
+  '多路 RTSP 接入边缘主机、码率与算力取舍，最后提交自己项目的收尾复盘':
     'Multi-channel RTSP into the edge host, bitrate versus compute trade-offs, then submit a closed-loop retrospective of your own project',
   多路汇聚与项目复盘: 'Multi-channel aggregation and project retrospective',
   '多路相机的 RTSP 汇聚与边缘推理': 'RTSP aggregation of multiple cameras and edge inference',
@@ -1418,7 +1418,7 @@ export const enDict: Record<string, string> = {
   '节点与网关选型、频段匹配、防护等级、成本量级；S2100 只作官网图认知':
     'Node and gateway selection, band matching, IP rating, cost order of magnitude; S2100 appears only as an official-site image for awareness',
   '节点入网 → 网关 → 解码 → 看板 / 告警': 'Node join → gateway → decoding → dashboard / alarms',
-  '节点入网与解码出数 → 数据接出与看板 → 多级告警 → 项目闭环与复盘':
+  '节点入网与解码出数 → 数据接出与看板 → 多级告警 → 项目收尾与复盘':
     'Node join and decoding into readings → data extraction and dashboard → multi-level alarms → project close-out and review',
   '节点分配表、部署验证记录与复盘':
     'Node allocation sheet, deployment verification record and retrospective',
@@ -1432,7 +1432,7 @@ export const enDict: Record<string, string> = {
     'Getting readings on screen is only step one. Whether the band is right, the IP rating sufficient, the battery lasts, and data survives an outage — these are where environmental-monitoring projects really fail.',
   '部署一张 LoRaWAN 传感器网络': 'Deploy a LoRaWAN sensor network',
   '部署与验证：节点入网到看板': 'Deployment and verification: from node join to dashboard',
-  '采样周期通常 1–60 分钟，属低频物联，不适合毫秒级闭环控制':
+  '采样周期通常 1–60 分钟，属低频物联，不适合毫秒级实时反馈控制':
     'Sampling interval is usually 1–60 minutes: low-frequency IoT, not suited to millisecond closed-loop control',
   '阈值 / 趋势突变 / 离线 / 低电量四类告警的配置，以及哪些结论 AI 给对了、哪些必须人改。':
     'Configuring four alarm types — threshold / trend jump / offline / low battery — plus which conclusions AI got right and which humans must change.',
@@ -1537,7 +1537,7 @@ export const enDict: Record<string, string> = {
   '眼在手上 · 套件装配第 1 步就是打印它': 'Eye-in-hand · printing it is step 1 of the kit assembly',
   '教具 + 5 cm ArUco 标记': 'Teaching props + 5 cm ArUco markers',
   抓取对象与标定基准: 'Grasping targets and calibration reference',
-  '两档机械臂硬件 + 一块装在夹爪上的相机，构成「看得见、抓得着」的最小闭环。这里的入门档 / 进阶档指硬件，与上面的 L1 / L2 课程档位是两回事。':
+  '两档机械臂硬件 + 一块装在夹爪上的相机，构成「看得见、抓得着」的最小可交付组合。这里的入门档 / 进阶档指硬件，与上面的 L1 / L2 课程档位是两回事。':
     'Two arm hardware tiers plus one camera mounted on the gripper form the smallest loop that can see and grasp. Entry / advanced here refer to hardware, which is different from the L1 / L2 course tiers above.',
   '进阶档：手拖示教、网页直控、经 MCP 让 AI 控臂':
     'Advanced tier: hand-guided teaching, web cockpit control, AI arm control via MCP',

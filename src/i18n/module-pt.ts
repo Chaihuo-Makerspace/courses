@@ -665,7 +665,7 @@ export const ptDict: Record<string, string> = {
   'L1 约 3 小时 / L2 1–2 天': 'L1 ~3 horas / L2 1–2 dias',
   'L2 实战与交付': 'L2 Prática e entrega',
   'Lab（可选）：网关与边缘工作台': 'Laboratório (opcional): gateway e bancada edge',
-  'M1 不是让学员重复配置智能家居，而是走完「AI 出方案 → 人核对 → 真机部署 → 留下证据」的闭环。两台现场 RS485 设备（一读一写）构成最小可交付链路，讲师可按现场工况替换场景，但验证环节不能省。':
+  'M1 不是让学员重复配置智能家居，而是走完「AI 出方案 → 人核对 → 真机部署 → 留下证据」全过程。两台现场 RS485 设备（一读一写）构成最小可交付链路，讲师可按现场工况替换场景，但验证环节不能省。':
     'M1 não é reconfigurar automação residencial; percorre o ciclo a IA gera uma solução → uma pessoa confere → implantação em equipamento real → ficam evidências. Dois dispositivos RS485 de campo (um de leitura, um de escrita) formam a cadeia mínima entregável; o instrutor pode trocar cenários conforme as condições do site, mas a etapa de verificação não pode ser pulada.',
   'Modbus RTU 实操：温湿度进 HA': 'Prática Modbus RTU: temperatura/umidade no HA',
   'XIAO + RS485 接现场设备': 'XIAO + RS485 aos dispositivos de campo',
@@ -894,7 +894,7 @@ export const ptDict: Record<string, string> = {
     'A IA gera rápido uma solução e um BOM, mas se o modelo foi descontinuado, se as interfaces bastam ou se a ordem de grandeza do custo é absurda só se sabe conferindo linha a linha nas páginas oficiais de soluções e produtos. Essa etapa não pode ser pulada por pessoas.',
   'AI 需求卡与 AI 产出核对记录': 'Cartão de requisitos IA e registro de conferência da saída IA',
   'AI 需求卡与产出核对记录': 'Cartão de requisitos IA e registro de conferência de resultados',
-  'BOM 选型与兼容性核对 → 部署与 MCP 桥接 → 项目闭环与复盘':
+  'BOM 选型与兼容性核对 → 部署与 MCP 桥接 → 项目收尾与复盘':
     'Seleção de BOM e conferência de compatibilidade → implantação e ponte MCP → fechamento do projeto e retrospectiva',
   'BOM 选型与防呆': 'Seleção de BOM e prevenção de erros',
   'Day 2（可选）· 4–6h': 'Dia 2 (opcional) · 4–6 h',
@@ -1086,12 +1086,12 @@ export const ptDict: Record<string, string> = {
   部署与验证记录: 'Registro de implantação e verificação',
   '集摄像头、麦克风、扬声器与屏幕于一体，课前预装好应用。学员用它体验「说一句话就办成一件事」，不需要自己配置设备。':
     'Câmera, microfone, alto-falante e tela em uma unidade, com apps pré-instalados antes da aula. O aluno a usa para experimentar fazer uma coisa com uma frase, sem configurar dispositivos por conta própria.',
-  '需求 → 方案 → BOM → 部署 → 验证的完整闭环':
+  '需求 → 方案 → BOM → 部署 → 验证，五步走完':
     'O ciclo completo de requisitos → solução → BOM → implantação → verificação',
   需求工程: 'Engenharia de requisitos',
-  '项目分享、扫码带走学员手册、预告 L2 的交付闭环':
+  '项目分享、扫码带走学员手册、预告 L2 的交付安排':
     'Compartilhar projetos, escanear para levar o manual do aluno, prévia do ciclo de entrega de L2',
-  '项目闭环 + 复盘': 'Fechamento do projeto + retrospectiva',
+  '项目收尾 + 复盘': 'Fechamento do projeto + retrospectiva',
   // M4
   '2–3 天': '2–3 dias',
   '2–3 天 · 单路部署 + 参数热改 + 多路汇聚':
@@ -1160,7 +1160,7 @@ export const ptDict: Record<string, string> = {
     'Fluxo de implantação de um canal, verify_required, códigos de saída e limites de diagnóstico',
   '参数分层、可热改项与必须重启的项，人机分工的护栏':
     'Camadas de parâmetros, itens alteráveis a quente versus os que exigem reinício, e guardrails humano-máquina',
-  '参数热改与护栏 → 多路 RTSP 汇聚 → 项目闭环与复盘':
+  '参数热改与护栏 → 多路 RTSP 汇聚 → 项目收尾与复盘':
     'Alteração a quente e guardrails → agregação RTSP multicanal → fechamento do projeto e retrospectiva',
   参数热改与管理: 'Alteração a quente e gestão de parâmetros',
   '另配 PoE 交换机、千兆路由器、便携显示器与 Cat6 跳线；场景模拟物料包（工件、安全帽标贴、文字卡、二维码）用于搭建检测场景。':
@@ -1178,7 +1178,7 @@ export const ptDict: Record<string, string> = {
     'Cavalo de batalha multicâmera · PoE um cabo para energia e streaming',
   '多机位主力，PoE 单线供电推流':
     'Cavalo de batalha multicâmera, PoE um cabo para energia e streaming',
-  '多路 RTSP 接入边缘主机、码率与算力取舍，最后提交自己项目的闭环复盘':
+  '多路 RTSP 接入边缘主机、码率与算力取舍，最后提交自己项目的收尾复盘':
     'RTSP multicanal no host edge, trade-offs de bitrate e computação, e ao final uma retrospectiva de ciclo fechado do seu próprio projeto',
   多路汇聚与项目复盘: 'Agregação multicanal e retrospectiva do projeto',
   '多路相机的 RTSP 汇聚与边缘推理': 'Agregação RTSP de várias câmeras e inferência edge',
@@ -1445,7 +1445,7 @@ export const ptDict: Record<string, string> = {
     'Seleção de nós e gateways, correspondência de banda, grau IP, ordem de grandeza de custo; S2100 apenas como imagem oficial para conhecimento',
   '节点入网 → 网关 → 解码 → 看板 / 告警':
     'Entrada de nós → gateway → decodificação → painel / alarmes',
-  '节点入网与解码出数 → 数据接出与看板 → 多级告警 → 项目闭环与复盘':
+  '节点入网与解码出数 → 数据接出与看板 → 多级告警 → 项目收尾与复盘':
     'Entrada de nós e decodificação em leituras → extração de dados e painel → alarmes multinível → fechamento do projeto e retrospectiva',
   '节点分配表、部署验证记录与复盘':
     'Planilha de alocação de nós, registro de verificação de implantação e retrospectiva',
@@ -1459,7 +1459,7 @@ export const ptDict: Record<string, string> = {
     'Colocar leituras na tela é só o primeiro passo. Se a banda está correta, o grau IP é suficiente, a bateria dura e os dados sobrevivem a uma queda: é aí que projetos de monitoramento ambiental realmente falham.',
   '部署一张 LoRaWAN 传感器网络': 'Implantar uma rede de sensores LoRaWAN',
   '部署与验证：节点入网到看板': 'Implantação e verificação: da entrada de nós ao painel',
-  '采样周期通常 1–60 分钟，属低频物联，不适合毫秒级闭环控制':
+  '采样周期通常 1–60 分钟，属低频物联，不适合毫秒级实时反馈控制':
     'O intervalo de amostragem costuma ser de 1 a 60 minutos: IoT de baixa frequência, não adequado para controle de malha fechada em milissegundos',
   '阈值 / 趋势突变 / 离线 / 低电量四类告警的配置，以及哪些结论 AI 给对了、哪些必须人改。':
     'Configurar quatro tipos de alarme — limiar / salto de tendência / offline / bateria baixa — e quais conclusões a IA acertou e quais uma pessoa deve mudar.',
@@ -1566,7 +1566,7 @@ export const ptDict: Record<string, string> = {
   '眼在手上 · 套件装配第 1 步就是打印它': 'Olho na mão · imprimi-lo é o passo 1 da montagem do kit',
   '教具 + 5 cm ArUco 标记': 'Material didático + marcadores ArUco de 5 cm',
   抓取对象与标定基准: 'Objetos de agarre e referência de calibração',
-  '两档机械臂硬件 + 一块装在夹爪上的相机，构成「看得见、抓得着」的最小闭环。这里的入门档 / 进阶档指硬件，与上面的 L1 / L2 课程档位是两回事。':
+  '两档机械臂硬件 + 一块装在夹爪上的相机，构成「看得见、抓得着」的最小可交付组合。这里的入门档 / 进阶档指硬件，与上面的 L1 / L2 课程档位是两回事。':
     'Dois níveis de hardware de braço mais uma câmera montada na garra formam o menor ciclo que vê e agarra. Entrada / avançado aqui se referem ao hardware, diferente dos níveis de curso L1 / L2 acima.',
   '进阶档：手拖示教、网页直控、经 MCP 让 AI 控臂':
     'Nível avançado: guiado manual, controle direto pela web e controle do braço por IA via MCP',

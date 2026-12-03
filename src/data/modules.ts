@@ -1141,7 +1141,7 @@ export const modules: Module[] = [
       heading: '先让 AI 出方案，再用真机验证每一步',
       emphasis: '人验证 AI 的产出',
       intro:
-        'M1 不是让学员重复配置智能家居，而是走完「AI 出方案 → 人核对 → 真机部署 → 留下证据」的闭环。两台现场 RS485 设备（一读一写）构成最小可交付链路，讲师可按现场工况替换场景，但验证环节不能省。',
+        'M1 不是让学员重复配置智能家居，而是走完「AI 出方案 → 人核对 → 真机部署 → 留下证据」全过程。两台现场 RS485 设备（一读一写）构成最小可交付链路，讲师可按现场工况替换场景，但验证环节不能省。',
       openings: [
         {
           no: '切入点 01',
@@ -1256,7 +1256,7 @@ export const modules: Module[] = [
       },
       L2: {
         title: '用 AI 完成一套可交付的方案',
-        subtitle: '需求 → 方案 → BOM → 部署 → 验证的完整闭环',
+        subtitle: '需求 → 方案 → BOM → 部署 → 验证，五步走完',
         durationLabel: '1–2 天',
         outcomes: [
           '把工况、约束与验收标准写成 AI 能用的需求',
@@ -1391,7 +1391,7 @@ export const modules: Module[] = [
         {
           no: '07',
           title: '总结答疑与带走',
-          detail: '项目分享、扫码带走学员手册、预告 L2 的交付闭环',
+          detail: '项目分享、扫码带走学员手册、预告 L2 的交付安排',
           tool: '—',
           coverage: { l1: 'full', l2: 'none' },
         },
@@ -1433,7 +1433,7 @@ export const modules: Module[] = [
         },
         {
           no: '13',
-          title: '项目闭环 + 复盘',
+          title: '项目收尾 + 复盘',
           detail: '小组用自己的项目走完需求到验证，现场跑通并提交复盘',
           tool: '—',
           coverage: { l1: 'none', l2: 'part' },
@@ -1498,7 +1498,7 @@ export const modules: Module[] = [
             {
               title: 'Day 2（可选）· 4–6h',
               meta: '模块 3–5',
-              body: 'BOM 选型与兼容性核对 → 部署与 MCP 桥接 → 项目闭环与复盘',
+              body: 'BOM 选型与兼容性核对 → 部署与 MCP 桥接 → 项目收尾与复盘',
             },
           ],
           footnote:
@@ -2318,7 +2318,7 @@ export const modules: Module[] = [
         {
           no: '14',
           title: '多路汇聚与项目复盘',
-          detail: '多路 RTSP 接入边缘主机、码率与算力取舍，最后提交自己项目的闭环复盘',
+          detail: '多路 RTSP 接入边缘主机、码率与算力取舍，最后提交自己项目的收尾复盘',
           tool: 'RTSP / Docker',
           coverage: { l1: 'none', l2: 'part' },
         },
@@ -2385,7 +2385,7 @@ export const modules: Module[] = [
             {
               title: 'Day 3（可选）· 4–6h',
               meta: '模块 5–6',
-              body: '参数热改与护栏 → 多路 RTSP 汇聚 → 项目闭环与复盘',
+              body: '参数热改与护栏 → 多路 RTSP 汇聚 → 项目收尾与复盘',
             },
           ],
           footnote:
@@ -2806,7 +2806,7 @@ export const modules: Module[] = [
             {
               title: 'Day 2 · 6–8h',
               meta: '模块 4–6',
-              body: '节点入网与解码出数 → 数据接出与看板 → 多级告警 → 项目闭环与复盘',
+              body: '节点入网与解码出数 → 数据接出与看板 → 多级告警 → 项目收尾与复盘',
             },
           ],
           footnote:
@@ -2877,7 +2877,7 @@ export const modules: Module[] = [
         '本地 ChirpStack / 自建看板属进阶延伸，不是必做交付',
         '不承诺在无信号、极端温湿度或强电磁环境下的稳定通信',
         'LoRaWAN 频段（AS923 / EU868 / US915）是采购决策，不可配置互换',
-        '采样周期通常 1–60 分钟，属低频物联，不适合毫秒级闭环控制',
+        '采样周期通常 1–60 分钟，属低频物联，不适合毫秒级实时反馈控制',
         'Open API 深度集成、模型训练与源码级改造不在课程内',
         'Wio Terminal 套件是体验与评估载体，工业部署需 S210x 节点加网关链路',
       ],
@@ -3014,7 +3014,7 @@ export const modules: Module[] = [
     ],
     hardwareIntro: {
       subtitle:
-        '两档机械臂硬件 + 一块装在夹爪上的相机，构成「看得见、抓得着」的最小闭环。这里的入门档 / 进阶档指硬件，与上面的 L1 / L2 课程档位是两回事。',
+        '两档机械臂硬件 + 一块装在夹爪上的相机，构成「看得见、抓得着」的最小可交付组合。这里的入门档 / 进阶档指硬件，与上面的 L1 / L2 课程档位是两回事。',
       items: [
         {
           name: 'reBot Arm B601-DM',

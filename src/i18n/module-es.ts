@@ -671,7 +671,7 @@ export const esDict: Record<string, string> = {
   'L1 约 3 小时 / L2 1–2 天': 'L1 ~3 horas / L2 1–2 días',
   'L2 实战与交付': 'L2 Práctica y entrega',
   'Lab（可选）：网关与边缘工作台': 'Laboratorio (opcional): gateway y banco de trabajo edge',
-  'M1 不是让学员重复配置智能家居，而是走完「AI 出方案 → 人核对 → 真机部署 → 留下证据」的闭环。两台现场 RS485 设备（一读一写）构成最小可交付链路，讲师可按现场工况替换场景，但验证环节不能省。':
+  'M1 不是让学员重复配置智能家居，而是走完「AI 出方案 → 人核对 → 真机部署 → 留下证据」全过程。两台现场 RS485 设备（一读一写）构成最小可交付链路，讲师可按现场工况替换场景，但验证环节不能省。':
     'M1 no consiste en reconfigurar domótica; recorre el ciclo «la IA genera una solución → una persona la comprueba → despliegue en equipo real → quedan evidencias». Dos equipos RS485 de campo (uno de lectura, uno de escritura) forman la mínima cadena entregable; el instructor puede cambiar escenarios según las condiciones del sitio, pero el paso de verificación no se puede saltar.',
   'Modbus RTU 实操：温湿度进 HA': 'Práctica Modbus RTU: temperatura/humedad al HA',
   'XIAO + RS485 接现场设备': 'XIAO + RS485 a equipos de campo',
@@ -903,7 +903,7 @@ export const esDict: Record<string, string> = {
   'AI 需求卡与 AI 产出核对记录':
     'Tarjeta de requisitos IA y registro de comprobación de la salida IA',
   'AI 需求卡与产出核对记录': 'Tarjeta de requisitos IA y registro de comprobación de resultados',
-  'BOM 选型与兼容性核对 → 部署与 MCP 桥接 → 项目闭环与复盘':
+  'BOM 选型与兼容性核对 → 部署与 MCP 桥接 → 项目收尾与复盘':
     'Selección de BOM y comprobación de compatibilidad → despliegue y puente MCP → cierre del proyecto y retrospectiva',
   'BOM 选型与防呆': 'Selección de BOM y prevención de errores',
   'Day 2（可选）· 4–6h': 'Día 2 (opcional) · 4–6 h',
@@ -1095,12 +1095,12 @@ export const esDict: Record<string, string> = {
   部署与验证记录: 'Registro de despliegue y verificación',
   '集摄像头、麦克风、扬声器与屏幕于一体，课前预装好应用。学员用它体验「说一句话就办成一件事」，不需要自己配置设备。':
     'Cámara, micrófono, altavoz y pantalla en una unidad, con apps preinstaladas antes de clase. El alumnado la usa para experimentar «hacer una cosa con una frase», sin configurar equipos por su cuenta.',
-  '需求 → 方案 → BOM → 部署 → 验证的完整闭环':
+  '需求 → 方案 → BOM → 部署 → 验证，五步走完':
     'El ciclo completo de requisitos → solución → BOM → despliegue → verificación',
   需求工程: 'Ingeniería de requisitos',
-  '项目分享、扫码带走学员手册、预告 L2 的交付闭环':
+  '项目分享、扫码带走学员手册、预告 L2 的交付安排':
     'Compartir proyectos, escanear para llevar el manual del alumno, anticipo del ciclo de entrega de L2',
-  '项目闭环 + 复盘': 'Cierre del proyecto + retrospectiva',
+  '项目收尾 + 复盘': 'Cierre del proyecto + retrospectiva',
   // M4
   '2–3 天': '2–3 días',
   '2–3 天 · 单路部署 + 参数热改 + 多路汇聚':
@@ -1169,7 +1169,7 @@ export const esDict: Record<string, string> = {
     'Flujo de despliegue de un canal, verify_required, códigos de salida y límites de diagnóstico',
   '参数分层、可热改项与必须重启的项，人机分工的护栏':
     'Capas de parámetros, elementos cambiables en caliente frente a los que requieren reinicio, y barreras humano-máquina',
-  '参数热改与护栏 → 多路 RTSP 汇聚 → 项目闭环与复盘':
+  '参数热改与护栏 → 多路 RTSP 汇聚 → 项目收尾与复盘':
     'Cambio en caliente y barreras → agregación RTSP multicanal → cierre del proyecto y retrospectiva',
   参数热改与管理: 'Cambio en caliente y gestión de parámetros',
   '另配 PoE 交换机、千兆路由器、便携显示器与 Cat6 跳线；场景模拟物料包（工件、安全帽标贴、文字卡、二维码）用于搭建检测场景。':
@@ -1187,7 +1187,7 @@ export const esDict: Record<string, string> = {
     'Caballo de batalla multicámara · PoE un solo cable para energía y streaming',
   '多机位主力，PoE 单线供电推流':
     'Caballo de batalla multicámara, PoE un solo cable para energía y streaming',
-  '多路 RTSP 接入边缘主机、码率与算力取舍，最后提交自己项目的闭环复盘':
+  '多路 RTSP 接入边缘主机、码率与算力取舍，最后提交自己项目的收尾复盘':
     'RTSP multicanal al host edge, compensaciones de bitrate y computación, y al final una retrospectiva de ciclo cerrado de tu propio proyecto',
   多路汇聚与项目复盘: 'Agregación multicanal y retrospectiva del proyecto',
   '多路相机的 RTSP 汇聚与边缘推理': 'Agregación RTSP de varias cámaras e inferencia edge',
@@ -1455,7 +1455,7 @@ export const esDict: Record<string, string> = {
     'Selección de nodos y gateways, coincidencia de banda, grado IP, magnitud de coste; S2100 solo como imagen oficial para conocimiento',
   '节点入网 → 网关 → 解码 → 看板 / 告警':
     'Alta de nodos → gateway → decodificación → panel / alarmas',
-  '节点入网与解码出数 → 数据接出与看板 → 多级告警 → 项目闭环与复盘':
+  '节点入网与解码出数 → 数据接出与看板 → 多级告警 → 项目收尾与复盘':
     'Alta de nodos y decodificación a lecturas → extracción de datos y panel → alarmas multinivel → cierre del proyecto y retrospectiva',
   '节点分配表、部署验证记录与复盘':
     'Tabla de asignación de nodos, registro de verificación de despliegue y retrospectiva',
@@ -1469,7 +1469,7 @@ export const esDict: Record<string, string> = {
     'Mostrar lecturas en pantalla es solo el primer paso. Si la banda es correcta, el grado IP suficiente, la batería dura y los datos sobreviven a un corte: ahí es donde los proyectos de monitoreo ambiental realmente fallan.',
   '部署一张 LoRaWAN 传感器网络': 'Desplegar una red de sensores LoRaWAN',
   '部署与验证：节点入网到看板': 'Despliegue y verificación: del alta de nodos al panel',
-  '采样周期通常 1–60 分钟，属低频物联，不适合毫秒级闭环控制':
+  '采样周期通常 1–60 分钟，属低频物联，不适合毫秒级实时反馈控制':
     'El intervalo de muestreo suele ser de 1 a 60 minutos: IoT de baja frecuencia, no apto para control de lazo cerrado en milisegundos',
   '阈值 / 趋势突变 / 离线 / 低电量四类告警的配置，以及哪些结论 AI 给对了、哪些必须人改。':
     'Configurar cuatro tipos de alarma —umbral / salto de tendencia / sin conexión / batería baja— y qué conclusiones acertó la IA y cuáles debe cambiar una persona.',
@@ -1579,7 +1579,7 @@ export const esDict: Record<string, string> = {
     'Ojo en la mano · imprimirlo es el paso 1 del montaje del kit',
   '教具 + 5 cm ArUco 标记': 'Material didáctico + marcadores ArUco de 5 cm',
   抓取对象与标定基准: 'Objetos de agarre y referencia de calibración',
-  '两档机械臂硬件 + 一块装在夹爪上的相机，构成「看得见、抓得着」的最小闭环。这里的入门档 / 进阶档指硬件，与上面的 L1 / L2 课程档位是两回事。':
+  '两档机械臂硬件 + 一块装在夹爪上的相机，构成「看得见、抓得着」的最小可交付组合。这里的入门档 / 进阶档指硬件，与上面的 L1 / L2 课程档位是两回事。':
     'Dos niveles de hardware de brazo más una cámara montada en la pinza forman el bucle mínimo que ve y agarra. Entrada / avanzado aquí se refieren al hardware, distinto de los niveles de curso L1 / L2 de arriba.',
   '进阶档：手拖示教、网页直控、经 MCP 让 AI 控臂':
     'Nivel avanzado: guiado manual, control directo por web y control del brazo por IA vía MCP',
