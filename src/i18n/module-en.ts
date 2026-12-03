@@ -591,34 +591,18 @@ export const enDict: Record<string, string> = {
   '讲师把野外防雷防水、供电功耗平衡以及长期通信心跳保障等施工经验带进课堂，能让学员掌握野外环境下保障设备稳定运行的工程技能。':
     'Instructors bring practical experience in lightning protection, waterproofing, power consumption budgeting, and long-term keepalive heartbeats into the classroom, equipping learners with the engineering skills needed for outdoor reliability.',
   机器人控制与具身智能: 'Robotic Control & Embodied Intelligence',
-  '在六轴桌面机械臂上，从主从遥操作一路做到按 3D 视觉结果抓取。':
-    'On a six-axis desktop robotic arm, go from leader–follower teleoperation to grasping driven by 3D vision.',
   '面向农产品外观分拣、轻量自动化产线辅助上下料、展厅展位迎宾演示与辅助作业工位等场景，传统机械臂教学多从运动学推导与电机控制讲起，应用侧人员上手周期长。大语言模型多局限于文本生成，缺乏接入物理执行机构的标准路径；从零搭建分拣与搬运演示需联调视觉识别、运动规划与抓取时序，多系统集成难度大；新手操作带动力机械臂，存在碰撞、误入工作空间等物理安全风险。':
     'For scenarios such as agricultural sorting, light-assembly loading/unloading, booth interactive demonstrations, and auxiliary workstations, traditional robotic arm instruction starts with mathematical kinematics and low-level motor drivers, resulting in long learning curves for application engineers. Large language models remain largely restricted to text generation without standardized pathways to physical actuators; building sorting and pick-and-place demos from scratch requires co-debugging visual recognition, motion planning, and gripping sequences across disparate systems; novices operating motorized robotic arms also face physical collision hazards and workspace intrusion risks.',
   '农产品与工业件外观分拣：合格品、瑕疵品与疑似品分类抓取':
     'Agricultural and industrial part appearance sorting: classified grasping of qualified, defective, and suspected items',
   '轻量自动化产线辅助：物料移载、工件推送、按序码放':
     'Lightweight automated production-line assistance: material transfer, workpiece pushing, sequential stacking',
-  '展厅展位与教学演示：语音/视觉交互迎宾、轨迹展示':
-    'Exhibition booths and teaching demos: voice/vision interactive welcome, trajectory display',
   '辅助作业与自动化工位：定时定点巡检摆拍、轻量协作抓取':
     'Auxiliary operations and automated workstations: scheduled fixed-point inspection imaging, lightweight collaborative grasping',
-  '科研与实训：具身智能算法验证、机器人运动学教学实验':
-    'Research and Training: Embodied Intelligence Algorithm Verification, Robotic Kinematics Teaching Experiments',
   底层控制与算法门槛高: 'High barriers to low-level control and algorithms',
   自然语言到物理执行断层: 'Gap between natural language and physical execution',
   视觉与执行协同调试复杂: 'Complex coordinated debugging of vision and execution',
   现场运行安全风险: 'On-site operational safety risks',
-  '把视觉引导与运动学算法，落实到机械臂的每次抓取':
-    'Translate vision guidance and kinematics into reliable robotic grasping',
-  'M6 围绕视觉引导、运动学算法与机械臂执行机构之间的联动展开，课程从零代码主从遥操切入，逐步过渡到 Python 逆运动学编程与具身智能数据集采集，并为讲师配套了完整的安全操作规程与参考工程代码。':
-    'M6 centers on the coordination among visual guidance, kinematic algorithms, and robotic manipulators. The curriculum starts with zero-code master-slave teleoperation, progresses through Python inverse kinematics programming to embodied AI dataset curation, and provides instructors with comprehensive safety protocols and reference engineering code.',
-  '模块 09 支持自定义抓取工况。可将分拣对象替换为电子器件、农产品模型或异形零件，引导学员针对不同材质与姿态设计抓取策略。':
-    'Unit 09 accommodates custom manipulation tasks. Sorting targets can be replaced with electronic components, produce models, or irregular parts, prompting students to tailor grasp strategies to diverse materials and poses.',
-  '台架可灵活联动上游光电传感器或 M4 中的目标检测事件，让机械臂根据外部传感器信号自主启动抓取流程。':
-    'The robotic workcell can easily link with upstream photoelectric sensors or M4 object detection events, triggering pick-and-place routines autonomously based on external signals.',
-  '讲师在急停回路接线、零点标定偏差修正以及电机负载保护等安全规范上的严格把关，是学员安全开展真机实操的基础保障。':
-    'Strict instructional oversight on emergency stop circuit wiring, zero-point calibration offset correction, and motor overload protection forms the indispensable baseline for safe real-hardware labs.',
   '2026 年 5 月，贵阳第八中学，AI 编程硬件体验课。':
     'May 2026, Guiyang No. 8 Middle School: an AI-coding hardware taster session.',
   '2026 年 5 月，贵州师范学院，研究生工作坊结束后合影。':
@@ -1464,4 +1448,269 @@ export const enDict: Record<string, string> = {
     'Half a day to understand the solution and judge whether to do it and what to kit',
   'L2 · 实战与交付': 'L2 · Hands-on & Delivery',
   亲手部署一套能交付给客户的系统: 'Deploy a system yourself that can be handed to a customer',
+  // ── 2026-12 M6 定稿补译 ──
+  '在桌面机械臂上，从网页直控、主从遥操到手拖示教，最后让 AI 替你看、替你护着去抓取。':
+    'On a desktop robot arm, go from web cockpit control and leader–follower teleoperation to hand-guided teaching, then let AI watch and guard while it grasps for you.',
+  '不教机器人学：先判该用哪一档机械臂，再亲手用三种方式让它动起来，最后让 AI 替你看、替你护着去抓取。':
+    'Not a robotics class: first decide which arm tier you need, then make it move yourself in three ways, and finally let AI watch and guard while it grasps for you.',
+  '让 AI 替你看、替你护着去抓取': 'let AI watch and guard while it grasps for you',
+  'L1 约 110 分钟 / L2 核心 195 分钟 + 选做 40 分钟':
+    'L1 ~110 min / L2 core 195 min + optional 40 min',
+  'L1 不要求技术背景，但必须全程遵守安全红线；L2 须课前按环境准备指南装好 Python、uv、rebot-companion 与 TRAE，现场每个通电站点有人守断电开关':
+    'L1 needs no technical background but requires following the safety red lines throughout; for L2, install Python, uv, rebot-companion and TRAE before class per the environment prep guide, and every powered station must have someone guarding its cutoff switch on site.',
+  '展厅展位与教学演示：语音/视觉交互迎宾、命名点位巡游演示':
+    'Exhibition booths and teaching demos: voice/visual interactive greeting and named-pose patrol demos',
+  '实训与教研：主从示教采集、模仿学习推理的动手入口':
+    'Labs and teaching research: a hands-on entry to leader–follower demonstration collection and imitation-learning inference',
+  'SenseCraft Solution 方案（rebot_agent_arm）':
+    'SenseCraft Solution reference design (rebot_agent_arm)',
+  'armd 网页驾驶舱': 'armd web cockpit',
+  'SenseCraft Robotics（主从遥操与云端训练）':
+    'SenseCraft Robotics (leader–follower teleoperation and cloud training)',
+  '3D 沙盒 reBot Cyclops': '3D sandbox reBot Cyclops',
+  'rebot-mcp 工具链（TRAE 客户端）': 'rebot-mcp toolchain (TRAE client)',
+  'reBot Arm B601-DM（6 关节 + 力控夹爪，进阶档）':
+    'reBot Arm B601-DM (6 joints + force-controlled gripper, advanced tier)',
+  'reCamera 2002 8GB + B4 CAN 底板 + 天线（装在夹爪上）':
+    'reCamera 2002 8GB + B4 CAN baseboard + antenna (mounted on the gripper)',
+  'SO-ARM101 主从臂套装（入门档）': 'SO-ARM101 leader–follower arm kit (entry tier)',
+  '24V 成品电源、6 寸 G 字夹 ×2 与独立开关排插':
+    '24V off-the-shelf power supply, two 6-inch G-clamps and a switched power strip',
+  '第 2 个 USB 相机（双视角采数）与 3D 打印相机支架':
+    'A second USB camera (dual-view data collection) and a 3D-printed camera mount',
+  '说清入门档与进阶档各能做什么、不能做什么':
+    'Explain what the entry and advanced tiers can and cannot do',
+  '用三种方式让机械臂动起来：网页直控、主从遥操、手拖示教':
+    'Make the arm move in three ways: web cockpit control, leader–follower teleoperation and hand-guided teaching',
+  '把 reCamera 装到夹爪上，开启端侧检测并读懂检测框与 ArUco 位姿':
+    'Mount the reCamera on the gripper, enable on-device detection and read detection boxes and ArUco poses',
+  '经 MCP 让 AI 控臂，同时知道哪些动作必须人盯着':
+    'Let AI drive the arm through MCP while knowing which actions a human must watch',
+  '判断自己的工位该买哪一档，以及安全底线在哪':
+    'Decide which tier your own station should buy and where the safety bottom line lies',
+  'L1：想知道机械臂能替自己干什么、该买哪一档的创客、教师、方案商与企业决策者':
+    'L1: makers, teachers, solution providers and business decision-makers who want to know what an arm can do for them and which tier to buy',
+  'L2：要把机械臂落到具体工位的方案商、工程师与进阶创客':
+    'L2: solution providers, engineers and advanced makers who need to land an arm on a concrete station',
+  准备开这门课的导师: 'Mentors preparing to teach this course',
+  安全红线卡与三种控制方式对比表:
+    'Safety red-line card and a comparison table of the three control modes',
+  '沙盒通关记录与项目 1 页设想': 'Sandbox clear records and a one-page project concept',
+  需求工作单与工位接入验证记录: 'Requirements worksheet and station onboarding verification record',
+  采数自检表与复盘一页: 'Data-collection self-check sheet and a one-page retrospective',
+  让一台机械臂替你干活: 'Let one robot arm work for you',
+  '先判该用哪一档，再亲手让它动起来':
+    'First decide which tier to use, then make it move with your own hands',
+  '约 110 分钟': '~110 min',
+  '三种控制方式各上手一次：驾驶舱直控、主从遥操、重力补偿手拖':
+    'Try each of the three control modes once: cockpit direct control, leader–follower teleoperation, gravity-compensated hand guiding',
+  '填出两档怎么选，并按上手体验改判开场选的档位':
+    'Fill in the two-tier choice sheet and revise the tier picked at the opening based on hands-on experience',
+  '复述安全红线：断电开关在哪、首跑限速 0.3、哪台臂没有急停':
+    'Recite the safety red lines: where the cutoff switch is, the 0.3 first-run speed limit, and which arm has no emergency stop',
+  把机械臂落到具体工位: 'Land the robot arm on a concrete station',
+  '端侧视觉、示教采数与 AI 控臂，落到具体工位':
+    'On-device vision, demonstration data collection and AI arm control, landed on a concrete station',
+  '核心 195 分钟 + 选做 40 分钟': 'Core 195 min + optional 40 min',
+  '开启端侧检测，读懂检测框与 ArUco 位姿':
+    'Enable on-device detection and read detection boxes and ArUco poses',
+  '采 15–20 条示教，发起云端训练并加载预训模型推理':
+    'Collect 15–20 demonstrations, launch cloud training and load a pretrained model for inference',
+  '让 AI 体检部署、设禁入区读回，再完成一次识别与抓放':
+    'Let AI health-check the deployment, set a keep-out zone and read it back, then complete one detect and pick-and-place',
+  '约 90 分钟（体验课 · L1 压缩版）': '~90 min (Experience course · L1 compressed)',
+  核心工具链: 'Core toolchain',
+  'armd / SenseCraft Robotics / rebot-mcp / 3D 沙盒':
+    'armd / SenseCraft Robotics / rebot-mcp / 3D sandbox',
+  '进阶档 · 6 关节 + 力控夹爪；套件不含电源与固定夹':
+    'Advanced tier · 6 joints + force-controlled gripper; the kit includes neither power supply nor fixing clamps',
+  'reCamera 2002 8GB + B4 CAN 底板 + 天线': 'reCamera 2002 8GB + B4 CAN baseboard + antenna',
+  '装在夹爪上 · 板上跑 armd 与视觉检测；标准版 2002 无无线，下单确认整机带无线与 B4、天线':
+    'Mounted on the gripper · runs armd and vision detection on board; the standard 2002 has no wireless, so confirm at order time that the unit ships with wireless, B4 and antenna',
+  'SO-ARM101 主从臂套装': 'SO-ARM101 leader–follower arm kit',
+  '入门档 · 5 关节 + 夹爪，主从遥操与示教采集；套装只带 1 个 USB 相机':
+    'Entry tier · 5 joints + gripper, leader–follower teleoperation and demonstration collection; the kit ships with only one USB camera',
+  '24V 成品电源 + 独立开关排插': '24V off-the-shelf power supply + switched power strip',
+  软件急停不能替代物理断电: 'A software emergency stop cannot replace a physical power cut',
+  '6 寸 G 字夹 ×2': '6-inch G-clamps ×2',
+  把底座夹牢在桌面: 'Clamp the base firmly to the tabletop',
+  '第 2 个 USB 相机（32×32 mm）': 'Second USB camera (32×32 mm)',
+  '双视角采数必备 · 官方训练指南要求双相机':
+    'Required for dual-view data collection · the official training guide requires two cameras',
+  '3D 打印相机支架（官方 v5）': '3D-printed camera mount (official v5)',
+  '眼在手上 · 套件装配第 1 步就是打印它': 'Eye-in-hand · printing it is step 1 of the kit assembly',
+  '教具 + 5 cm ArUco 标记': 'Teaching props + 5 cm ArUco markers',
+  抓取对象与标定基准: 'Grasping targets and calibration reference',
+  '两档机械臂硬件 + 一块装在夹爪上的相机，构成「看得见、抓得着」的最小闭环。这里的入门档 / 进阶档指硬件，与上面的 L1 / L2 课程档位是两回事。':
+    'Two arm hardware tiers plus one camera mounted on the gripper form the smallest loop that can see and grasp. Entry / advanced here refer to hardware, which is different from the L1 / L2 course tiers above.',
+  '进阶档：手拖示教、网页直控、经 MCP 让 AI 控臂':
+    'Advanced tier: hand-guided teaching, web cockpit control, AI arm control via MCP',
+  '6 关节 + 力控平行夹爪，支持重力补偿手拖与命名点位。碰撞守卫默认关闭、阈值未在真机标定；租约看门狗 2.5 s，软件急停依赖网络与进程，课上必须有人守在断电开关旁。':
+    '6 joints + force-controlled parallel gripper, supporting gravity-compensated hand guiding and named poses. The collision guard is off by default and its threshold is not calibrated on the real machine; the lease watchdog is 2.5 s and the software emergency stop depends on network and processes, so someone must guard the cutoff switch during class.',
+  'reBot Arm B601-DM 机械臂': 'reBot Arm B601-DM robot arm',
+  '入门档：主从遥操与示教采集':
+    'Entry tier: leader–follower teleoperation and demonstration collection',
+  '5 关节 + 1 夹爪的总线舵机方案，主臂动、从臂跟。无重力补偿、无机械零位校验、无物理急停——安全条款按这一档写。':
+    'A bus-servo design with 5 joints + 1 gripper: the leader moves and the follower follows. No gravity compensation, no mechanical zero calibration, no physical emergency stop — the safety clauses are written for this tier.',
+  'SO-ARM101 主从机械臂': 'SO-ARM101 leader–follower robot arms',
+  'reCamera 2002 装在夹爪上': 'reCamera 2002 mounted on the gripper',
+  '眼在手上：检测从「看见」变成「抓走」':
+    'Eye-in-hand: detection goes from seeing to grasping away',
+  '同一块 reCamera，在 M4 里看场景，在 M6 里装到夹爪上，板上跑 armd 与视觉检测。YOLO 权重不随安装包来，设备无模型时只剩 ArUco 可用。':
+    'The same reCamera watches scenes in M4 and mounts on the gripper in M6, running armd and vision detection on board. YOLO weights do not ship with the installer; without a model on the device only ArUco remains available.',
+  'reCamera 2002 视觉相机': 'reCamera 2002 vision camera',
+  '另配 24V 成品电源（官方建议 24V 14.6A）、6 寸 G 字夹 ×2、独立开关排插、第 2 个 USB 相机、纸杯 / 积木 / 料盒与 A4 打印的 5 cm ArUco 标记。B601-DM 与 reCamera 是两件独立商品，不按「一套机器人」下单。':
+    'Also prepare a 24V off-the-shelf supply (official recommendation 24V 14.6A), two 6-inch G-clamps, a switched power strip, a second USB camera, paper cups / blocks / bins and A4-printed 5 cm ArUco markers. B601-DM and reCamera are two separate products; do not order them as one robot kit.',
+  '驾驶舱 + 遥操': 'Cockpit + teleoperation',
+  '网页直控 · 主从遥操 · 手拖示教':
+    'Web direct control · leader–follower teleoperation · hand-guided teaching',
+  连上驾驶舱认点位: 'Connect to the cockpit and learn the poses',
+  主从遥操走一遍: 'Run through leader–follower teleoperation once',
+  '重力补偿手拖存 3 个命名点位': 'Hand-guide with gravity compensation and save 3 named poses',
+  '视觉 + MCP 控臂': 'Vision + MCP arm control',
+  '端侧检测 · AI 调工具控臂': 'On-device detection · AI calls tools to drive the arm',
+  '相机装到夹爪上（眼在手上）': 'Mount the camera on the gripper (eye-in-hand)',
+  '开启检测读懂框与 ArUco 位姿': 'Enable detection and read boxes and ArUco poses',
+  '经 MCP 让 AI 体检、设禁入区再抓放':
+    'Via MCP let AI health-check, set a keep-out zone, then pick and place',
+  '关键转折点 · 从「它能动」到「它敢让它动」':
+    'Key turning point · from it can move to daring to let it move',
+  '机械臂动起来很容易，难的是知道什么动作可以让 AI 发起、什么必须人按下去。碰撞守卫默认关闭、没有物理急停的那一档，边界写不清就会出事。':
+    'Making the arm move is easy; the hard part is knowing which actions AI may initiate and which a human must press. On the tier whose collision guard is off by default and which has no physical emergency stop, unclear boundaries lead to accidents.',
+  '安装与部署都在课前完成，课堂不留安装时间；断网时沙盒与大模型演示走录屏兜底。':
+    'Installation and deployment are completed before class; no class time is reserved for installation. When offline, sandbox and LLM demos fall back to screen recordings.',
+  '安全红线 + 先判一档': 'Safety red lines + pick a tier first',
+  '断电开关、首跑限速 0.3、哪台臂没有急停；看 1 分钟语音抓取案例，写下今天想让它干什么':
+    'Cutoff switch, 0.3 first-run speed limit, which arm has no emergency stop; watch a 1-minute voice-grasping case and write down what you want it to do today',
+  '机械臂在干什么：案例 + 沙盒 + AI 出方案':
+    'What the arm is doing: cases + sandbox + AI drafts a plan',
+  '沙盒通关 level1_coffee 与 level6_so101，记 5 轴 / 6 轴一句差别；看讲师向 AI 提纸杯分拣工位，对照方案与护栏':
+    'Clear sandbox levels level1_coffee and level6_so101 and note the one-line difference between 5 and 6 axes; watch the instructor ask AI for a paper-cup sorting station and compare the plan and guardrails',
+  '3D 沙盒 + solution-cli': '3D sandbox + solution-cli',
+  网页驾驶舱直控: 'Web cockpit direct control',
+  '关节滑块 → 笛卡尔 XYZ / RPY → 虚拟摇杆；沙盒模式跑通 PASS 后走「部署到真机」向导四步，首跑 ≤ 0.30×':
+    'Joint sliders → Cartesian XYZ / RPY → virtual joystick; after a PASS in sandbox mode, walk the four-step deploy-to-real-robot wizard, first run ≤ 0.30×',
+  主从臂遥操: 'Leader–follower teleoperation',
+  '端口绑定、标定确认，手操主臂让从臂抓放积木 ≥ 1 次':
+    'Port binding and calibration check, then move the leader by hand so the follower picks and places blocks at least once',
+  '重力补偿手拖 + 点位巡游': 'Gravity-compensated hand guiding + pose patrol',
+  '拖到 3 个位置存为命名点位，在 Poses 抽屉以 speed_scale ≤ 0.3 逐个巡游':
+    'Drag to 3 positions and save them as named poses, then patrol them one by one from the Poses drawer at speed_scale ≤ 0.3',
+  '收束：两档怎么选 + 改判': 'Wrap-up: how to choose between the two tiers + revise the call',
+  '填三种控制方式对比表与两档选型表，回到开场改判并写原因':
+    'Fill in the three-control-mode comparison table and the two-tier selection sheet, then revisit the opening choice and write down why it changed',
+  'L2 · 视觉抓取': 'L2 · vision grasping',
+  '开启端侧检测叠加，读懂检测框与 ArUco 位姿；点框抓取与 CONFIG 分拣待真机走查后再定是否进判据':
+    'Enable the on-device detection overlay and read detection boxes and ArUco poses; box-pick grasping and CONFIG sorting enter the criteria only after the real-robot walkthrough',
+  'L2 · 主从臂采集与训练': 'L2 · leader–follower collection and training',
+  '标定 + 采 15–20 条示教 + 发起云端训练 + 加载预训模型推理；双视角采数按自检表核对':
+    'Calibration + collecting 15–20 demonstrations + launching cloud training + loading a pretrained model for inference; check dual-view collection against the self-check sheet',
+  'SO-ARM101 + 双相机': 'SO-ARM101 + dual cameras',
+  'L2 · 用 AI 体检部署、配护栏、再控臂':
+    'L2 · let AI health-check the deployment, set guardrails, then drive the arm',
+  '手机关扭矩放手让 AI 体检（get_state / describe_safety），设 1 个禁入区并读回，再自然语言完成一次识别与抓放，判读返回值':
+    'Turn torque off from the phone and let go so AI can health-check (get_state / describe_safety), set one keep-out zone and read it back, then complete one detect and pick-and-place in natural language, reading the return values',
+  'L2 · 复盘与互评': 'L2 · retrospective and peer review',
+  '每组 2 分钟讲最大的 1 个坑，回答「AI 做的，你怎么验证」':
+    'Each group spends 2 minutes on its biggest pitfall and answers: AI did it — how do you verify?',
+  'L2 · 从仿真到真机（选做）': 'L2 · from simulation to the real robot (optional)',
+  '沙盒 / MuJoCo 备策略 + 预检 + 真机迁移；不计入必做判据':
+    'Prepare a policy in the sandbox / MuJoCo + pre-checks + transfer to the real robot; not counted in the mandatory criteria',
+  'rebot-sim（讲师机）': 'rebot-sim (instructor machine)',
+  '点框抓取、轨迹回放、手眼标定官方只在仿真验证，真机走查通过前不进必做判据；YOLO 权重不随安装包来，无模型时只剩 ArUco。站上不写价格与开课时间。':
+    'Box-pick grasping, trajectory replay and hand-eye calibration are officially validated only in simulation; they enter the mandatory criteria only after the real-robot walkthrough passes. YOLO weights do not ship with the installer; without a model only ArUco remains. The site publishes no prices or start dates.',
+  '约 110 分钟（压缩版 90 分钟）': '~110 min (compressed 90 min)',
+  约110min: '~110min',
+  约195min: '~195min',
+  '约 110 分钟 · 6 个环节（0–5）· 讲师开口 ≤ 20 min':
+    '~110 min · 6 segments (0–5) · instructor talk ≤ 20 min',
+  '环节 0–1 · 约 30 min': 'Segments 0–1 · ~30 min',
+  '安全红线 + 沙盒与 AI 出方案': 'Safety red lines + sandbox and AI plan',
+  '断电开关与先判一档 → 案例 + 沙盒两关 + 讲师向 AI 提需求':
+    'Cutoff switch and pick a tier first → case + two sandbox levels + instructor asks AI for a plan',
+  '环节 2–4 · 70 min 轮换': 'Segments 2–4 · 70 min rotation',
+  三站点各上手一次: 'Hands-on once at each of the three stations',
+  '驾驶舱直控 → 主从遥操 → 重力补偿手拖 + 命名点位巡游':
+    'Cockpit direct control → leader–follower teleoperation → gravity-compensated hand guiding + named-pose patrol',
+  '环节 5 · 约 10 min': 'Segment 5 · ~10 min',
+  '两档怎么选 + 改判': 'How to choose between the two tiers + revise the call',
+  '对比表与选型表填完，回到开场改判并写原因':
+    'Finish the comparison and selection sheets, then revisit the opening choice and write down why',
+  '产出安全红线卡、三种控制方式对比表、沙盒通关记录与项目 1 页设想。':
+    'Produces the safety red-line card, the three-control-mode comparison table, sandbox clear records and a one-page project concept.',
+  '核心 195 分钟 + 选做 40 分钟 · 6 组 · 讲师开口 ≤ 30 min':
+    'Core 195 min + optional 40 min · 6 groups · instructor talk ≤ 30 min',
+  '模块 1 · 50 min': 'Module 1 · 50 min',
+  视觉抓取: 'Vision grasping',
+  '开启端侧检测叠加，读懂检测框与 ArUco 位姿':
+    'Enable the on-device detection overlay and read detection boxes and ArUco poses',
+  '模块 2 · 65 min': 'Module 2 · 65 min',
+  采集与训练: 'Collection and training',
+  '双视角采 15–20 条示教 → 发起云端训练 → 加载预训模型推理':
+    'Collect 15–20 demonstrations from two views → launch cloud training → load a pretrained model for inference',
+  '模块 3 · 45 min': 'Module 3 · 45 min',
+  'AI 控臂': 'AI arm control',
+  'AI 体检部署 → 设禁入区并读回 → 自然语言识别与抓放，判读返回值':
+    'AI health-checks the deployment → sets a keep-out zone and reads it back → detect and pick-and-place in natural language, reading the return values',
+  '模块 4 · 15 min + 4A 选做 40 min': 'Module 4 · 15 min + 4A optional 40 min',
+  '复盘 / 仿真到真机': 'Retrospective / simulation to real robot',
+  '三种指导方式的边界与「AI 做的，你怎么验证」；4A 不计入必做':
+    'The boundaries of the three guidance modes and AI did it — how do you verify?; 4A is not mandatory',
+  '交付：需求工作单、工位接入验证记录、采数自检表、复盘一页。每 2–4 人一组，L2 按 6 组规划。':
+    'Deliverables: requirements worksheet, station onboarding verification record, data-collection self-check sheet and a one-page retrospective. Groups of 2–4 people; L2 is planned for 6 groups.',
+  'L1 一场不超过 12 人；只配 1 套 B601-DM 时直控与手拖同机串行轮换。安装与部署课前完成，课堂不留安装时间。':
+    'L1 caps at 12 people per session; with only one B601-DM kit, direct control and hand guiding rotate serially on the same arm. Installation and deployment finish before class; no class time is reserved for installation.',
+  'L1 带走安全红线卡、三种控制方式对比表与项目 1 页设想；L2 交付需求工作单、工位接入验证记录、采数自检表与复盘。':
+    'L1 takes home the safety red-line card, the three-control-mode comparison table and a one-page project concept; L2 delivers the requirements worksheet, station onboarding verification record, data-collection self-check sheet and retrospective.',
+  '断电开关位置、夹持范围、人的站位；网页直控 / 主从遥操 / 手拖示教各自适合什么场景。':
+    'Cutoff switch location, gripper reach and where people stand; which scenarios suit web direct control, leader–follower teleoperation and hand-guided teaching respectively.',
+  '工位尺寸、抓取对象、节拍要求与验收标准；夹持方式、命名点位与接入验证结果。':
+    'Station dimensions, grasping targets, cycle-time requirements and acceptance criteria; gripping method, named poses and onboarding verification results.',
+  采数自检表: 'Data-collection self-check sheet',
+  '双视角位置、光照、轨迹完整性与失败样本记录，供后续训练或复盘使用。':
+    'Dual-view positions, lighting, trajectory completeness and failure-sample records, for later training or retrospective use.',
+  复盘一页: 'One-page retrospective',
+  '哪些动作 AI 可以发起、哪些必须人按下去，以及这次工位接入踩到的坑。':
+    'Which actions AI may initiate, which a human must press, and the pitfalls hit during this station onboarding.',
+  '把安全边界与验证判据，落实到机械臂的每次抓取':
+    'Bring safety boundaries and verification criteria down to every grasp of the arm',
+  落实到机械臂的每次抓取: 'down to every grasp of the arm',
+  'M6 学员不写代码：课程用 SenseCraft Solution 的现成方案 rebot_agent_arm，从三种控制方式上手，到端侧检测、示教采数与经 MCP 让 AI 控臂。讲师开口上限 L1 20 min、L2 30 min，配套安全告知书、课前预演检查与录屏兜底。':
+    'M6 learners write no code: the course uses the ready-made SenseCraft Solution design rebot_agent_arm, from hands-on with the three control modes to on-device detection, demonstration collection and AI arm control via MCP. Instructor talk caps at 20 min for L1 and 30 min for L2, backed by a safety notice, a pre-class rehearsal checklist and screen-recording fallbacks.',
+  '把沙盒与课堂的纸杯分拣工位换成自己的对象：纸杯、积木、料盒尺寸统一，抓取参数才不漂移；引导学员按材质与姿态改判档位。':
+    'Swap the sandbox and classroom paper-cup sorting station for your own objects: keep paper cups, blocks and bins uniform in size so grasping parameters do not drift; guide learners to revise their tier choice by material and pose.',
+  守住真机资格: 'Hold the real-robot qualification',
+  '上真机前先在自己电脑的沙盒模式跑通 PASS，再走「部署到真机」向导四步；首跑限速 0.3，每个通电站点有人守断电开关。':
+    'Before touching the real robot, get a PASS in sandbox mode on your own computer, then walk the four-step deploy-to-real-robot wizard; first run limited to 0.3, and every powered station has someone guarding its cutoff switch.',
+  把验证留在课上: 'Keep verification in class',
+  'L2 模块 3 让学员判读 describe_safety 与 detect 的返回值，回答「AI 做的，你怎么验证」；课后还原禁入区与点位。':
+    'In L2 module 3 learners read the return values of describe_safety and detect and answer: AI did it — how do you verify? Restore keep-out zones and poses after class.',
+  '安全条款按能力最弱的入门档写：无重力补偿、无机械零位校验、无物理急停，因此每个通电站点旁必须有人守着断电开关。':
+    'Safety clauses are written for the weakest tier, the entry one: no gravity compensation, no mechanical zero calibration, no physical emergency stop — so every powered station must have someone guarding its cutoff switch.',
+  '两条臂都靠断电来停：屏幕急停是软件急停，依赖网络与进程；断电时不在停车位的臂可能失力下坠。':
+    'Both arms stop by cutting power: the on-screen emergency stop is software, dependent on network and processes; an arm away from its park pose may lose force and drop when power is cut.',
+  '首跑任何新动作限速 speed_scale ≤ 0.3；先沙盒模式跑通 PASS，再走部署到真机向导四步。':
+    "Any new motion's first run is limited to speed_scale ≤ 0.3; first get a PASS in sandbox mode, then walk the four-step deploy-to-real-robot wizard.",
+  '桌面级机械臂的遥操、示教采集与网页直控':
+    'Teleoperation, demonstration collection and web direct control of desktop-class arms',
+  夹爪上的端侧视觉检测与抓取触发: 'On-device vision detection on the gripper and grasp triggering',
+  '经 MCP 让 AI 发起受限动作': 'Letting AI initiate restricted actions via MCP',
+  '创客、教师、方案商的选型判断与工位预演':
+    'Tier-selection judgment and station rehearsal for makers, teachers and solution providers',
+  '点框抓取、轨迹回放、手眼标定官方只在仿真验证，课堂不承诺真机跑通':
+    'Box-pick grasping, trajectory replay and hand-eye calibration are officially validated only in simulation; class does not promise they run on the real robot',
+  '碰撞守卫默认关闭且阈值未在真机标定，不承诺碰撞保护':
+    'The collision guard is off by default and its threshold is not calibrated on the real machine; no collision protection is promised',
+  'YOLO 权重不随安装包来；设备无模型时只剩 ArUco 可用':
+    'YOLO weights do not ship with the installer; without a model on the device only ArUco remains available',
+  '云端训练不承诺现场收敛；大模型与沙盒都要联网，断网走录屏':
+    'Cloud training does not promise on-site convergence; the LLM and the sandbox both need network, and offline sessions fall back to recordings',
+  '相机热点与外网不可兼得；同一网络内任何人都能控臂（API 无鉴权），须用课堂专用 SSID':
+    'The camera hotspot and external internet cannot coexist; anyone on the same network can drive the arm (the API has no authentication), so a class-dedicated SSID is required',
+  '不替代工业机器人所需的安全围栏、光栅与急停回路':
+    'Does not replace the safety fencing, light curtains and emergency-stop circuits required for industrial robots',
+  不承诺在有人进入工作半径时的自动停机:
+    'No promise of automatic stopping when someone enters the working radius',
+  '本地 LeRobot 录制与策略路径不作兜底；兜底只有预训模型与录屏':
+    'Local LeRobot recording and policy paths are not a fallback; the only fallbacks are pretrained models and screen recordings',
 };

@@ -48,9 +48,9 @@ const zh: Record<string, string> = {
   'course.toolchainTitle.m5': 'Solution CLI 出方案，Wio 搭气象站，LoRaWAN 接工业节点',
   'course.toolchainSubtitle.m5':
     'L1 用 Wio Terminal 套件搭模拟气象站看数据上屏；L2 用 S210x 节点加 M2 网关走通到看板的链路。频段与防护等级是采购决策，不是配置项。',
-  'course.toolchainTitle.m6': '从零代码遥操到确定性工程抓取',
+  'course.toolchainTitle.m6': 'Solution CLI 出方案，驾驶舱与主从臂上手，MCP 让 AI 控臂',
   'course.toolchainSubtitle.m6':
-    'SenseCraft Robotics 完成开箱遥操演示，Python + Pinocchio + Motorbridge 实现真机空间抓取，LeRobot 与 Isaac Sim 补齐具身智能与仿真验证。',
+    '先判入门 / 进阶两档；网页驾驶舱直控、主从遥操、重力补偿手拖三种方式各上手一次；L2 经 rebot-mcp 让 AI 体检部署、设禁入区再识别抓放。学员不写代码，安装与部署都在课前完成。',
   'course.kitsSubtitle':
     '完整版人手一套三件；短形态只发对应的那一件。子套件按硬件平台划分，不代表深浅等级。',
 
@@ -223,9 +223,10 @@ const en: Record<string, string> = {
     'Solution CLI drafts the solution, Wio builds a weather station, LoRaWAN connects industrial nodes',
   'course.toolchainSubtitle.m5':
     'L1 builds a simulated weather station with the Wio Terminal kit and watches data reach the screen; L2 runs S210x nodes plus an M2 gateway through to the dashboard. Band and IP rating are purchasing decisions, not configuration items.',
-  'course.toolchainTitle.m6': 'From No-Code Teleoperation to Deterministic Engineering Grasping',
+  'course.toolchainTitle.m6':
+    'Solution CLI drafts the plan, cockpit and leader-follower arms get hands-on, MCP lets AI drive the arm',
   'course.toolchainSubtitle.m6':
-    'SenseCraft Robotics delivers out-of-the-box teleoperation demos, Python + Pinocchio + Motorbridge enables real-machine spatial grasping, and LeRobot with Isaac Sim covers embodied intelligence and simulation validation.',
+    'First decide between the entry and advanced hardware tiers; try each of the three control modes once: web cockpit direct control, leader-follower teleoperation, gravity-compensated hand guiding. In L2, rebot-mcp lets AI health-check the deployment, set a keep-out zone, then detect and pick-and-place. Learners write no code; installation and deployment happen before class.',
   'course.kitsSubtitle':
     'The full version gives everyone a three-piece set; short formats hand out only the matching piece. Sub-kits are divided by hardware platform, not by depth tier.',
   'course.ladderTitle': 'Two tiers: judge first, then deliver',
@@ -333,7 +334,7 @@ const ja: Record<string, string> = {
     '一度整備すれば繰り返し使えます。学習教材、ハードウェアリスト、プロジェクト課題は複数回の実施で再利用可能です。',
   'faq.q1.q': '最初のメールから開講までどのくらいかかりますか？',
   'faq.q1.a':
-    '初回の調整は通常3営業日以内にミーティングを設定します。標準教学キットは迅速に発送・開講可能です。フルデリバリーと講師トレーニングは、要件確認から開講まで通常2〜4週間です。',
+    '初回の調整は通常3営業日以内にミーティングを設定します。標準教育キットは迅速に発送・開講可能です。フルデリバリーと講師トレーニングは、要件確認から開講まで通常2〜4週間です。',
   'faq.q2.q': 'コースのハードウェアキットは指定されたハードウェアを購入する必要がありますか？',
   'faq.q2.a':
     '単体ハードウェアキットと標準教育キットは配套の標準ハードウェアを使用し、実験と教材の一致を保証しています。パートナーが自前のハードウェアプラットフォームで適合させることも可能ですが、実験マニュアルや教材はすべてこの標準ハードウェアを基準にしています。',
@@ -413,7 +414,7 @@ const ja: Record<string, string> = {
   'course.audienceTitle': 'こんな方におすすめ',
   'course.deliverablesTitle': '修了時に得られるもの',
   'course.curriculumModuleOutput': 'モジュール / 成果物',
-  'course.curriculumCoverage': 'つの教学モジュールの各排課形態におけるカバー深度',
+  'course.curriculumCoverage': 'つの教育モジュールの各排課形態におけるカバー深度',
   'course.curriculumChooseFormat': '排課形態を選択',
   'course.curriculumCoverageLabels.full': '完全',
   'course.curriculumCoverageLabels.part': '簡略',
@@ -445,15 +446,16 @@ const ja: Record<string, string> = {
     'Solution CLI がソリューションを出し、Wio で気象ステーションを組み、LoRaWAN で産業ノードをつなぐ',
   'course.toolchainSubtitle.m5':
     'L1 は Wio Terminal キットでシミュレーション気象ステーションを組み、データが画面に上がるのを見る。L2 は S210x ノードと M2 ゲートウェイでダッシュボードまでのチェーンを疎通。帯域と防護等級は購入時の決定事項で、設定項目ではない。',
-  'course.toolchainTitle.m6': 'ノーコード遠隔操作から決定論的な工程グラスピングへ',
+  'course.toolchainTitle.m6':
+    'Solution CLI がソリューションを提示、コックピットと主従アームで実機操作、MCP で AI がアームを制御',
   'course.toolchainSubtitle.m6':
-    'SenseCraft Roboticsが開箱の遠隔操作デモを担い、Python + Pinocchio + Motorbridgeが実機の空間グラスピングを実現、LeRobotとIsaac Simが身体化知能とシミュレーション検証を補完します。',
+    'まず入門／進階の2段階を判断；ウェブコックピット直接制御・主従テレオペ・重力補償ハンドドラッグの3方式をそれぞれ1回体験；L2 では rebot-mcp 経由で AI にデプロイ診断、禁止領域の設定、その後の認識と把持・配置を行わせる。受講者はコードを書かない。インストールとデプロイはすべて授業前に完了する。',
   'course.kitsSubtitle':
-    '完全版は1人1セットの3点キット、短縮形態は該当する1点のみ配布。サブキットはハードウェアプラットフォーム別に区分され、深浅の档を表すものではない。',
-  'course.ladderTitle': '2档：まず判断、次に納品',
+    '完全版は1人1セットの3点キット、短縮形態は該当する1点のみ配布。サブキットはハードウェアプラットフォーム別に区分され、深浅の段階を表すものではない。',
+  'course.ladderTitle': '2段階：まず判断、次に納品',
   'courseMatrix.swipeHint': '← 左右にスワイプしてマトリックス全体を表示 →',
   'courseMatrix.srCaption':
-    '学習マトリックス：横軸は L1 体験と納品・L2 実戦と納品の2档、縦軸は M0〜M6 の7モジュール。各マスには該当モジュール・档のタイトル、所要時間、成果物を表示。M0 と M3 は行全体の説明で表示。',
+    '学習マトリックス：横軸は L1 体験と納品・L2 実戦と納品の2段階、縦軸は M0〜M6 の7モジュール。各マスには該当モジュール・段階のタイトル、所要時間、成果物を表示。M0 と M3 は行全体の説明で表示。',
   'courseMatrix.srHeader': 'モジュール / レベル',
   'partnership.features': '含まれるもの',
   'partnership.deliverables': '納品内容',
@@ -495,12 +497,12 @@ const ja: Record<string, string> = {
   'course.day': '日間',
   'cta.module.title': '{code}を時間割に組み込む',
   'cta.module.desc':
-    '開講予算は受講者規模と必要ハードキットで算定。予定人数と希望档をメールでお知らせいただければ、3営業日以内に詳細な排課と構成案をお送りします。',
+    '開講予算は受講者規模と必要ハードキットで算定。予定人数と希望段階をメールでお知らせいただければ、3営業日以内に詳細な排課と構成案をお送りします。',
   'fact.founded.unit': '年',
   'fact.founded.desc': '深圳で柴火創客空間を設立。中国最初期のメイカースペースの一つ。',
   'fact.courses.unit': '講座',
   'fact.courses.desc':
-    'M0 は未経験からの入門、M1〜M6 はそれぞれ1類の現場問題に対応。各コースは L1 体験と L2 実戦の2档に分かれ、キット・教材・実験マニュアルがコースに付随。',
+    'M0 は未経験からの入門、M1〜M6 はそれぞれ1類の現場問題に対応。各コースは L1 体験と L2 実戦の2段階に分かれ、キット・教材・実験マニュアルがコースに付随。',
   'fact.pioneers.unit': '名のパイオニア',
   'fact.pioneers.desc':
     '各地で活動する柴火の教育パートナー。{countries}カ国で開講を継続しており、第1期として{bases}拠点が参画しています。',
@@ -513,7 +515,7 @@ const ja: Record<string, string> = {
   'partnership.suitable': '対象',
   'faq.q5.q': '1つのモジュールだけ、または1つのレベルだけ導入できますか？',
   'faq.q5.a':
-    'できます。M0〜M6 はそれぞれ単独で開講でき、L1 / L2 のいずれか1档だけの受講も可能です。目的に合わせて最小限の組み合わせをご提案します。',
+    'できます。M0〜M6 はそれぞれ単独で開講でき、L1 / L2 のいずれか1段階だけの受講も可能です。目的に合わせて最小限の組み合わせをご提案します。',
   'faq.q6.q': '海外との協業は可能ですか？',
   'faq.q6.a':
     '可能です。M3（メッシュネットワーク）は中国本土以外でのみ提供しています。その他のモジュールの海外開講（授業言語や講師派遣）についてはメールでご相談ください。',
@@ -670,9 +672,9 @@ const es: Record<string, string> = {
   'course.toolchainSubtitle.m5':
     'L1 monta una estación meteorológica simulada con el kit Wio Terminal y ve los datos llegar a la pantalla; L2 recorre con nodos S210x y un gateway M2 la cadena hasta el panel. La banda y el grado IP son decisiones de compra, no elementos de configuración.',
   'course.toolchainTitle.m6':
-    'De la teleoperación sin código a la captura de ingeniería determinista',
+    'Solution CLI propone el plan, la cabina y los brazos líder-seguidor se practican, y MCP deja que la IA controle el brazo',
   'course.toolchainSubtitle.m6':
-    'SenseCraft Robotics ofrece demostraciones de teleoperación listas para usar, Python + Pinocchio + Motorbridge logra la captura espacial en máquina real, y LeRobot con Isaac Sim cubre la inteligencia corporizada y la validación por simulación.',
+    'Primero decide entre el nivel de entrada y el avanzado; prueba una vez cada uno de los tres modos de control: control directo desde la cabina web, teleoperación líder-seguidor y guiado manual con compensación de gravedad. En L2, rebot-mcp permite que la IA revise el despliegue, defina una zona prohibida y luego detecte y agarre-suelte. Los alumnos no escriben código; la instalación y el despliegue se completan antes de la clase.',
   'course.kitsSubtitle':
     'La versión completa entrega a cada persona un juego de tres piezas; los formatos cortos solo entregan la pieza correspondiente. Los sub-kits se dividen por plataforma de hardware, no por nivel de profundidad.',
   'course.ladderTitle': 'Dos niveles: primero juzgar, después entregar',
@@ -895,9 +897,10 @@ const ptBR: Record<string, string> = {
     'Solution CLI propõe a solução, o Wio monta uma estação meteorológica e o LoRaWAN conecta nós industriais',
   'course.toolchainSubtitle.m5':
     'L1 monta uma estação meteorológica simulada com o kit Wio Terminal e vê os dados chegarem à tela; L2 percorre com nós S210x e um gateway M2 a cadeia até o painel. Banda e grau IP são decisões de compra, não itens de configuração.',
-  'course.toolchainTitle.m6': 'Da teleoperação no-code à captura de engenharia determinística',
+  'course.toolchainTitle.m6':
+    'Solution CLI propõe o plano, a cabine e os braços líder-seguidor são praticados, e o MCP deixa a IA controlar o braço',
   'course.toolchainSubtitle.m6':
-    'O SenseCraft Robotics entrega demonstrações de teleoperação prontas para uso, Python + Pinocchio + Motorbridge realiza a captura espacial na máquina real, e LeRobot com Isaac Sim cobre a inteligência corporificada e a validação por simulação.',
+    'Primeiro decida entre o nível de entrada e o avançado; experimente uma vez cada um dos três modos de controle: controle direto pela cabine web, teleoperação líder-seguidor e guiado manual com compensação de gravidade. No L2, o rebot-mcp permite que a IA verifique a implantação, defina uma zona proibida e depois detecte e pegue-solte. Os alunos não escrevem código; instalação e implantação acontecem antes da aula.',
   'course.kitsSubtitle':
     'A versão completa entrega a cada pessoa um conjunto de três peças; os formatos curtos entregam apenas a peça correspondente. Os subkits são divididos por plataforma de hardware, não por nível de profundidade.',
   'course.ladderTitle': 'Dois níveis: primeiro julgar, depois entregar',

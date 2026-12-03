@@ -254,7 +254,7 @@ const ja: TranslationDict = {
 
   'courses.title': '学習体系',
   'courses.description':
-    '7つのモジュール（M0〜M6）。M1〜M6 は L1 体験と判断・L2 実戦と納品の2档：L1 は半日で「やるべきか」を判断し、L2 は1〜3日で自分の手でシステムを1式納品。行がモジュール、列が档で、各セルにはその档の講座名、所要時間、ひとことの内容を記載。セルを選ぶと講座の詳細を開く。M0 はハードウェアプラットフォーム別の3ルート、M3 は海外のみ交付。',
+    '7つのモジュール（M0〜M6）。M1〜M6 は L1 体験と判断・L2 実戦と納品の2段階：L1 は半日で「やるべきか」を判断し、L2 は1〜3日で自分の手でシステムを1式納品。行がモジュール、列が段階で、各セルにはその段階の講座名、所要時間、ひとことの内容を記載。セルを選ぶと講座の詳細を開く。M0 はハードウェアプラットフォーム別の3ルート、M3 は海外のみ交付。',
 
   'course.complianceBoundary': '能力範囲とコンプライアンス',
   'course.compliance.applicable': '適用範囲',
@@ -285,7 +285,7 @@ const ja: TranslationDict = {
   'cta.about': '学園について',
   'course.direction': '方向',
   'course.nav.aria': 'このページの内容',
-  'course.nav.levels': '3段階',
+  'course.nav.levels': '2段階：体験と納品',
   'course.nav.outcomes': '到達点',
   'course.nav.equipment': '機器',
   'course.nav.syllabus': 'シラバス',

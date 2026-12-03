@@ -607,34 +607,18 @@ export const ptDict: Record<string, string> = {
   '讲师把野外防雷防水、供电功耗平衡以及长期通信心跳保障等施工经验带进课堂，能让学员掌握野外环境下保障设备稳定运行的工程技能。':
     'A bagagem prática dos instrutores em proteção contra raios, vedação, dimensionamento de consumo elétrico e batimentos de comunicação transmite aos alunos as habilidades necessárias para garantir operações confiáveis em campo.',
   机器人控制与具身智能: 'Controle Robótico & Inteligência Embodied',
-  '在六轴桌面机械臂上，从主从遥操作一路做到按 3D 视觉结果抓取。':
-    'Em um braço robótico de mesa de seis eixos, vá da teleoperação líder-seguidor à preensão guiada por visão 3D.',
   '面向农产品外观分拣、轻量自动化产线辅助上下料、展厅展位迎宾演示与辅助作业工位等场景，传统机械臂教学多从运动学推导与电机控制讲起，应用侧人员上手周期长。大语言模型多局限于文本生成，缺乏接入物理执行机构的标准路径；从零搭建分拣与搬运演示需联调视觉识别、运动规划与抓取时序，多系统集成难度大；新手操作带动力机械臂，存在碰撞、误入工作空间等物理安全风险。':
     'Em aplicações como triagem visual de colheitas, alimentação em linhas de montagem leves, demonstrações em estandes e postos de apoio, o ensino tradicional de robótica começa por deduções cinemáticas e controle de motores, alongando o aprendizado dos engenheiros de aplicação. Os modelos de linguagem ficam restritos ao texto sem um caminho padronizado para acionar braços reais; estruturar do zero uma estação de triagem ou transporte exige calibrar visão, planejamento de trajetória e sequência de preensão entre sistemas distintos; além disso, a operação de braços motorizados por novatos acarreta riscos de colisão e invasão da área de alcance.',
   '农产品与工业件外观分拣：合格品、瑕疵品与疑似品分类抓取':
     'Triagem de aparência de produtos agrícolas e peças industriais: captura classificatória de itens aprovados, com defeito e suspeitos',
   '轻量自动化产线辅助：物料移载、工件推送、按序码放':
     'Auxílio em linhas de produção automatizadas leves: transferência de materiais, empurrão de peças, empilhamento ordenado',
-  '展厅展位与教学演示：语音/视觉交互迎宾、轨迹展示':
-    'Estands de exposição e demonstrações didáticas: recepção com interação por voz/visão, exibição de trajetórias',
   '辅助作业与自动化工位：定时定点巡检摆拍、轻量协作抓取':
     'Trabalho assistido e postos automatizados: inspeção e fotografia programadas em locais fixos, captura colaborativa leve',
-  '科研与实训：具身智能算法验证、机器人运动学教学实验':
-    'Pesquisa científica e treinamento prático: validação de algoritmos de inteligência embodied, experimentos didáticos de cinemática robótica',
   底层控制与算法门槛高: 'Alta barreira em controle de baixo nível e algoritmos',
   自然语言到物理执行断层: 'Lacuna entre linguagem natural e execução física',
   视觉与执行协同调试复杂: 'Depuração conjunta complexa entre visão e execução',
   现场运行安全风险: 'Riscos de segurança na operação no local',
-  '把视觉引导与运动学算法，落实到机械臂的每次抓取':
-    'Traduzir orientação visual e cinemática em cada preensão real do braço robótico',
-  'M6 围绕视觉引导、运动学算法与机械臂执行机构之间的联动展开，课程从零代码主从遥操切入，逐步过渡到 Python 逆运动学编程与具身智能数据集采集，并为讲师配套了完整的安全操作规程与参考工程代码。':
-    'O M6 se estrutura em torno da sincronização entre visão computacional, algoritmos cinemáticos e manipuladores robóticos. O curso parte da teleoperação mestre-escravo sem código até a programação em Python de cinemática inversa e a curadoria de datasets para IA corporificada, com rigorosos protocolos de segurança e código de engenharia de referência.',
-  '模块 09 支持自定义抓取工况。可将分拣对象替换为电子器件、农产品模型或异形零件，引导学员针对不同材质与姿态设计抓取策略。':
-    'A unidade 09 permite personalizar as tarefas de manipulação. Os objetos podem ser substituídos por componentes eletrônicos, modelos agrícolas ou peças irregulares, adaptando a estratégia de preensão a diferentes geometrias e materiais.',
-  '台架可灵活联动上游光电传感器或 M4 中的目标检测事件，让机械臂根据外部传感器信号自主启动抓取流程。':
-    'A célula robótica pode ser acionada por sensores fotoelétricos ou eventos de detecção visual do módulo M4, iniciando ciclos de preensão autonomamente a partir de sinais externos.',
-  '讲师在急停回路接线、零点标定偏差修正以及电机负载保护等安全规范上的严格把关，是学员安全开展真机实操的基础保障。':
-    'A supervisão rigorosa dos instrutores na fiação do circuito de emergência, no ajuste de offset de calibração zero e na proteção contra sobrecarga dos motores é o alicerce para práticas seguras com hardware real.',
   '2026 年 5 月，贵阳第八中学，AI 编程硬件体验课。':
     'Maio de 2026, Escola Secundária n.º 8 de Guiyang: aula experimental de hardware com programação assistida por IA.',
   '2026 年 5 月，贵州师范学院，研究生工作坊结束后合影。':
@@ -1491,4 +1475,272 @@ export const ptDict: Record<string, string> = {
     'Meio dia para entender a solução e julgar se convém e o que equipar',
   'L2 · 实战与交付': 'L2 · Prática e entrega',
   亲手部署一套能交付给客户的系统: 'Implantar você mesmo um sistema entregável a um cliente',
+  // ── 2026-12 M6 定稿补译 ──
+  '在桌面机械臂上，从网页直控、主从遥操到手拖示教，最后让 AI 替你看、替你护着去抓取。':
+    'Em um braço robótico de mesa, vá do controle direto pela web e da teleoperação líder–seguidor ao guiado manual, e deixe a IA observar e proteger enquanto agarra por você.',
+  '不教机器人学：先判该用哪一档机械臂，再亲手用三种方式让它动起来，最后让 AI 替你看、替你护着去抓取。':
+    'Não é uma aula de robótica: primeiro decida qual nível de braço você precisa, depois mova-o você mesmo de três maneiras e, por fim, deixe a IA observar e proteger enquanto agarra por você.',
+  '让 AI 替你看、替你护着去抓取': 'deixe a IA observar e proteger enquanto agarra por você',
+  'L1 约 110 分钟 / L2 核心 195 分钟 + 选做 40 分钟':
+    'L1 ~110 min / L2 núcleo 195 min + opcional 40 min',
+  'L1 不要求技术背景，但必须全程遵守安全红线；L2 须课前按环境准备指南装好 Python、uv、rebot-companion 与 TRAE，现场每个通电站点有人守断电开关':
+    'L1 não exige formação técnica, mas exige respeitar as linhas vermelhas de segurança o tempo todo; no L2 é preciso instalar antes da aula Python, uv, rebot-companion e TRAE conforme o guia de preparação do ambiente, e cada estação energizada deve ter alguém vigiando seu interruptor de corte.',
+  '展厅展位与教学演示：语音/视觉交互迎宾、命名点位巡游演示':
+    'Estandes de exposição e demos de ensino: boas-vindas interativas por voz/visão e demos de percurso por poses nomeadas',
+  '实训与教研：主从示教采集、模仿学习推理的动手入口':
+    'Práticas de laboratório e pesquisa de ensino: uma entrada prática para coleta de demonstrações líder–seguidor e inferência por aprendizagem por imitação',
+  'SenseCraft Solution 方案（rebot_agent_arm）': 'Solução SenseCraft Solution (rebot_agent_arm)',
+  'armd 网页驾驶舱': 'Cabine web armd',
+  'SenseCraft Robotics（主从遥操与云端训练）':
+    'SenseCraft Robotics (teleoperação líder–seguidor e treinamento na nuvem)',
+  '3D 沙盒 reBot Cyclops': 'Sandbox 3D reBot Cyclops',
+  'rebot-mcp 工具链（TRAE 客户端）': 'Cadeia de ferramentas rebot-mcp (cliente TRAE)',
+  'reBot Arm B601-DM（6 关节 + 力控夹爪，进阶档）':
+    'reBot Arm B601-DM (6 juntas + garra com controle de força, nível avançado)',
+  'reCamera 2002 8GB + B4 CAN 底板 + 天线（装在夹爪上）':
+    'reCamera 2002 8GB + placa base B4 CAN + antena (montada na garra)',
+  'SO-ARM101 主从臂套装（入门档）': 'Kit de braços líder–seguidor SO-ARM101 (nível de entrada)',
+  '24V 成品电源、6 寸 G 字夹 ×2 与独立开关排插':
+    'Fonte de alimentação comercial de 24 V, dois grampos em G de 6 polegadas e régua com interruptores independentes',
+  '第 2 个 USB 相机（双视角采数）与 3D 打印相机支架':
+    'Uma segunda câmera USB (coleta de dados de dupla vista) e um suporte de câmera impresso em 3D',
+  '说清入门档与进阶档各能做什么、不能做什么':
+    'Explicar o que cada nível, o de entrada e o avançado, pode e não pode fazer',
+  '用三种方式让机械臂动起来：网页直控、主从遥操、手拖示教':
+    'Mover o braço de três maneiras: controle direto pela web, teleoperação líder–seguidor e guiado manual',
+  '把 reCamera 装到夹爪上，开启端侧检测并读懂检测框与 ArUco 位姿':
+    'Montar a reCamera na garra, ativar a detecção no dispositivo e ler caixas de detecção e poses ArUco',
+  '经 MCP 让 AI 控臂，同时知道哪些动作必须人盯着':
+    'Deixar a IA controlar o braço via MCP sabendo quais ações uma pessoa precisa vigiar',
+  '判断自己的工位该买哪一档，以及安全底线在哪':
+    'Decidir qual nível sua própria estação deve comprar e onde está o limite mínimo de segurança',
+  'L1：想知道机械臂能替自己干什么、该买哪一档的创客、教师、方案商与企业决策者':
+    'L1: makers, professores, integradores e decisores empresariais que querem saber o que um braço pode fazer por eles e qual nível comprar',
+  'L2：要把机械臂落到具体工位的方案商、工程师与进阶创客':
+    'L2: integradores, engenheiros e makers avançados que precisam levar um braço a uma estação concreta',
+  准备开这门课的导师: 'Mentores que se preparam para ministrar este curso',
+  安全红线卡与三种控制方式对比表:
+    'Cartão de linhas vermelhas de segurança e tabela comparativa dos três modos de controle',
+  '沙盒通关记录与项目 1 页设想':
+    'Registros de conclusão do sandbox e uma ideia de projeto em uma página',
+  需求工作单与工位接入验证记录:
+    'Folha de requisitos e registro de verificação de integração da estação',
+  采数自检表与复盘一页: 'Ficha de autoverificação de coleta de dados e retrospectiva de uma página',
+  让一台机械臂替你干活: 'Deixe um braço robótico trabalhar por você',
+  '先判该用哪一档，再亲手让它动起来':
+    'Primeiro decida qual nível usar e depois mova-o com suas próprias mãos',
+  '约 110 分钟': '~110 min',
+  '三种控制方式各上手一次：驾驶舱直控、主从遥操、重力补偿手拖':
+    'Experimentar uma vez cada um dos três modos de controle: controle direto de cabine, teleoperação líder–seguidor e guiado manual com compensação de gravidade',
+  '填出两档怎么选，并按上手体验改判开场选的档位':
+    'Preencher a escolha entre os dois níveis e revisar o nível escolhido na abertura com base na experiência prática',
+  '复述安全红线：断电开关在哪、首跑限速 0.3、哪台臂没有急停':
+    'Recitar as linhas vermelhas de segurança: onde está o interruptor de corte, o limite de velocidade 0.3 na primeira execução e qual braço não tem parada de emergência',
+  把机械臂落到具体工位: 'Levar o braço robótico a uma estação concreta',
+  '端侧视觉、示教采数与 AI 控臂，落到具体工位':
+    'Visão no dispositivo, coleta de demonstrações e controle do braço por IA, levados a uma estação concreta',
+  '核心 195 分钟 + 选做 40 分钟': 'Núcleo 195 min + opcional 40 min',
+  '开启端侧检测，读懂检测框与 ArUco 位姿':
+    'Ativar a detecção no dispositivo e ler caixas de detecção e poses ArUco',
+  '采 15–20 条示教，发起云端训练并加载预训模型推理':
+    'Coletar 15–20 demonstrações, iniciar o treinamento na nuvem e carregar um modelo pré-treinado para inferência',
+  '让 AI 体检部署、设禁入区读回，再完成一次识别与抓放':
+    'Deixar a IA verificar a implantação, definir uma zona proibida e lê-la de volta, e depois concluir uma detecção e um pegar-soltar',
+  '约 90 分钟（体验课 · L1 压缩版）': '~90 min (Curso de experiência · L1 compacto)',
+  核心工具链: 'Cadeia de ferramentas principal',
+  'armd / SenseCraft Robotics / rebot-mcp / 3D 沙盒':
+    'armd / SenseCraft Robotics / rebot-mcp / sandbox 3D',
+  '进阶档 · 6 关节 + 力控夹爪；套件不含电源与固定夹':
+    'Nível avançado · 6 juntas + garra com controle de força; o kit não inclui fonte de alimentação nem grampos de fixação',
+  'reCamera 2002 8GB + B4 CAN 底板 + 天线': 'reCamera 2002 8GB + placa base B4 CAN + antena',
+  '装在夹爪上 · 板上跑 armd 与视觉检测；标准版 2002 无无线，下单确认整机带无线与 B4、天线':
+    'Montada na garra · roda armd e detecção visual na placa; a 2002 padrão não tem wireless, confirme no pedido que a unidade inclui wireless, B4 e antena',
+  'SO-ARM101 主从臂套装': 'Kit de braços líder–seguidor SO-ARM101',
+  '入门档 · 5 关节 + 夹爪，主从遥操与示教采集；套装只带 1 个 USB 相机':
+    'Nível de entrada · 5 juntas + garra, teleoperação líder–seguidor e coleta de demonstrações; o kit inclui apenas uma câmera USB',
+  '24V 成品电源 + 独立开关排插': 'Fonte comercial de 24 V + régua com interruptores independentes',
+  软件急停不能替代物理断电:
+    'A parada de emergência por software não substitui o corte físico de energia',
+  '6 寸 G 字夹 ×2': 'Grampos em G de 6 polegadas ×2',
+  把底座夹牢在桌面: 'Prender a base firmemente à mesa',
+  '第 2 个 USB 相机（32×32 mm）': 'Segunda câmera USB (32×32 mm)',
+  '双视角采数必备 · 官方训练指南要求双相机':
+    'Essencial para coleta de dupla vista · o guia oficial de treinamento exige duas câmeras',
+  '3D 打印相机支架（官方 v5）': 'Suporte de câmera impresso em 3D (v5 oficial)',
+  '眼在手上 · 套件装配第 1 步就是打印它': 'Olho na mão · imprimi-lo é o passo 1 da montagem do kit',
+  '教具 + 5 cm ArUco 标记': 'Material didático + marcadores ArUco de 5 cm',
+  抓取对象与标定基准: 'Objetos de agarre e referência de calibração',
+  '两档机械臂硬件 + 一块装在夹爪上的相机，构成「看得见、抓得着」的最小闭环。这里的入门档 / 进阶档指硬件，与上面的 L1 / L2 课程档位是两回事。':
+    'Dois níveis de hardware de braço mais uma câmera montada na garra formam o menor ciclo que vê e agarra. Entrada / avançado aqui se referem ao hardware, diferente dos níveis de curso L1 / L2 acima.',
+  '进阶档：手拖示教、网页直控、经 MCP 让 AI 控臂':
+    'Nível avançado: guiado manual, controle direto pela web e controle do braço por IA via MCP',
+  '6 关节 + 力控平行夹爪，支持重力补偿手拖与命名点位。碰撞守卫默认关闭、阈值未在真机标定；租约看门狗 2.5 s，软件急停依赖网络与进程，课上必须有人守在断电开关旁。':
+    '6 juntas + garra paralela com controle de força, com guiado manual compensado por gravidade e poses nomeadas. A guarda de colisão vem desativada e seu limiar não está calibrado na máquina real; o watchdog de concessão é de 2.5 s e a parada de emergência por software depende de rede e processos, então na aula alguém precisa vigiar o interruptor de corte.',
+  'reBot Arm B601-DM 机械臂': 'Braço robótico reBot Arm B601-DM',
+  '入门档：主从遥操与示教采集':
+    'Nível de entrada: teleoperação líder–seguidor e coleta de demonstrações',
+  '5 关节 + 1 夹爪的总线舵机方案，主臂动、从臂跟。无重力补偿、无机械零位校验、无物理急停——安全条款按这一档写。':
+    'Projeto de servos de barramento com 5 juntas + 1 garra: o líder se move e o seguidor acompanha. Sem compensação de gravidade, sem calibração de zero mecânico, sem parada de emergência física: as cláusulas de segurança são escritas para este nível.',
+  'SO-ARM101 主从机械臂': 'Braços robóticos líder–seguidor SO-ARM101',
+  'reCamera 2002 装在夹爪上': 'reCamera 2002 montada na garra',
+  '眼在手上：检测从「看见」变成「抓走」': 'Olho na mão: a detecção passa de ver a agarrar e levar',
+  '同一块 reCamera，在 M4 里看场景，在 M6 里装到夹爪上，板上跑 armd 与视觉检测。YOLO 权重不随安装包来，设备无模型时只剩 ArUco 可用。':
+    'A mesma reCamera observa cenas no M4 e é montada na garra no M6, rodando armd e detecção visual na placa. Os pesos YOLO não vêm com o instalador; sem modelo no dispositivo só resta ArUco.',
+  'reCamera 2002 视觉相机': 'Câmera de visão reCamera 2002',
+  '另配 24V 成品电源（官方建议 24V 14.6A）、6 寸 G 字夹 ×2、独立开关排插、第 2 个 USB 相机、纸杯 / 积木 / 料盒与 A4 打印的 5 cm ArUco 标记。B601-DM 与 reCamera 是两件独立商品，不按「一套机器人」下单。':
+    'Prepare também uma fonte comercial de 24 V (recomendação oficial 24 V 14.6 A), dois grampos em G de 6 polegadas, régua com interruptores, uma segunda câmera USB, copos de papel / blocos / caixas e marcadores ArUco de 5 cm impressos em A4. B601-DM e reCamera são dois produtos separados; não os peça como um kit de robô.',
+  '驾驶舱 + 遥操': 'Cabine + teleoperação',
+  '网页直控 · 主从遥操 · 手拖示教':
+    'Controle direto pela web · teleoperação líder–seguidor · guiado manual',
+  连上驾驶舱认点位: 'Conectar à cabine e reconhecer as poses',
+  主从遥操走一遍: 'Percorrer uma vez a teleoperação líder–seguidor',
+  '重力补偿手拖存 3 个命名点位':
+    'Guiar manualmente com compensação de gravidade e salvar 3 poses nomeadas',
+  '视觉 + MCP 控臂': 'Visão + controle do braço por MCP',
+  '端侧检测 · AI 调工具控臂': 'Detecção no dispositivo · a IA chama ferramentas para mover o braço',
+  '相机装到夹爪上（眼在手上）': 'Montar a câmera na garra (olho na mão)',
+  '开启检测读懂框与 ArUco 位姿': 'Ativar a detecção e ler caixas e poses ArUco',
+  '经 MCP 让 AI 体检、设禁入区再抓放':
+    'Via MCP, deixar a IA verificar, definir uma zona proibida e depois pegar e soltar',
+  '关键转折点 · 从「它能动」到「它敢让它动」':
+    'Ponto de virada · de ele pode se mover a ousar deixá-lo se mover',
+  '机械臂动起来很容易，难的是知道什么动作可以让 AI 发起、什么必须人按下去。碰撞守卫默认关闭、没有物理急停的那一档，边界写不清就会出事。':
+    'Mover o braço é fácil; o difícil é saber quais ações a IA pode iniciar e quais uma pessoa precisa apertar. No nível cuja guarda de colisão vem desativada e sem parada de emergência física, limites mal escritos causam acidentes.',
+  '安装与部署都在课前完成，课堂不留安装时间；断网时沙盒与大模型演示走录屏兜底。':
+    'Instalação e implantação são concluídas antes da aula; não se reserva tempo de aula para instalar. Sem conexão, o sandbox e as demos do modelo grande recorrem a gravações de tela.',
+  '安全红线 + 先判一档': 'Linhas vermelhas de segurança + escolher primeiro um nível',
+  '断电开关、首跑限速 0.3、哪台臂没有急停；看 1 分钟语音抓取案例，写下今天想让它干什么':
+    'Interruptor de corte, limite de velocidade 0.3 na primeira execução, qual braço não tem parada de emergência; ver um caso de preensão por voz de 1 minuto e escrever o que você quer que ele faça hoje',
+  '机械臂在干什么：案例 + 沙盒 + AI 出方案':
+    'O que o braço faz: casos + sandbox + a IA propõe um plano',
+  '沙盒通关 level1_coffee 与 level6_so101，记 5 轴 / 6 轴一句差别；看讲师向 AI 提纸杯分拣工位，对照方案与护栏':
+    'Concluir os níveis level1_coffee e level6_so101 do sandbox e anotar em uma frase a diferença entre 5 e 6 eixos; ver o instrutor pedir à IA uma estação de separação de copos e comparar o plano e as barreiras',
+  '3D 沙盒 + solution-cli': 'Sandbox 3D + solution-cli',
+  网页驾驶舱直控: 'Controle direto pela cabine web',
+  '关节滑块 → 笛卡尔 XYZ / RPY → 虚拟摇杆；沙盒模式跑通 PASS 后走「部署到真机」向导四步，首跑 ≤ 0.30×':
+    'Controles deslizantes de juntas → XYZ / RPY cartesiano → joystick virtual; após um PASS no modo sandbox, percorrer o assistente de quatro passos de implantação no robô real, primeira execução ≤ 0.30×',
+  主从臂遥操: 'Teleoperação líder–seguidor',
+  '端口绑定、标定确认，手操主臂让从臂抓放积木 ≥ 1 次':
+    'Vinculação de portas e confirmação de calibração; mover o líder à mão para que o seguidor pegue e solte blocos pelo menos uma vez',
+  '重力补偿手拖 + 点位巡游': 'Guiado manual com compensação de gravidade + percurso de poses',
+  '拖到 3 个位置存为命名点位，在 Poses 抽屉以 speed_scale ≤ 0.3 逐个巡游':
+    'Arrastar a 3 posições e salvá-las como poses nomeadas, depois percorrê-las uma a uma na gaveta Poses com speed_scale ≤ 0.3',
+  '收束：两档怎么选 + 改判': 'Fechamento: como escolher entre os dois níveis + revisar a decisão',
+  '填三种控制方式对比表与两档选型表，回到开场改判并写原因':
+    'Preencher a tabela comparativa dos três modos de controle e a folha de seleção de nível, depois revisar a escolha inicial e escrever o motivo da mudança',
+  'L2 · 视觉抓取': 'L2 · preensão por visão',
+  '开启端侧检测叠加，读懂检测框与 ArUco 位姿；点框抓取与 CONFIG 分拣待真机走查后再定是否进判据':
+    'Ativar a sobreposição de detecção no dispositivo e ler caixas e poses ArUco; a preensão por caixa e a separação CONFIG entrarão nos critérios somente após a revisão no robô real',
+  'L2 · 主从臂采集与训练': 'L2 · coleta e treinamento líder–seguidor',
+  '标定 + 采 15–20 条示教 + 发起云端训练 + 加载预训模型推理；双视角采数按自检表核对':
+    'Calibração + coletar 15–20 demonstrações + iniciar treinamento na nuvem + carregar um modelo pré-treinado para inferência; verificar a coleta de dupla vista com a ficha de autoverificação',
+  'SO-ARM101 + 双相机': 'SO-ARM101 + duas câmeras',
+  'L2 · 用 AI 体检部署、配护栏、再控臂':
+    'L2 · que a IA verifique a implantação, configure barreiras e depois controle o braço',
+  '手机关扭矩放手让 AI 体检（get_state / describe_safety），设 1 个禁入区并读回，再自然语言完成一次识别与抓放，判读返回值':
+    'Desligar o torque pelo celular e soltar para que a IA verifique (get_state / describe_safety), definir uma zona proibida e lê-la de volta, depois concluir uma detecção e um pegar-soltar em linguagem natural, interpretando os valores retornados',
+  'L2 · 复盘与互评': 'L2 · retrospectiva e avaliação entre pares',
+  '每组 2 分钟讲最大的 1 个坑，回答「AI 做的，你怎么验证」':
+    'Cada grupo dedica 2 minutos ao seu maior tropeço e responde: a IA fez, como você verifica?',
+  'L2 · 从仿真到真机（选做）': 'L2 · da simulação ao robô real (opcional)',
+  '沙盒 / MuJoCo 备策略 + 预检 + 真机迁移；不计入必做判据':
+    'Preparar uma política no sandbox / MuJoCo + verificações prévias + transferência ao robô real; não conta nos critérios obrigatórios',
+  'rebot-sim（讲师机）': 'rebot-sim (máquina do instrutor)',
+  '点框抓取、轨迹回放、手眼标定官方只在仿真验证，真机走查通过前不进必做判据；YOLO 权重不随安装包来，无模型时只剩 ArUco。站上不写价格与开课时间。':
+    'A preensão por caixa, a reprodução de trajetórias e a calibração olho-mão só são validadas oficialmente em simulação; não entram nos critérios obrigatórios antes de passar na revisão no robô real. Os pesos YOLO não vêm com o instalador; sem modelo só resta ArUco. O site não publica preços nem datas de início.',
+  '约 110 分钟（压缩版 90 分钟）': '~110 min (versão compacta de 90 min)',
+  约110min: '~110min',
+  约195min: '~195min',
+  '约 110 分钟 · 6 个环节（0–5）· 讲师开口 ≤ 20 min':
+    '~110 min · 6 segmentos (0–5) · fala do instrutor ≤ 20 min',
+  '环节 0–1 · 约 30 min': 'Segmentos 0–1 · ~30 min',
+  '安全红线 + 沙盒与 AI 出方案': 'Linhas vermelhas de segurança + sandbox e plano da IA',
+  '断电开关与先判一档 → 案例 + 沙盒两关 + 讲师向 AI 提需求':
+    'Interruptor de corte e escolher nível primeiro → caso + dois níveis de sandbox + o instrutor pede um plano à IA',
+  '环节 2–4 · 70 min 轮换': 'Segmentos 2–4 · rotação de 70 min',
+  三站点各上手一次: 'Uma vez de prática em cada uma das três estações',
+  '驾驶舱直控 → 主从遥操 → 重力补偿手拖 + 命名点位巡游':
+    'Controle direto de cabine → teleoperação líder–seguidor → guiado manual com compensação de gravidade + percurso de poses nomeadas',
+  '环节 5 · 约 10 min': 'Segmento 5 · ~10 min',
+  '两档怎么选 + 改判': 'Como escolher entre os dois níveis + revisar a decisão',
+  '对比表与选型表填完，回到开场改判并写原因':
+    'Concluir as tabelas comparativa e de seleção, depois revisar a escolha inicial e escrever o motivo',
+  '产出安全红线卡、三种控制方式对比表、沙盒通关记录与项目 1 页设想。':
+    'Produz o cartão de linhas vermelhas, a tabela comparativa dos três modos de controle, os registros do sandbox e uma ideia de projeto em uma página.',
+  '核心 195 分钟 + 选做 40 分钟 · 6 组 · 讲师开口 ≤ 30 min':
+    'Núcleo 195 min + opcional 40 min · 6 grupos · fala do instrutor ≤ 30 min',
+  '模块 1 · 50 min': 'Módulo 1 · 50 min',
+  视觉抓取: 'Preensão por visão',
+  '开启端侧检测叠加，读懂检测框与 ArUco 位姿':
+    'Ativar a sobreposição de detecção no dispositivo e ler caixas e poses ArUco',
+  '模块 2 · 65 min': 'Módulo 2 · 65 min',
+  采集与训练: 'Coleta e treinamento',
+  '双视角采 15–20 条示教 → 发起云端训练 → 加载预训模型推理':
+    'Coletar 15–20 demonstrações de duas vistas → iniciar treinamento na nuvem → carregar um modelo pré-treinado para inferência',
+  '模块 3 · 45 min': 'Módulo 3 · 45 min',
+  'AI 控臂': 'Controle do braço por IA',
+  'AI 体检部署 → 设禁入区并读回 → 自然语言识别与抓放，判读返回值':
+    'A IA verifica a implantação → define uma zona proibida e a lê de volta → detecção e pegar-soltar em linguagem natural, interpretando os valores retornados',
+  '模块 4 · 15 min + 4A 选做 40 min': 'Módulo 4 · 15 min + 4A opcional 40 min',
+  '复盘 / 仿真到真机': 'Retrospectiva / da simulação ao robô real',
+  '三种指导方式的边界与「AI 做的，你怎么验证」；4A 不计入必做':
+    'Os limites dos três modos de orientação e a IA fez, como você verifica?; 4A não é obrigatório',
+  '交付：需求工作单、工位接入验证记录、采数自检表、复盘一页。每 2–4 人一组，L2 按 6 组规划。':
+    'Entregáveis: folha de requisitos, registro de verificação da estação, ficha de autoverificação de coleta e retrospectiva de uma página. Grupos de 2–4 pessoas; L2 é planejado com 6 grupos.',
+  'L1 一场不超过 12 人；只配 1 套 B601-DM 时直控与手拖同机串行轮换。安装与部署课前完成，课堂不留安装时间。':
+    'L1 limita a 12 pessoas por sessão; com apenas um kit B601-DM, o controle direto e o guiado manual rotacionam em série no mesmo braço. Instalação e implantação terminam antes da aula; não se reserva tempo de aula para instalar.',
+  'L1 带走安全红线卡、三种控制方式对比表与项目 1 页设想；L2 交付需求工作单、工位接入验证记录、采数自检表与复盘。':
+    'L1 leva o cartão de linhas vermelhas, a tabela comparativa dos três modos de controle e uma ideia de projeto em uma página; L2 entrega a folha de requisitos, o registro de verificação da estação, a ficha de autoverificação de coleta e a retrospectiva.',
+  '断电开关位置、夹持范围、人的站位；网页直控 / 主从遥操 / 手拖示教各自适合什么场景。':
+    'Localização do interruptor de corte, alcance da garra e posição das pessoas; quais cenários convêm a controle direto pela web, teleoperação líder–seguidor e guiado manual.',
+  '工位尺寸、抓取对象、节拍要求与验收标准；夹持方式、命名点位与接入验证结果。':
+    'Dimensões da estação, objetos de preensão, requisitos de ciclo e critérios de aceitação; método de preensão, poses nomeadas e resultados de verificação da integração.',
+  采数自检表: 'Ficha de autoverificação de coleta de dados',
+  '双视角位置、光照、轨迹完整性与失败样本记录，供后续训练或复盘使用。':
+    'Posições de dupla vista, iluminação, integridade de trajetórias e registro de amostras falhas, para treinamento ou retrospectiva posteriores.',
+  复盘一页: 'Retrospectiva de uma página',
+  '哪些动作 AI 可以发起、哪些必须人按下去，以及这次工位接入踩到的坑。':
+    'Quais ações a IA pode iniciar, quais uma pessoa precisa apertar e os tropeços desta integração da estação.',
+  '把安全边界与验证判据，落实到机械臂的每次抓取':
+    'Levar os limites de segurança e os critérios de verificação a cada preensão do braço',
+  落实到机械臂的每次抓取: 'a cada preensão do braço',
+  'M6 学员不写代码：课程用 SenseCraft Solution 的现成方案 rebot_agent_arm，从三种控制方式上手，到端侧检测、示教采数与经 MCP 让 AI 控臂。讲师开口上限 L1 20 min、L2 30 min，配套安全告知书、课前预演检查与录屏兜底。':
+    'No M6 os alunos não escrevem código: o curso usa o design pronto do SenseCraft Solution rebot_agent_arm, da prática com os três modos de controle até a detecção no dispositivo, a coleta de demonstrações e o controle do braço por IA via MCP. A fala do instrutor limita-se a 20 min no L1 e 30 min no L2, com aviso de segurança, checklist de ensaio prévio e gravações de respaldo.',
+  '把沙盒与课堂的纸杯分拣工位换成自己的对象：纸杯、积木、料盒尺寸统一，抓取参数才不漂移；引导学员按材质与姿态改判档位。':
+    'Trocar a estação de separação de copos do sandbox e da aula por objetos próprios: manter copos, blocos e caixas de tamanho uniforme para que os parâmetros de preensão não derivem; orientar os alunos a revisar seu nível conforme material e pose.',
+  守住真机资格: 'Manter a qualificação para o robô real',
+  '上真机前先在自己电脑的沙盒模式跑通 PASS，再走「部署到真机」向导四步；首跑限速 0.3，每个通电站点有人守断电开关。':
+    'Antes de tocar o robô real, obter um PASS no modo sandbox no seu próprio computador e depois percorrer o assistente de quatro passos de implantação no robô real; primeira execução limitada a 0.3 e cada estação energizada com alguém vigiando seu interruptor de corte.',
+  把验证留在课上: 'Manter a verificação na aula',
+  'L2 模块 3 让学员判读 describe_safety 与 detect 的返回值，回答「AI 做的，你怎么验证」；课后还原禁入区与点位。':
+    'No módulo 3 do L2 os alunos interpretam os valores retornados de describe_safety e detect e respondem: a IA fez, como você verifica? Restaurar zonas proibidas e poses após a aula.',
+  '安全条款按能力最弱的入门档写：无重力补偿、无机械零位校验、无物理急停，因此每个通电站点旁必须有人守着断电开关。':
+    'As cláusulas de segurança são escritas para o nível mais fraco, o de entrada: sem compensação de gravidade, sem calibração de zero mecânico, sem parada de emergência física; por isso cada estação energizada deve ter alguém vigiando seu interruptor de corte.',
+  '两条臂都靠断电来停：屏幕急停是软件急停，依赖网络与进程；断电时不在停车位的臂可能失力下坠。':
+    'Os dois braços param cortando a energia: a parada de emergência na tela é por software e depende de rede e processos; ao cortar, um braço fora de sua pose de repouso pode perder força e cair.',
+  '首跑任何新动作限速 speed_scale ≤ 0.3；先沙盒模式跑通 PASS，再走部署到真机向导四步。':
+    'A primeira execução de qualquer movimento novo é limitada a speed_scale ≤ 0.3; primeiro um PASS no modo sandbox e depois o assistente de quatro passos de implantação no robô real.',
+  '桌面级机械臂的遥操、示教采集与网页直控':
+    'Teleoperação, coleta de demonstrações e controle direto pela web de braços de mesa',
+  夹爪上的端侧视觉检测与抓取触发:
+    'Detecção visual no dispositivo sobre a garra e disparo de preensão',
+  '经 MCP 让 AI 发起受限动作': 'Deixar a IA iniciar ações restritas via MCP',
+  '创客、教师、方案商的选型判断与工位预演':
+    'Decisão de nível e ensaio de estação para makers, professores e integradores',
+  '点框抓取、轨迹回放、手眼标定官方只在仿真验证，课堂不承诺真机跑通':
+    'A preensão por caixa, a reprodução de trajetórias e a calibração olho-mão só são validadas oficialmente em simulação; a aula não promete que funcionem no robô real',
+  '碰撞守卫默认关闭且阈值未在真机标定，不承诺碰撞保护':
+    'A guarda de colisão vem desativada e seu limiar não está calibrado na máquina real; não se promete proteção contra colisões',
+  'YOLO 权重不随安装包来；设备无模型时只剩 ArUco 可用':
+    'Os pesos YOLO não vêm com o instalador; sem modelo no dispositivo só resta ArUco',
+  '云端训练不承诺现场收敛；大模型与沙盒都要联网，断网走录屏':
+    'O treinamento na nuvem não promete convergência in loco; o modelo grande e o sandbox exigem conexão, e sem rede recorre-se a gravações',
+  '相机热点与外网不可兼得；同一网络内任何人都能控臂（API 无鉴权），须用课堂专用 SSID':
+    'O hotspot da câmera e a internet externa não podem coexistir; qualquer pessoa na mesma rede pode mover o braço (a API não tem autenticação), então é preciso um SSID dedicado à aula',
+  '不替代工业机器人所需的安全围栏、光栅与急停回路':
+    'Não substitui as cercas de segurança, cortinas de luz e circuitos de parada de emergência exigidos por robôs industriais',
+  不承诺在有人进入工作半径时的自动停机:
+    'Não se promete parada automática quando alguém entra no raio de trabalho',
+  '本地 LeRobot 录制与策略路径不作兜底；兜底只有预训模型与录屏':
+    'A gravação local com LeRobot e os caminhos de política não são respaldo; os únicos respaldos são modelos pré-treinados e gravações de tela',
 };
