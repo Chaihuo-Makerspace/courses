@@ -77,27 +77,28 @@ fi
 log_success "检查配置文件"
 
 # ============================================================================
-# 2. 停止并删除旧容器
+# 2. 构建镜像（旧容器继续对外服务）
 # ============================================================================
 
 cd "$SCRIPT_DIR"
 
-if docker compose ps -q 2>/dev/null | grep -q .; then
-    log_info "🔄 停止并删除旧容器..."
-    docker compose down --remove-orphans
-    log_success "旧容器已清理"
-else
-    log_info "未发现运行中的容器，跳过清理"
+log_info "🔨 构建镜像（旧容器保持运行）..."
+
+if ! docker compose build; then
+    log_error "镜像构建失败；旧容器未被删除，站点仍在运行"
+    exit 1
 fi
 
+log_success "镜像构建完成"
+
 # ============================================================================
-# 3. 构建并启动服务
+# 3. 切换到新容器
 # ============================================================================
 
-log_info "🚀 构建并启动服务..."
+log_info "🔄 切换到新容器..."
 
-if ! docker compose up -d --build; then
-    log_error "部署失败"
+if ! docker compose up -d --remove-orphans; then
+    log_error "容器启动失败"
     exit 1
 fi
 
