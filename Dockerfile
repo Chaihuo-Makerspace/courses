@@ -7,6 +7,11 @@ WORKDIR /app
 # Enable pnpm via corepack (Node.js built-in package manager manager)
 RUN corepack enable && corepack prepare pnpm@11.1.3 --activate
 
+# Registry socket drops are common on the deploy host; retry instead of failing.
+ENV npm_config_fetch_retries=5 \
+    npm_config_fetch_retry_mintimeout=10000 \
+    npm_config_fetch_retry_maxtimeout=120000
+
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
@@ -18,13 +23,14 @@ RUN rm -rf dist/ .astro/
 # Build using Node.js adapter (generates dist/server/entry.mjs)
 RUN pnpm build
 
+# Keep only production dependencies, so the runtime stage can reuse this
+# node_modules instead of installing from the registry a second time.
+RUN pnpm prune --prod
+
 # Stage 2: Runtime
 FROM node:22-alpine
 
 WORKDIR /app
-
-# Enable pnpm in runtime image as well (needed for start script)
-RUN corepack enable && corepack prepare pnpm@11.1.3 --activate
 
 # Create non-root user for security (avoid running as root)
 RUN addgroup -g 1001 -S nodejs && adduser -S nodejs -u 1001
@@ -32,7 +38,10 @@ RUN addgroup -g 1001 -S nodejs && adduser -S nodejs -u 1001
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/package.json /app/pnpm-lock.yaml /app/pnpm-workspace.yaml ./
 
-RUN pnpm install --prod --frozen-lockfile
+# Dependencies come from the builder, already pruned to production.
+# No pnpm/corepack and no registry access in this stage: a network hiccup on
+# the deploy host can no longer take the site down.
+COPY --from=builder --chown=nodejs:nodejs /app/node_modules ./node_modules
 
 # Runtime environment
 # HOST=0.0.0.0 makes the server accessible from outside the container
