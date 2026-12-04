@@ -2,13 +2,6 @@
 // 按原文在数据里首次出现的模块分组。改中文原文时必须同步改这里的 key。
 export const enDict: Record<string, string> = {
   // ── L1 / L2 / L3 层级说明（levelMeta） ──
-  'L1 · 展示层': 'L1 · Demo Level',
-  '看得懂、讲得清、能当场演示': 'Can follow it, explain it and demo it on the spot',
-  'L2 · 顾问层': 'L2 · Consultant Level',
-  能独立配出一套可用系统: 'Can configure a working system independently',
-  'L3 · 设计层': 'L3 · Design Level',
-  '能做业务集成与定制：API 对接、模型训练、私有化部署':
-    'Can integrate and customise for a business: API integration, model training, private deployment',
 
   // ── M0 ──
   零基础智能硬件入门: 'Smart Hardware Fundamentals',
@@ -45,21 +38,6 @@ export const enDict: Record<string, string> = {
   '一个有结构的完整项目（如智能番茄钟）':
     'A Structured Complete Project (e.g., Smart Pomodoro Timer)',
   '边缘 AI 图像分类 demo': 'Edge AI Image Classification Demo',
-  'A · 感知': 'A · Perception',
-  '用 Grove 套件在 Codecraft 完成第一个可运行原型':
-    'Complete First Runnable Prototype with Grove Kit in Codecraft',
-  '建立「感知→逻辑→输出」心智模型': 'Establish "Sense→Logic→Output" Mental Model',
-  '掌握 AI 辅助编程 5 大法则': 'Master the 5 Principles of AI-Assisted Programming',
-  'B · 交互': 'B · Interaction',
-  '用 Wio Terminal 彩屏实现人机交互界面': 'Implement HMI with Wio Terminal Color Screen',
-  '以 BMAD 五角色工作流完成有结构的完整项目':
-    'Complete a structured project using BMAD five-role workflow',
-  交付如智能番茄钟等可演示作品: 'Deliver demonstrable projects like Smart Pomodoro Timer',
-  'C · 视觉': 'C · Vision',
-  '用 XIAO 摄像头实现图像分类与边缘 AI 推理':
-    'Implement Image Classification & Edge AI Inference with XIAO Camera',
-  '体验 SenseCraft AI 无代码模型部署': 'Experience SenseCraft AI No-Code Model Deployment',
-  理解边缘视觉的基本流程: 'Understand the basic workflow of edge vision',
   难度: 'Difficulty',
   时长: 'Duration',
   '完整版 16–20 小时': 'Full Version 16–20 Hours',
@@ -268,294 +246,42 @@ export const enDict: Record<string, string> = {
 
   // ── M1 ──
   设备互联与智能管控: 'Device Connectivity & Smart Control',
-  '把不同品牌的空调、照明、电表接进一个本地平台，看清每条回路用了多少电。':
-    'Connect air conditioning, lighting and power meters from different brands to one local platform and see how much power each circuit uses.',
-  '基于 Home Assistant 与 ESPHome，在局域网内统一接入多协议设备，实现能耗监控与自动化联动。':
-    'Using Home Assistant and ESPHome, unify multi-protocol device access locally to monitor energy consumption and automate controls.',
-  统一接入多协议设备: 'unify multi-protocol device access',
-  '商业楼宇、老旧设施、酒店公寓与工厂辅助车间里，空调、照明、安防常年各跑各的，运维人员要在不同平台间来回切换，数据互不相通。没有回路级计量，通常只能看到总表账单，查不出哪台设备在耗电、哪个时段在空跑。传统 BA 系统采用封闭协议，后期增改设备全依赖原厂，改造成本高且周期长。':
-    'In commercial buildings, legacy facilities, hotels, apartments, and auxiliary workshops, HVAC, lighting, and security systems often run in silos; operators must juggle multiple platforms without shared data. Without circuit-level metering, facilities only see total utility bills and cannot isolate power-hungry equipment or off-hours waste. Proprietary BA systems lock organizations into vendor dependencies, making retrofits slow and costly.',
-  'L1 1 天 / L2 2–3 天 / L3 3–5 天': 'L1 1 day / L2 2–3 days / L3 3–5 days',
-  商业楼宇与办公园区智能化增量改造:
-    'Incremental smart retrofitting of commercial buildings and office campuses',
-  老旧设施电气与环境监测利旧升级:
-    'Legacy-facility electrical and environmental monitoring upgrades leveraging existing infrastructure',
-  '酒店、公寓与公共空间的统一环境管控与能耗审计':
-    'Unified environmental control and energy auditing for hotels, apartments, and public spaces',
-  工厂辅助车间温湿度监视与用电回路计量:
-    'Temperature/humidity monitoring and power-circuit metering in factory auxiliary workshops',
-  园区配电回路能耗分项计量与异常告警:
-    'Sub-metered energy measurement and anomaly alerts for campus power distribution circuits',
   '多子系统割裂，数据互不相通': 'Fragmented subsystems with siloed data',
-  '能耗流向不明，缺乏回路级计量': 'Opaque energy flows, lack of circuit-level metering',
-  '专有协议锁定，扩展改造成本高': 'Proprietary protocol lock-in, high expansion and retrofit costs',
-  'reComputer R1125 / R1225 工业物联网网关': 'reComputer R1125 / R1225 Industrial IoT Gateway',
-  'XIAO ESP32-C6 开发板': 'XIAO ESP32-C6 Development Board',
-  'DDSU666 单相导轨式智能电表': 'DDSU666 Single-Phase DIN-Rail Smart Meter',
-  'XY-MD02 工业温湿度变送器': 'XY-MD02 Industrial Temperature & Humidity Transmitter',
   'XIAO RS485 扩展板': 'XIAO RS485 Expansion Board',
-  多协议设备统一接入与管理: 'Unified access and management of multi-protocol devices',
-  回路级能耗计量与监控看板搭建:
-    'Circuit-level energy metering and monitoring dashboard construction',
-  '基于 YAML 与 Node-RED 的跨设备自动化编排':
-    'Cross-device automation orchestration via YAML and Node-RED',
-  '第三方系统 API / MQTT 对接': 'Third-party system API / MQTT integration',
-  系统备份与灾难恢复: 'System backup and disaster recovery',
   方案顾问与商务销售: 'Solution consultants and business sales',
   实训讲师与教研团队: 'Hands-on instructors and curriculum development teams',
   职业院校与应用型本科师生: 'Faculty and students at vocational colleges and applied universities',
   企业运维与智能化改造工程师: 'Enterprise operations and smart-retrofit engineers',
-  系统部署拓扑与网络配置说明: 'System deployment topology and network configuration documentation',
-  '接入设备清单与 Modbus 寄存器映射表':
-    'Connected device inventory and Modbus register mapping table',
-  '能耗看板与自动化 YAML / Node-RED 流程配置文件':
-    'Energy dashboard and automation YAML / Node-RED flow configuration files',
-  系统备份恢复与日常运维指南: 'System backup recovery and daily operations guide',
-  平台初识与基础设备接入: 'Platform Introduction and Basic Device Integration',
-  在一个面板里看到各品牌设备的状态: 'See the status of devices from every brand on one dashboard',
-  '理解 Home Assistant 基础架构与核心概念（实体、服务、状态、自动化）':
-    'Understand Home Assistant architecture and core concepts (entities, services, states, automations)',
-  '掌握ESPHome固件配置与XIAO ESP32-C6传感器接入流程':
-    'Master ESPHome firmware configuration and the XIAO ESP32-C6 sensor integration workflow',
-  能在Lovelace仪表盘中配置卡片并监控设备状态:
-    'Configure cards in the Lovelace dashboard and perform status monitoring',
-  工业总线对接与场景联动: 'Industrial Bus Integration and Scenario Automation',
-  '接入 Modbus 电表与变送器，做出能耗看板和跨设备联动':
-    'Bring in Modbus meters and transmitters, then build an energy dashboard and cross-device automations',
-  '掌握 Modbus RTU 协议接线、调试与 YAML 寄存器配置':
-    'Master Modbus RTU wiring, debugging, and YAML register configuration',
-  独立搭建完整的能耗计量与监控看板:
-    'Independently build a complete energy metering and monitoring dashboard',
-  掌握多条件自动化编排与异常告警配置:
-    'Master multi-condition automation orchestration and anomaly alert configuration',
-  业务集成与系统运维: 'Business Integration and System Operations',
-  '对接外部系统，做好备份与运维，数据留在本地':
-    'Integrate external systems and set up backup and operations, with data kept on site',
-  '掌握 HA 与外部管理系统的数据集成方法（REST API / MQTT / Webhook）':
-    'Master HA data integration methods with external systems (REST API / MQTT / Webhook)',
-  '能够使用 Node-RED 编排复杂业务流':
-    'Capable of orchestrating complex business workflows with Node-RED',
-  具备独立交付可维护系统与实施灾难备份的能力:
-    'Capable of independently delivering maintainable systems and performing disaster backups',
   '1 天（体验课 · L1）': '1 day (Taster Session · L1)',
-  '3 层：体验 / 实战 / 交付': '3 tiers: Taster / Workshop / Bootcamp',
   核心协议: 'Core Protocols',
-  '工业物联网网关 · HA中枢主机': 'Industrial IoT Gateway · HA Hub Host',
-  'Wi-Fi 6 + BLE 5 微控制器 · 传感器/执行器节点':
-    'Wi-Fi 6 + BLE 5 Microcontroller · Sensor/Actuator Node',
-  '工业总线桥接 · Modbus RTU': 'Industrial Bus Bridge · Modbus RTU',
-  'DDSU666 智能电表': 'DDSU666 Smart Meter',
-  '单相导轨式 · 回路级能耗计量': 'Single-Phase DIN-Rail · Circuit-Level Energy Metering',
   'XY-MD02 温湿度变送器': 'XY-MD02 Temperature & Humidity Transmitter',
-  '工业级 · Modbus RTU 环境传感': 'Industrial-Grade · Modbus RTU Environmental Sensing',
-  '本课程的教学核心设备，围绕「统一管控中枢 + 多协议接入」构建。':
-    'The core teaching hardware of this course, built around a "unified control hub + multi-protocol access".',
-  '现场中枢主机，运行Home Assistant平台与能耗看板':
-    'On-site hub host running the Home Assistant platform and energy dashboard',
-  '国内版为 R1125，海外带 LoRa 版为 R1225。作为局域网边缘中枢，统一接入多协议设备，运行能耗监控与自动化联动。':
-    'R1125 (domestic) or R1225 with LoRa (global). Serves as local edge gateway, integrating multi-protocol devices to run energy monitoring and automated controls.',
-  '双频Wi-Fi 6 + BLE 5微控制器主控': 'Dual-band Wi-Fi 6 + BLE 5 microcontroller main controller',
-  '分别用于灯带控制节点、RS485通信节点与备用节点。通过ESPHome固件配置实现传感器采集与执行器控制，支持OTA管理。':
-    'Used respectively for LED-strip control nodes, RS485 communication nodes, and backup nodes. Sensor acquisition and actuator control are implemented via ESPHome firmware configuration, with OTA management support.',
-  为XIAO开发板扩展工业RS485接口: 'Expands the XIAO dev board with an industrial RS485 interface',
-  '连接温湿度变送器与电表，支持 Modbus RTU 寄存器读取，是消费级主控连接工业总线的桥接硬件。':
-    'Connects temperature/humidity transmitters and power meters with Modbus RTU register reading, bridging microcontroller boards to industrial fieldbuses.',
-  'XIAO W5500 以太网开发套件（PoE 蓝牙代理网关）':
-    'XIAO W5500 Ethernet Development Kit (PoE Bluetooth Proxy Gateway)',
-  '免布线蓝牙网关，接收BLE设备广播并接入平台':
-    'Wiring-free Bluetooth gateway, receives BLE device broadcasts and connects to the platform',
-  '基于 PoE 供电的有线网络蓝牙代理网关，采集米家蓝牙温湿度计等 BLE 广播设备数据，通过有线网络回传给 Home Assistant，解决蓝牙信号覆盖受限的问题。':
-    'PoE-powered Ethernet Bluetooth Proxy gateway capturing BLE broadcast data (e.g., Mijia sensors) and relaying it to Home Assistant over wired network, solving Bluetooth range limitations.',
-  'XIAO W5500 以太网开发套件': 'XIAO W5500 Ethernet Development Kit',
-  'SenseCAP Indicator 4英寸 RGB 触控屏': 'SenseCAP Indicator 4-Inch RGB Touchscreen',
-  '桌面触控中枢，展示环境参数与设备快捷控制':
-    'Desktop touch hub, displaying environmental parameters and device quick controls',
-  '4英寸RGB触控显示屏，作为本地人机交互界面，实时展示环境参数与设备状态，并提供快捷控制入口，适用于无需外接显示器的轻量部署场景。':
-    '4-inch RGB touch display, serving as a local HMI interface that displays environmental parameters and device status in real time and provides quick control entry, suitable for lightweight deployment scenarios without an external monitor.',
-  '60GHz 毫米波人体存在与跌倒检测模块': '60GHz mmWave Human Presence & Fall Detection Module',
-  '人体微动感知与跌倒监测，联动报警自动化':
-    'Human micro-motion sensing and fall monitoring, linked to alert automation',
-  '60GHz 毫米波雷达模块（MR60FDA2），可检测人体存在、微动与跌倒姿态，不采集图像保护隐私，通过 ESPHome 接入 HA 后触发人员在位联动与异常告警。':
-    '60GHz mmWave radar module (MR60FDA2) detects human presence, micro-movements, and falls without cameras, triggering presence automations and alerts in HA via ESPHome.',
-  '另配 DDSU666 单相导轨式智能电表、XY-MD02 工业温湿度变送器、屏幕、整体电源箱与工业路由器等实训配件。':
-    'Also includes DDSU666 single-phase DIN-rail smart meter, XY-MD02 industrial temperature and humidity transmitter, display, integrated power enclosure and industrial router.',
-  '固件配置 + 统一平台 · YAML 驱动': 'Firmware Configuration + Unified Platform · YAML-Driven',
-  设备固件烧录: 'Device Firmware Flashing',
-  多协议接入: 'Multi-Protocol Access',
-  看板与基础自动化: 'Dashboards & Basic Automation',
-  '可视化流程编排 · 第三方系统对接': 'Visual Flow Orchestration · Third-Party System Integration',
-  'REST API/MQTT 对接': 'REST API/MQTT Integration',
-  复杂业务流编排: 'Complex Business Flow Orchestration',
-  备份与灾难恢复: 'Backup & Disaster Recovery',
-  '关键转折点 · 从平台内自动化到跨系统业务编排':
-    'Key Turning Point · From In-Platform Automation to Cross-System Business Orchestration',
-  'HA 内置的自动化适合处理「条件满足即触发」的单平台联动；Node-RED 则带来跨系统、多分支和定时轮询的复杂编排能力，让联动真正贴合现场的实际业务流程。':
-    'Built-in HA automations handle single-platform triggers; Node-RED introduces cross-system orchestration, multi-branch flows, and scheduled polling to match operational workflows.',
-  '另需 EMQX / Mosquitto MQTT Broker（承载多节点异步报文）、HACS（社区集成与前端主题扩展）。':
-    'Additionally requires EMQX / Mosquitto MQTT Broker (for multi-node asynchronous messaging) and HACS (community integrations and frontend extensions).',
   课前准备与环境预检: 'Pre-class Preparation and Environment Pre-check',
-  '硬件台架清点、网络环境配置、网关固件预置、教学资料下发':
-    'Hardware bench inventory, network environment configuration, gateway firmware pre-flashing, teaching material distribution',
-  HA平台架构与核心概念: 'HA Platform Architecture & Core Concepts',
-  '实体（Entity）、服务（Service）、状态（State）、自动化（Automation）与 Lovelace 仪表盘基础配置':
-    'Entities, Services, States, Automations, and Lovelace dashboard configuration basics',
-  消费级智能硬件接入: 'Consumer-Grade Smart Hardware Integration',
-  '标准 Wi-Fi / Zigbee 智能插座与照明设备接入流程，设备状态同步与手动控制':
-    'Standard Wi-Fi / Zigbee smart socket and lighting integration workflow, state sync, and manual controls',
-  'XIAO ESP32 + ESPHome传感器节点': 'XIAO ESP32 + ESPHome Sensor Node',
-  '用 ESPHome 编写温湿度采集配置、在线编译与烧录固件，完成 HA 自动发现与实体映射':
-    'Author temperature/humidity configs in ESPHome, compile and flash firmware online, and verify HA auto-discovery and entity mapping',
-  'HA Energy 能耗看板初识': 'Introduction to HA Energy Dashboard',
-  '能源看板配置结构与数据流向，了解能耗监控的基本框架':
-    'Energy dashboard configuration structure and data flow, understand the basic framework of energy monitoring',
-  'Modbus RTU 协议与 RS485 接线': 'Modbus RTU Protocol & RS485 Wiring',
-  'RS485差分总线接线规范、波特率/数据位/校验位/从机地址配置、寄存器类型与数据解析':
-    'RS485 differential bus wiring standards, baud rate/data bits/parity/slave address configuration, register types and data parsing',
-  工业传感器与电表接入: 'Industrial Sensor & Meter Integration',
-  '使用 XIAO RS485 扩展板读取 XY-MD02 温湿度变送器，接入 DDSU666 电表读取电压、电流、功率与累计电量':
-    'Use XIAO RS485 board to read XY-MD02 transmitter, and connect DDSU666 power meter to monitor voltage, current, power, and accumulated kWh',
-  能源监控看板搭建: 'Energy Monitoring Dashboard Construction',
-  '在 HA Energy 模块中绑定电表累计电量实体，生成实时功率曲线与分时能耗统计':
-    'Bind meter energy entity in HA Energy module to generate real-time power curves and time-of-use statistics',
-  场景自动化策略配置: 'Scenario Automation Strategy Configuration',
-  '多条件联动规则：温度超限启动风扇、光照低于阈值开灯、非工作时间异常功耗告警':
-    'Multi-condition linkage rules: start fan when temperature exceeds limit, turn on lights when illumination falls below threshold, abnormal power consumption alert during non-working hours',
-  'HA REST API 与 WebSocket 鉴权（Long-Lived Access Token）、MQTT 发布订阅（EMQX Broker）与 Webhook 外部触发':
-    'HA REST API & WebSocket auth (Long-Lived Access Tokens), MQTT pub/sub via EMQX Broker, and Webhook external triggers',
-  'Node-RED 业务逻辑开发': 'Node-RED Business Logic Development',
-  '安装配置 Node-RED Add-on，编排复杂分支逻辑、定时轮询与外部系统数据转发':
-    'Install and configure Node-RED add-on to orchestrate multi-branch logic, scheduled polling, and external data forwarding',
-  '自动化备份策略配置（本地备份与网络挂载）、灾难恢复流程验证与系统迁移演练':
-    'Automated backup strategy configuration (local backup and network mount), disaster recovery process verification and system migration drill',
   方案复盘与交付总结: 'Solution Review and Delivery Summary',
-  '各组项目方案演练与配置评审、现场总线稳定性与网络拓扑复盘、交付文档与配置归档':
-    'Group project solution rehearsal and configuration review, field bus stability and network topology retrospective, delivery documentation and configuration archiving',
-  '体验课（taster）聚焦 L1 平台接入与传感器节点，不含工业总线与业务集成；实战课（workshop）覆盖 L1+L2 完整工业总线与能耗看板；交付课（bootcamp）全覆盖 L1+L2+L3。':
-    'The taster session focuses on L1 platform access and sensor nodes, excluding industrial bus and business integration; the workshop covers full L1+L2 industrial bus and energy dashboards; the bootcamp fully covers L1+L2+L3.',
-  '体验课 · L1展示层': 'Taster Session · L1 Presentation Layer',
   '1 天 · 6–8h': '1 day · 6–8h',
   体验: 'Taster',
   '1天': '1 day',
-  '实战课 · L1+L2': 'Workshop · L1+L2',
   '2–3 天 · 14–20h': '2–3 days · 14–20h',
   实战: 'Workshop',
   '2–3天': '2–3 days',
-  '交付课 · L1+L2+L3': 'Bootcamp · L1+L2+L3',
   '3–5 天 · 24–35h': '3–5 days · 24–35h',
   交付: 'Bootcamp',
   '3–5天': '3–5 days',
-  '1 天 · 6–8h · L1 展示层 · 聚焦平台接入与传感器节点':
-    '1 day · 6–8h · L1 presentation layer · focusing on platform access and sensor nodes',
   '模块 01 + 02 + 03': 'Modules 01 + 02 + 03',
-  '环境预检 → HA架构概念 → 消费级设备接入':
-    'Environment pre-check → HA architecture concepts → Consumer-grade device integration',
   '模块 04 + 05 + 13(精简)': 'Modules 04 + 05 + 13 (abbreviated)',
-  'XIAO传感器节点 → 能耗看板初识 → 总结复盘':
-    'XIAO sensor node → Energy dashboard introduction → Summary review',
-  '不含工业总线与业务集成。': 'Does not include industrial bus or business integration.',
   实战课: 'Hands-On Course',
-  '2–3 天 · 14–20h · L1+L2 · 工业总线对接 + 能耗看板 + 自动化联动':
-    '2–3 days · 14–20h · L1+L2 · industrial bus integration + energy dashboard + automation linkage',
   '模块 01–05': 'Modules 01–05',
-  '环境预检 → HA架构 → 消费级接入 → XIAO节点 → 能耗看板初识':
-    'Environment pre-check → HA architecture → Consumer-grade integration → XIAO node → Energy dashboard introduction',
-  '模块 06–09': 'Modules 06–09',
-  'Modbus协议接线 → 工业传感器电表接入 → 能源看板搭建 → 自动化策略配置':
-    'Modbus protocol wiring → Industrial sensor & meter integration → Energy dashboard construction → Automation strategy configuration',
   'Day 3（可选）': 'Day 3 (optional)',
-  '模块 12(精简) + 13': 'Modules 12 (abbreviated) + 13',
-  '系统备份基础 → 方案复盘与交付总结':
-    'System backup basics → Solution review and delivery summary',
-  '实战课交付 1 个 Modbus 设备/电表接入、1 个实时能耗看板、至少 2 套自动化联动规则。学员基础要求：能读懂 YAML 配置文件。':
-    'The workshop delivers 1 Modbus device/meter integration, 1 real-time energy dashboard, and at least 2 sets of automation linkage rules. Student prerequisite: ability to read YAML configuration files.',
   交付课: 'Delivery Course',
-  '3–5 天 · 24–35h · L1+L2+L3 · 全覆盖含跨系统集成与灾难恢复':
-    '3–5 days · 24–35h · L1+L2+L3 · full coverage including cross-system integration and disaster recovery',
-  '模块 01–09': 'Modules 01–09',
-  'L1+L2 完整内容（平台接入 + 工业总线 + 能耗看板 + 自动化）':
-    'Full L1+L2 content (platform access + industrial bus + energy dashboard + automation)',
-  '模块 10': 'Module 10',
-  '第三方系统 API/MQTT 对接实操': 'Third-Party System API/MQTT Integration Hands-On',
   '模块 11': 'Module 11',
-  'Node-RED 复杂业务流开发': 'Node-RED Complex Business Flow Development',
   '模块 12 + 13': 'Modules 12 + 13',
-  '系统备份与灾难恢复演练 → 方案复盘与交付归档':
-    'System backup and disaster recovery drill → Solution review and delivery archiving',
-  '交付课目标是具备独立交付可维护系统的能力。学员基础要求：有 YAML/Node-RED 与网络基础，熟悉 L1–L2 能力。':
-    'The bootcamp goal is the ability to independently deliver maintainable systems. Student prerequisite: YAML/Node-RED and networking fundamentals, familiarity with L1–L2 competencies.',
-  '体验课 1 天上完，不用做工业接线，做到「设备能接入、数据能看见」为止。适合展会、技术开放日和第一次接触的客户。':
-    'The taster course takes one day, needs no industrial wiring, and stops at "devices connect and data is visible". It suits trade shows, open days and first meetings with a client.',
-  '实战课的 Day 3 为可选弹性日：若学员基础较好可压缩为 2 天（Day 2 下午合并备份与复盘）；若需更多自动化调优时间则用满 3 天。':
-    'Workshop Day 3 is an optional flexible day: if students have a strong foundation, it can be compressed to 2 days (Day 2 afternoon merged with backup and review); if more automation tuning time is needed, use the full 3 days.',
-  'DDSU666 电表接线涉及 AC 220V 强电回路，必须由讲师或持证电工完成进线与负载接线，学员仅操作 RS485 通信侧。严禁学员自行插拔强电端子。':
-    'DDSU666 meter wiring involves AC 220V high-voltage circuits; instructors or certified electricians must complete the incoming and load wiring, and students only operate the RS485 communication side. Students are strictly prohibited from plugging/unplugging high-voltage terminals on their own.',
-  'RS485 总线接线需注意 A/B 线序与终端电阻匹配，总线长度超过 10 米时建议在末端加装 120Ω 终端电阻，否则可能出现通信丢包或寄存器读取失败。':
-    'RS485 bus wiring requires attention to A/B wire order and termination resistor matching; when bus length exceeds 10 meters, a 120Ω termination resistor is recommended at the end, otherwise communication packet loss or register read failures may occur.',
-  '体验课不包含工业总线内容，请勿向客户承诺体验课学员能独立完成 Modbus 设备接入——那是实战课的交付标准。':
-    'The taster session does not include industrial bus content. Do not promise clients that taster session students can independently complete Modbus device integration — that is the workshop delivery standard.',
   '以下为完整版（交付课）交付；实战课交付前 4 项；体验课交付第 1、2 项的精简版。':
     'The following are full-version (bootcamp) deliverables; the workshop delivers the first 4 items; the taster session delivers abbreviated versions of items 1 and 2.',
-  '含现场局域网拓扑图、IP 地址分配表、VLAN/隔离策略、网关与路由器配置参数。':
-    'Includes on-site LAN topology diagram, IP address allocation table, VLAN/isolation policy, gateway and router configuration parameters.',
-  '含所有接入设备型号、从机地址（Slave ID）、寄存器地址、数据类型与缩放系数。':
-    'Includes all connected device models, slave addresses (Slave ID), register addresses, data types, and scaling factors.',
-  '含 HA Energy 配置、Lovelace 仪表盘卡片配置、自动化规则 YAML 及 Node-RED 流程 JSON（L3）。':
-    'Includes HA Energy configuration, Lovelace dashboard card configuration, automation rule YAML, and Node-RED flow JSON (L3).',
-  '含自动化备份策略配置、灾难恢复步骤、系统迁移流程与日常巡检清单。':
-    'Includes automated backup strategy configuration, disaster recovery steps, system migration process, and daily inspection checklist.',
-  'XIAO 传感器节点 ESPHome 固件配置工程': 'XIAO Sensor Node ESPHome Firmware Configuration Project',
-  '含各节点 YAML 配置文件、固件编译与 OTA 升级操作记录。':
-    'Includes per-node YAML configuration files, firmware compilation, and OTA upgrade operation records.',
-  '跨系统 API/MQTT 对接验证记录': 'Cross-System API/MQTT Integration Verification Record',
-  '含 REST API 调用示例、MQTT 主题规划、Webhook 配置与联调测试结果（L3）。':
-    'Includes REST API call examples, MQTT topic planning, Webhook configuration, and integration test results (L3).',
-  '以标准化方法打通多品牌、多协议存量设备的统一接入':
-    'Master standardized methods for unified integration of multi-brand and multi-protocol legacy equipment',
-  把存量设备接进来: 'Integrate Existing Equipment',
-  'M1 并不是让学员重复配置智能家居，而是针对楼宇与辅助车间中多品牌、多协议设备相互割裂的实际情况，建立跨协议本地管控的工程能力。课程提供从台架接线、协议转换到看板搭建的完整技术链路，讲师可根据实际教学目标灵活剪裁与扩展。':
-    'M1 is not about repeatedly configuring consumer smart devices; it builds practical engineering capability to unify fragmented, multi-brand equipment in buildings and plant workshops locally. It delivers a complete technical pipeline from hardware wiring and protocol conversion to dashboard setup, ready for instructors to adapt.',
-  换场景: 'Change the Scenario',
-  '模块 09 的联动规则支持自由替换。讲师可将实训场景延伸至机房温控、冷链仓储或车间环境监管，引导学员根据实际业务阈值编写联动策略。':
-    'The automation rules in Unit 09 are fully customizable. Instructors can extend scenarios to server room temperature control, cold-chain storage or workshop monitoring, guiding students to author alert and trigger policies based on real operational thresholds.',
-  接设备: 'Connect Devices',
-  '实训台架支持在模块 06 之后接入合作企业或校内现有的 RS485 与 Modbus 仪表，让学员面对真实设备完成点位映射与调试。':
-    'The training rig supports connecting institutional or partner-provided RS485 and Modbus meters after Unit 06, allowing students to map registers and debug communication using authentic field hardware.',
-  '讲师在强弱电隔离、总线拓扑布线、常见通信丢包排查等现场交付经验上的补充，能帮学员避开很多实际施工中才会踩到的坑。':
-    'Instructors sharing real field experience — high/low voltage isolation, bus topologies, and troubleshooting packet loss — helps learners avoid common pitfalls encountered during on-site installations.',
-  '仅做单向状态监视，不执行反向控制。':
-    'Only one-way status monitoring, no reverse control execution.',
-  跨品牌设备状态聚合与统一监控看板:
-    'Cross-brand device status aggregation and unified monitoring dashboard',
-  回路级能耗计量与分时能耗统计: 'Circuit-level energy metering and time-of-use energy statistics',
-  '环境参数（温湿度、光照、人体存在）监视与阈值告警':
-    'Environmental parameter (temperature/humidity, illumination, human presence) monitoring and threshold alerts',
-  '非安全关键系统的自动化联动（照明、风扇、插座等低压执行器）':
-    'Automation linkage for non-safety-critical systems (lighting, fans, sockets and other low-voltage actuators)',
-  '第三方系统数据对接（REST API / MQTT / Webhook 单向数据透传）':
-    'Third-party system data integration (REST API / MQTT / Webhook one-way data pass-through)',
-  '严禁介入消防、电梯控制、高压配电等安全关键生命系统':
-    'Strictly prohibited from intervening in safety-critical life systems such as fire protection, elevator control, and high-voltage power distribution',
-  严禁扩展到高压强电回路的直接通断控制与安全制动系统:
-    'Strictly prohibited from extending to direct on/off control of high-voltage high-current circuits and safety braking systems',
-  不替代法定消防系统与电梯安全保护系统:
-    'Does not replace statutory fire protection systems and elevator safety protection systems',
-  '不承诺特定场景的具体节电百分比（节能效果受现场设备、使用习惯与气候条件影响）':
-    'Does not promise specific energy-saving percentages for particular scenarios (energy-saving effects are affected by on-site equipment, usage habits, and climate conditions)',
-  不包含长周期驻场代运维服务:
-    'Does not include long-term on-site outsourced operations and maintenance services',
-  '控制类场景仅限低压直流执行器（LED 灯带、5V / 12V 继电器模块等），严禁通过本系统控制 AC 220V 及以上强电负载':
-    'Control scenarios are restricted to low-voltage DC actuators (LED strips, 5V / 12V relay modules, etc.); controlling AC 220V and higher-voltage loads via this training setup is strictly prohibited',
   '多模态 AI 交互': 'Multimodal AI Interaction',
   '对着终端说话就能查库存、录出入库、控设备；也可以整套跑在本地，断网可用。':
     'Speak to a terminal to check stock, log goods in and out and control devices. The whole stack can also run locally and keep working offline.',
-  '基于物理 AI 终端，融合边缘视觉、语音与业务系统 API，实现多模态空间交互。':
-    'Based on physical AI terminals, integrating edge vision, voice, and business-system APIs to enable multimodal spatial interaction.',
-  多模态空间交互: 'multimodal spatial interaction',
   '仓储管理、展厅导览、智能前台等场景中，现场人员要查业务数据，需停下手头操作，在手机或电脑键盘上手动检索，效率受限。传统交互终端缺乏视觉上下文，无法主动感知人员靠近或异常动作。智能终端多为封闭生态，难以与存量 WMS、ERP、CRM 系统对接；部分工业与政企场景禁止音频与业务数据上传公网。':
     'In warehouse management, showroom tours, and smart reception desks, retrieving business data requires pausing manual work to search on phones or keyboards, limiting efficiency. Conventional terminals lack visual context and cannot proactively detect approaching visitors or abnormal actions. Many smart terminals belong to closed ecosystems, making integration with existing WMS, ERP, and CRM systems difficult; certain industrial and government scenarios prohibit uploading audio and business data to public clouds.',
   进阶: 'Advanced',
-  'L1 适合零基础或首次接触边缘 AI 交互设备；L2 需具备 Docker 基础与 REST API 调用经验；L3 需具备 Linux、PyTorch / Jetson 基础与 Shell 操作能力':
-    'L1 suits beginners or those new to edge AI devices; L2 requires basic Docker and REST API experience; L3 requires Linux, PyTorch / Jetson fundamentals, and Shell skills',
   '智慧仓储与车间管理：免手动查库存、语音录入出入库、异常物料视觉提醒':
     'Smart warehousing and workshop management: hands-free inventory lookup, voice-based stock-in/out logging, visual alerts for anomalous materials',
   '展厅与公共导览：主动人员识别、多语种语音讲解、展位联动控制':
@@ -564,248 +290,22 @@ export const enDict: Record<string, string> = {
     'Smart reception and meeting spaces: visitor reception, voice control of room devices, automated schedule queries',
   '辅助看护与空间服务：特定行为感知告警、语音求助与远程联动':
     'Assisted care and spatial services: specific-behavior detection alerts, voice help requests, and remote linkage',
-  '工业隔离区语音交互：纯局域网离线语音查询与设备状态播报':
-    'Voice interaction in industrial isolated zones: pure LAN offline voice queries and device status announcements',
   '现场查询交互繁琐，需停下手工操作':
     'Cumbersome on-site query interaction, requiring manual operation to stop',
   固定终端缺乏空间感知与视觉上下文: 'Fixed terminals lack spatial awareness and visual context',
-  '业务系统封闭，难以与存量WMS/ERP对接':
-    'Closed business systems, difficult to integrate with existing WMS/ERP',
   '隐私与离网诉求，数据禁止出域':
     'Privacy and off-grid requirements, data prohibited from leaving the domain',
   'MCP 协议（Model Context Protocol）': 'MCP Protocol (Model Context Protocol)',
-  'LLM（Qwen2.5-7B-Instruct 4-bit量化）': 'LLM (Qwen2.5-7B-Instruct 4-bit quantized)',
-  'SenseCAP Watcher（小智英文版）': 'SenseCAP Watcher (XiaoZhi English Edition)',
-  'reComputer RK3588-40 边缘智能控制器': 'reComputer RK3588-40 Edge Intelligence Controller',
-  'reTerminal D1001 8 英寸智能触控屏': 'reTerminal D1001 8-inch Smart Touchscreen',
-  端侧视觉目标检测与事件触发: 'On-device vision object detection and event triggering',
-  '自然语言语音查询与 Agent 角色配置':
-    'Natural language voice queries and Agent role configuration',
-  '基于 MCP 协议的业务系统工具调用': 'Business-system tool calling based on MCP protocol',
-  '本地 WMS 系统 Docker 部署与 API 集成': 'Local WMS system Docker deployment and API integration',
-  '纯本地离线语音 AI 管线部署（VAD → ASR → LLM → TTS）':
-    'Purely local offline voice AI pipeline deployment (VAD → ASR → LLM → TTS)',
-  企业信息化与智能化工程师: 'Enterprise informatization and intelligence engineers',
-  'Watcher 硬件配置与视觉模型参数说明书':
-    'Watcher hardware configuration and vision model specification',
-  '多模态 Agent 角色提示词与记忆策略配置文件':
-    'Multimodal Agent system prompts and memory strategy configuration files',
-  '本地业务系统与 MCP 桥接服务部署指南':
-    'Deployment guide for local business system and MCP bridge service',
-  'OpenClaw 自动化工具配置脚本': 'OpenClaw automation configuration scripts',
-  '本地离线语音 AI 管线部署与调优手册（L3）':
-    'Local offline voice AI pipeline deployment and tuning handbook (L3)',
-  多模态交互能力体验: 'Multimodal Interaction Capability Experience',
-  '用语音向 Watcher 查询数据、控制设备':
-    'Query data and control devices by speaking to the Watcher',
-  '理解边缘视觉与大模型 Agent 结合的技术架构':
-    'Understand the technical architecture combining edge vision and LLM Agents',
-  '掌握 MCP 协议在端侧 AI 与业务系统对接中的核心作用':
-    'Master the role of MCP in bridging on-device AI to business workflows',
-  掌握云端协同与本地部署在不同业务场景下的选型依据:
-    'Master architectural criteria for choosing between cloud-edge coordination and local deployment across scenarios',
-  业务系统集成与联动配置: 'Business System Integration and Linkage Configuration',
-  '通过 MCP 把语音接到仓储等业务系统':
-    'Connect voice to warehouse and other business systems through MCP',
-  '独立配置 Watcher 视觉与语音 Agent 参数':
-    'Independently configure Watcher vision and voice Agent parameters',
-  '掌握基于 Docker 的本地业务系统与 MCP 桥接服务部署':
-    'Master Docker-based deployment of local business systems and MCP bridge services',
-  '掌握基于 MCP 协议扩展新业务 API 的方法': 'Master extending new business APIs via MCP protocol',
-  端到端本地离线语音AI管线部署: 'End-to-End Local Offline Voice AI Pipeline Deployment',
-  '语音管线全部跑在本地，断网可用，数据不出内网':
-    'Run the whole voice pipeline locally: works offline, data never leaves the intranet',
-  '掌握 VAD → ASR → LLM → TTS 完整本地端到端语音管线架构':
-    'Master end-to-end local voice AI pipeline architecture (VAD → ASR → LLM → TTS)',
-  '掌握在 Jetson 边缘计算硬件上量化与部署优化大模型的方法':
-    'Master quantizing, deploying, and optimizing large language models on Jetson edge computing hardware',
-  '具备在强隐私与工业隔离网环境下交付 AI 交互方案的能力':
-    'Capability to deliver AI interaction solutions in privacy-sensitive and air-gapped industrial environments',
-  'L3 离线算力': 'L3 Offline Compute',
-  '端侧多模态交互终端 · 语音采集与视觉识别入口':
-    'On-Device Multimodal Interaction Terminal · Voice Capture & Vision Recognition Entry',
-  '边缘智能控制器 · 业务系统与 MCP 桥接主机':
-    'Edge smart controller · Business system & MCP bridge host',
-  '8 英寸工业智能触控屏 · 工位人机界面': '8-inch industrial smart touch screen · Workstation HMI',
-  'L3 进阶算力主机 · 纯本地离线语音管线':
-    'L3 Advanced compute host · Purely local offline voice pipeline',
-  '本课程以「看得见的 AI 终端 + 本地推理算力」为核心教具。':
-    'This course centers on "visible AI terminals + local inference compute".',
-  '端侧多模态交互终端，语音采集与视觉识别入口':
-    'On-device multimodal interaction terminal, voice capture and vision recognition entry point',
-  '集成音视频采集与屏幕显示，支持目标检测、人员靠近感知与自然语言语音交互，通过 Wi-Fi 接入 SenseCraft AI 平台，每组标准配置 2 台。':
-    'Integrates audio/video capture and screen display, supporting object detection, human presence sensing and natural language voice interaction via Wi-Fi to SenseCraft AI; 2 units per team.',
-  '运行业务系统与 MCP 桥接服务的边缘主机':
-    'Edge host running business systems and MCP bridge service',
-  '配备 16GB 内存与 6 TOPS 算力，运行 Docker 容器化 WMS 仓储系统与 MCP Bridge 桥接服务，实现局域网业务数据与大模型工具调用的对接，配独立电源适配器。':
-    'Equipped with 16GB RAM and 6 TOPS computing power, running containerized WMS warehouse management and MCP Bridge services to connect local business data with LLM tool calling; includes independent power adapter.',
-  '工位人机界面，仓管业务数据录入与状态监视':
-    'Workstation HMI, warehouse business data entry and status monitoring',
-  '8 英寸工业智能触控终端，集成摄像头与双麦克风。作为工位人机交互界面，用于仓管数据录入与状态监视，可直连主机展示 WMS 管理控制台与交互日志。':
-    '8-inch industrial smart touch terminal integrating camera and dual microphones. Serves as workstation HMI for warehouse data entry and status monitoring, directly connecting to the host to display WMS consoles and logs.',
-  'L3 进阶边缘算力主机，部署纯本地离线语音管线':
-    'L3 Advanced edge compute host, deploying purely local offline voice pipeline',
-  '具备 100 TOPS 级端侧算力，预置完整 JetPack、CUDA 与 TensorRT 环境，部署纯本地离线语音 AI 管线，断网环境下依然稳定可用。':
-    'Delivers 100 TOPS edge computing power with preconfigured JetPack, CUDA, and TensorRT environments, deploying a completely local offline voice AI pipeline that functions reliably without internet access.',
-  '另配便携式现场显示器（13.3" 1080P）、CUDY AX3000 Wi-Fi 6路由器、供电排插、六类千兆网线、智能仓管WMS实操模拟物料包（条码标贴/货位标签/实体样本盒）、Watcher桌面支架等通用配件。':
-    'Also supplied: a portable on-site display (13.3" 1080P), a CUDY AX3000 Wi-Fi 6 router, a power strip, Cat 6 gigabit cables, a smart-warehouse WMS practice pack (barcode labels, bin-location labels, physical sample boxes), a Watcher desktop stand and other general accessories.',
-  '云端大模型 + 端侧多模态终端 · 零代码配置':
-    'Cloud LLM + On-Device Multimodal Terminal · Zero-Code Configuration',
-  Watcher配网绑定: 'Watcher Network Setup & Binding',
-  视觉模型与Agent角色配置: 'Vision Model & Agent Role Configuration',
-  语音查询与MCP工具调用体验: 'Voice Query & MCP Tool Calling Experience',
-  '标准协议桥接 · 局域网业务数据不出内网':
-    'Standard protocol bridge · Local business data never leaves the intranet',
-  '本地WMS Docker部署': 'Local WMS Docker Deployment',
-  'MCP桥接config.yml配置': 'MCP Bridge config.yml Configuration',
-  OpenClaw自动化工具注册与联调: 'OpenClaw Automation Tool Registration & Integration Testing',
-  'Jetson Orin NX + 离线语音管线': 'Jetson Orin NX + Offline Voice Pipeline',
-  'VAD → ASR → LLM → TTS 纯本地全流程 · 零公网依赖':
-    'VAD → ASR → LLM → TTS fully local workflow · Zero public internet dependency',
-  JetPack环境验证: 'JetPack Environment Verification',
-  量化模型部署与显存调优: 'Quantized Model Deployment & VRAM Tuning',
-  断网联调与延迟优化: 'Offline Integration Testing & Latency Optimization',
-  '关键转折点 · 从云端协同到本地离线私有化部署':
-    'Key Turning Point · From Cloud Collaboration to Local Offline Private Deployment',
-  'SenseCraft AI 云端方案适合前期快速打通原型；MCP 桥接让库存与业务数据留在局域网内流转，不向外网泄露；Jetson 离线管线则彻底切断公网依赖，在严苛的隔离网和高保密环境下实现纯本地语音交互。':
-    'SenseCraft AI cloud solution rapidly validates prototypes; MCP bridge keeps inventory and records within the local network; Jetson offline pipeline eliminates internet dependencies for air-gapped, privacy-first environments.',
-  'L1/L2 依赖互联网连接大模型服务；L3 需 100 TOPS 级别边缘算力（Jetson Orin NX 16GB），RK3588-40（6 TOPS）无法承载本地大模型推理。':
-    'L1/L2 require an internet connection for LLM APIs; L3 requires 100 TOPS edge compute (Jetson Orin NX 16GB); RK3588-40 (6 TOPS) cannot run local LLM inference.',
-  '硬件台架清点、网络连通性测试、Watcher 固件预检与平台账号初始化、RK3588-40 Docker 环境与 WMS 镜像预置、J4012 JetPack 环境预载与教学物料准备':
-    'Hardware bench inventory, network connectivity checks, Watcher firmware pre-checks, RK3588-40 Docker & WMS image setup, J4012 JetPack loading, and training material readiness',
-  多模态交互架构与核心概念: 'Multimodal Interaction Architecture & Core Concepts',
-  '边缘视觉、语音 Agent、MCP 协议与云边协同架构解析；云端协同与本地离线两种部署形态的技术差异与选型依据':
-    'Architecture deep dive: edge vision, voice Agents, MCP protocol, and cloud-edge collaboration; architectural differences and selection criteria for cloud vs. local offline deployments',
-  端侧轻量视觉推理体验: 'On-Device Lightweight Vision Inference Experience',
-  'Watcher 目标检测模型体验（物料识别、人员靠近、特定动作感知）、SenseCraft AI 零代码视觉模型适配、UART 与网络数据输出格式解析':
-    'Hands-on with Watcher object detection (item recognition, proximity sensing, gesture detection), no-code model adaptation via SenseCraft AI, and UART/network output parsing',
-  场景化语音问答与Agent机制: 'Scenario-Based Voice Q&A & Agent Mechanism',
-  '仓储与零售场景自然语言实时查询演示、语音输入 → 推理 → 语音合成播报全链路体验、Agent 提示词与角色设定、对话记忆机制对比（无记忆 / 短期 / 长期）':
-    'Real-time NLP queries for warehousing/retail, end-to-end voice loop (input → inference → TTS playback), Agent prompts & role definitions, and memory comparisons (none / short / long-term)',
-  'MCP 工具调用与业务集成演示': 'MCP Tool Calling & Business Integration Demo',
-  '基于 MCP 协议的外部工具调用演示（实时查询仓储数据库）、智慧仓管全链路演示（语音查库存 / 入库 / 出库）、OpenClaw 桌面自动化联动演示':
-    'MCP-based tool invocation demo (live database queries), end-to-end smart warehousing demo (voice-based inventory lookups / check-in / check-out), and OpenClaw automation linkage',
-  'Watcher 视觉 AI 与端侧网络配置': 'Watcher Vision AI & Edge Network Configuration',
-  'Watcher 联网配置与 SenseCraft 平台绑定、视觉模型选择与置信度 / 触发阈值参数调优、事件上报规则配置（目标出现、区域检测）':
-    'Watcher networking setup and SenseCraft binding, vision model selection and threshold tuning, and event reporting rule configuration (target appearance, zone detection)',
-  '语音 Agent 与角色提示词配置': 'Voice Agent & Role Prompt Configuration',
-  '定义 Agent 角色（仓管助手 / 展厅讲解员）、配置 System Prompt 与交互风格、记忆模式切换与效果验证':
-    'Define Agent roles (warehouse assistant / showroom docent), configure system prompts and interaction styles, and validate conversational memory modes',
-  '本地业务管理系统 Docker 部署': 'Local Business Management System Docker Deployment',
-  '使用 Docker 与 Git 在 RK3588-40 上部署示例 WMS（suharvest/warehouse_system）、访问管理控制台完成管理员初始化与 API Key 生成、导入演示物料与库位数据':
-    'Deploy sample WMS (suharvest/warehouse_system) on RK3588-40 using Docker and Git, initialize admin account and generate API keys, and import demo inventory and storage-location datasets',
-  'MCP 桥接服务配置与联调': 'MCP Bridge Service Configuration & Integration',
-  '获取 Watcher MCP 接入端点与鉴权信息、编辑 config.yml 配置本地业务系统 API 地址与 API Key、启动 MCP Bridge 服务并验证端点握手状态':
-    'Retrieve Watcher MCP endpoints and authentication credentials, edit config.yml with local API URLs and API keys, launch MCP Bridge service, and verify endpoint handshake status',
-  'OpenClaw 自动化任务联动': 'OpenClaw Automation Task Integration',
-  '部署 OpenClaw 自动化工具环境、将自动化脚本注册为 MCP 可调用工具、配置语音指令触发自动化查询与定时任务':
-    'Set up OpenClaw automation environment, register automation scripts as MCP tools, and configure voice triggers for automated queries and scheduled workflows',
-  全链路整合联调与故障排查: 'Full-Pipeline Integration Testing & Troubleshooting',
-  '执行典型业务指令联调（库存查询、入库提交、物流追踪）、常见网络超时 / API 鉴权失效 / 端口冲突排查':
-    'Validate representative commands (stock lookups, receiving submissions, logistics tracking) and troubleshoot common timeouts, auth failures, and port conflicts',
-  本地离线语音管线架构解析: 'Local Offline Voice Pipeline Architecture Analysis',
-  'VAD / ASR / LLM / TTS 各模块职责与数据流转时延分析、离线方案与云端方案指标对比（端到端延迟、并发限制、显存占用与隐私合规）':
-    'Module responsibilities and latency profiling for VAD/ASR/LLM/TTS; benchmark comparison between offline and cloud architectures (latency, concurrency, VRAM, and privacy compliance)',
-  'Jetson 运行环境与模型部署调优': 'Jetson Runtime Environment & Model Deployment Tuning',
-  '验证 JetPack / CUDA / TensorRT / PyTorch 运行环境、部署 ASR 语音识别模型（Whisper / FunASR）、部署 4-bit 量化本地 LLM（Qwen2.5-7B-Instruct）与 TTS 引擎（ChatTTS / Piper）、将 Watcher 音频流定向至本地服务端口':
-    'Verify JetPack/CUDA/TensorRT/PyTorch runtime, deploy ASR models (Whisper/FunASR), deploy 4-bit quantized local LLM (Qwen2.5-7B-Instruct) and TTS engines (ChatTTS/Piper), and route Watcher audio streams locally',
-  '物理断开外网连接验证局域网独立运行、测试各环节耗时、调优模型上下文长度与采样参数':
-    'Physically disconnect external network to verify LAN self-closed-loop operation, test each stage latency, tune model context length and sampling parameters',
-  '各组成果展示与业务场景适配答辩、云端 SaaS 架构与本地边缘计算架构成本选型复盘、业务系统 API 扩展规范与标准化交付文档归档':
-    'Team presentations and use-case defense, cost and architectural debrief (Cloud SaaS vs. Local Edge), API extension standards, and handover documentation archiving',
-  '体验课（taster）聚焦 L1 端侧体验与 MCP 工具调用演示，不含本地业务系统部署与离线管线；实战课（workshop）覆盖 L1+L2 完整 Watcher 配置、WMS 部署与 MCP 桥接；交付课（bootcamp）全覆盖 L1+L2+L3，含 Jetson 离线语音管线部署。':
-    'Taster focuses on L1 on-device experience and MCP demos, excluding local WMS deployment and offline pipelines; Workshop covers L1+L2 with full Watcher configs, WMS setup, and MCP bridges; Bootcamp delivers L1+L2+L3 including Jetson offline voice pipeline deployment.',
-  '1 天 · 6–8h · L1 展示层 · 聚焦端侧体验与 MCP 工具调用演示':
-    '1 Day · 6–8h · L1 Presentation Layer · Focused on edge experience and MCP tool invocation demo',
-  '环境预检 → 多模态架构概念 → 端侧视觉推理体验':
-    'Environment pre-check → Multimodal architecture concepts → On-device vision inference experience',
-  '模块 04 + 05 + 15(精简)': 'Modules 04 + 05 + 15 (abbreviated)',
-  '语音问答与 Agent 机制 → MCP 工具调用与业务集成演示 → 总结复盘':
-    'Voice Q&A & Agent mechanisms → MCP tool calling & business demo → Review & wrap-up',
-  '不含本地业务系统部署与离线语音管线。':
-    'Does not include local business system deployment or offline voice pipelines.',
-  '2–3 天 · 14–20h · L1+L2 · Watcher 配置 + 本地 WMS 部署 + MCP 桥接 + 自动化联动':
-    '2–3 Days · 14–20h · L1+L2 · Watcher config + Local WMS deployment + MCP bridge + Automation linkage',
-  '环境预检 → 多模态架构 → 端侧视觉 → 语音Agent → MCP工具调用演示':
-    'Environment pre-check → Multimodal architecture → On-device vision → Voice Agent → MCP tool calling demo',
-  'Watcher 视觉配置 → Agent 角色提示词 → WMS Docker 部署 → MCP 桥接联调':
-    'Watcher vision config → Agent role prompts → WMS Docker deployment → MCP bridge integration',
-  '模块 10 + 11 + 15': 'Modules 10 + 11 + 15',
-  'OpenClaw自动化联动 → 全链路整合联调 → 方案复盘与交付总结':
-    'OpenClaw automation linkage → Full-pipeline integration testing → Solution review and delivery summary',
-  '实战课交付 1 套包含视觉感知、语音 Agent、本地 WMS 与自动化工具的完整多模态系统联调。学员基础要求：具备 Docker 基础与 REST API 调用经验。':
-    'Workshop delivers 1 working multi-modal system integration covering visual sensing, voice Agent, local WMS, and automation tools. Prerequisites: basic Docker and REST API experience.',
-  '3–5 天 · 24–35h · L1+L2+L3 · 全覆盖含 Jetson 离线语音管线部署与断网验证':
-    '3–5 Days · 24–35h · L1+L2+L3 · Full coverage including Jetson offline voice pipeline deployment and air-gapped testing',
-  '模块 01–11': 'Modules 01–11',
-  'L1+L2 完整内容（端侧体验 + Watcher配置 + WMS部署 + MCP桥接 + 全链路联调）':
-    'Full L1+L2 content (on-device experience + Watcher configuration + WMS deployment + MCP bridging + full-pipeline integration testing)',
-  '模块 12': 'Module 12',
   '模块 13': 'Module 13',
-  'Jetson运行环境与ASR/LLM/TTS模型部署调优':
-    'Jetson Runtime Environment & ASR/LLM/TTS Model Deployment Tuning',
-  '模块 14 + 15': 'Modules 14 + 15',
-  '断网联调与延迟优化 → 方案复盘与交付归档':
-    'Offline integration testing and latency optimization → Solution review and delivery archiving',
-  '交付课目标是具备在强隐私与工业隔离网环境下交付 AI 交互方案的能力。学员基础要求：具备 Linux、PyTorch / Jetson 基础与 Shell 操作能力，熟悉 L1–L2 能力。':
-    'Bootcamp prepares learners to deliver AI interaction solutions in privacy-sensitive, air-gapped industrial environments. Prerequisites: Linux, PyTorch / Jetson fundamentals, Shell skills, and L1–L2 proficiency.',
-  '体验课 1 天上完，不用部署业务系统，做到「语音能查询、视觉能触发」为止。适合展会、技术开放日和第一次接触的客户。':
-    'The taster course takes one day, needs no business-system deployment, and stops at "voice can query and vision can trigger". It suits trade shows, open days and first meetings with a client.',
-  '实战课的 Day 3 为可选弹性日：若学员基础较好可压缩为 2 天（Day 2 下午合并 OpenClaw 与全链路联调）；若需更多 MCP 桥接调优时间则用满 3 天。':
-    'Workshop Day 3 is an optional flexible day: if students have a strong foundation, it can be compressed to 2 days (Day 2 afternoon merged with OpenClaw and full-pipeline integration testing); if more MCP bridge tuning time is needed, use the full 3 days.',
-  'L1/L2 云端协同方案要求现场具备稳定上行互联网带宽，用于 SenseCraft AI 平台与大模型服务调用；无外网环境下 L1/L2 无法运行，需切换至 L3 离线方案。':
-    'L1/L2 cloud collaboration solutions require stable uplink internet bandwidth on site for SenseCraft AI platform and LLM service calls; L1/L2 cannot run in external-network-free environments and must switch to the L3 offline solution.',
-  '语音识别准确率受现场环境底噪、方言口音及专业行业词库影响，高噪声工业现场需配置定向收音设备，不承诺远场盲收效果。':
-    'Speech recognition accuracy is affected by on-site ambient noise, dialect accents, and specialized industry vocabulary; high-noise industrial sites require directional audio capture equipment, and far-field blind capture effects are not promised.',
-  'L3 纯本地方案依赖 100 TOPS 级别边缘 GPU 硬件（Jetson Orin NX 16GB 及以上），6 TOPS 的 RK3588-40 无法承载本地大模型推理。':
-    'The L3 pure local solution relies on 100 TOPS-class edge GPU hardware (Jetson Orin NX 16GB and above), the 6 TOPS RK3588-40 cannot host local LLM inference.',
-  '体验课不包含本地业务系统部署与离线语音管线，请勿向客户承诺体验课学员能独立完成 WMS 部署或离线管线搭建——那是实战课与交付课的交付标准。':
-    'The taster session does not include local business system deployment or offline voice pipelines. Do not promise clients that taster session students can independently complete WMS deployment or offline pipeline setup — that is the workshop and bootcamp delivery standard.',
-  '含Watcher设备配网记录、视觉模型选择与置信度/触发阈值参数、事件上报规则配置清单。':
-    'Includes Watcher device network setup records, vision model selection and confidence/trigger threshold parameters, event reporting rule configuration checklist.',
-  '含Agent角色System Prompt、交互风格设定、对话记忆模式（无记忆/短期/长期）配置与效果验证记录。':
-    'Includes Agent role System Prompt, interaction style settings, dialogue memory mode (no memory/short-term/long-term) configuration and effect verification records.',
-  '含Docker Compose部署文件、WMS管理控制台初始化步骤、MCP Bridge config.yml配置模板与API Key管理规范。':
-    'Includes Docker Compose deployment files, WMS management console initialization steps, MCP Bridge config.yml configuration template, and API Key management specifications.',
-  '含OpenClaw环境部署步骤、自动化脚本注册为MCP可调用工具的配置、语音指令触发自动化查询与定时任务的配置示例。':
-    'Includes OpenClaw environment deployment steps, configuration for registering automation scripts as MCP-callable tools, and configuration examples for voice-command-triggered automated queries and scheduled tasks.',
-  '含VAD→ASR→LLM→TTS各模块部署步骤、Jetson显存分配与量化模型优化参数、断网联调测试记录与端到端延迟测试报告。':
-    'Includes VAD→ASR→LLM→TTS module deployment steps, Jetson VRAM allocation and quantized model optimization parameters, offline integration test records, and end-to-end latency test report.',
-  打通物理端侧交互与企业存量业务逻辑:
-    'Bridge physical on-device interaction with enterprise business logic',
-  把业务系统接进语音交互: 'Integrate Business Systems into Voice Interaction',
-  'M2 聚焦于把视觉感知、语音交互与企业存量业务系统（如 WMS、ERP）深层串联。课程带着学员完成物理终端接入、MCP 工具调用以及纯局域网离线部署，为讲师提供全套开箱即可验证的软硬件环境。':
-    'M2 focuses on deeply connecting visual perception, voice interaction, and legacy business systems (such as WMS and ERP). The curriculum guides learners through physical device integration, MCP tool invocation, and fully offline LAN deployments, providing instructors with a ready-to-verify hardware and software environment.',
-  '模块 04 的语音查询内容支持自由定制。讲师可将仓储盘点替换为展厅导览、设备状态巡检或会议室调度，引导学员根据实际业务语义设计多轮对话策略。':
-    'The voice query logic in Unit 04 is fully customizable. Instructors can replace inventory queries with exhibition guiding, equipment status patrols, or meeting room scheduling, guiding students to design multi-turn dialogue tailored to real operations.',
-  接系统: 'Connect Systems',
-  '在模块 08 之后，讲师可将示例库存系统替换为实验库房系统或企业现有业务 API，实操通过自然语音查询与更新真实业务数据。':
-    'Following Unit 08, instructors can replace the sample warehouse database with campus lab inventories or real enterprise APIs, demonstrating live queries and updates via natural spoken dialogue.',
-  '把现场底噪、远场拾音限制以及大模型工具调用时的幻觉防护等工程细节讲透，让学员明白真实环境和实验室 demo 的差别。':
-    'Explain real-world constraints — ambient background noise, far-field pickup boundaries, and hallucination guardrails in tool-calling — so learners grasp how production realities differ from lab demos.',
-  'L1/L2业务数据经本地MCP桥接在局域网内流转，核心数据不出域；L3纯本地离线运行，零公网依赖。':
-    'L1/L2 business data flows within the LAN via local MCP bridging, core data stays in-domain; L3 runs purely local offline, zero public-network dependency.',
   现场目标感知与结构化业务语音问答: 'On-Site Target Perception & Structured Business Voice Q&A',
-  '基于MCP协议的WMS/ERP/CRM系统工具调用': 'MCP-Protocol-Based WMS/ERP/CRM System Tool Calling',
-  边缘视觉事件触发与自动化任务联动: 'Edge Vision Event Triggering & Automation Task Linkage',
   '智慧仓储、展厅导览、智能前台等场景的多模态交互':
     'Multimodal Interaction for Smart Warehousing, Exhibition Guidance, Smart Reception, and Other Scenarios',
-  '强隐私与工业隔离网环境下的纯本地离线语音交互（L3）':
-    'Pure Local Offline Voice Interaction in High-Privacy & Industrial Isolated-Network Environments (L3)',
   '不替代高并发、长链路的专用人工客服系统':
     'Does not replace high-concurrency, long-chain dedicated human customer service systems',
-  '不承诺对模糊主观多轮逻辑的 100% 准确推理':
-    'Does not guarantee 100% reasoning accuracy for vague, subjective, multi-turn logic',
   '不包含对客户未开放 API 的封闭旧系统的反向破解开发':
     'Excludes reverse-engineering legacy systems that lack public or documented APIs',
   '不适用于高噪声工业现场的远场盲收（需配置定向收音）':
     'Not applicable to far-field blind capture in high-noise industrial sites (directional audio capture required)',
-  'L1/L2 方案依赖互联网连接大模型服务，无外网环境须切换至 L3 离线方案':
-    'L1/L2 solutions rely on the internet for LLM APIs; without external networks, switch to the L3 offline solution',
-  'L3 离线方案需 100 TOPS 级别边缘算力（Jetson Orin NX 16GB 及以上），RK3588-40（6 TOPS）无法承载本地大模型推理':
-    'L3 offline solution requires 100 TOPS edge compute (Jetson Orin NX 16GB+); RK3588-40 (6 TOPS) cannot support local LLM inference',
-  '语音识别准确率受现场环境底噪、方言口音及专业行业词库影响，不承诺特定场景下的识别准确率指标':
-    'Speech recognition accuracy is affected by on-site ambient noise, dialect accents, and specialized industry vocabulary; specific recognition accuracy metrics for particular scenarios are not promised',
   自组网与韧性通信: 'Mesh Networking & Resilient Communication',
   '在没有公网的地方，用 LoRa Mesh 发消息、报位置、回传传感数据。套件仅面向海外频段。':
     'Where there is no public network, use LoRa Mesh to send messages, report positions and return sensor data. The kit covers overseas frequency bands only.',
@@ -814,8 +314,6 @@ export const enDict: Record<string, string> = {
   '无公网依赖、多跳中继': 'no public network dependency and multi-hop relaying',
   '野外勘探、隧道施工、应急搜救等场景缺乏蜂窝基站覆盖，传统对讲机视距受限，无法回传坐标与传感数据。单点中继台依赖市电与高位节点，一旦受损整网中断；卫星电话终端昂贵且存在遮挡盲区，临时专网架设周期长、成本高。':
     'In exploration, tunneling, and emergency rescue, cellular signals are often absent; conventional walkie-talkies suffer line-of-sight blockage and cannot transmit coordinates or sensor data. Fixed repeaters require mains power and tall masts—damage to a single node brings down the entire network. Satellite terminals are costly and subject to blind spots, while rolling out ad-hoc networks requires long setup times and high costs.',
-  'L1 适合会使用智能手机与蓝牙配对、了解基础物联网概念的学员；L2 需具备 Node-RED 或 MQTT 基础，能配置网络与 Broker；L3 需熟悉 C/C++ 与 PlatformIO，能阅读并修改开源固件源码':
-    'L1 suits learners comfortable with smartphone Bluetooth pairing and basic IoT concepts; L2 requires Node-RED or MQTT foundations and broker setup skills; L3 requires C/C++ and PlatformIO proficiency to inspect and modify open-source firmware',
   '野外勘探与户外赛事：队员位置实时追踪、分组文字通信、SOS 告警广播':
     'Field exploration and outdoor events: real-time team member tracking, group text communication, SOS alert broadcast',
   '应急搜救与抢险救灾：受灾失联区域多跳中继搭建、前线搜救态势标绘':
@@ -852,41 +350,16 @@ export const enDict: Record<string, string> = {
     'Device quick network setup and channel encryption operation manual',
   'LoRa-MQTT 网关固件配置与 Node-RED 监控流程文件':
     'LoRa-MQTT gateway firmware configuration and Node-RED monitoring flow files',
-  '离网传感定制固件源码与编译工程（L3）':
-    'Off-grid sensor custom firmware source code and build project (L3)',
   基础组网与离线通信: 'Basic Networking and Offline Communication',
   '3 个以上节点组网，无公网互发消息、共享位置':
     'Network three or more nodes and exchange messages and positions without a public network',
   '理解 LoRa 物理特性与 Meshtastic 路由拓扑原理':
     'Understand LoRa physical characteristics and Meshtastic routing topology principles',
-  '熟练配置节点角色（Client / Repeater / Router）与信道加密（256 位 AES PSK）':
-    'Proficiently configure node roles (Client / Repeater / Router) and channel encryption (256-bit AES PSK)',
-  掌握离网环境下终端通信与地图定位实操:
-    'Master terminal communication and map positioning in off-grid environments',
-  '完成至少 3 节点现场组网，实现点对点、群组广播及位置共享':
-    'Complete on-site networking of at least 3 nodes, enabling point-to-point, group broadcast, and location sharing',
   '状态监控与 MQTT 桥接': 'Status Monitoring and MQTT Bridging',
   '把 Mesh 数据桥接到 MQTT，在看板上看节点位置与电量':
     'Bridge mesh data to MQTT and watch node position and battery level on a dashboard',
   '掌握 LoRa Mesh 与局域网或公网的 MQTT 桥接方法':
     'Master bridging LoRa Mesh to local intranets or public networks via MQTT',
-  '掌握基于 Node-RED 的 Mesh 遥测数据解析与自动化流编排':
-    'Master Node-RED-based Mesh telemetry data parsing and automation flow orchestration',
-  具备搭建全网通信态势监控看板的能力:
-    'Capable of building a full-domain communication situational monitoring dashboard',
-  '完成 1 套 LoRa-MQTT 网关上线，看板实时显示节点坐标与电量状态':
-    'Complete deployment of one LoRa-MQTT gateway, with the dashboard displaying node coordinates and battery status in real time',
-  离网传感集成与固件定制: 'Off-Grid Sensor Integration and Firmware Customization',
-  '改 Meshtastic 固件，给节点接上环境传感器':
-    'Modify Meshtastic firmware and attach an environmental sensor to a node',
-  '掌握 Meshtastic 开源固件架构与 C++ 源码定制流程':
-    'Master the Meshtastic open-source firmware architecture and C++ source customization workflow',
-  '掌握基于 PlatformIO 的嵌入式编译与固件烧录':
-    'Master PlatformIO-based embedded compilation and firmware flashing',
-  具备独立设计与构建离网环境监测节点的能力:
-    'Capable of independently designing and building off-grid environmental monitoring nodes',
-  '完成集成 BME280 环境传感器的 Wio Tracker L1 Pro 定制固件编译与实机验证':
-    'Complete custom firmware compilation and on-device verification for Wio Tracker L1 Pro with integrated BME280 environmental sensor',
   'Meshtastic 应急通信套件': 'Meshtastic Emergency Communication Kit',
   '自组网标准实训包 · 4 台 T1000-E 卡片终端':
     'Self-Organizing Network Standard Training Kit · 4 T1000-E Card Terminals',
@@ -907,8 +380,6 @@ export const enDict: Record<string, string> = {
     'Meshtastic Emergency Communication Kit Hazard Response Mission Pack',
   '带屏手持开发终端，支持位置追踪与固件定制':
     'Handheld dev terminal with screen, supports location tracking and firmware customization',
-  '带 1.3" OLED 屏幕的手持开发终端，内置 GPS 与 2000mAh 电池。适用于 L3 端侧固件定制开发，支持屏幕 UI 自定义与 I2C/UART 传感器扩展。基于 PlatformIO 编译 Meshtastic 源码，目标板型为 seeed_wio_tracker_L1。':
-    'Handheld dev terminal with a 1.3" OLED screen, built-in GPS and 2000mAh battery. Suitable for L3 on-device firmware custom development, supports screen UI customization and I2C/UART sensor expansion. Compiles Meshtastic source code via PlatformIO, target board type seeed_wio_tracker_L1.',
   'Wio 追踪器开发板 L1 Pro': 'Wio Tracker Dev Board L1 Pro',
   '野外免维护中继基站，太阳能自供电':
     'Field maintenance-free relay base station, solar self-powered',
@@ -920,8 +391,6 @@ export const enDict: Record<string, string> = {
     'Gateway node pre-flashed with Meshtastic firmware at the factory. Bridges LoRa Mesh messages to the LAN MQTT Broker and monitoring dashboard, supports Wi-Fi connection, upstream data forwarding, and downstream command broadcast. Suitable for L2 public-network integration and situational monitoring.',
   高精度温湿度与气压测量传感器:
     'High-precision temperature, humidity, and barometric pressure sensor',
-  '通过 Grove I2C 接口连接至 Wio Tracker L1 Pro，采集温湿度与气压数据。作为自定义遥测数据注入 Mesh 网络，适用于 L3 离网环境监测节点开发。':
-    'Connects to Wio Tracker L1 Pro via the Grove I2C interface, collecting temperature, humidity, and barometric pressure data. Injected as custom telemetry into the Mesh network, suitable for L3 off-grid environmental monitoring node development.',
   'Grove BME280 环境传感器': 'Grove BME280 Environmental Sensor',
   '另配 Grove 4P 连接线（20cm，连接 BME280 至 Wio Tracker L1 Pro）、屏幕、整体电源设计、路由器等通用配件。':
     'Additionally configured with Grove 4P cable (20cm, connecting BME280 to Wio Tracker L1 Pro), screen, integrated power design, router, and other common accessories.',
@@ -983,17 +452,11 @@ export const enDict: Record<string, string> = {
     'Compile custom firmware, flash to Wio Tracker L1 Pro via USB / serial, and verify multi-hop sensor broadcasts and parsing across the Mesh network',
   '复杂遮挡环境下信号衰减、中继跳数与丢包率数据复盘，应急通信网络部署拓扑与频段合规规范归档，硬件采购清单与备件建议':
     'Review signal attenuation, hop counts, and packet loss in occluded terrains; archive network topologies and RF compliance records; consolidate BOM and spare-part recommendations',
-  '体验课（taster）聚焦 L1 基础组网与离线通信，不含 MQTT 桥接与固件定制；实战课（workshop）覆盖 L1+L2 完整网关搭建与态势监控；交付课（bootcamp）全覆盖 L1+L2+L3。':
-    'The taster session focuses on L1 basic networking and offline communication, excluding MQTT bridging and firmware customization; the workshop covers full L1+L2 gateway setup and situational monitoring; the bootcamp fully covers L1+L2+L3.',
-  '1 天 · 6–8h · L1 展示层 · 聚焦 Meshtastic 组网与离线通信':
-    '1 day · 6–8h · L1 presentation layer · focusing on Meshtastic networking and offline communication',
   '环境预检 → LoRa / Mesh 原理 → 终端与中继初始化':
     'Environment pre-check → LoRa / Mesh fundamentals → Terminal & repeater setup',
   '信道加密 → 离线通信与定位实测 → 总结复盘':
     'Channel Encryption → Offline Communication & Location Field Test → Summary Review',
   '不含 MQTT 桥接与固件定制。': 'Does not include MQTT bridging or firmware customization.',
-  '2–3 天 · 14–20h · L1+L2 · Mesh 组网 + MQTT 桥接 + 态势监控':
-    '2–3 days · 14–20h · L1+L2 · Mesh networking + MQTT bridging + situational monitoring',
   '环境预检 → 原理 → 终端初始化 → 信道加密 → 离线通信实测':
     'Environment Pre-Check → Principles → Terminal Initialization → Channel Encryption → Offline Communication Field Test',
   '模块 06–08': 'Modules 06–08',
@@ -1001,11 +464,7 @@ export const enDict: Record<string, string> = {
     'MQTT Gateway Setup → Node-RED Data Parsing → Map Visualization Dashboard',
   '实战课交付 1 套 LoRa-MQTT 网关上线、1 个态势监控看板、至少 1 套 SOS 告警联动规则。学员基础要求：具备 Node-RED 或 MQTT 基础。':
     'The workshop delivers one LoRa-MQTT gateway deployment, one situational monitoring dashboard, and at least one SOS alert linkage rule. Student prerequisite: Node-RED or MQTT fundamentals.',
-  '3–5 天 · 24–35h · L1+L2+L3 · 全覆盖含固件定制与传感集成':
-    '3–5 days · 24–35h · L1+L2+L3 · full coverage including firmware customization and sensor integration',
   '模块 01–08': 'Modules 01–08',
-  'L1+L2 完整内容（组网 + MQTT 桥接 + 态势监控）':
-    'Full L1+L2 content (networking + MQTT bridging + situational monitoring)',
   '模块 09 + 10': 'Modules 09 + 10',
   'BME280 传感器调试 → PlatformIO 环境搭建':
     'BME280 Sensor Debugging → PlatformIO Environment Setup',
@@ -1035,14 +494,11 @@ export const enDict: Record<string, string> = {
   '含 Meshtastic Map 部署步骤、节点状态监视面板配置与地理围栏告警设置（L2）。':
     'Includes Meshtastic Map deployment steps, node status monitoring panel configuration, and geofencing alert settings (L2).',
   离网传感定制固件源码与编译工程: 'Custom off-grid sensing firmware source code and build project',
-  '含 Meshtastic 源码修改记录、platformio.ini 配置、BME280 传感器集成代码与编译产物（L3）。':
-    'Includes Meshtastic source code modification records, platformio.ini configuration, BME280 sensor integration code, and build artifacts (L3).',
   应急通信网络部署与运维指南: 'Emergency Communication Network Deployment & Operations Guide',
   '含天线架设规范、频段合规要求、日常巡检清单与故障排查流程。':
     'Includes antenna mounting specifications, frequency compliance requirements, daily inspection checklist, and troubleshooting process.',
   在没有公网信号的地方搭起自组网:
     'Build an autonomous mesh network where there is no cellular signal',
-  无公网环境下把人和数据连起来: 'Connect People and Data in Public-Network-Free Environments',
   'M3 针对无公网、无基站覆盖环境下的信息互通需求。课程基于开源 LoRa Mesh 协议与轻量节点，带学员完整经历通信拓扑规划、离线轨迹回传与自建网关上云的全过程。全部讲义与工程源码支持讲师按需二次裁剪。':
     'M3 addresses information exchange needs in environments without public cellular or base station coverage. Based on open-source LoRa Mesh protocols and lightweight nodes, learners walk through communication topology planning, offline track backhaul, and self-hosted gateway cloud integration. All lecture notes and codebases are fully customizable.',
   '模块 05 支持在校园开阔地、地下车库或野外做拉距与穿墙测试，让学员直观观察遮挡、天线极化与跳数累加对丢包率的影响。':
@@ -1062,8 +518,6 @@ export const enDict: Record<string, string> = {
   去中心化多跳中继网络规划与部署: 'Decentralized multi-hop relay network planning and deployment',
   'LoRa Mesh 与公网 MQTT 的桥接与数据可视化（L2）':
     'LoRa Mesh & Public-Network MQTT Bridging & Data Visualization (L2)',
-  '基于 Meshtastic 开源固件的端侧定制开发（L3）':
-    'On-Device Custom Development Based on Meshtastic Open-Source Firmware (L3)',
   '严禁用于国内无线频段应用，当前套件频段为 433 / 868 / 915 MHz（Meshtastic 社区频段），仅面向海外市场交付':
     'Strictly prohibited on mainland China frequencies; kit operates at 433 / 868 / 915 MHz (Meshtastic community bands) and is designated for international markets only',
   '受 LoRa 物理带宽限制（几百 bps ～ 数 kbps），不支持语音通话、实时视频与大文件传输':
@@ -1079,15 +533,8 @@ export const enDict: Record<string, string> = {
   '边缘视觉 AI': 'Edge Vision AI',
   '让摄像头在事件发生时就告警：目标检测、区域入侵、联动声光。不做人脸识别。':
     'Have cameras raise an alert the moment something happens: object detection, zone intrusion, linked sound-and-light alarms. No face recognition.',
-  '基于轻量边缘摄像头与工业级多路 AI 计算主机，构建目标检测、区域入侵告警与自动化联动的边缘视觉方案。':
-    'Based on lightweight edge cameras and industrial multi-channel AI compute hosts, build edge vision solutions for object detection, zone intrusion alerts, and automated linkage.',
-  '目标检测、区域入侵告警与自动化联动':
-    'object detection, zone intrusion alerts, and automated linkage',
   '传统监控大多只能事后调录像回溯，风险发生的当下给不出结构化告警；普通移动侦测又受光线变化、雨雪晃动干扰严重，误报率高。视觉 AI 定制开发周期长，往往需要专门算法工程师与专用服务机架，方案商很难在单点嵌入式设备与多路集中服务器之间权衡性能与成本。':
     'Traditional surveillance relies on post-incident playback and cannot generate structured alerts when events occur; conventional motion detection suffers frequent false alarms from lighting changes and weather. Custom visual AI development has long cycles, requiring dedicated algorithm engineers and specialized rack servers, making it hard for solution providers to balance performance and hardware costs between edge endpoints and centralized servers.',
-  高级: 'Advanced',
-  'L1 具备基础网络与浏览器操作经验，能连接 Wi-Fi 与访问 Web 界面；L2 理解 IP 网络、Docker 与 MQTT 基础，能编辑 YAML 配置文件；L3 具备 Python 与 Linux 命令行基础，了解目标检测基本原理':
-    'L1 requires basic networking and browser skills (connecting to Wi-Fi and accessing web UIs); L2 requires understanding IP networking, Docker, and MQTT basics, with the ability to edit YAML files; L3 requires Python and Linux command-line foundations and basic object detection concepts.',
   '物业与园区安防：周界防范、人员越界告警、夜间异常驻留检测':
     'Property and campus security: perimeter defense, zone-crossing alerts, nighttime abnormal loitering detection',
   '工业制造与安全生产：未佩戴安全帽/反光衣检测、危险区域人员闯入、输送带状态监控':
@@ -1103,242 +550,8 @@ export const enDict: Record<string, string> = {
   '视觉 AI 落地与工程门槛高': 'High barriers to vision AI deployment and engineering',
   '边缘算力适配困难，单点与多路选型难':
     'Difficult edge-compute adaptation, challenging single-point vs. multi-channel selection',
-  '8+2 口千兆 PoE 工业交换机 (802.3af/at)': '8+2-Port Gigabit PoE Industrial Switch (802.3af/at)',
-  'CUDY AX3000 Wi-Fi 6 千兆路由器': 'CUDY AX3000 Wi-Fi 6 Gigabit Router',
-  '配置 reCamera 端侧目标检测与 RTSP 推流':
-    'Configure reCamera on-device object detection and RTSP streaming',
-  '编排 Node-RED 视觉事件与声光告警联动':
-    'Orchestrate Node-RED vision events with audio-visual alert linkage',
-  '搭建 Frigate 多路 RTSP 汇聚与 NVR 录像管理':
-    'Build Frigate multi-channel RTSP aggregation and NVR recording management',
-  '配置检测区域（Zones）与置信度阈值调优':
-    'Configure detection zones (Zones) and confidence threshold tuning',
-  '集成 Home Assistant 跨系统自动化联动':
-    'Integrate Home Assistant cross-system automation linkage',
-  '训练 YOLO 自定义模型并完成 TensorRT / cvimodel 量化部署':
-    'Train custom YOLO models and deploy with TensorRT / cvimodel quantization',
-  物业园区安防与运维工程师: 'Property and campus security and operations engineers',
-  工业制造安全生产管理人员: 'Industrial manufacturing safety management personnel',
-  智慧商业与客流分析从业者: 'Smart commerce and foot-traffic analytics practitioners',
-  农业与户外监控系统集成商: 'Agriculture and outdoor monitoring system integrators',
-  'AIoT 与计算机视觉开发工程师': 'AIoT and computer vision development engineers',
-  视觉系统架构设计图与网络拓扑说明:
-    'Vision system architecture design diagram and network topology documentation',
-  'reCamera Node-RED 联动流程配置文件': 'reCamera Node-RED linkage flow configuration files',
-  'Frigate 配置文件（frigate.yml）与 HA 自动化脚本':
-    'Frigate configuration file (frigate.yml) and HA automation scripts',
-  误报率调优前后测试对比记录表: 'False-alarm rate pre/post-tuning test comparison record',
-  '自定义数据集、训练配置与量化后模型文件（L3）':
-    'Custom dataset, training configuration, and quantized model files (L3)',
-  双线体验与基础配置: 'Dual-Track Experience and Basic Configuration',
-  '配好一台 reCamera，划定区域并识别目标': 'Set up one reCamera, draw a zone and detect targets',
-  '理解帧率、分辨率、置信度阈值与 IoU 等视觉核心概念':
-    'Understand core vision concepts such as frame rate, resolution, confidence threshold, and IoU',
-  '独立完成 reCamera 设备的网络配置与视频流输出':
-    'Independently complete reCamera device network configuration and video stream output',
-  掌握轻节点与强节点方案的适用边界与选型依据:
-    'Master the applicable boundaries and selection criteria for lightweight-node and heavyweight-node solutions',
-  '完成 1 台 reCamera 节点的网络配置与基础目标识别验证':
-    'Complete network configuration and basic object detection verification for one reCamera node',
-  双线场景联动与多路汇聚: 'Dual-Track Scenario Automation and Multi-Channel Aggregation',
-  '多路摄像头接入 Frigate，调低误报并联动声光告警':
-    'Feed multiple cameras into Frigate, cut false alarms and trigger sound-and-light alerts',
-  '掌握在 reCamera 上使用 Node-RED 实现边缘事件的本地联动':
-    'Master using Node-RED on reCamera for local edge-event linkage',
-  '掌握 Frigate frigate.yml 的多路配置、区域绘制与参数调优':
-    'Master Frigate frigate.yml multi-channel configuration, zone drawing, and parameter tuning',
-  '掌握 Frigate 与 Home Assistant 联动配置与跨系统事件驱动逻辑':
-    'Master Frigate and Home Assistant linkage configuration and cross-system event-driven logic',
-  '完成 1 套包含 2 路以上 RTSP 接入、Frigate 检测、HA 联动与误报调优的完整系统':
-    'Complete one full system with 2+ RTSP channels, Frigate detection, HA linkage, and false-alarm tuning',
-  模型定制与边缘部署优化: 'Model Customization and Edge Deployment Optimization',
-  训练自己的检测模型并部署到边缘硬件:
-    'Train your own detection model and deploy it to edge hardware',
-  '掌握视觉 AI 从数据标注、模型训练到边缘部署的完整工程流程':
-    'Master the complete engineering loop of vision AI from data annotation and model training to edge deployment',
-  '掌握 TensorRT 与嵌入式模型量化转换的关键工具链':
-    'Master the key toolchain for TensorRT and embedded model quantization conversion',
-  具备独立设计和交付垂直行业视觉识别方案的能力:
-    'Capable of independently designing and delivering vertical-industry vision recognition solutions',
-  '交付 1 套自定义训练的目标检测模型，并在硬件上完成实跑验证':
-    'Deliver one custom-trained object detection model and complete on-hardware runtime verification',
-  双硬件主线: 'Dual Hardware Mainlines',
-  'reCamera（轻节点）+ Jetson Orin NX（强节点）':
-    'reCamera (Lightweight Node) + Jetson Orin NX (Heavyweight Node)',
-  '轻量边缘节点 · 端侧NPU推理 · RTSP推流':
-    'Lightweight Edge Node · On-Device NPU Inference · RTSP Streaming',
-  'PoE主力机位 · 多路NVR汇聚': 'PoE Primary Camera Position · Multi-Channel NVR Aggregation',
-  '轻量推理主机 · 6 TOPS NPU · Node-RED联动':
-    'Lightweight Inference Host · 6 TOPS NPU · Node-RED Linkage',
-  'Jetson Orin NX 16GB · Frigate多路汇聚 · TensorRT':
-    'Jetson Orin NX 16GB · Frigate Multi-Channel Aggregation · TensorRT',
-  '8+2口千兆PoE交换机': '8+2-Port Gigabit PoE Switch',
-  '802.3af/at · PoE供电与流量汇聚': '802.3af/at · PoE Power & Traffic Aggregation',
-  '本课程以「开源 AI 相机 + 边缘推理盒子」为核心教具，覆盖从采集、推理到告警的整条流程。':
-    'This course centers on "open-source AI cameras + edge inference boxes", covering the full pipeline from capture and inference to alerts.',
-  '轻量视觉推理主机，8GB 内存，6 TOPS 算力':
-    'Lightweight vision inference host, 8GB RAM, 6 TOPS compute',
-  '运行事件联动与轻量视频监控看板的边缘智能控制器。配备 8GB 内存与 6 TOPS NPU 算力，适用于 L1/L2 阶段的轻量视觉推理与 Node-RED 事件联动。可作为 Frigate 与 Home Assistant 的轻量部署主机。':
-    'Edge intelligence controller running event-triggered automation and lightweight video monitoring dashboards. Equipped with 8GB RAM and 6 TOPS NPU compute, suitable for L1/L2 lightweight vision inference and Node-RED event联动. Can serve as a lightweight deployment host for Frigate and Home Assistant.',
-  'reComputer RK3576-30 边缘 AI 盒子': 'reComputer RK3576-30 Edge AI Box',
-  '单机位视觉节点，端侧轻量目标检测与 RTSP 推流':
-    'Single-camera vision node, on-device lightweight object detection and RTSP streaming',
-  '模块化开源 AI 相机，2002w 支持 Wi-Fi/AP 模式，2002 支持百兆有线以太网。内置 NPU 推理与 Node-RED 零代码编排，即插即用，适用于 L1 单点轻量节点体验与 L2 端侧自动化联动。支持 RTSP 视频流输出（554 端口）。':
-    'Modular open-source AI camera; 2002w supports Wi-Fi/AP mode, 2002 supports 100Mbps wired Ethernet. Built-in NPU inference and Node-RED zero-code orchestration, plug-and-play, suitable for L1 single-point lightweight node experience and L2 on-device automation. Supports RTSP video stream output (port 554).',
-  'reCamera 2002w/2002 开源 AI 相机': 'reCamera 2002w/2002 Open AI Camera',
-  '多机位主力相机，PoE 单线供电推流':
-    'Multi-camera primary camera, PoE single-cable power and streaming',
-  '模块化开源 AI 相机，支持 PoE 交换机单线供电与视频推流。8GB 内存配置，适用于多路 NVR 汇聚分析的主力机位。通过 RTSP 接入 Frigate，支持检测区域与置信度阈值配置。':
-    'Modular open-source AI camera, supports PoE switch single-cable power and video streaming. 8GB RAM configuration, suitable as the primary camera position for multi-channel NVR aggregation analysis. Connects to Frigate via RTSP, supports detection zone and confidence threshold configuration.',
-  'reCamera 2002 HQ PoE 8GB 开源 AI 相机': 'reCamera 2002 HQ PoE 8GB Open AI Camera',
-  'reCamera Pro AI 相机 (100092895)': 'reCamera Pro AI Camera (100092895)',
-  '高性能开源 AI 视觉相机，进阶视觉开发与更高算力模型验证':
-    'High-Performance Open-Source AI Vision Camera, Advanced Vision Development & Higher-Compute Model Verification',
-  '可选扩展设备，reCamera 系列高性能型号，适用于进阶视觉开发与更高算力模型验证。可承担更复杂的端侧推理任务与多模型并行验证，作为 L2/L3 阶段的进阶算力选项。':
-    'Optional expansion device, high-performance model in the reCamera series, suitable for advanced vision development and higher-compute model verification. Can handle more complex on-device inference tasks and multi-model parallel verification, serving as an advanced compute option for L2/L3 stages.',
-  'reCamera Pro AI 相机': 'reCamera Pro AI Camera',
-  '高性能视频中枢，工业级 Jetson 边缘服务器':
-    'High-performance video hub, industrial-grade Jetson edge server',
-  '工业级 Jetson Orin NX 16GB 边缘计算服务器，运行 Frigate NVR 汇聚多路检测。支持 GPU 硬件解码与 TensorRT 量化加速，适用于 L2 多路视频流汇聚与 L3 自定义模型推理部署。需刷写 JetPack 镜像并配置 Docker --runtime nvidia，Frigate 使用 stable-tensorrt-jp6 镜像。':
-    'Industrial-grade Jetson Orin NX 16GB edge computing server, running Frigate NVR for multi-channel detection aggregation. Supports GPU hardware decoding and TensorRT quantization acceleration, suitable for L2 multi-channel video stream aggregation and L3 custom model inference deployment. Requires flashing JetPack image and configuring Docker --runtime nvidia; Frigate uses the stable-tensorrt-jp6 image.',
-  集中供电与高速组网: 'Centralized power supply and high-speed networking',
-  '8+2 口千兆 PoE 交换机，符合 802.3af/at 标准。为 PoE 相机供电并汇聚局域网流量，适用于多路 reCamera HQ PoE 集中部署与 Frigate NVR 汇聚场景。':
-    '8+2-port gigabit PoE switch, compliant with 802.3af/at standards. Powers PoE cameras and aggregates LAN traffic, suitable for multi-channel reCamera HQ PoE centralized deployment and Frigate NVR aggregation scenarios.',
-  '8+2 口千兆 PoE 工业交换机': '8+2-Port Gigabit PoE Industrial Switch',
-  '另配 CUDY AX3000 Wi-Fi 6 千兆路由器、迷你三脚架 × 3（114993412）、便携式 13.3" 1080P 现场显示器（含 mini HDMI 与 Type-C 线）、六类千兆网线 × 4（1m）、公牛 3 位五孔 + 3×USB 供电排插、场景模拟物料包（安全帽 / 反光背心标贴、测试工件模型）。':
-    'Additionally includes CUDY AX3000 Wi-Fi 6 Gigabit Router, mini tripod × 3 (114993412), portable 13.3" 1080P display (mini HDMI and Type-C cables included), Cat6 patch cords × 4 (1m), Bull power strip (3 AC + 3 USB ports), and scenario simulation materials (hard hat and safety vest stickers, workpiece test models).',
-  '端侧 NPU 推理 + 零代码编排 · RTSP / MQTT': 'Edge NPU inference + no-code flow · RTSP / MQTT',
-  设备上电联网: 'Device Power-On & Network Connection',
-  RTSP视频流输出: 'RTSP Video Stream Output',
-  预置模型目标检测: 'Pre-Trained Model Object Detection',
-  'Node-RED事件联动': 'Node-RED Event Linkage',
-  '多路 RTSP 硬件解码 + 区域检测 + MQTT 告警':
-    'Multi-channel RTSP hardware decode + zone detection + MQTT alert',
-  多路RTSP接入: 'Multi-Channel RTSP Access',
-  'Zones/Masks配置': 'Zones/Masks Configuration',
-  置信度阈值调优: 'Confidence Threshold Tuning',
-  HA自动化联动: 'HA Automation Linkage',
-  '数据标注 + 迁移学习 + 量化部署': 'Data Annotation + Transfer Learning + Quantized Deployment',
-  数据集采集标注: 'Dataset Collection & Annotation',
-  YOLO迁移训练: 'YOLO Transfer Training',
-  ONNX导出: 'ONNX Export',
-  'TensorRT/cvimodel量化': 'TensorRT/cvimodel Quantization',
-  边缘端实跑: 'Edge Device Runtime Verification',
-  '关键转折点 · 从单点端侧推理到多路集中 NVR 汇聚':
-    'Key Pivot · From Single-Node Edge Inference to Multi-Channel Centralized NVR Aggregation',
-  'reCamera 负责单点位即插即用的端侧检测与就地联动；Frigate 与 Jetson 则提供多路视频流汇聚、统一区域规则设定与跨系统告警输出，从单点感知走向多路集中分析。':
-    'reCamera handles plug-and-play on-device detection and local linkage; Frigate and Jetson provide multi-stream aggregation, unified zone rules, and cross-system alerting, transitioning from single-point sensing to centralized multi-stream analytics.',
-  '另需 Mosquitto MQTT Broker（承载结构化告警事件，1883 端口）、InfluxDB + Grafana（L3 检测统计与时序看板）、CVAT / Roboflow（L3 数据集标注平台）。':
-    'Additionally requires Mosquitto MQTT Broker (structured alert events, port 1883), InfluxDB + Grafana (L3 detection statistics and time-series dashboard), and CVAT / Roboflow (L3 dataset annotation platform).',
-  '硬件台架清点、网络环境配置、reCamera固件预置与Node-RED/SSCMA插件验证、Frigate容器部署与GPU直通配置、教学资料下发':
-    'Hardware bench inventory, network environment configuration, reCamera firmware pre-flashing and Node-RED/SSCMA plugin verification, Frigate container deployment and GPU passthrough configuration, teaching material distribution',
-  '视觉 AI 核心概念与双主线架构': 'Vision AI Core Concepts & Dual-Track Architecture',
-  '帧率FPS、分辨率、置信度阈值、IoU交并比；reCamera轻节点与Jetson强节点技术指标、成本与适用边界对比':
-    'Frame rate FPS, resolution, confidence threshold, IoU; reCamera lightweight node vs Jetson heavyweight node technical metrics, cost, and applicable boundary comparison',
-  'reCamera 单点轻节点配置': 'reCamera Single Lightweight Node Configuration',
-  '上电联网（2002w Wi-Fi/AP、2002百兆有线、HQ PoE交换机供电）、Web界面访问、RTSP视频流验证（554端口）、预置模型切换':
-    'Power-on and network connection (2002w Wi-Fi/AP, 2002 100Mbps wired, HQ PoE switch power), web interface access, RTSP video stream verification (port 554), pre-trained model switching',
-  基础入侵检测与区域绘制: 'Basic Intrusion Detection & Zone Drawing',
-  '绘制基础检测框、观察目标进入触发事件、端侧NPU推理帧率与置信度变化观察':
-    'Draw basic detection boxes, observe target entry triggering events, observe on-device NPU inference frame rate and confidence changes',
-  'Jetson 多路 NVR 架构演示': 'Jetson Multi-Channel NVR Architecture Demo',
-  'Frigate多路RTSP接入与GPU硬件解码展示、目标检测与录像管理、检测到入侵→MQTT推送→声光报警联动演示':
-    'Frigate multi-channel RTSP access and GPU hardware decoding demo, object detection and recording management, intrusion detection → MQTT push → audio-visual alert linkage demo',
-  'Node-RED 视觉事件编排': 'Node-RED Vision Event Orchestration',
-  'SSCMA模型节点配置、置信度过滤与目标类型过滤、Dashboard实时画面与告警状态仪表盘搭建':
-    'SSCMA model node configuration, confidence filtering and object type filtering, Dashboard real-time view and alert status dashboard construction',
-  多通道告警联动: 'Multi-Channel Alert Linkage',
-  'MQTT消息发布驱动智能灯泡变色与蜂鸣器鸣响、Webhook节点推送告警至企业微信群机器人':
-    'MQTT message publishing drives smart bulb color change and buzzer sounding, Webhook node pushes alerts to enterprise WeChat group bot',
-  'Frigate 多路摄像头配置': 'Frigate Multi-Camera Configuration',
-  'frigate.yml配置结构解析、多台reCamera RTSP地址添加、检测帧率配置（5–10FPS）、Zones与Masks定义':
-    'frigate.yml configuration structure analysis, multiple reCamera RTSP address addition, detection frame rate configuration (5–10FPS), Zones and Masks definition',
-  'Home Assistant 深度集成': 'Home Assistant Deep Integration',
-  'Frigate HA集成插件安装配置、摄像头实体与传感器状态映射、基于时间段与区域入侵的自动化YAML脚本编写':
-    'Frigate HA integration plugin installation and configuration, camera entity and sensor status mapping, time-based and zone-intrusion-based automation YAML script writing',
-  误报率调优实操: 'False-Alarm Rate Tuning Hands-On',
-  '置信度阈值调整（Min Score/Threshold）、Zones坐标优化排除树枝晃动/反光/背景杂物、调优前后误报数据对比记录':
-    'Confidence threshold adjustment (Min Score/Threshold), Zones coordinate optimization to exclude tree branch swaying/reflection/background clutter, pre/post-tuning false-alarm data comparison records',
-  数据集采集与标注: 'Dataset Collection & Annotation',
-  '现场数据采集策略（光照变化/角度多源/正负样本平衡）、CVAT或Roboflow目标检测框标注、数据集划分7:2:1与数据增强':
-    'Field data collection strategy (lighting changes/multi-angle sources/positive-negative sample balance), CVAT or Roboflow object detection bounding box annotation, dataset split 7:2:1 and data augmentation',
-  'YOLO 模型迁移学习': 'YOLO Model Transfer Learning',
-  'YOLO目标检测原理与骨干网络解析、PyTorch训练环境与预训练权重配置、Loss收敛曲线与mAP@0.5指标监控':
-    'YOLO object detection principle and backbone network analysis, PyTorch training environment and pre-trained weight configuration, Loss convergence curve and mAP@0.5 metric monitoring',
-  边缘端模型转换与部署: 'Edge Model Conversion & Deployment',
-  'ONNX格式导出、Jetson TensorRT Engine转换、reCamera TPU-MLIR INT8量化转cvimodel、端侧推理延迟/FPS/显存实测':
-    'ONNX format export, Jetson TensorRT Engine conversion, reCamera TPU-MLIR INT8 quantization to cvimodel, on-device inference latency/FPS/VRAM measurement',
-  结构化数据汇聚与看板: 'Structured Data Aggregation & Dashboards',
-  '目标检测统计数据写入InfluxDB时序数据库、Grafana告警频次统计/区域热度/合规率趋势看板搭建':
-    'Object detection statistics written to InfluxDB time-series database, Grafana alert frequency statistics/zone heatmap/compliance rate trend dashboard construction',
-  '各组项目方案演练与误报调优效果答辩、边缘算力开销与网络带宽占用复盘、交付物与配置文件归档':
-    'Group project solution rehearsal and false-alarm tuning effect defense, edge compute overhead and network bandwidth usage retrospective, deliverables and configuration file archiving',
-  '体验课（taster）聚焦 L1 双线体验与基础配置，Jetson NVR 为演示观摩不含实操；实战课（workshop）覆盖 L1+L2 完整 Node-RED 联动与 Frigate 多路汇聚；交付课（bootcamp）全覆盖 L1+L2+L3 含自定义模型训练与边缘部署。':
-    'Taster focuses on L1 dual-track experience and base configuration, with Jetson NVR as an observation demo without hands-on lab; workshop covers full L1+L2 Node-RED automation and Frigate multi-stream aggregation; bootcamp provides end-to-end L1+L2+L3 coverage including custom model training and edge deployment.',
-  '1 天 · 6–8h · L1 展示层 · 聚焦 reCamera 单点配置与双主线架构认知':
-    '1 Day · 6–8h · L1 Foundation · Focused on reCamera single-node setup and dual-track architecture overview',
-  '环境预检 → 视觉 AI 核心概念 → reCamera 单点轻节点配置':
-    'Pre-check → Vision AI core concepts → reCamera single-node setup',
-  '模块 04 + 05(演示) + 15(精简)': 'Modules 04 + 05 (demo) + 15 (abbreviated)',
-  '基础入侵检测 → Jetson NVR 架构演示 → 总结复盘':
-    'Zone intrusion detection → Jetson NVR architecture demo → Review & debrief',
-  'Jetson 多路 NVR 为观摩演示，不含实操。':
-    'Jetson multi-channel NVR is an observational demo; hands-on practice is not included.',
-  '2–3 天 · 14–20h · L1+L2 · Node-RED 告警联动 + Frigate 多路汇聚 + HA 自动化 + 误报调优':
-    '2–3 Days · 14–20h · L1+L2 · Node-RED alert linkage + Frigate multi-stream aggregation + HA automation + false alarm tuning',
-  '环境预检 → 视觉概念 → reCamera 配置 → 基础检测 → Jetson NVR 演示':
-    'Pre-check → Vision concepts → reCamera setup → Basic detection → Jetson NVR demo',
-  'Node-RED 视觉事件编排 → 多通道告警联动 → Frigate 多路摄像头配置':
-    'Node-RED vision event flow → Multi-channel alert linkage → Frigate multi-camera setup',
-  '模块 09 + 10 + 15': 'Modules 09 + 10 + 15',
-  'HA 深度集成 → 误报率调优实操 → 方案复盘与交付总结':
-    'HA deep integration → False alarm tuning lab → Architecture review & delivery wrap-up',
-  '实战课交付 1 套包含 2 路以上 RTSP 接入、Frigate 检测、HA 联动与误报调优的完整系统。学员基础要求：理解 IP 网络、Docker 与 MQTT 基础，能编辑 YAML 配置文件。':
-    'The workshop delivers one complete system with 2+ RTSP channels, Frigate detection, HA linkage, and false-alarm tuning. Student prerequisite: understanding of IP networking, Docker, and MQTT fundamentals, ability to edit YAML configuration files.',
-  '3–5 天 · 24–35h · L1+L2+L3 · 全覆盖含自定义模型训练与边缘部署优化':
-    '3–5 days · 24–35h · L1+L2+L3 · full coverage including custom model training and edge deployment optimization',
-  '模块 01–10': 'Modules 01–10',
-  'L1+L2 完整内容（reCamera 配置 + Node-RED 联动 + Frigate 多路汇聚 + HA 集成 + 误报调优）':
-    'Complete L1+L2 contents (reCamera setup + Node-RED linkage + Frigate multi-stream aggregation + HA integration + false alarm tuning)',
-  '模块 11 + 12': 'Modules 11 + 12',
-  '数据集采集与标注 → YOLO 模型迁移学习':
-    'Dataset collection & annotation → YOLO model transfer learning',
-  '模块 13 + 14': 'Modules 13 + 14',
-  '边缘端模型转换与部署 → 结构化数据汇聚与看板搭建':
-    'Edge model conversion and deployment → Structured data aggregation and dashboard construction',
-  '模块 15': 'Module 15',
-  方案复盘与交付归档: 'Solution Review and Delivery Archiving',
-  '交付课目标是具备独立设计和交付垂直行业视觉识别方案的能力。学员基础要求：具备 Python 与 Linux 命令行基础，了解目标检测基本原理，熟悉 L1–L2 能力。':
-    'The bootcamp goal is the ability to independently design and deliver vertical-industry vision recognition solutions. Student prerequisite: Python and Linux command-line fundamentals, familiarity with basic object detection principles, familiarity with L1–L2 competencies.',
-  '体验课 1 天上完，不涉及模型训练，做到「摄像头能出流、目标能检测、告警能触发」为止。适合展会、技术开放日和第一次接触的客户。':
-    'The taster course takes one day, needs no model training, and stops at "the camera streams, targets are detected and alerts fire". It suits trade shows, open days and first meetings with a client.',
-  '实战课的 Day 3 为可选弹性日：若学员基础较好可压缩为 2 天（Day 2 下午合并 HA 集成与误报调优）；若需更多 Frigate 配置调优时间则用满 3 天。':
-    'Workshop Day 3 is an optional flexible day: if students have a strong foundation, it can be compressed to 2 days (Day 2 afternoon merged with HA integration and false-alarm tuning); if more Frigate configuration tuning time is needed, use the full 3 days.',
-  'PoE 交换机与 reCamera HQ PoE 接线需确认交换机端口支持 802.3af/at 标准，非标准 PoE 注入器可能损坏相机网口。严禁将非 PoE 端口误接为 PoE 供电。':
-    'PoE switch and reCamera HQ PoE wiring requires confirmation that switch ports support 802.3af/at standards; non-standard PoE injectors may damage camera network ports. Connecting non-PoE ports as PoE power supply is strictly prohibited.',
-  'Jetson reServer J4012 需刷写 JetPack 镜像并配置 Docker --runtime nvidia，Frigate 必须使用 stable-tensorrt-jp6 镜像，普通 CPU 镜像无法启用 GPU 硬件解码与 TensorRT 加速。':
-    'Jetson reServer J4012 requires flashing JetPack image and configuring Docker --runtime nvidia; Frigate must use the stable-tensorrt-jp6 image, ordinary CPU images cannot enable GPU hardware decoding and TensorRT acceleration.',
-  '体验课不包含 Frigate 多路配置与 Node-RED 实操，请勿向客户承诺体验课学员能独立完成多路 NVR 汇聚——那是实战课的交付标准。':
-    'The taster session does not include Frigate multi-channel configuration or Node-RED hands-on. Do not promise clients that taster session students can independently complete multi-channel NVR aggregation — that is the workshop delivery standard.',
-  '合规红线：本课程所有检测模型与场景均限于物体/行为/区域检测，严禁人脸身份识别与生物特征追踪。项目交付前须与客户书面确认检测边界。':
-    'Compliance red line: all detection models and scenarios in this course are limited to object/behavior/zone detection; facial identity recognition and biometric tracking are strictly prohibited. Detection boundaries must be confirmed in writing with the client before project delivery.',
-  '含双硬件主线拓扑图、现场局域网IP地址规划表、PoE供电方案、RTSP流地址与端口分配（554/5000/8123/1883）。':
-    'Includes dual-hardware-mainline topology diagram, on-site LAN IP address planning table, PoE power supply scheme, RTSP stream addresses and port allocation (554/5000/8123/1883).',
-  '含 SSCMA 模型节点配置、置信度与目标类型过滤规则、MQTT 发布节点、Webhook 告警推送流程 JSON。':
-    'Includes SSCMA model node configuration, confidence and object type filtering rules, MQTT publish node, Webhook alert push flow JSON.',
-  '含多路 RTSP 摄像头配置、Zones/Masks 区域定义、检测帧率与置信度阈值、Home Assistant 自动化 YAML 规则。':
-    'Includes multi-channel RTSP camera configuration, Zones/Masks zone definitions, detection frame rate and confidence threshold, Home Assistant automation YAML rules.',
-  '含调优前误报频次统计、置信度阈值与 Zones 调整记录、调优后误报率对比数据、光照与遮挡条件备注。':
-    'Includes pre-tuning false-alarm frequency statistics, confidence threshold and Zones adjustment records, post-tuning false-alarm rate comparison data, lighting and obstruction condition notes.',
-  '含标注数据集（Train/Val/Test 7:2:1）、YOLO 训练配置与权重、ONNX 导出文件、TensorRT Engine（Jetson）与 cvimodel（reCamera）量化模型、推理延迟与 FPS 基准测试报告。':
-    'Includes annotated dataset (Train/Val/Test 7:2:1), YOLO training configuration and weights, ONNX export files, TensorRT Engine (Jetson) and cvimodel (reCamera) quantized models, inference latency and FPS benchmark test report.',
-  'InfluxDB 时序数据与 Grafana 看板配置（L3）':
-    'InfluxDB Time-Series Data & Grafana Dashboard Configuration (L3)',
-  '含检测统计数据表结构、Grafana 告警频次/区域热度/合规率趋势看板配置 JSON。':
-    'Includes detection statistics data table structure, Grafana alert frequency/zone heatmap/compliance rate trend dashboard configuration JSON.',
   '让视觉模型走出实验室，去应对真实光照与误报':
     'Take vision models beyond lab benchmarks to handle real lighting and false alarms',
-  把视觉AI从演示台架搬到客户现场: 'Move Vision AI from the Demo Bench to the Client Site',
   'M4 围绕边缘摄像头部署、端侧 NPU 推理、多路视频流汇聚以及工程现场的误报调优展开，带学员走通交付全流程。课程提供由浅入深的实操台架，讲师可依据实训时长在轻量端侧方案与多路集中分析架构间灵活选型。':
     'M4 focuses on edge camera deployment, edge NPU inference, multi-stream video aggregation, and on-site false alarm tuning, guiding learners through the entire delivery workflow. With hands-on lab testbeds progressing from basic to advanced, instructors can flexibly configure lightweight single-node setups or centralized multi-stream architectures based on course length.',
   '模块 04 与 08 支持学员自选周界防范区域，例如实训室后门、特定危险工位或设备隔离带，根据物理环境标定报警边界。':
@@ -1348,36 +561,7 @@ export const enDict: Record<string, string> = {
     'Existing institutional ONVIF/RTSP surveillance cameras can be integrated into the multi-stream NVR, validating the system against real-world heterogeneous video sources.',
   '把现场常见的光照突变、树枝晃动、反光干扰等真实工况引入实训，带着学员调试置信度阈值与遮罩区域，掌握排除误报的工程方法。':
     'Introduce real-world conditions such as sudden lighting changes, swaying branches, and glare into lab training, guiding students to tune confidence thresholds and masking zones to master false-alarm mitigation.',
-  '仅做物体/行为/区域检测与事件告警，严禁人脸身份识别与生物特征追踪。':
-    'Only object/behavior/zone detection and event alerts; facial identity recognition and biometric tracking are strictly prohibited.',
-  '通用与特定目标检测（人/车/安全帽/反光衣/工件等物体类别）':
-    'General and Specific Object Detection (person/vehicle/hard-hat/reflective-vest/workpiece and other object categories)',
-  '区域入侵与越界检测、夜间异常驻留检测':
-    'Zone Intrusion & Boundary-Crossing Detection, Nighttime Abnormal Loitering Detection',
-  '多路 RTSP 视频流汇聚分析与 NVR 录像管理':
-    'Multi-Channel RTSP Video Stream Aggregation Analysis & NVR Recording Management',
-  '结构化检测事件通过 MQTT/Webhook 推送至声光告警与第三方系统':
-    'Structured Detection Events Pushed to Audio-Visual Alerts & Third-Party Systems via MQTT/Webhook',
-  '区域人流计数与驻留时长统计（匿名聚合，不关联个人身份）':
-    'Zone Headcount & Dwell Time Statistics (Anonymous Aggregation, Not Linked to Personal Identity)',
-  '自定义目标检测模型训练与边缘端量化部署（L3）':
-    'Custom Object Detection Model Training & Edge Quantized Deployment (L3)',
-  '严禁人脸身份识别与生物特征追踪（合规红线），全文所有模型与场景均限于物体/行为/区域检测':
-    'Facial identity recognition and biometric tracking are strictly prohibited (compliance red line); all models and scenarios in this course are limited to object/behavior/zone detection',
-  '严禁用于毫秒级生命安全制动控制（如自动驾驶、医疗诊断、工业安全联锁）':
-    'Strictly prohibited for millisecond-level life-safety braking control (e.g., autonomous driving, medical diagnosis, industrial safety interlocks)',
-  不替代法定安防监控系统与消防报警系统:
-    'Does not replace statutory security monitoring systems and fire alarm systems',
-  '不承诺在极端恶劣天气（暴雨、大雾、强逆光）下的 100% 识别率':
-    'Does not promise 100% recognition rate in extreme weather (heavy rain, dense fog, strong backlight)',
-  'reCamera 单机为单摄像头轻量方案，支持 1 路 1080P 实时推理；多路并发需部署边缘主机（RK3576 / J4012）并合理规划检测分辨率与抽帧率（通常 5–10 FPS）':
-    'A single reCamera is a single-camera lightweight solution supporting 1 channel of 1080P real-time inference; multi-channel concurrency requires deploying an edge host (RK3576 / J4012) and properly planning detection resolution and frame extraction rate (typically 5–10 FPS)',
   环境感知与数据采集: 'Environmental Sensing & Data Acquisition',
-  '在温室、河道、库房里装上工业传感器，数据直接进手机。4G 或 LoRaWAN 两种接法，不用布线。':
-    'Install industrial sensors in greenhouses, rivers and warehouses and read the data on a phone. Connect over 4G or LoRaWAN, with no cabling.',
-  '工业级传感器与4G/LoRaWAN双链路，实现广域场景低功耗环境监测与数据采集。':
-    'Industrial-grade sensors with dual 4G/LoRaWAN links enable low-power environmental monitoring and data acquisition in wide-area scenarios.',
-  '工业级传感器与4G/LoRaWAN双链路': 'Industrial-grade sensors with dual 4G/LoRaWAN links',
   '面向连栋温室大棚、设施园艺、河道水质监测、城市内涝点与工业仓储等广域分散场景，偏远点位布线取电成本高，野外山地与河流断面上百米至数公里铺设线缆工程量巨大。现场多厂商传感器各自定义私有协议，二次开发与协议适配周期长；霜冻、水质恶化、土壤干旱等异常依赖人工定期巡检，故障发现晚且耗费人力；采集到的环境数据停留在云端大屏或手机 App，无法与既有灌溉、风机等执行机构联动，也无法对接第三方业务系统。':
     'In wide-area scenarios such as multi-span greenhouses, horticultural facilities, river water quality monitoring, urban waterlogging points, and industrial warehouses, power and wired network deployment is cost-prohibitive across hundreds of meters to kilometers of rugged terrain. On-site sensors from multiple vendors often use proprietary protocols, causing long integration cycles. Abnormalities like frost, water degradation, or soil drought rely on manual inspections, resulting in delayed detection. Furthermore, collected environmental data stays isolated on cloud dashboards or mobile apps, unable to trigger on-site actuators (such as irrigation valves or ventilation fans) or integrate into third-party business systems.',
   '智慧农业与设施园艺：土壤温湿度/EC监测、温室CO2浓度调控、精准水肥灌溉联动':
@@ -1395,224 +579,8 @@ export const enDict: Record<string, string> = {
   异常响应滞后与人工巡检耗时: 'Delayed anomaly response and time-consuming manual inspection',
   缺乏标准化自动化与第三方对接能力:
     'Lack of standardized automation and third-party integration capability',
-  '4G全网通': '4G Full-Network',
-  '4G多通道数据采集器（114992169）': '4G Multi-Channel Data Logger (114992169)',
-  '七合一气象环境传感器（101991050）': '7-in-1 Weather Environmental Sensor (101991050)',
-  '耘小果多要素农业监测仪（114993122）':
-    'Yunxiaoguo Multi-Parameter Agricultural Monitor (114993122)',
-  '4G土壤墒情监测仪（114993646）': '4G Soil Moisture Monitor (114993646)',
-  '叶面温湿度传感器（314990737）': 'Leaf Wetness & Temperature Sensor (314990737)',
-  '多环境要素采集（土壤 / 气象 / 气体 / 水质）':
-    'Multi-environmental parameter acquisition (soil / weather / gas / water quality)',
-  '无线广域传输（4G 蜂窝直连 / LoRaWAN）':
-    'Wide-area wireless transmission (4G cellular direct / LoRaWAN)',
-  云端报表与多条件告警配置: 'Cloud reporting and multi-condition alert configuration',
-  'SenseCAP Open API 数据对接与提取': 'SenseCAP Open API data integration and retrieval',
-  'Node-RED 本地阈值联动控制编排': 'Node-RED local threshold automation orchestration',
-  '时序数据库存储与 Grafana 私有化看板':
-    'Time-series database storage and Grafana private dashboard',
-  教研团队与实训讲师: 'Curriculum development teams and hands-on instructors',
-  '农业、环保、市政工程技术人员':
-    'Agriculture, environmental protection, and municipal engineering technicians',
-  合作院校与政企实训学员: 'Partner institution and government/enterprise training students',
-  传感器网络部署图与电气接线定义表:
-    'Sensor network deployment diagram and electrical wiring definition table',
-  'Modbus RTU 从机地址与寄存器映射字典': 'Modbus RTU slave address and register mapping dictionary',
-  'SenseCraft Data告警策略配置清单': 'SenseCraft Data alert strategy configuration checklist',
-  'Node-RED 自动化流程文件（.json）与 API 集成调用示例代码（L3）':
-    'Node-RED automation flow file (.json) and API integration sample code (L3)',
-  'Grafana 监控大屏配置文件（L3）': 'Grafana monitoring dashboard configuration file (L3)',
-  环境感知网络架构与数据监视: 'Environmental Sensing Network Architecture and Data Monitoring',
-  '设备上电后，在网页和 App 上看到环境数据':
-    'Power up the devices and see environmental data on the web and in the app',
-  '理解 4G DTU 与 LoRaWAN 网关在物联网数据采集中的不同拓扑结构与适用条件':
-    'Understand distinct topologies and applicable conditions of 4G DTUs and LoRaWAN gateways in IoT data acquisition',
-  '熟练使用 SenseCraft Data 网页端与移动端 App 查看多维度环境参数与历史趋势曲线':
-    'Proficiently use SenseCraft Data web portal and mobile app to inspect multidimensional environmental telemetry and historical trends',
-  '了解土壤、水质、气象等典型工业传感器的测量原理与部署注意事项':
-    'Understand the measurement principles and deployment considerations of typical industrial sensors for soil, water quality, and weather',
-  '传感器接线、Modbus配置与规则告警': 'Sensor Wiring, Modbus Configuration, and Rule-Based Alerts',
-  '接好 RS485 传感器，配置轮询与三类以上告警':
-    'Wire up RS485 sensors and configure polling and three or more alert rules',
-  '掌握 RS485 差分接线、5V / 12V 电源分配与 Modbus RTU 寄存器寻址配置':
-    'Master RS485 differential wiring, 5V / 12V power distribution, and Modbus RTU register addressing',
-  '熟练完成 4G 数据采集器（或 LoRaWAN 网关）的设备绑定与轮询周期设置':
-    'Proficiently bind 4G data loggers (or LoRaWAN gateways) and configure polling intervals',
-  '配置 3 类以上业务告警策略（温度上限报警、土壤水分过低告警、设备离线通知）':
-    'Configure 3+ business alert strategies (high temperature threshold, low soil moisture alarm, device offline notification)',
-  API数据集成与本地边缘自动化: 'API Data Integration and Local Edge Automation',
-  '用 Open API 取数，接入 Grafana 与本地自动化':
-    'Pull data through the Open API into Grafana and local automations',
-  '掌握 SenseCAP Open API 鉴权（Access ID / Access Key，HTTP Basic Auth）与遥测数据提取接口调用':
-    'Master SenseCAP Open API authentication (Access ID / Access Key, HTTP Basic Auth) and telemetry data retrieval endpoints',
-  '在 reComputer R1025 上部署 Node-RED 编排本地自动化控制流，根据传感器数值触发执行机构':
-    'Deploy Node-RED on reComputer R1025 to orchestrate local automation flows triggering actuators based on sensor readings',
-  '将环境时序数据接入 InfluxDB 与 Grafana，设计私有化数据监控大屏':
-    'Ingest environmental time-series data into InfluxDB and Grafana to design a private monitoring dashboard',
-  'Modbus RTU / RS485 / LoRaWAN / 4G 全网通': 'Modbus RTU / RS485 / LoRaWAN / 4G Full-Network',
-  双通信路线: 'Dual Communication Routes',
-  '4G 蜂窝直连版（国内）/ LoRaWAN 广域版（海外免布线）':
-    '4G Cellular Direct Version (Domestic) / LoRaWAN Wide-Area Version (Overseas, Wiring-Free)',
-  '4路RS485工业数采仪 · 4G蜂窝上报':
-    '4-Channel RS485 Industrial Data Logger · 4G Cellular Reporting',
-  '超声波风速风向/雷达雨量 · RS485': 'Ultrasonic Wind Speed/Direction / Radar Rainfall · RS485',
-  '温湿度/光照/CO2一体化 · RS485': 'Temperature/Humidity/Light/CO2 Integrated · RS485',
-  '管式多层土壤监测 · 4G+太阳能': 'Tube-Type Multi-Layer Soil Monitoring · 4G + Solar',
-  '边缘自动化主机 · Node-RED/API': 'Edge Automation Host · Node-RED/API',
-  '本课程以「4G 数据采集 + 多类传感终端」为核心教具，覆盖农田、气象到园区的感知采集。':
-    'This course centers on "4G data acquisition + a range of sensing terminals", covering sensing and collection from farmland and weather stations to industrial parks.',
-  '4路RS485工业数采仪，经4G上报云平台':
-    '4-channel RS485 industrial data logger, reports to cloud via 4G',
-  '数采中枢，支持4路RS485通道，可经分线器扩展至最多32个传感器；4G蜂窝全网通直连，插卡即用，标准Modbus RTU协议，12V/2A电源适配器供电。':
-    'Data acquisition hub, supports 4 RS485 channels, expandable to up to 32 sensors via a splitter; 4G cellular full-network direct connection, plug-and-play with SIM card, standard Modbus RTU protocol, powered by 12V/2A adapter.',
-  '4G多通道数据采集器': '4G Multi-Channel Data Logger',
-  '工业七合一气象站，RS485/SDI-12输出': 'Industrial 7-in-1 weather station, RS485/SDI-12 output',
-  '集成超声波风速风向、雷达雨量、光照、温湿压与太阳总辐射；12~24V DC供电，IP66一体式防护，用于气象多参数总线解析实操。':
-    'Integrates ultrasonic wind speed/direction, radar rainfall, light, temperature/humidity/pressure, and total solar radiation; 12–24V DC powered, IP66 integrated protection, used for weather multi-parameter bus parsing practice.',
-  七合一气象环境传感器: '7-in-1 Weather Environmental Sensor',
-  '一体化微气象农业监测仪，RS485输出':
-    'Integrated micro-weather agricultural monitor, RS485 output',
-  '集成空气温湿度、光照度、CO2紧凑型一体化监测；12V DC供电，农业室外防护等级，用于农业多要素采集教学对比与扩展测试。':
-    'Compact integrated monitoring of air temperature/humidity, illuminance, and CO2; 12V DC powered, agricultural outdoor protection rating, used for agricultural multi-parameter acquisition teaching comparison and expansion testing.',
-  耘小果多要素农业监测仪: 'Yunxiaoguo Multi-Parameter Agricultural Monitor',
-  '管式土壤多层监测仪，内置4G与太阳能': 'Tube-type multi-layer soil monitor, built-in 4G and solar',
-  '免布线深层土壤水分与温度连续监测；太阳能+锂电自供电，IP68防护，4G全网通无线直发，适用于野外无人值守土壤墒情监测。':
-    'Wiring-free continuous deep soil moisture and temperature monitoring; solar + lithium battery self-powered, IP68 rated, 4G full-network wireless direct transmission, suitable for unattended field soil moisture monitoring.',
-  '4G土壤墒情监测仪': '4G Soil Moisture Monitor',
-  '仿生叶片表面温湿度监测探头，RS485接口':
-    'Bionic leaf-surface temperature/humidity monitoring probe, RS485 interface',
-  '监测叶面温湿度与叶面结露时长；5~24V DC供电，IP67防护，用于作物叶面微气候监测与病害预警实验。':
-    'Monitors leaf surface temperature/humidity and leaf wetness duration; 5–24V DC powered, IP67 rated, used for crop leaf microclimate monitoring and disease early-warning experiments.',
-  叶面温湿度传感器: 'Leaf Wetness & Temperature Sensor',
-  '本地自动化主机，运行Node-RED与API对接':
-    'Local automation host, running Node-RED and API integration',
-  '带隔离RS485与双网口的边缘智能控制器；通过官方安装脚本部署Node-RED，访问http://[设备IP]:1880完成本地自动化编排，实现阈值判断与执行机构联动；12V/2A独立供电。':
-    'Edge intelligence controller with isolated RS485 and dual Ethernet ports; deploy Node-RED via the official installation script, access http://[device IP]:1880 for local automation orchestration, implementing threshold judgment and actuator control; 12V/2A independent power supply.',
-  '另配SenseCAP Outdoor Gateway（114992982）、SenseCAP S2100 Data Logger（114992872）、SenseCAP S2105土壤传感器（114992871）、SenseCAP S2103 CO2/温湿度传感器（114992869）等LoRaWAN路线硬件（待补图），以及4G物联网SIM卡、屏幕、整体电源设计、路由器等通用配件。':
-    'Additionally configured with SenseCAP Outdoor Gateway (114992982), SenseCAP S2100 Data Logger (114992872), SenseCAP S2105 soil sensor (114992871), SenseCAP S2103 CO2/temperature-humidity sensor (114992869) and other LoRaWAN route hardware (images pending), as well as 4G IoT SIM card, screen, integrated power design, router, and other common accessories.',
-  'SenseCAP 传感器 + SenseCraft Data': 'SenseCAP Sensors + SenseCraft Data',
-  '工业传感器开箱接入 · 云端SaaS看板':
-    'Industrial Sensors Out-of-Box Access · Cloud SaaS Dashboard',
-  传感器接线: 'Sensor Wiring',
-  '4G采集器/网关绑定': '4G Data Logger/Gateway Binding',
-  云端实时数据与报表: 'Cloud Real-Time Data & Reports',
-  'Modbus RTU + RS485 总线': 'Modbus RTU + RS485 Bus',
-  '寄存器映射配置 · 多传感器并联与告警编排':
-    'Register Mapping Configuration · Multi-Sensor Parallel & Alert Orchestration',
-  RS485差分接线: 'RS485 Differential Wiring',
-  从机地址与寄存器配置: 'Slave Address & Register Configuration',
-  多级阈值告警策略: 'Multi-Level Threshold Alert Strategy',
-  'REST API数据提取 · 本地阈值联动 · 私有化看板':
-    'REST API Data Extraction · Local Threshold Linkage · Private Dashboard',
-  'Open API鉴权与遥测提取': 'Open API Authentication & Telemetry Extraction',
-  'Node-RED本地自动化编排': 'Node-RED Local Automation Orchestration',
-  'InfluxDB+Grafana私有化大屏': 'InfluxDB+Grafana Private Dashboard',
-  '关键转折点 · 从云端数据监视到本地边缘联动控制':
-    'Key Turning Point · From Cloud Data Monitoring to Local Edge Closed-Loop Control',
-  'SenseCraft Data 云端打通了数据监视与告警推送；SenseCAP Open API 为系统提供跨平台数据提取能力，配合 reComputer 边缘端运行的 Node-RED，实现本地阈值判断与执行机构联动，从环境监测走向数据集成与自动化控制。':
-    'SenseCraft Data cloud handles data visibility and alert notifications; SenseCAP Open API introduces cross-platform data extraction, which pairs with Node-RED running on edge reComputer to enable local threshold logic and actuator triggers, progressing from environmental monitoring to data integration and automated control.',
-  '另需 4G 物联网 SIM 卡（承载蜂窝数据回传）、SenseCraft App（移动端设备绑定与告警推送）、InfluxDB 时序数据库（L3 私有化数据存储）。':
-    'Additionally requires 4G IoT SIM card (cellular telemetry backhaul), SenseCraft App (mobile device onboarding and alert notifications), and InfluxDB time-series database (L3 private telemetry storage).',
-  '硬件台架清点（4G采集器/传感器/R1025）、物联网SIM卡激活、SenseCraft Data账号初始化、教学资料下发':
-    'Hardware bench inventory (4G data logger/sensor/R1025), IoT SIM card activation, SenseCraft Data account initialization, teaching material distribution',
-  环境感知网络架构解析: 'Environmental Sensing Network Architecture Analysis',
-  '4G直连架构（RS485传感器→4G采集器→云平台）与LoRaWAN架构（无线节点→户外网关→云平台→边缘主机）双拓扑对比与选型依据':
-    '4G direct architecture (RS485 sensor → 4G data logger → cloud platform) vs LoRaWAN architecture (wireless node → outdoor gateway → cloud platform → edge host) dual-topology comparison and selection criteria',
-  传感器测量原理与典型场景: 'Sensor Measurement Principles & Typical Scenarios',
-  '土壤水分/温度/EC测量原理及墒情监测；七合一气象站构造；农业多要素传感与叶面温湿度探头部署要点':
-    'Soil moisture/temperature/EC measurement principles and moisture monitoring; 7-in-1 weather station construction; agricultural multi-parameter sensing and leaf wetness/temperature probe deployment key points',
-  'SenseCraft Data平台数据监控': 'SenseCraft Data Platform Data Monitoring',
-  '网页端控制台：设备管理、实时数据卡片、历史趋势折线图与空间地理点位标绘；移动端SenseCraft App扫码绑定设备并查看状态与实时数据':
-    'Web console: device management, real-time data cards, historical trend line charts and geographic point mapping; mobile SenseCraft App scan-code device binding and status/real-time data viewing',
-  数据报表导出与移动端操作: 'Data Report Export & Mobile Operations',
-  '按小时/天/月聚合数据导出（CSV/Excel格式）与历史归档；移动端告警消息中心操作演示':
-    'Hourly/daily/monthly aggregated data export (CSV/Excel format) and historical archiving; mobile alert message center operation demo',
-  RS485传感器接线实操: 'RS485 Sensor Wiring Hands-On',
-  '航空插头引脚定义（VCC/GND/RS485-A/RS485-B）、传感器电源供电匹配（5V/12V DC）、多传感器并联（RS485分线器）与从机地址（Slave ID）防冲突设置':
-    'Aviation plug pin definition (VCC/GND/RS485-A/RS485-B), sensor power supply matching (5V/12V DC), multi-sensor parallel (RS485 splitter) and slave address (Slave ID) anti-conflict settings',
-  'RS485 / 接线工具': 'RS485 / Wiring Tools',
-  数据采集器配置与平台绑定: 'Data Logger Configuration & Platform Binding',
-  '4G采集器设备EUI与Key绑定、通道命名、采样间隔与上传周期设置；LoRaWAN网关入网与节点绑定流程':
-    '4G data logger device EUI and Key binding, channel naming, sampling interval and upload period settings; LoRaWAN gateway network entry and node binding process',
-  '4G采集器 / SenseCraft Data': '4G Data Logger / SenseCraft Data',
-  'Modbus RTU寄存器映射配置': 'Modbus RTU Register Mapping Configuration',
-  '采集器与传感器Modbus寄存器映射表配置（起始地址、读取长度、数据类型解析与缩放系数）；寄存器读取调试与数据校验':
-    'Data logger and sensor Modbus register mapping table configuration (start address, read length, data type parsing and scaling factor); register read debugging and data verification',
-  多级业务告警规则配置: 'Multi-Level Business Alert Rule Configuration',
-  '阈值告警（土壤温度<5°C霜冻预警、环境温度>35°C高温通风预警）；突变与趋势告警；设备运行状态告警（采集器离线/传感器掉线/电池低电量）；通知渠道配置（App推送/邮件/Webhook）':
-    'Threshold alerts (soil temperature <5°C frost warning, ambient temperature >35°C high-temp ventilation warning); mutation and trend alerts; device operational status alerts (data logger offline/sensor offline/low battery); notification channel configuration (App push/email/Webhook)',
-  'SenseCraft Data 告警': 'SenseCraft Data Alerts',
-  'SenseCAP Open API调用': 'SenseCAP Open API Calling',
-  '在SenseCraft Data平台创建Access ID与Access Key，HTTP Basic Auth鉴权；编写HTTP请求获取最新遥测数据、历史时序数据与设备在线状态；JSON报文字段解析与数据清洗':
-    'Create Access ID and Access Key on the SenseCraft Data platform, HTTP Basic Auth authentication; write HTTP requests to obtain latest telemetry data, historical time-series data and device online status; JSON message field parsing and data cleaning',
-  'reComputer R1025本地自动化编排': 'reComputer R1025 Local Automation Orchestration',
-  '官方安装脚本在R1025上部署Node-RED；编写自动化流：定时轮询/HTTP请求拉取云端数据，判断环境阈值；经RS485通道下发控制指令（触发继电器/开启灌溉水阀）':
-    'Deploy Node-RED on R1025 via official installation script; write automation flow: scheduled polling/HTTP request to pull cloud data, judge environmental thresholds; issue control commands via RS485 channel (trigger relay/open irrigation valve)',
-  时序数据库与Grafana看板对接: 'Time-Series Database & Grafana Dashboard Integration',
-  '将环境感知数据写入InfluxDB时序数据库；导入Grafana仪表盘模板，配置多区域环境对比大屏与私有化数据监控':
-    'Write environmental sensing data into InfluxDB time-series database; import Grafana dashboard template, configure multi-zone environmental comparison dashboard and private data monitoring',
-  '现场传感器布设抗干扰/防水等级（IP66/IP68）与防雷规范复盘；功耗预算计算（太阳能板瓦数与电池容量配比）；方案交付物与API接口说明文档归档':
-    'Field sensor deployment anti-interference/waterproof rating (IP66/IP68) and lightning protection specification retrospective; power budget calculation (solar panel wattage and battery capacity ratio); solution deliverables and API interface specification document archiving',
-  '体验课（taster）聚焦 L1 平台架构认知与云端数据监视，不含RS485接线与API集成；实战课（workshop）覆盖 L1+L2 完整传感器接线、Modbus配置与告警编排；交付课（bootcamp）全覆盖 L1+L2+L3，含SenseCAP Open API对接与Node-RED本地自动化。':
-    'The taster session focuses on L1 platform architecture awareness and cloud data monitoring, excluding RS485 wiring and API integration; the workshop covers full L1+L2 sensor wiring, Modbus configuration, and alert orchestration; the bootcamp fully covers L1+L2+L3, including SenseCAP Open API integration and Node-RED local automation.',
-  '1 天 · 6–8h · L1 展示层 · 聚焦双通信架构认知与云端数据监视':
-    '1 day · 6–8h · L1 presentation layer · focusing on dual communication architecture awareness and cloud data monitoring',
-  '环境预检 → 双通信架构解析 → 传感器测量原理与场景':
-    'Environment pre-check → Dual communication architecture analysis → Sensor measurement principles and scenarios',
-  'SenseCraft Data平台监控 → 报表导出与移动端操作 → 总结复盘':
-    'SenseCraft Data platform monitoring → Report export and mobile operations → Summary review',
-  '不含RS485接线、Modbus配置与API集成。':
-    'Does not include RS485 wiring, Modbus configuration, or API integration.',
-  '2–3 天 · 14–20h · L1+L2 · 传感器接线 + Modbus配置 + 多级告警编排':
-    '2–3 days · 14–20h · L1+L2 · sensor wiring + Modbus configuration + multi-level alert orchestration',
-  '环境预检 → 双通信架构 → 传感器原理 → 云端数据监控 → 报表导出':
-    'Environment pre-check → Dual communication architecture → Sensor principles → Cloud data monitoring → Report export',
-  'RS485接线实操 → 采集器配置与绑定 → Modbus寄存器映射 → 多级告警规则配置':
-    'RS485 wiring hands-on → Data logger configuration and binding → Modbus register mapping → Multi-level alert rule configuration',
-  '方案复盘与交付总结（含布设规范与功耗预算）':
-    'Solution Review & Delivery Summary (Including Deployment Specifications & Power Budget)',
-  '实战课交付 1 套含2种以上传感器的RS485物理接线、1 份Modbus寄存器映射表、至少 3 类业务告警策略。学员基础要求：能读懂传感器接线图，具备RS485/Modbus或电子接线基础。':
-    'The workshop delivers one RS485 physical wiring setup with 2+ sensor types, one Modbus register mapping table, and at least 3 types of business alert strategies. Student prerequisite: ability to read sensor wiring diagrams, RS485/Modbus or electronic wiring fundamentals.',
-  '3–5 天 · 24–35h · L1+L2+L3 · 全覆盖含SenseCAP Open API对接与Node-RED本地自动化':
-    '3–5 days · 24–35h · L1+L2+L3 · full coverage including SenseCAP Open API integration and Node-RED local automation',
-  'L1+L2 完整内容（架构认知 + 云端监视 + RS485接线 + Modbus配置 + 告警编排）':
-    'Full L1+L2 content (architecture awareness + cloud monitoring + RS485 wiring + Modbus configuration + alert orchestration)',
-  'SenseCAP Open API鉴权与遥测数据提取实操':
-    'SenseCAP Open API Authentication & Telemetry Data Extraction Hands-On',
-  'reComputer R1025上Node-RED本地自动化控制流开发':
-    'Node-RED Local Automation Control Flow Development on reComputer R1025',
-  'InfluxDB+Grafana私有化看板 → 方案复盘与交付归档':
-    'InfluxDB+Grafana private dashboard → Solution review and delivery archiving',
-  '交付课目标是具备独立交付环境监测系统与API数据集成的能力。学员基础要求：有HTTP API调用、JSON解析与Linux命令行基础，熟悉 L1–L2 能力。':
-    'The bootcamp goal is the ability to independently deliver environmental monitoring systems and API data integration. Student prerequisite: HTTP API calling, JSON parsing, and Linux command-line fundamentals, familiarity with L1–L2 competencies.',
-  '体验课 1 天上完，不用接线，做到「传感器能接入、数据能上云、看板能看见」为止。适合展会、技术开放日和第一次接触的客户。':
-    'The taster course takes one day, needs no wiring, and stops at "sensors connect, data reaches the cloud and the dashboard shows it". It suits trade shows, open days and first meetings with a client.',
-  '实战课的 Day 3 为可选弹性日：若学员基础较好可压缩为 2 天（Day 2 下午合并复盘与交付总结）；若需更多告警策略调优与接线排障时间则用满 3 天。':
-    'Workshop Day 3 is an optional flexible day: if students have a strong foundation, it can be compressed to 2 days (Day 2 afternoon merged with review and delivery summary); if more alert strategy tuning and wiring troubleshooting time is needed, use the full 3 days.',
-  '4G采集器与传感器供电涉及12V/24V DC直流回路，必须确认电源适配器规格与传感器供电要求匹配（5V/12V/24V DC），避免过压损坏传感器或欠压导致读数异常。学员操作前需由讲师确认接线无误后方可通电。':
-    '4G data logger and sensor power supply involves 12V/24V DC circuits; power adapter specifications must be confirmed to match sensor power requirements (5V/12V/24V DC) to avoid overvoltage damaging sensors or undervoltage causing abnormal readings. Students must have instructors confirm correct wiring before powering on.',
-  'RS485总线接线需注意A/B线序与终端电阻匹配，多传感器并联时通过分线器扩展并设置唯一从机地址（Slave ID）防止冲突；总线长度超过10米时建议在末端加装120Ω终端电阻，否则可能出现通信丢包或寄存器读取失败。':
-    'RS485 bus wiring requires attention to A/B wire order and termination resistor matching; when multiple sensors are connected in parallel, expand via splitter and set unique slave addresses (Slave ID) to prevent conflicts; when bus length exceeds 10 meters, a 120Ω termination resistor is recommended at the end, otherwise communication packet loss or register read failures may occur.',
-  '4G版需确认现场蜂窝信号强度，地下室或深山场景需外接高增益天线；每台采集器需插入有效物联网流量SIM卡。LoRaWAN版需评估网关与节点间的视距覆盖范围，野外长期节点需配套太阳能板与高低温环境电池。':
-    '4G version requires confirmation of on-site cellular signal strength; basement or deep mountain scenarios require external high-gain antennas; each data logger requires a valid IoT data SIM card. LoRaWAN version requires evaluation of line-of-sight coverage between gateway and nodes; long-term field nodes require matching solar panels and high/low-temperature environment batteries.',
-  '体验课不包含RS485接线与Modbus配置内容，请勿向客户承诺体验课学员能独立完成传感器物理接线——那是实战课的交付标准。':
-    'The taster session does not include RS485 wiring or Modbus configuration content. Do not promise clients that taster session students can independently complete sensor physical wiring — that is the workshop delivery standard.',
-  '含现场传感器布点拓扑图、RS485总线接线图、航空插头引脚定义表（VCC/GND/RS485-A/RS485-B）、电源分配方案与从机地址（Slave ID）分配表。':
-    'Includes on-site sensor deployment topology diagram, RS485 bus wiring diagram, aviation plug pin definition table (VCC/GND/RS485-A/RS485-B), power distribution scheme, and slave address (Slave ID) allocation table.',
-  '含所有接入传感器型号、从机地址、寄存器起始地址、读取长度、数据类型、缩放系数与物理量换算公式。':
-    'Includes all connected sensor models, slave addresses, register start addresses, read lengths, data types, scaling factors, and physical quantity conversion formulas.',
-  '含阈值告警（上下限绝对阈值）、突变与趋势告警、设备运行状态告警（离线/掉线/低电量）的完整配置参数与通知渠道（App推送/邮件/Webhook）设置记录。':
-    'Includes complete configuration parameters for threshold alerts (upper/lower absolute thresholds), mutation and trend alerts, device operational status alerts (offline/disconnected/low battery), and notification channel (App push/email/Webhook) setup records.',
-  数据报表与平台操作手册: 'Data Report & Platform Operation Manual',
-  '含SenseCraft Data网页端与移动端App操作指南、数据报表导出流程（CSV/Excel）、历史数据归档方法与设备绑定步骤。':
-    'Includes SenseCraft Data web and mobile App operation guide, data report export process (CSV/Excel), historical data archiving methods, and device binding steps.',
-  '含SenseCAP Open API鉴权配置（Access ID/Access Key，HTTP Basic Auth）、遥测数据提取HTTP请求示例、Node-RED阈值联动控制流JSON文件与RS485控制指令下发逻辑。':
-    'Includes SenseCAP Open API authentication configuration (Access ID/Access Key, HTTP Basic Auth), telemetry data extraction HTTP request examples, Node-RED threshold linkage control flow JSON files, and RS485 control command issuance logic.',
-  '含InfluxDB时序数据库写入配置、Grafana数据源连接设置、多区域环境对比大屏仪表盘模板（JSON）与私有化部署说明。':
-    'Includes InfluxDB time-series database write configuration, Grafana data source connection settings, multi-zone environmental comparison dashboard template (JSON), and private deployment instructions.',
   把分散在田间和管网的传感器稳稳接进看板:
     'Bring distributed field and utility sensors reliably into your dashboard',
-  把广域分散的环境数据接进来: 'Integrate Wide-Area Dispersed Environmental Data',
   'M5 针对农业、水务与市政管网等无公网布线条件的严苛场景，带着学员做工业变送器接线、4G / LoRaWAN 双路线选型评估以及云端私有化数据看板的搭建。课程提供完整的寄存器映射表与标准化接线图，讲师可以结合实训现场的具体工况灵活组织教学。':
     'M5 addresses harsh environments without public network cabling, such as agriculture, water utilities, and municipal pipelines, guiding learners through industrial transmitter wiring, 4G / LoRaWAN dual-route evaluation, and cloud private dashboard deployment. With complete register mapping tables and standardized wiring diagrams, instructors can flexibly adapt labs to on-site conditions.',
   '模块 09 的多级告警规则完全开放。讲师可结合大棚霜冻预警、仓库温湿度恒定或水质监测等课题，设定符合真实环境标准的阈值。':
@@ -1622,335 +590,1178 @@ export const enDict: Record<string, string> = {
     'Following Unit 06, students can wire external RS485 sensors, referencing register manuals to practice address mapping and raw telemetry parsing on new hardware.',
   '讲师把野外防雷防水、供电功耗平衡以及长期通信心跳保障等施工经验带进课堂，能让学员掌握野外环境下保障设备稳定运行的工程技能。':
     'Instructors bring practical experience in lightning protection, waterproofing, power consumption budgeting, and long-term keepalive heartbeats into the classroom, equipping learners with the engineering skills needed for outdoor reliability.',
-  '4G与LoRaWAN为两条独立交付路线，硬件不混用；环境数据属低频物联监测，不做毫秒级实时控制。':
-    '4G and LoRaWAN are two independent delivery routes, hardware is not mixed; environmental data belongs to low-frequency IoT monitoring, not millisecond-level closed-loop control.',
-  '多环境要素采集（土壤温湿度/EC、气象七参数、CO2、叶面温湿度、水质pH等）与广域分散点位监测':
-    'Multi-environmental-parameter collection (soil temperature/humidity/EC, weather 7-parameter, CO2, leaf wetness/temperature, water quality pH, etc.) and wide-area dispersed point monitoring',
-  '4G蜂窝直连（国内）与LoRaWAN广域无线（海外/免布线）两种通信架构的选型、部署与数据回传':
-    'Selection, deployment, and data backhaul for two communication architectures: 4G cellular direct (domestic) and LoRaWAN wide-area wireless (overseas/wiring-free)',
-  'SenseCraft Data云端实时看板、历史趋势分析、数据报表导出（CSV/Excel）与多条件阈值告警配置':
-    'SenseCraft Data cloud real-time dashboard, historical trend analysis, data report export (CSV/Excel) and multi-condition threshold alert configuration',
-  'SenseCAP Open API数据提取（HTTP Basic Auth，Access ID/Access Key鉴权）与第三方业务系统单向数据对接':
-    'SenseCAP Open API data extraction (HTTP Basic Auth, Access ID/Access Key authentication) and third-party business system one-way data integration',
-  'reComputer R1025边缘端Node-RED本地阈值联动控制（经RS485下发继电器/灌溉阀等低压执行器指令）':
-    'reComputer R1025 edge Node-RED local threshold linkage control (issuing low-voltage actuator commands such as relay/irrigation valve via RS485)',
-  InfluxDB时序数据库存储与Grafana私有化数据监控大屏部署:
-    'InfluxDB Time-Series Database Storage & Grafana Private Data Monitoring Dashboard Deployment',
-  '4G 与 LoRaWAN 硬件不混用：两条路线为独立交付套件，4G 采集器与 LoRaWAN 网关 / S210x 节点分属不同通信协议栈，不得在同一套教学台架中混合组网或交叉替换硬件。':
-    'Do not mix 4G and LoRaWAN hardware: the two routes are standalone kits; 4G collectors and LoRaWAN gateways / S210x nodes use separate protocol stacks and must not be networked together or cross-substituted.',
-  '数据主权与私有化部署边界：SenseCraft Data为云端SaaS平台，环境数据默认存储于Seeed云端；L3通过Open API提取数据至本地InfluxDB实现私有化存储，但原始数据仍先经云端中转，不提供纯离线/断网可用的本地化数据采集服务。私有化部署仅覆盖L3阶段的API拉取数据，不包含云端平台本身的私有化部署':
-    'Data sovereignty and private deployment boundaries: SenseCraft Data is a cloud SaaS platform, environmental data is stored on Seeed cloud by default; L3 extracts data to local InfluxDB via Open API for private storage, but raw data still first transits through the cloud; pure offline/network-available local data collection services are not provided. Private deployment only covers L3-stage API-pulled data, not private deployment of the cloud platform itself',
-  '不适用于毫秒级实时运动控制：环境传感采样周期通常为1~60分钟（视现场功耗与电池策略配置），属于低频物联监测，不做高频伺服振动监测，不适用于毫秒级实时伺服系统':
-    'Not applicable to millisecond-level closed-loop motion control: environmental sensing sampling period is typically 1–60 minutes (depending on on-site power consumption and battery strategy configuration), belongs to low-frequency IoT monitoring, does not perform high-frequency servo vibration monitoring, not applicable to millisecond-level closed-loop motion control or real-time servo systems',
-  '严禁介入消防、电梯控制、高压配电等安全关键生命系统的监测与控制':
-    'Strictly prohibited from intervening in the monitoring and control of safety-critical life systems such as fire protection, elevator control, and high-voltage power distribution',
-  不包含大面积土木施工与高空防雷工程实施:
-    'Does not include large-area civil construction and high-altitude lightning protection engineering implementation',
-  不包含对未开放协议的第三方老旧传感器的协议破解服务:
-    'Does not include protocol cracking services for third-party legacy sensors without open protocols',
-  '不承诺由于极端自然灾害（淹没、雷击）导致的传感器硬件不可抗力损坏免责':
-    'Does not promise force majeure damage exemption for sensor hardware caused by extreme natural disasters (submersion, lightning strike)',
-  '控制类场景仅限经RS485下发的低压直流执行器（继电器模块、灌溉水阀电磁阀等），严禁通过本系统直接控制AC 220V及以上强电负载':
-    'Control scenarios are limited to low-voltage DC actuators issued via RS485 (relay modules, irrigation valve solenoids, etc.); directly controlling AC 220V and above high-voltage loads through this system is strictly prohibited',
-  '传感器测量精度受安装深度、土壤紧实度、电极表面洁净度等物理环境影响，需定期维护与校准，不承诺特定场景下的绝对测量精度':
-    'Sensor measurement accuracy is affected by physical environment such as installation depth, soil compaction, and electrode surface cleanliness; regular maintenance and calibration are required, absolute measurement accuracy in specific scenarios is not promised',
   机器人控制与具身智能: 'Robotic Control & Embodied Intelligence',
-  '在六轴桌面机械臂上，从主从遥操作一路做到按 3D 视觉结果抓取。':
-    'On a six-axis desktop robotic arm, go from leader–follower teleoperation to grasping driven by 3D vision.',
-  '六轴桌面机械臂加多模态感知，实现主从遥操到3D空间精准抓取与具身智能开发。':
-    'A six-axis desktop robotic arm with multimodal perception, enabling master-slave teleoperation to precise 3D spatial grasping and embodied intelligence development.',
-  主从遥操到3D空间精准抓取: 'master-slave teleoperation to precise 3D spatial grasping',
   '面向农产品外观分拣、轻量自动化产线辅助上下料、展厅展位迎宾演示与辅助作业工位等场景，传统机械臂教学多从运动学推导与电机控制讲起，应用侧人员上手周期长。大语言模型多局限于文本生成，缺乏接入物理执行机构的标准路径；从零搭建分拣与搬运演示需联调视觉识别、运动规划与抓取时序，多系统集成难度大；新手操作带动力机械臂，存在碰撞、误入工作空间等物理安全风险。':
     'For scenarios such as agricultural sorting, light-assembly loading/unloading, booth interactive demonstrations, and auxiliary workstations, traditional robotic arm instruction starts with mathematical kinematics and low-level motor drivers, resulting in long learning curves for application engineers. Large language models remain largely restricted to text generation without standardized pathways to physical actuators; building sorting and pick-and-place demos from scratch requires co-debugging visual recognition, motion planning, and gripping sequences across disparate systems; novices operating motorized robotic arms also face physical collision hazards and workspace intrusion risks.',
-  'L1无（零基础，具备基本电脑操作技能）；L2掌握基础网络配置与系统联动概念；L3具备基础Python编程与Linux技能':
-    'L1: none (zero baseline, basic computer operation skills). L2: basic network configuration and system linkage concepts. L3: basic Python programming and Linux skills.',
   '农产品与工业件外观分拣：合格品、瑕疵品与疑似品分类抓取':
     'Agricultural and industrial part appearance sorting: classified grasping of qualified, defective, and suspected items',
   '轻量自动化产线辅助：物料移载、工件推送、按序码放':
     'Lightweight automated production-line assistance: material transfer, workpiece pushing, sequential stacking',
-  '展厅展位与教学演示：语音/视觉交互迎宾、轨迹展示':
-    'Exhibition booths and teaching demos: voice/vision interactive welcome, trajectory display',
   '辅助作业与自动化工位：定时定点巡检摆拍、轻量协作抓取':
     'Auxiliary operations and automated workstations: scheduled fixed-point inspection imaging, lightweight collaborative grasping',
-  '科研与实训：具身智能算法验证、机器人运动学教学实验':
-    'Research and Training: Embodied Intelligence Algorithm Verification, Robotic Kinematics Teaching Experiments',
   底层控制与算法门槛高: 'High barriers to low-level control and algorithms',
   自然语言到物理执行断层: 'Gap between natural language and physical execution',
   视觉与执行协同调试复杂: 'Complex coordinated debugging of vision and execution',
   现场运行安全风险: 'On-site operational safety risks',
-  'Pinocchio（Python刚体运动学解算库）': 'Pinocchio (Python rigid-body kinematics solver library)',
-  'Motorbridge SDK（总线伺服舵机驱动）': 'Motorbridge SDK (bus servo driver)',
-  'HTTP / MQTT消息通知': 'HTTP / MQTT message notifications',
-  'LeRobot（动作数据集标准）': 'LeRobot (action dataset standard)',
-  'Isaac Sim（数字孪生仿真，L3选修）': 'Isaac Sim (digital twin simulation, L3 elective)',
-  'reBot DevArm B601-RS机械臂（100019336）': 'reBot DevArm B601-RS Robotic Arm (100019336)',
-  'Star Arm 102主控示教臂（100004723）': 'Star Arm 102 Master Teach Arm (100004723)',
-  '奥比中光Gemini 2 3D相机（101090144）': 'Orbbec Gemini 2 3D Camera (101090144)',
-  'ET-S231广角1080P USB摄像头（100035502）': 'ET-S231 Wide-Angle 1080P USB Camera (100035502)',
-  '双机位摄像头支架（100006505）': 'Dual-Camera Mount (100006505)',
-  '机械臂数据采集光控箱（100094392）': 'Robotic-Arm Data Collection Light-Control Box (100094392)',
-  'reSpeaker Flex语音套件（100005504 / 100099135）':
-    'reSpeaker Flex Voice Kit (100005504 / 100099135)',
-  '工业级独立急停按钮（100091373）':
-    'Industrial-Grade Independent Emergency Stop Button (100091373)',
-  机械臂选型与商业取舍判断: 'Robotic-arm selection and commercial trade-off judgment',
-  硬件急停与工作空间安全规范操作: 'Hardware emergency stop and workspace safety standard operation',
-  主从臂遥操与语音指令控制: 'Master-slave arm teleoperation and voice command control',
-  多动作流程编排与安全确认机制配置:
-    'Multi-action flow orchestration and safety-confirmation mechanism configuration',
-  工位视觉事件触发与微场景联调:
-    'Workstation vision event triggering and micro-scenario integration testing',
-  'RGB-D 深度相机 3D 定位与手眼对齐': 'RGB-D depth camera 3D localization and hand-eye calibration',
-  Pinocchio逆运动学求解与异常处理: 'Pinocchio inverse kinematics solving and exception handling',
-  'Motorbridge 驱动真机空间抓取流程': 'Motorbridge driver hardware spatial pick-and-place workflow',
-  '遥操动作数据集采集（LeRobot 标准）': 'Teleoperation motion dataset collection (LeRobot format)',
-  'VLA 具身大模型与 Isaac Sim 数字孪生初探':
-    'VLA embodied foundation models and Isaac Sim digital twin exploration',
-  机器人与自动化工程技术人员: 'Robotics and automation engineering technicians',
-  机械臂工作空间布置与安全操作记录: 'Robotic-arm workspace layout and safety operation records',
-  'SenseCraft 动作流程配置与工位视觉联动演示系统':
-    'SenseCraft action workflow configuration and workstation vision-triggered demo system',
-  '3D 空间自动抓取 Python 工程源码（深度相机 + Pinocchio + Motorbridge）':
-    '3D automated grasping Python source project (depth camera + Pinocchio + Motorbridge)',
-  遥操动作数据集样本与方案设计交付文档:
-    'Teleoperation action dataset samples and solution design delivery document',
-  '选型认知、安全规范与开箱上手': 'Selection Awareness, Safety Standards, and Out-of-Box Setup',
-  '遥操六轴机械臂，实时同步多自由度动作':
-    'Teleoperate Six-Axis Robotic Arm, Real-Time Sync Multi-DOF Motions',
-  '理解工业机械臂分类（直角坐标滑台、SCARA、Delta、六轴关节）与速度 / 精度 / 负载 / 安全 / 成本的商业选型权衡':
-    'Understand industrial manipulator categories (Cartesian, SCARA, Delta, 6-axis articulated) and trade-offs among speed, accuracy, payload, safety, and unit cost',
-  '掌握机械臂物理工作空间边界、硬件急停使用与安全操作规程':
-    'Master robotic-arm physical workspace boundaries, hardware emergency stop usage, and safety operation procedures',
-  '掌握 SenseCraft 平台开箱连接，跑通主从遥操与语音指令夹取':
-    'Master out-of-the-box connectivity on SenseCraft, completing master-slave teleoperation and voice-command pick-and-place',
-  '场景剖析、空间直觉与多模态编排':
-    'Scenario Analysis, Spatial Intuition, and Multimodal Orchestration',
-  '编排多步动作，按视觉事件触发抓取':
-    'Sequence multi-step motions and trigger grasps from vision events',
-  '能向客户清晰阐述 3D 场景为什么需要六轴机械臂及其选型边界':
-    'Clearly articulate to clients why 3D spatial tasks require 6-axis arms and define commercial selection boundaries',
-  '掌握 SenseCraft 多动作流程编排与「生成 → 3D 预览 → 人工确认 → 真机执行」安全确认机制':
-    'Master SenseCraft multi-action workflow sequencing and the "Generate → 3D Preview → Human Confirm → Physical Execute" safety gate',
-  '掌握基于工位视觉的事件触发与微场景搭建，连续 3 次稳定运行':
-    'Master workstation vision-based event triggers and mini-workcell assembly, achieving 3 consecutive stable cycles',
-  '3D 空间抓取全流程与具身智能前瞻': 'End-to-End 3D Spatial Grasping and Embodied AI Outlook',
-  '用深度相机取 3D 坐标，Python 驱动真机抓取':
-    'Get 3D coordinates from a depth camera and drive the real arm from Python',
-  '使用 RGB-D 深度相机获取目标 3D 物理坐标，通过 Python 调用 Pinocchio 完成电机角度自动换算，利用 Motorbridge 驱动真机完成空间抓取与异常处理':
-    'Acquire target 3D world coordinates with an RGB-D depth camera, compute joint angles via Pinocchio in Python, and drive hardware pick-and-place with error recovery using Motorbridge',
-  '掌握主从遥操动作数据集采集流程（LeRobot 标准格式），理解 VLA 具身大模型与 Isaac Sim 数字孪生仿真基本原理':
-    'Master master-slave teleoperation demonstration dataset recording (LeRobot format) and grasp core principles of VLA embodied foundation models and Isaac Sim simulation',
-  '交付完整 Python 抓取工程源码、遥操数据集与方案设计文档':
-    'Deliver turnkey Python pick-and-place source code, teleoperation datasets, and architecture design documentation',
-  核心执行器: 'Core Actuator',
-  'reBot DevArm B601-RS 六轴机械臂': 'reBot DevArm B601-RS Six-Axis Robotic Arm',
-  核心工具链: 'Core Toolchain',
-  '六轴从动执行臂 · 含电动夹爪与总线舵机':
-    'Six-axis slave actuator arm · includes electric gripper and bus servos',
-  '主控示教臂 · 1:1主从遥操 · 兼容LeRobot':
-    'Master teach arm · 1:1 master-slave teleoperation · LeRobot-compatible',
-  'Jetson Orin NX 16GB · 控制中枢与推理主机':
-    'Jetson Orin NX 16GB · control hub and inference host',
-  '奥比中光Gemini 2': 'Orbbec Gemini 2',
-  'RGB-D深度相机 · 3D空间坐标定位': 'RGB-D depth camera · 3D spatial coordinate positioning',
-  工业级独立急停按钮: 'Industrial-Grade Independent Emergency Stop Button',
-  '常闭硬件回路 · 硬切动力电 · 不接软件':
-    'Normally-closed hardware circuit · hard-cuts power · not connected to software',
-  '本课程以「六轴桌面机械臂 + 多模态感知 + 边缘算力」为核心教具，覆盖从遥操到 3D 抓取的整条流程。':
-    'This course centers on "six-axis desktop robotic arm + multimodal perception + edge compute" as core teaching hardware, covering the full pipeline from teleoperation to 3D grasping.',
-  '6+1自由度开源从动机械臂成品，含电动夹爪与总线舵机':
-    '6+1 DOF open-source slave robotic arm assembly, includes electric gripper and bus servos',
-  '受控从臂，响应指令执行动作与抓取；配 48V/600W 工业级开关电源独立稳压供电，需使用 6 寸 G 字夹物理紧固于实验台防止动作倾倒。':
-    'Follower arm executing movements and grasping; powered by an independent regulated 48V/600W industrial power supply, requiring physical clamping to the bench with 6-inch G-clamps to prevent tipping.',
-  'reBot DevArm B601-RS机械臂': 'reBot DevArm B601-RS Robotic Arm',
-  '6自由度模块化主控示教臂，兼容LeRobot': '6-DOF modular master teach arm, LeRobot-compatible',
-  '主控示教端，手动引导操作并驱动从臂实时镜像动作，实现 1:1 主从位姿镜像映射；配备 12V/2A 多国插脚电源适配器独立供电，套件自带 XT30 公头线。':
-    'Master teaching arm for manual teleoperation and real-time 1:1 pose mirroring to the follower arm; powered independently by a 12V/2A multi-plug adapter, equipped with XT30 male cable.',
-  'Star Arm 102主控示教臂': 'Star Arm 102 Master Teach Arm',
-  'Jetson Orin NX 16GB边缘算力主机': 'Jetson Orin NX 16GB edge compute host',
-  '控制中枢，运行机械臂运动学解算、控制服务与大模型推理；出厂预装JetPack 6.2，需确认SenseCraft Robotics服务与Python（Pinocchio / Motorbridge SDK）运行环境就绪；19V/4.7A大功率电源适配器供电。':
-    'Control hub, running robotic-arm kinematics solving, control services, and LLM inference; factory-preinstalled JetPack 6.2, verify SenseCraft Robotics service and Python (Pinocchio / Motorbridge SDK) runtime environment are ready; powered by 19V/4.7A high-power adapter.',
-  '双目红外3D深度相机，Type-C接口': 'Dual infrared 3D depth camera, Type-C interface',
-  '空间三维视觉引导，直接读取物体在空间中的三维物理坐标（X, Y, Z）实现真机空间精准抓取；L3阶段需与机械臂基座坐标系完成手眼标定对齐，确保测出的坐标可被Pinocchio正确换算为关节角度。':
-    'Spatial 3D vision guidance, directly reads the 3D physical coordinates (X, Y, Z) of objects in space to achieve spatial closed-loop grasping; at L3, hand-eye calibration alignment with the robotic-arm base coordinate frame is required to ensure measured coordinates can be correctly converted to joint angles by Pinocchio.',
-  '奥比中光Gemini 2 3D相机': 'Orbbec Gemini 2 3D Camera',
-  工位图像采集端: 'Workstation image capture terminal',
-  '用于机械臂工位物料到位检测、工序事件触发与具身数采视觉输入；配合双机位支架实现前视/俯视多角度采集，在结构化恒定光照环境中提供状态触发信号。':
-    'Used for robotic-arm workstation material arrival detection, process event triggering, and embodied data-collection vision input; paired with a dual-camera mount for front/top multi-angle capture, providing state-trigger signals in a structured constant-lighting environment.',
-  'ET-S231广角1080P USB摄像头': 'ET-S231 Wide-Angle 1080P USB Camera',
-  带常闭机械触点的大蘑菇头急停开关:
-    'Large mushroom-head emergency stop switch with normally-closed mechanical contacts',
-  '安全闸门，串入动力电回路，拍下即刻硬切动力电；为独立硬件常闭回路，不接软件控制，置于操作者触手可及处。':
-    'Safety gate, wired in series with the power circuit; pressing it immediately hard-cuts power; an independent hardware normally-closed circuit not connected to software control, placed within easy reach of the operator.',
-  '另配双机位摄像头支架（100006505）、机械臂数据采集光控箱（100094392）、reSpeaker Flex语音套件（100005504 / 100099135）、屏幕、整体电源设计、路由器等通用配件。':
-    'Additionally configured with dual-camera mount (100006505), robotic-arm data collection light-control box (100094392), reSpeaker Flex voice kit (100005504 / 100099135), screen, integrated power design, router, and other common accessories.',
-  '零代码动作编排 · 主从1:1镜像遥操 · 语音指令触发':
-    'Zero-code action orchestration · master-slave 1:1 mirror teleoperation · voice command triggering',
-  开箱连接: 'Out-of-box connection',
-  '主从遥操/语音指令': 'Master-slave teleoperation / voice commands',
-  多动作流程编排与安全确认: 'Multi-action flow orchestration and safety confirmation',
-  '逆运动学解算 · 真机空间抓取全流程 · 异常处理与安全退回':
-    'Inverse kinematics solving · real-machine spatial grasping closed loop · exception handling and safe retraction',
-  深度相机3D定位: 'Depth camera 3D positioning',
-  Pinocchio逆运动学求解: 'Pinocchio inverse kinematics solving',
-  Motorbridge驱动真机抓取: 'Motorbridge-driven real-machine grasping',
-  '动作数据集标准 · 具身大模型 · 数字孪生仿真':
-    'Action dataset standard · embodied LLM · digital twin simulation',
-  遥操动作数据采集: 'Teleoperation action data collection',
-  VLA模型原理理解: 'VLA model principle understanding',
-  'Isaac Sim仿真验证': 'Isaac Sim simulation verification',
-  '关键转折点 · 从零代码遥操演示到确定性工程抓取':
-    'Key turning point · from zero-code teleoperation demo to deterministic engineering grasping',
-  'SenseCraft 降低了上手门槛，让学员在第一天就能跑通主从遥操与语音指令夹取；而 Python、Pinocchio 与 Motorbridge 的组合，则让系统具备确定性 3D 空间抓取的工程能力，从舞台演示走向实际工程交付。':
-    'SenseCraft lowers the barrier to entry, letting students test teleoperation and voice-command gripping on day one; combining Python, Pinocchio, and Motorbridge equips the system with deterministic 3D spatial grasping capabilities, turning stage demos into deliverable engineering projects.',
-  '另需HTTP / MQTT消息通知（工位视觉事件触发与跨系统联动）、reSpeaker Flex语音套件（自然语言指令采集与播报）。':
-    'Additionally requires HTTP / MQTT message notifications (workstation vision event triggering and cross-system integration) and reSpeaker Flex voice kit (natural-language command capture and announcement).',
-  '硬件台架清点、机械臂物理固定与上电自检、安全隔离区布置、控制中枢与网络预置、视觉采集套件与光控箱就绪':
-    'Hardware bench inventory, robotic-arm physical fixation and power-on self-test, safety isolation zone setup, control hub and network pre-configuration, vision capture kit and light-control box readiness',
-  机械臂选型与商业取舍: 'Robotic-Arm Selection and Commercial Trade-offs',
-  '常见形态（直角坐标/SCARA/Delta/六轴）、速度/精度/负载/安全/成本权衡、六轴通用首选逻辑':
-    'Common configurations (Cartesian/SCARA/Delta/six-axis), speed/precision/load/safety/cost trade-offs, six-axis general-purpose preferred logic',
-  实训安全第一课与急停演练: 'Hands-On Safety First Lesson and Emergency Stop Drill',
-  '工作空间边界划定、硬件急停物理断电原理与演练、防碰撞与慢速运行、开关机与安全复位规程':
-    'Workspace boundary delineation, hardware emergency stop physical power-cut principle and drill, collision prevention and slow-speed operation, power on/off and safe reset procedures',
-  硬件急停按钮: 'Hardware emergency stop button',
-  SenseCraft开箱与主从遥操: 'SenseCraft Out-of-Box Setup and Master-Slave Teleoperation',
-  '认识B601关节结构与接口、浏览器访问SenseCraft控制台、设备连接与基础点动、主从臂1:1镜像遥操与轨迹录制':
-    'B601 joint structure and interface familiarization, browser access to SenseCraft console, device connection and basic jogging, master-slave arm 1:1 mirror teleoperation and trajectory recording',
-  语音指令控制与夹取首验: 'Voice Command Control and First Grasp Verification',
-  'reSpeaker麦克风阵列接入、自然语言触发预设夹取动作、阶段交付：语音指令成功触发一次夹取':
-    'reSpeaker microphone array integration, natural-language triggering of preset grasping actions, milestone deliverable: one successful grasp triggered by voice command',
-  落地场景与节拍核算: 'Deployment Scenarios and Cycle Time Calculation',
-  '机械臂适用场景（轻量分拣/上下料/展位互动/定点巡检）、不适用边界（>1件/秒高速量产/超重负载）、工序节拍与产能估算':
-    'Robotic-arm applicable scenarios (lightweight sorting/loading-unloading/booth interaction/fixed-point inspection), non-applicable boundaries (>1 piece/sec high-speed mass production/overload), process cycle time and throughput estimation',
-  '3D空间直觉与六轴必要性': '3D Spatial Intuition and the Necessity of Six Axes',
-  '气缸/传送带2D平面局限 vs 机械臂3D空间(X,Y,Z)+旋转姿态、3D界面理解伸展极限与奇异点死区':
-    'Cylinder/conveyor 2D planar limitations vs robotic-arm 3D space (X,Y,Z) + rotational pose, 3D interface understanding of reach limits and singularity dead zones',
-  'SenseCraft 3D预览': 'SenseCraft 3D Preview',
-  动作编排与安全确认机制: 'Action Orchestration and Safety Confirmation Mechanism',
-  '多点位串联作业流程（移动→张爪→下降→夹紧→抬起→放置）、「生成→3D预览→人工确认→真机执行」确认闸门':
-    'Multi-waypoint serial operation flow (Move → Open Gripper → Descend → Close Gripper → Lift → Place), "Generate → 3D Preview → Human Confirm → Real-Machine Execute" confirmation gate',
-  工位视觉数据采集与事件联动: 'Workstation Vision Data Collection and Event Integration',
-  '光控箱恒定光照结构化环境、ET-S231摄像头工位图像采集、物料到位检测作为事件触发器、联动抓取流程、分组微场景搭建（连续3次稳定运行）':
-    'Light-control box constant-lighting structured environment, ET-S231 camera workstation image capture, material arrival detection as event trigger, integrated grasping flow, group micro-scenario setup (3 consecutive stable runs)',
-  'ET-S231 / 光控箱 / SenseCraft': 'ET-S231 / Light-Control Box / SenseCraft',
-  深度相机3D定位与手眼对齐: 'Depth Camera 3D Positioning and Hand-Eye Calibration',
-  '单目vs深度相机、RGB-D读取物体三维物理坐标(X,Y,Z)、相机坐标系到机械臂基座坐标系手眼标定':
-    'Monocular vs depth camera, RGB-D reading of object 3D physical coordinates (X,Y,Z), hand-eye calibration from camera coordinate frame to robotic-arm base coordinate frame',
-  '奥比中光Gemini 2 / Python': 'Orbbec Gemini 2 / Python',
-  'Python调用Pinocchio工具库、输入目标坐标自动计算6关节角度、超出工作范围/解算失败异常报警与安全退回':
-    'Python calling Pinocchio library, automatic calculation of 6 joint angles from target coordinates, out-of-workspace/solve-failure exception alerting and safe retraction',
-  Motorbridge真机驱动与端到端抓取流程:
-    'Motorbridge Real-Machine Driving and End-to-End Grasping Closed Loop',
-  'Python调用Motorbridge SDK驱动平滑运动与夹爪控制、整合全流程：深度相机检测→Pinocchio逆解→Motorbridge驱动抓取':
-    'Python calling Motorbridge SDK to drive smooth motion and gripper control, integrating the full pipeline: depth camera detection → Pinocchio inverse kinematics → Motorbridge-driven grasping',
-  '遥操动作数据集采集（LeRobot）': 'Teleoperation Action Dataset Collection (LeRobot)',
-  '具身大模型数据采集逻辑、光控箱+双机位前视/俯视采集、主从遥操录制关节角度与视觉画面、LeRobot标准格式数据集':
-    'Embodied LLM data collection logic, light-control box + dual-camera front/top view capture, master-slave teleoperation recording of joint angles and vision frames, LeRobot standard format dataset',
-  'Star Arm 102 / LeRobot / 双机位支架': 'Star Arm 102 / LeRobot / Dual-Camera Mount',
-  'VLA具身大模型与Isaac Sim仿真初探': 'VLA Embodied LLM and Isaac Sim Simulation Introduction',
-  'VLA模型输入文本+图像输出动作架构理解、Isaac Sim加载机械臂3D资产、虚拟物理碰撞与仿真控制、「先仿真后真机」开发思路':
-    'VLA model input text + image output action architecture understanding, Isaac Sim loading robotic-arm 3D assets, virtual physics collision and simulation control, "simulate first, then real machine" development approach',
-  '各组方案演练与配置评审、异常与失败案例复盘、演示线与工业产线工程差距总结（重复定位精度/连续运行可靠性/工业节拍/安全认证）、源码文档配置归档':
-    'Group solution rehearsal and configuration review, exception and failure case retrospective, demo-line vs industrial production-line engineering gap summary (repeatability accuracy/continuous operation reliability/industrial cycle time/safety certification), source code documentation and configuration archiving',
-  '体验课（taster）聚焦 L1 选型认知、安全规范与SenseCraft开箱遥操，不含视觉联动与3D抓取开发；实战课（workshop）覆盖 L1+L2 完整场景剖析、动作编排与工位视觉事件触发；交付课（bootcamp）全覆盖 L1+L2+L3，含确定性3D空间精准抓取与具身智能前沿探索。':
-    'The taster session focuses on L1 selection awareness, safety standards, and SenseCraft out-of-box teleoperation, excluding vision integration and 3D grasping development; the workshop covers full L1+L2 scenario analysis, action orchestration, and workstation vision event triggering; the bootcamp fully covers L1+L2+L3, including deterministic 3D spatial grasping closed loop and cutting-edge embodied intelligence exploration.',
-  '1 天 · 6–8h · L1 展示层 · 聚焦选型认知、安全规范与SenseCraft开箱遥操':
-    '1 day · 6–8h · L1 presentation layer · focusing on selection awareness, safety standards, and SenseCraft out-of-box teleoperation',
-  '环境预检 → 机械臂选型与商业取舍 → 实训安全第一课与急停演练':
-    'Environment pre-check → Robotic-arm selection and commercial trade-offs → Hands-on safety first lesson and emergency stop drill',
-  'SenseCraft开箱与主从遥操 → 语音指令夹取首验 → 总结复盘':
-    'SenseCraft out-of-box setup and master-slave teleoperation → Voice command grasping first verification → Summary review',
-  '不含工位视觉联动与3D空间抓取开发。':
-    'Does not include workstation vision integration or 3D spatial grasping development.',
-  '2–3 天 · 14–20h · L1+L2 · 场景剖析 + 动作编排 + 工位视觉事件触发联动':
-    '2–3 days · 14–20h · L1+L2 · scenario analysis + action orchestration + workstation vision event-triggered integration',
-  '环境预检 → 选型认知 → 安全急停 → SenseCraft遥操 → 语音夹取首验':
-    'Environment pre-check → Selection awareness → Safety emergency stop → SenseCraft teleoperation → Voice grasping first verification',
-  '落地场景与节拍核算 → 3D空间直觉 → 动作编排与安全确认 → 工位视觉事件联动':
-    'Deployment scenarios and cycle time calculation → 3D spatial intuition → Action orchestration and safety confirmation → Workstation vision event integration',
-  '实战课交付 1 套由工位视觉触发的微场景作业系统（连续 3 次稳定运行）。学员基础要求：掌握基础网络配置与系统联动概念。':
-    'The workshop delivers one micro-scenario operation system triggered by workstation vision (3 consecutive stable runs). Student prerequisite: basic network configuration and system integration concepts.',
-  '3–5 天 · 24–35h · L1+L2+L3 · 全覆盖含确定性3D空间精准抓取与具身智能前沿探索':
-    '3–5 days · 24–35h · L1+L2+L3 · full coverage including deterministic 3D spatial grasping closed loop and cutting-edge embodied intelligence exploration',
-  'L1+L2 完整内容（选型安全 + 遥操语音 + 场景编排 + 视觉联动）':
-    'Full L1+L2 content (selection safety + teleoperation voice + scenario orchestration + vision integration)',
-  '模块 10–12': 'Modules 10–12',
-  '深度相机3D定位与手眼对齐 → Pinocchio逆运动学求解 → Motorbridge端到端抓取全流程':
-    'Depth camera 3D positioning and hand-eye calibration → Pinocchio inverse kinematics solving → Motorbridge end-to-end grasping closed loop',
-  '模块 13–14': 'Modules 13–14',
-  'LeRobot遥操动作数据集采集 → VLA具身大模型与Isaac Sim仿真初探':
-    'LeRobot teleoperation action dataset collection → VLA embodied LLM and Isaac Sim simulation introduction',
-  '交付课目标是具备独立交付确定性3D空间抓取工程的能力。学员基础要求：具备基础Python编程与Linux技能，熟悉 L1–L2 能力。':
-    'The bootcamp goal is the ability to independently deliver deterministic 3D spatial grasping engineering. Student prerequisite: basic Python programming and Linux skills, familiarity with L1–L2 competencies.',
-  '体验课 1 天上完，不用写代码，做到「机械臂能动、语音能控」为止。适合展会、技术开放日和第一次接触的客户。':
-    'The taster course takes one day, needs no coding, and stops at "the arm moves and voice controls it". It suits trade shows, open days and first meetings with a client.',
-  '实战课的 Day 3 为可选弹性日：若学员基础较好可压缩为 2 天（Day 2 下午合并复盘）；若需更多微场景联调时间则用满 3 天。':
-    'Workshop Day 3 is an optional flexible day: if students have a strong foundation, it can be compressed to 2 days (Day 2 afternoon merged with review); if more micro-scenario integration time is needed, use the full 3 days.',
-  '机械臂为带动力机构，实操过程中必须严格遵守安全规程，禁止将身体部位伸入机械臂运动包络区。急停按钮为独立硬件常闭回路，不接软件控制，置于操作者触手可及处。':
-    'The robotic arm is a powered mechanism; during hands-on operation, safety procedures must be strictly followed, and body parts must not enter the robotic arm motion envelope. The emergency stop button is an independent hardware normally-closed circuit, not connected to software control, placed within easy reach of the operator.',
-  'reBot DevArm B601-RS使用48V/600W工业级开关电源供电，必须使用6寸G字夹物理紧固于实验台防止动作倾倒。上电前须由讲师确认接线与固定状态。':
-    'The reBot DevArm B601-RS is powered by a 48V/600W industrial-grade switching power supply and must be physically secured to the lab bench with a 6-inch G-clamp to prevent tipping during motion. Before power-on, the instructor must confirm wiring and fixation status.',
-  '控制类场景严禁扩展到高压强电与安全制动系统。本课程不提供ISO 10218/TS 15066工业机器人安全认证背书，不替代法定工业安全认证。':
-    'Control scenarios are strictly prohibited from extending to high-voltage strong-current and safety braking systems. This course does not provide ISO 10218/TS 15066 industrial robot safety certification endorsement and does not replace statutory industrial safety certification.',
-  '体验课不包含工位视觉联动与3D空间抓取开发内容，请勿向客户承诺体验课学员能独立完成空间抓取——那是交付课的交付标准。':
-    'The taster session does not include workstation vision integration or 3D spatial grasping development content. Do not promise clients that taster session students can independently complete spatial grasping — that is the bootcamp delivery standard.',
-  '以下为完整版（交付课）交付；实战课交付前 3 项；体验课交付第 1、2 项的精简版。':
-    'The following are full-version (bootcamp) deliverables; the workshop delivers the first 3 items; the taster session delivers abbreviated versions of items 1 and 2.',
-  '含物理隔离区划定图、急停常闭回路接线确认、G字夹固定检查记录、开关机与安全复位规程执行记录。':
-    'Includes physical isolation zone delineation diagram, emergency stop normally-closed circuit wiring confirmation, G-clamp fixation inspection records, and power on/off and safe reset procedure execution records.',
-  '含多动作流程编排配置、「生成→3D预览→人工确认→真机执行」安全确认机制设置、工位视觉事件触发联动流程、微场景系统连续3次运行验证记录。':
-    'Includes multi-action flow orchestration configuration, "Generate → 3D Preview → Human Confirm → Real-Machine Execute" safety-confirmation mechanism setup, workstation vision event-triggered integration flow, and micro-scenario system 3 consecutive run verification records.',
-  '3D空间自动抓取Python工程源码': '3D Spatial Auto-Grasping Python Project Source Code',
-  '含深度相机3D坐标读取模块、Pinocchio逆运动学求解与异常处理、Motorbridge SDK真机驱动与夹爪控制、端到端抓取全流程主程序（L3）。':
-    'Includes depth camera 3D coordinate reading module, Pinocchio inverse kinematics solving and exception handling, Motorbridge SDK real-machine driving and gripper control, and end-to-end grasping closed loop main program (L3).',
-  '含LeRobot标准格式动作数据集（关节角度+双机位视觉画面）、手眼标定参数记录、方案设计说明与交付验收记录（L3）。':
-    'Includes LeRobot standard format action dataset (joint angles + dual-camera vision frames), hand-eye calibration parameter records, solution design description, and delivery acceptance records (L3).',
-  机械臂选型与场景节拍评估报告: 'Robotic-Arm Selection and Scenario Cycle Time Assessment Report',
-  '含目标场景形态匹配分析、速度/精度/负载/安全/成本选型权衡、工序节拍与产能估算、适用与不适用边界判定。':
-    'Includes target scenario configuration matching analysis, speed/precision/load/safety/cost selection trade-offs, process cycle time and throughput estimation, and applicable/non-applicable boundary determination.',
-  硬件台架清单与部署运维指南: 'Hardware Bench Inventory and Deployment Operations Guide',
-  '含 19 项设备采购清单与物料明细、台架接线拓扑图、SenseCraft/Pinocchio/Motorbridge 环境配置步骤、日常巡检与转场收纳规范。':
-    'Includes 19-item equipment procurement bill of materials, bench wiring topology, environment setup procedures for SenseCraft/Pinocchio/Motorbridge, and daily inspection/storage protocols.',
-  '把视觉引导与运动学算法，落实到机械臂的每次抓取':
-    'Translate vision guidance and kinematics into reliable robotic grasping',
-  把物理执行接进数字系统: 'Connecting physical execution to digital systems',
-  'M6 围绕视觉引导、运动学算法与机械臂执行机构之间的联动展开，课程从零代码主从遥操切入，逐步过渡到 Python 逆运动学编程与具身智能数据集采集，并为讲师配套了完整的安全操作规程与参考工程代码。':
-    'M6 centers on the coordination among visual guidance, kinematic algorithms, and robotic manipulators. The curriculum starts with zero-code master-slave teleoperation, progresses through Python inverse kinematics programming to embodied AI dataset curation, and provides instructors with comprehensive safety protocols and reference engineering code.',
-  '模块 09 支持自定义抓取工况。可将分拣对象替换为电子器件、农产品模型或异形零件，引导学员针对不同材质与姿态设计抓取策略。':
-    'Unit 09 accommodates custom manipulation tasks. Sorting targets can be replaced with electronic components, produce models, or irregular parts, prompting students to tailor grasp strategies to diverse materials and poses.',
-  '台架可灵活联动上游光电传感器或 M4 中的目标检测事件，让机械臂根据外部传感器信号自主启动抓取流程。':
-    'The robotic workcell can easily link with upstream photoelectric sensors or M4 object detection events, triggering pick-and-place routines autonomously based on external signals.',
-  '讲师在急停回路接线、零点标定偏差修正以及电机负载保护等安全规范上的严格把关，是学员安全开展真机实操的基础保障。':
-    'Strict instructional oversight on emergency stop circuit wiring, zero-point calibration offset correction, and motor overload protection forms the indispensable baseline for safe real-hardware labs.',
-  '低速监督控制 + 独立硬件急停，不做安全关键系统替代。':
-    'Low-speed supervised control + independent hardware emergency stop, not a replacement for safety-critical systems.',
-  '轻量分拣演示、展位互动、教学实训与低速监督控制场景':
-    'Lightweight sorting demos, booth interaction, teaching and training, and low-speed supervised control scenarios',
-  '农产品与工业件外观分类抓取、物料移载与按序码放':
-    'Agricultural and industrial part appearance classification grasping, material transfer, and sequential stacking',
-  '语音/视觉交互迎宾、轨迹展示与定点巡检摆拍':
-    'Voice/vision interactive welcome, trajectory display, and fixed-point inspection imaging',
-  '基于RGB-D深度相机的确定性3D空间抓取工程开发':
-    'Deterministic 3D spatial grasping engineering development based on RGB-D depth cameras',
-  '具身智能算法验证、LeRobot标准动作数据集采集与科研实训':
-    'Embodied intelligence algorithm verification, LeRobot standard action dataset collection, and research training',
-  '控制类场景严禁扩展到高压强电与安全制动系统。':
-    'Control scenarios are strictly prohibited from extending to high-voltage strong-current and safety braking systems.',
-  '不提供ISO 10218/TS 15066工业机器人安全认证背书，本课程不替代法定工业安全认证。':
-    'Does not provide ISO 10218/TS 15066 industrial robot safety certification endorsement; this course does not replace statutory industrial safety certification.',
-  '急停为独立硬件常闭回路，不接软件控制，严禁通过软件指令替代硬件急停。':
-    'The emergency stop is an independent hardware normally-closed circuit, not connected to software control; replacing the hardware emergency stop with software commands is strictly prohibited.',
-  '不覆盖高速工业节拍（>1件/秒）、高精度力控装配与7×24无人值守严苛工况':
-    'Does not cover high-speed industrial cycle times (>1 piece/sec), high-precision force-controlled assembly, or 7×24 unattended harsh operating conditions',
-  '不包含微米级精密装配（如精密销孔插拔）与复杂柔性异形物料抓取':
-    'Does not include micron-level precision assembly (e.g., precision pin-hole insertion) or complex flexible irregular material grasping',
-  '不承诺特定场景的具体抓取成功率（受光照条件、物体材质反光及摆放姿态影响，验收指标以现场实测记录为准）':
-    'Does not promise specific grasping success rates for particular scenarios (affected by lighting conditions, object material reflectivity, and placement pose; acceptance criteria are based on on-site measured records)',
-  '机械臂含精密减速器，转场与收纳须使用定制减震箱固定位姿，避免运输冲击损坏关节齿轮':
-    'The robotic arm contains precision reducers; during transition and storage, a custom shock-absorbing case must be used to fix the pose, avoiding transport impact damage to joint gears',
-  '2026 年 5 月，贵阳第八中学，AI 编程硬件体验课。':
-    'May 2026, Guiyang No. 8 Middle School: an AI-coding hardware taster session.',
-  '2026 年 5 月，贵州师范学院，研究生工作坊结束后合影。':
-    'May 2026, Guizhou Education University: group photo after a workshop for graduate students.',
+
+  // ── 2026-12 定稿课程补译（M1/M2/M4/M5） ──
+  // M1
+  '10.3 吋单色电子纸触控屏，通过 ESPHome 与 HA 通信，显示温湿度、灯状态并提供触控按钮。刷新慢、适合状态与数值，不做视频与高频曲线。':
+    '10.3-inch monochrome e-paper touch screen. Talks to HA over ESPHome, shows temperature, humidity and lamp state, and offers touch buttons. Slow refresh suits status and numbers, not video or high-frequency curves.',
+  '10.3 吋墨水屏，墙上的状态与控制终端':
+    '10.3-inch e-ink screen, the status and control terminal on the wall',
+  '10.3 吋电子纸触控看板 · 墙上的状态与控制终端':
+    '10.3-inch e-paper touch dashboard · the status and control terminal on the wall',
+  '12V 三色信号灯，红 / 绿 / 蓝常亮与闪烁。出厂地址也是 01，课上必须改为 02，否则两台设备地址冲突会表现为「两个都不正常」。':
+    '12V tri-color signal lamp, red / green / blue steady and flashing. Its factory address is also 01; in class it must be changed to 02, otherwise the address clash between the two devices shows up as both misbehaving.',
+  '1–2 天': '1–2 days',
+  '1–2 天 · 8–14h': '1–2 days · 8–14h',
+  '1–2 天 · 两台现场 485 设备进本地 HA + 读数上墙 + 阈值联动':
+    '1–2 days · two field RS485 devices into local HA + readings on the wall + threshold linkage',
+  '1–2天': '1–2 days',
+  '2 档：体验 / 实战': '2 tiers: experience / hands-on',
+  '4 问 + 改判': '4 questions + re-judgement',
+  '8GB / 64GB 的 RK3576 边缘计算机，作为局域网本地中枢承载 Home Assistant、Modbus 采集、实体与自动化。数据不出内网，断网仍可看可控。':
+    'An 8GB / 64GB RK3576 edge computer acting as the LAN-local hub for Home Assistant, Modbus polling, entities and automations. Data never leaves the intranet; viewing and control survive an outage.',
+  'AI / CLI：搜方案 + 出 BOM': 'AI / CLI: search solutions + produce BOM',
+  'AI 工具链复核 + AI 护栏': 'AI toolchain review + AI guardrails',
+  'BOM 验证表': 'BOM verification sheet',
+  'DN-100R3 RS485 三色信号灯': 'DN-100R3 RS485 tri-color signal lamp',
+  'DN-100R3 三色信号灯': 'DN-100R3 tri-color signal lamp',
+  'Day 2（可选）· 方案 Lab': 'Day 2 (optional) · solution Lab',
+  'E1003 上墙终端 → 485/Modbus 怎么变成实体 → Agent 搜方案出 BOM':
+    'E1003 wall terminal → how 485/Modbus becomes entities → Agent searches solutions and produces BOM',
+  'E1003 上屏与阈值自动化': 'E1003 on-screen display and threshold automation',
+  'E1003 是电子纸看板，只做状态、数值与按钮，不做视频与高频曲线':
+    'E1003 is an e-paper dashboard: status, numbers and buttons only, no video or high-frequency curves',
+  'E1003 面板：ESPHome 烧录与双向控制': 'E1003 panel: ESPHome flashing and two-way control',
+  'E1003：HA 的墙上终端': "E1003: HA's terminal on the wall",
+  'HA 前端 / App': 'HA frontend / App',
+  'HA 是什么：本地中枢 / 实体 / 自动化': 'What HA is: local hub / entities / automations',
+  'HA 自动化': 'HA automations',
+  'HA 进阶：网络、容器、备份与集成': 'HA advanced: networking, containers, backup and integrations',
+  'L1 体验与决策': 'L1 Experience & Decision',
+  'L1 带走认知与判断依据，L2 带走一套别人能复核的交付记录；每一步都要求人先验证 AI 的产出。':
+    'L1 takes away understanding and grounds for judgement; L2 takes away a set of delivery records others can re-check; every step requires a human to verify AI output first.',
+  'L1 用半天建立判断：这套系统能不能解决我的问题、要配什么、边界在哪。L2 用 1–2 天把判断变成可交付的部署——两台现场 485 设备进本地 HA、读数上墙、阈值联动跑通，并留下四件套。':
+    'L1 uses half a day to build judgement: can this system solve my problem, what must be configured, where are the boundaries. L2 uses 1–2 days to turn that judgement into a deliverable deployment — two field RS485 devices into local HA, readings on the wall, threshold linkage running, plus the four-piece record set.',
+  'L1 约 3 小时 / L2 1–2 天': 'L1 ~3 hours / L2 1–2 days',
+  'L2 实战与交付': 'L2 Hands-on & Delivery',
+  'Lab（可选）：网关与边缘工作台': 'Lab (optional): gateway and edge workbench',
+  'M1 不是让学员重复配置智能家居，而是走完「AI 出方案 → 人核对 → 真机部署 → 留下证据」全过程。两台现场 RS485 设备（一读一写）构成最小可交付链路，讲师可按现场工况替换场景，但验证环节不能省。':
+    'M1 is not about re-configuring smart home gear; it walks the loop AI produces a solution → human checks → real-device deployment → evidence left behind. Two field RS485 devices (one read, one write) form the minimum deliverable chain; instructors may swap scenarios to site conditions, but the verification step cannot be skipped.',
+  'Modbus RTU 实操：温湿度进 HA': 'Modbus RTU hands-on: temperature/humidity into HA',
+  'XIAO + RS485 接现场设备': 'XIAO + RS485 to field devices',
+  'XIAO ESP32C6 + RS485 扩展板': 'XIAO ESP32C6 + RS485 breakout',
+  'XIAO ESP32C6 开发板': 'XIAO ESP32C6 dev board',
+  'XIAO ESP32C6 现场总线桥': 'XIAO ESP32C6 fieldbus bridge',
+  'XIAO RS485 扩展板（113991354）': 'XIAO RS485 breakout (113991354)',
+  'XIAO 烧 ESPHome，经 RS485 扩展板读 XY-MD02 寄存器，把温湿度变成实体并留寄存器记录':
+    'Flash ESPHome on the XIAO, read XY-MD02 registers through the RS485 breakout, turn temperature/humidity into entities and keep register records',
+  'reComputer RK3576-0864 边缘主机': 'reComputer RK3576-0864 edge host',
+  'reTerminal E1003 电子纸触控看板': 'reTerminal E1003 e-paper touch dashboard',
+  '「485 是路，Modbus 是规则」：从 XIAO + RS485 扩展板到温度实体的完整链路':
+    '485 is the road, Modbus is the rule: the full chain from XIAO + RS485 breakout to a temperature entity',
+  '一写：红绿蓝常亮与闪烁 · 12V': 'One write: red/green/blue steady and flashing · 12V',
+  '一读：环境温湿度，出厂地址 01': 'One read: ambient temperature/humidity, factory address 01',
+  '三色灯：第二个 485 设备': 'Tri-color lamp: the second 485 device',
+  '不依赖云平台：主线全本地，公网只用于装依赖与远程维护':
+    'No cloud-platform dependence: the main line is fully local; the public internet is only for installing dependencies and remote maintenance',
+  '不包含现场电气施工（RS485 布线、12V 供电按现场规范由持证方完成）与长周期驻场运维':
+    'No on-site electrical work (RS485 cabling and 12V supply per site codes by licensed parties) and no long-term resident O&M',
+  不含结课交付物: 'No capstone deliverable',
+  '不承诺固件与 HA 版本的长期兼容，版本以现场预演为准':
+    'No promise of long-term firmware / HA version compatibility; versions follow the on-site rehearsal',
+  '不承诺毫秒级实时控制回路；学员不碰强电，不接 AC 220V 及以上回路':
+    'No millisecond real-time control loops; students never touch mains power or AC 220V-and-above circuits',
+  '不替代消防、电梯、门禁强制联动等安全关键系统，不做安全级控制':
+    'Does not replace safety-critical systems such as fire, elevator or access-control interlocks; no safety-grade control',
+  '两台现场 RS485 设备进本地 HA，读数上墙、阈值联动':
+    'Two field RS485 devices into local HA, readings on the wall, threshold linkage',
+  '两档同一套硬件与同一套方案，差别在「看一遍」还是「自己部署一遍并留下可复核的记录」。':
+    'Same hardware and same solution for both tiers; the difference is watching once versus deploying yourself and leaving re-checkable records.',
+  '为 XIAO 扩展工业 RS485 接口': 'Adds an industrial RS485 interface to the XIAO',
+  '交付四件套：需求工作单、BOM 验证表、设备接入验证记录、复盘。学员基础要求：能看懂网页后台与命令行，不要求会写代码。':
+    'Four-piece delivery: requirements worksheet, BOM verification sheet, device-onboarding verification record, retrospective. Student baseline: able to read a web admin and a command line; coding not required.',
+  '产出 HA 认知卡、每人登录与 HA↔E1003 双向控制证据、AI 方案与 BOM 要点、项目 4 问初判。':
+    'Outputs: HA cognition card, per-person login plus HA↔E1003 two-way control evidence, AI solution & BOM key points, and a first pass at the 4 project questions.',
+  '亲手在 HA 与 E1003 上各控制一次，看到双向同步':
+    'Control once from HA and once from E1003 yourself, and see two-way sync',
+  '人验证 AI 的产出': 'Humans verify AI output',
+  '体验课 · L1': 'Experience course · L1',
+  '作为现场 RS485 总线桥而不是网关：XIAO 上跑 ESPHome，经 RS485 扩展板接温湿度表与三色灯，再通过 Wi-Fi 把数据交给 Home Assistant。':
+    'A field RS485 bus bridge, not a gateway: ESPHome on the XIAO connects the temperature/humidity meter and tri-color lamp through the RS485 breakout, then hands data to Home Assistant over Wi-Fi.',
+  '先判一档 → HA 是什么 → 每人登录并控制一次':
+    'Judge a tier first → what HA is → everyone logs in and controls once',
+  '先让 AI 出方案，再用真机验证每一步':
+    'Let AI produce the solution first, then verify every step on real hardware',
+  入门到进阶: 'Beginner to intermediate',
+  '全流程不依赖云平台：HA 与 E1003 都在局域网内，断网仍可看可控。':
+    'The whole flow avoids cloud platforms: HA and E1003 sit inside the LAN; viewing and control survive an outage.',
+  '关键转折点 · 从照着方案部署，到回现场适配':
+    'Key turning point · from deploying by the book to adapting back on site',
+  '写清给谁做、解决什么、边界在哪、怎么验收；对照开场的判断留一份改判记录':
+    'Write clearly who it is for, what it solves, where the boundaries are and how to accept; keep a re-judgement record against the opening judgement',
+  '写项目 4 问，对照开场判断做改判记录':
+    'Write the 4 project questions and make a re-judgement record against the opening judgement',
+  '判断 + HA + 双向控制': 'Judgement + HA + two-way control',
+  '另配 1 个 12V/1A 电源与「二进四出」接线端子：传感器与灯共用这一个电源、分两路供电；RS485 扩展板不外供 12V，其 GND 须与电源负极共地。另配 Cat6 网线与场地路由器；RS485 继电器与 DDSU666 电表为 L2 可选件。':
+    'Also supplied: one 12V/1A PSU and a two-in-four-out terminal block — sensor and lamp share this single supply on two branches; the RS485 breakout does not output 12V and its GND must share ground with the supply negative. Plus Cat6 cable and a site router; RS485 relay and DDSU666 meter are L2 options.',
+  '只做辅助监控与低风险控制，不替代安全 PLC 与法定安全系统。':
+    'Auxiliary monitoring and low-risk control only; never a replacement for safety PLCs or statutory safety systems.',
+  '台架支持在设备接入环节之后，接入合作企业或校内现有的 RS485 与 Modbus 仪表，让学员面对真实设备完成地址规划、点位映射与调试。':
+    'After the onboarding stage the rig accepts existing RS485 / Modbus instruments from partner companies or the school, letting students do address planning, point mapping and debugging on real devices.',
+  '含结课交付物（四件套）': 'Includes capstone deliverable (four-piece set)',
+  '哪些结论 AI 给对了、哪些必须人改、失败定位到哪一步，以及迁移到自己项目的下一步动作。':
+    'Which conclusions AI got right, which humans must change, where a failure was located, and the next action for migrating to your own project.',
+  '商业楼宇、老旧设施、酒店公寓与工厂辅助车间里，空调、照明、安防常年各跑各的，运维人员要在不同平台间来回切换，数据互不相通。现场的温湿度、信号灯、继电器多是 RS485 老设备，协议封闭，想多接一台、多加一条联动规则都得找原厂，改造成本高、周期长。':
+    'In commercial buildings, ageing facilities, hotel apartments and factory auxiliary workshops, HVAC, lighting and security run separately year after year; O&M staff switch between platforms and data never connects. On-site temperature/humidity meters, signal lamps and relays are mostly legacy RS485 devices with closed protocols — adding one device or one linkage rule means going back to the OEM, so retrofits are costly and slow.',
+  商业楼宇与办公园区的设备增量改造:
+    'Incremental device retrofit in commercial buildings and office parks',
+  '在 HA 里配阈值判定与联动：越限即改变三色灯状态，并把结果推到 E1003 看板':
+    'Configure threshold judgement and linkage in HA: crossing a limit changes the tri-color lamp state and pushes the result to the E1003 dashboard',
+  '在 HA 里配阈值联动，让三色灯随现场状态变化':
+    'Configure threshold linkage in HA so the tri-color lamp follows site state',
+  '在局域网内做面板与中枢的双向控制：E1003 触控 → HA 实体 → 现场设备':
+    'Two-way control between panel and hub inside the LAN: E1003 touch → HA entity → field device',
+  '地址规划固定传感器 01、灯 02；灯出厂也是 01，不改址必然冲突。扩展板 GND 须与 12V 负极共地，学员不碰强电。讲师课前必须完成真机预演，未预演前 L2 内容按设计稿口径介绍。':
+    'Address planning is fixed: sensor 01, lamp 02; the lamp ships at 01 too, so without re-addressing a clash is inevitable. The breakout GND must share ground with the 12V negative; students never touch mains. Instructors must complete a real-hardware rehearsal before class; until then L2 content is presented as design-stage.',
+  '场景、工况、约束与验收标准的完整描述，以及 AI 追问后补齐的信息，作为后续选型与部署的依据。':
+    'Full description of scenario, operating conditions, constraints and acceptance criteria, plus information completed after AI follow-ups, as the basis for later selection and deployment.',
+  '复盘（现场卡点与下次改进）': 'Retrospective (site blockers and next improvements)',
+  '多协议工业网关：Docker / MQTT / 点位规模 → 边缘命令工作台：API 验收与白名单':
+    'Multi-protocol industrial gateway: Docker / MQTT / point scale → edge command workbench: API acceptance and allow-list',
+  '多协议网关控制台与边缘命令工作台：看点位规模、MQTT 回执与 API 验收口径':
+    'Multi-protocol gateway console and edge command workbench: point scale, MQTT acknowledgements and API acceptance criteria',
+  多门店统一看板与远程巡检: 'Unified dashboard across stores and remote inspection',
+  守住电气与预演底线: 'Hold the electrical and rehearsal bottom line',
+  '完成地址规划、寄存器读写与带回差的自动化':
+    'Complete address planning, register read/write and automation with hysteresis',
+  '官方方案跑通只是起点。真正交付时，地址要按现场重排、供电要共地、点位要按客户回路命名，还要留下可复核的接入验证记录——这些都是 AI 替代不了、必须人到现场做的部分。':
+    'Getting the official solution running is only the start. Real delivery means re-planning addresses to the site, sharing supply ground, naming points after customer circuits, and leaving re-checkable onboarding records — all parts AI cannot replace and a human must do on site.',
+  '实战课 · L2': 'Hands-on course · L2',
+  '局域网与容器部署、备份恢复策略、集成方式的选择，为现场交付打底':
+    'LAN and container deployment, backup/restore strategy, integration choices — groundwork for on-site delivery',
+  '工业级温湿度变送器，RS485 / Modbus RTU，出厂地址 01。课堂上作为「读」的那台设备，与三色灯共用一路 12V 电源、同一条总线。':
+    'Industrial temperature/humidity transmitter, RS485 / Modbus RTU, factory address 01. In class it is the read device, sharing one 12V supply and one bus with the tri-color lamp.',
+  工厂辅助车间的温湿度监视与灯语告警:
+    'Temperature/humidity monitoring and lamp-language alarms in factory auxiliary workshops',
+  '开场：先判一档，再看 HA 已经在控制':
+    'Opening: judge a tier first, then see HA already in control',
+  '找方案 + 出 BOM · 人核对官方页': 'Find solutions + produce BOM · humans check official pages',
+  '把 XIAO 的串口转成 A/B 差分 RS485，支持 Modbus RTU 读写。是消费级主控连接工业总线的桥接硬件，接线时 GND 必须与 12V 负极共地。':
+    'Converts the XIAO serial port to A/B differential RS485 with Modbus RTU read/write. Bridge hardware linking a consumer-grade controller to an industrial bus; when wiring, GND must share ground with the 12V negative.',
+  '把地址规划、寄存器映射、接入验证记录整理成可交接的交付件':
+    'Organise address planning, register mapping and onboarding verification records into handover-ready deliverables',
+  '把现场 RS485 设备接进本地 HA，读数上墙、状态可视':
+    'Bring field RS485 devices into local HA, readings on the wall, state visible',
+  '把现场 RS485 设备（温湿度变送器、三色信号灯，可选继电器与电表）接入本地 HA，统一读数与状态':
+    'Onboard field RS485 devices (temperature/humidity transmitter, tri-color signal lamp, optional relay and meter) into local HA with unified readings and state',
+  '把现场温湿度表和信号灯接进本地平台，读数上墙、阈值联动，数据不出内网。':
+    'Connect the site temperature/humidity meter and signal lamp to a local platform: readings on the wall, threshold linkage, data never leaves the intranet.',
+  '按温湿度阈值驱动三色灯，加回差避免临界点抖动，至少跑通一条完整联动':
+    'Drive the tri-color lamp by temperature/humidity thresholds, add hysteresis to avoid chatter at the limit, and run at least one complete linkage',
+  '按验收清单独立复核一遍，演示四件套并说明这套方案的能力边界':
+    "Re-check independently against the acceptance checklist, demo the four-piece set and state the solution's capability boundaries",
+  描述现场需求: 'Describe site requirements',
+  搜官方可部署方案: 'Search officially deployable solutions',
+  '改地址避冲突、写线圈控红绿蓝、两台设备同一条总线共用 12V，留地址规划记录':
+    'Re-address to avoid clashes, write coils to control red/green/blue, two devices sharing one bus and one 12V supply, keeping an address-planning record',
+  '改造依赖公网云平台，断网即失能':
+    'Retrofits depend on public cloud platforms; an outage disables them',
+  '方案交付顾问的角色定位、本地中枢架构、四件套交付要求与不可逾越的安全边界':
+    "The solution-delivery consultant's role, local hub architecture, four-piece delivery requirements and non-negotiable safety boundaries",
+  方案认知与亲手接入: 'Solution awareness and hands-on onboarding',
+  本地中枢: 'Local hub',
+  '本地中枢 · 跑 Home Assistant，数据不出内网':
+    'Local hub · runs Home Assistant, data never leaves the intranet',
+  '本地中枢主机，运行 Home Assistant': 'Local hub host running Home Assistant',
+  '本地优先：数据不出内网，断网仍可看、可控。':
+    'Local-first: data never leaves the intranet; viewing and control survive an outage.',
+  '本地部署 · 总线接入 · 看板与自动化':
+    'Local deployment · bus onboarding · dashboard and automation',
+  '本课程的教学核心设备，围绕「本地中枢 + 现场总线接入 + 触控看板」构建。':
+    'The core teaching device of this course, built around local hub + field bus onboarding + touch dashboard.',
+  '模块 0–6': 'Modules 0–6',
+  '模块 8–10': 'Modules 8–10',
+  '每人在电脑和手机上登录，HA 与 E1003 各控制一次，留下双向同步的证据':
+    'Everyone logs in on computer and phone, controls once from HA and once from E1003, leaving evidence of two-way sync',
+  '温湿度读取的原始帧与解析值、三色灯写控制的回执、E1003 面板与中枢的双向控制证据。':
+    'Raw frames and parsed values of temperature/humidity reads, acknowledgements of tri-color lamp write control, and two-way control evidence between E1003 panel and hub.',
+  '烧录电子纸面板固件，显示状态与数值、放按钮，验证面板与中枢的双向控制':
+    'Flash the e-paper panel firmware, show state and values, place buttons, and verify two-way control between panel and hub',
+  '独立复核 + 复盘演示': 'Independent re-check + retrospective demo',
+  '独立把温湿度变送器与三色灯接进同一条 485 总线':
+    'Independently put the temperature/humidity transmitter and tri-color lamp on the same 485 bus',
+  '环节 0–2 · 约 80 min': 'Steps 0–2 · about 80 min',
+  '环节 3–5 · 约 70 min': 'Steps 3–5 · about 70 min',
+  '环节 6 · 约 25 min': 'Step 6 · about 25 min',
+  '现场 485 总线桥 · 跑 ESPHome，Wi-Fi 接 HA；已焊接排针版，勿与 C5（100010048）混淆':
+    'Field 485 bus bridge · runs ESPHome, joins HA over Wi-Fi; pre-soldered header version — do not confuse with C5 (100010048)',
+  '现场执行，一写：HA 直控红绿蓝':
+    'On-site execution, one write: HA directly controls red/green/blue',
+  '现场环境读数，一读：Modbus RTU 输入':
+    'On-site environmental readings, one read: Modbus RTU input',
+  '现场老设备协议封闭，多见一个数都要找原厂':
+    'Legacy on-site devices have closed protocols; even reading one more value means going to the OEM',
+  '现场设备怎么变成 HA 实体': 'How field devices become HA entities',
+  '生成 BOM 并逐条核对': 'Generate a BOM and check it line by line',
+  '用 AI 搜出一个官方方案并生成 BOM，再回官方页核对':
+    'Use AI to find an official solution and generate a BOM, then check back on the official page',
+  '用 Agent 搜官方 ePaper 方案、生成 BOM，再回官方页逐条核对型号、接口与供电':
+    'Use Agent to search official ePaper solutions and generate a BOM, then check model, interface and power line by line on the official page',
+  '用 ESPHome 把 XIAO 配成现场总线桥，按地址规划接多台设备':
+    'Use ESPHome to configure the XIAO as a field bus bridge and connect multiple devices per the address plan',
+  '用 RK3576 + Home Assistant 把现场 RS485 设备接进本地中枢，E1003 电子纸做触控看板，数据不出内网，断网仍可看可控。':
+    'Use RK3576 + Home Assistant to bring field RS485 devices into a local hub, with E1003 e-paper as touch dashboard; data never leaves the intranet and viewing/control survive an outage.',
+  '用 Solution CLI / Agent 生成方案与 BOM，再回官方页面逐条核对':
+    'Use Solution CLI / Agent to generate solutions and BOMs, then check line by line on official pages',
+  '用 Solution CLI 生成方案与 BOM，再回官方页面逐条验真':
+    'Use Solution CLI to generate solutions and BOMs, then verify line by line on official pages',
+  留下别人能照着复核的设备接入验证记录:
+    'Leave a device-onboarding verification record others can re-check against',
+  '留下可复核的接入验证记录，交给下一个人接手':
+    'Leave a re-checkable onboarding verification record for the next person to take over',
+  '登录 HA + 双向控制': 'Log in to HA + two-way control',
+  '盲选 go / 先验证 / 暂不上；现场看 HA 点灯、E1003 同步刷新，先建立「这套东西已经在跑」的直觉':
+    'Blind pick go / verify first / hold off; on site watch HA light the lamp and E1003 refresh in sync, first building the intuition that this thing is already running',
+  '看懂 HA 网页里的设备、实体、自动化三层结构，理解「数据留在内网」对客户意味着什么':
+    'Understand the three layers — devices, entities, automations — in the HA web UI, and what data stays on the intranet means for customers',
+  '看懂一套已经在跑的本地系统，亲手控制一次':
+    'Understand a local system already running, and control it once yourself',
+  '看板 + 实体链路 + AI 搜方案': 'Dashboard + entity chain + AI solution search',
+  '看面板布局、实体映射与电子纸刷新机制，明确它不是独立系统，而是 HA 的一块屏':
+    'Look at panel layout, entity mapping and e-paper refresh mechanics, making clear it is not a standalone system but one screen of HA',
+  '约 3 小时': 'About 3 hours',
+  '约 3 小时 · 7 个环节 · 看懂一套已经跑通的系统，判断该不该做':
+    'About 3 hours · 7 steps · understand a system already running and judge whether to do it',
+  '约 3 小时 · 半天': 'About 3 hours · half a day',
+  '约 3 小时（体验课 · L1）': 'About 3 hours (experience course · L1)',
+  约3h: 'About 3h',
+  '老旧设施的 RS485 设备利旧升级': 'Reuse-and-upgrade of RS485 devices in ageing facilities',
+  '联动规则支持自由替换。讲师可把实训场景延伸到机房温控、冷链仓储或车间环境监管，让学员按自己的业务阈值改判定条件，再现场看灯与看板是否跟着变。':
+    'Linkage rules can be freely swapped. Instructors can extend the lab scene to server-room temperature control, cold-chain warehousing or workshop environmental supervision, letting students change judgement conditions to their own business thresholds and then watch on site whether lamp and dashboard follow.',
+  '自动化与控制：阈值 / 回差': 'Automation and control: threshold / hysteresis',
+  '角色、架构与安全边界': 'Roles, architecture and safety boundaries',
+  '角色架构与安全边界 → HA 进阶（网络/容器/备份）→ Modbus RTU 读温湿度 → 三色灯改址写线圈 → E1003 面板 → 阈值与回差自动化 → AI 复核与复盘':
+    'Roles, architecture and safety boundaries → HA advanced (network/container/backup) → Modbus RTU temperature/humidity read → tri-color lamp re-address and coil write → E1003 panel → threshold and hysteresis automation → AI review and retrospective',
+  '让 AI 出需求与 BOM，人逐条验真；明确哪些结论必须回官方文档核对，不能直接采信':
+    'Let AI produce requirements and BOM; humans verify line by line; make clear which conclusions must be checked against official docs and cannot be taken on trust',
+  设备接入验证记录: 'Device-onboarding verification record',
+  '设备接入验证记录（地址规划 + 寄存器映射 + 实测读数）':
+    'Device-onboarding verification record (address planning + register mapping + measured readings)',
+  '说清本地中枢、实体与自动化的关系，知道数据为什么不走云':
+    'Explain the relationship among local hub, entities and automations, and why data avoids the cloud',
+  '跑 ESPHome，把 RS485 设备接进 Wi-Fi': 'Run ESPHome to bring RS485 devices onto Wi-Fi',
+  '转 A/B 差分 · Modbus RTU 读写': 'Converts to A/B differential · Modbus RTU read/write',
+  '逐条记录「AI 说法 → 官方页面写法 → 结论 → 证据链接」，含物理兼容性判定与成本量级。':
+    'Record line by line: AI claim → official-page wording → conclusion → evidence link, including physical compatibility judgement and cost order of magnitude.',
+  '部署 HA 并配置集成': 'Deploy HA and configure integrations',
+  部署交付与双设备联动: 'Deployment delivery and two-device linkage',
+  '酒店、公寓与公共空间的环境状态上墙':
+    'Put environmental state on the wall in hotels, apartments and public spaces',
+  需求工作单: 'Requirements worksheet',
+  '项目 4 问 + 改判 + 收束': '4 project questions + re-judgement + wrap-up',
+  项目复盘: 'Project retrospective',
+  // M2
+  '100 TOPS 级端侧算力，用于理解三种部署中最贵的一种。课程不要求学员部署离线语音管线，只要求能说清什么场景才值得上这一档。':
+    '100-TOPS-class edge compute, used to understand the most expensive of the three deployments. The course does not ask students to deploy an offline voice pipeline, only to explain which scenarios justify this tier.',
+  '1–2 天 · 用 AI 走完需求 → 方案 → BOM → 部署 → 验证':
+    '1–2 days · run requirements → solution → BOM → deployment → verification with AI',
+  '8GB / 64GB 的 RK3576 边缘计算机，跑 Docker 化的业务系统与 MCP 桥接服务，让库存与工单数据留在局域网内。L2 学员实操，L1 只做演示。':
+    'An 8GB / 64GB RK3576 edge computer running containerized business systems and an MCP bridging service so inventory and work-order data stay inside the LAN. L2 students hands-on; L1 demo only.',
+  'AI 现场选型：每组写需求卡': 'Live AI sizing: each group writes a requirements card',
+  'AI 能很快给出一套方案和 BOM，但型号是否停产、接口是否够用、成本量级是否离谱，只有回官方方案页与产品页逐条核对才知道。这一步人不能省。':
+    'AI can produce a solution and BOM quickly, but whether a part is discontinued, whether interfaces suffice, whether the cost order of magnitude is absurd — only checking line by line against the official solution and product pages tells you. Humans cannot skip this step.',
+  'AI 需求卡与 AI 产出核对记录': 'AI requirements card and check record of AI output',
+  'AI 需求卡与产出核对记录': 'AI requirements card and output check record',
+  'BOM 选型与兼容性核对 → 部署与 MCP 桥接 → 项目收尾与复盘':
+    'BOM selection and compatibility check → deployment and MCP bridging → project close-out and review',
+  'BOM 选型与防呆': 'BOM selection and fool-proofing',
+  'Day 2（可选）· 4–6h': 'Day 2 (optional) · 4–6h',
+  'L1 不要求技术背景；L2 需具备基本系统与网络基础，会看网页后台与命令行即可':
+    'L1 requires no technical background; L2 needs basic system and network literacy — reading a web admin and a command line is enough',
+  'L1 带走 AI 需求卡与选型 4 问初判；L2 走完需求 → 方案 → BOM → 部署 → 验证，交付一份可复核的复盘。':
+    'L1 takes away an AI requirements card and a first pass at the 4 sizing questions; L2 runs requirements → solution → BOM → deployment → verification and delivers a reviewable retrospective.',
+  'L1 的重点是「看懂并敢判断」：知道有现成方案、知道 AI 能出方案、知道怎么验。L2 的重点是「能交付」：把自己的项目从需求一路做到验证，并留下别人能复核的记录。':
+    'L1 focuses on understand and dare to judge: know ready-made solutions exist, know AI can produce one, know how to verify. L2 focuses on can deliver: take your own project from requirements all the way to verification, leaving records others can re-check.',
+  'L1：仓储、零售、展厅、园区、养老与工业场景的项目负责人与采购决策人':
+    'L1: project owners and purchasing decision-makers in warehousing, retail, showrooms, parks, eldercare and industrial settings',
+  'L2：解决方案商、系统集成商的售前 / 实施 / 交付工程师':
+    'L2: pre-sales / implementation / delivery engineers at solution providers and system integrators',
+  'M2 不教配置 Watcher、不部署 WMS、不桥接 MCP 细节，而是带学员走一遍「看现成方案 → 向 AI 提需求 → 亲手验证 → 迁移到自己项目」。讲师的价值在于把 AI 答案里对不上现场的部分指出来。':
+    "M2 does not teach Watcher configuration, WMS deployment or MCP bridging details; it walks students through look at ready-made solutions → put requirements to AI → verify by hand → migrate to your own project. The instructor's value lies in pointing out where AI answers do not match the site.",
+  'SenseCAP Watcher 多模态终端': 'SenseCAP Watcher multimodal terminal',
+  'SenseCraft Solution 方案门户': 'SenseCraft Solution portal',
+  'Watcher + 方案门户': 'Watcher + solution portal',
+  'Watcher ↔ 云端版、RK3576 ↔ 数据存本地、Jetson ↔ 完全离线，三种部署一一对应':
+    'Watcher ↔ cloud edition, RK3576 ↔ data-stays-local, Jetson ↔ fully offline: three deployments mapped one-to-one',
+  'Watcher 语音查库存 → 多模态 AI 能做什么 → 三种部署对比':
+    'Watcher voice stock query → what multimodal AI can do → comparing three deployments',
+  'reComputer J4012（仅作「完全离线档」认知，不实操）':
+    'reComputer J4012 (awareness of the fully-offline tier only, no hands-on)',
+  'solution-cli 安装、Agent 宿主挂载、人用界面与 AI 用 CLI 的分工、断网降级':
+    'solution-cli install, Agent host mounting, division between the human UI and the AI CLI, offline degradation',
+  '「完全离线档」的算力参照，只讲不练':
+    'Compute reference for the fully-offline tier: explained, not practised',
+  不承诺对模糊主观多轮逻辑的准确推理:
+    'No promise of accurate reasoning over vague, subjective multi-turn logic',
+  '不教 Watcher 设备配置、不部署 WMS、不做模型训练与量化':
+    'No Watcher device configuration teaching, no WMS deployment, no model training or quantization',
+  '不演示人脸身份识别、不做生物特征追踪；人脸相关能力只作为「数据存本地」档位的方案介绍':
+    'No face-identification demos and no biometric tracking; face-related capability is introduced only as a solution option in the data-stays-local tier',
+  '业务系统容器部署、MCP 桥接、verify 退出码与排障上限':
+    'Container deployment of business systems, MCP bridging, verify exit codes and troubleshooting limits',
+  '业务系统封闭，难以与存量 WMS / ERP 对接':
+    'Closed business systems, hard to integrate with existing WMS / ERP',
+  '两档共用同一套方案与同一批硬件；差别在 L2 要自己把项目跑通并留下验证记录。':
+    'Both tiers share one solution and one hardware set; the difference is that L2 must run your own project through and leave verification records.',
+  '云端、数据存本地、完全离线三种部署，差别不只是价格，还有数据合规、网络条件与运维能力。用现场案例把这四条讲透。':
+    'Cloud, data-stays-local and fully-offline deployments differ not only in price but in data compliance, network conditions and O&M capability. Site cases make all four dimensions clear.',
+  '交付：AI 需求卡、方案与 BOM 核对表、部署验证记录、复盘。不教 Watcher 配置，不部署 WMS，不做模型训练。':
+    'Delivery: AI requirements card, solution & BOM check sheet, deployment verification record, retrospective. No Watcher configuration teaching, no WMS deployment, no model training.',
+  '产出 AI 需求卡与核对记录、一次 Watcher 语音与视觉体验、每人一份选型 4 问初判。':
+    'Outputs: AI requirements card with check record, one Watcher voice-and-vision experience, and a per-person first pass at the 4 sizing questions.',
+  '亲手体验 + 4 问初判': 'Hands-on experience + first pass at 4 questions',
+  '亲手体验 · 用真实方案验证 AI 的答案': 'Hands-on · verify AI answers against real solutions',
+  '亲手体验：语音查询 + 视觉触发': 'Hands-on: voice query + visual trigger',
+  '亲手提一次需求，拿到 AI 出的方案与设备清单':
+    'Put a requirement to AI yourself once and get its solution and device list',
+  '仅「完全离线档」认知 · L1 讲档位、不实操':
+    'Fully-offline tier awareness only · L1 explains the tier, no hands-on',
+  '关键转折点 · 从「听懂 AI 说什么」到「能验证 AI 给的方案」':
+    'Key turning point · from understanding what AI says to being able to verify the solution it gives',
+  写清场景与约束: 'Write the scenario and constraints clearly',
+  '判断云端 / 数据存本地 / 完全离线三种部署该怎么选':
+    'Judge how to choose among cloud / data-stays-local / fully-offline deployments',
+  变成可落地的方案: 'into a deployable solution',
+  '另配 Wi-Fi 6 路由器、场地显示器与网线；L2 需要每组一台 RK3576-0864。':
+    'Also a Wi-Fi 6 router, site monitor and Ethernet cables; L2 needs one RK3576-0864 per group.',
+  '含主线设备、必需配件与可选配件，标注型号、接口、供电与兼容性结论，以及成本量级。':
+    'Covers main-line devices, required and optional accessories, with model, interface, power and compatibility conclusions plus cost order of magnitude.',
+  '含环境准备、业务系统容器部署、MCP 桥接配置、verify 结果与排障过程。':
+    'Includes environment prep, container deployment of business systems, MCP bridge configuration, verify results and troubleshooting.',
+  含结课交付物: 'Includes capstone deliverable',
+  '哪些结论 AI 给对了、哪些必须人改，以及下次遇到同类现场时的追问清单。':
+    'Which conclusions AI got right, which humans must change, and a follow-up question list for the next similar site.',
+  回方案门户逐条核对: 'Check line by line back on the solution portal',
+  '场景、工况、约束、验收的完整描述，以及四类黄金追问：集中还是分散、有无市电、是否利旧、隐私顾虑':
+    'Full description of scenario, operating conditions, constraints and acceptance, plus four golden follow-ups: centralised or distributed, mains available or not, reuse or not, privacy concerns',
+  '多模态 AI 能做什么': 'What multimodal AI can do',
+  '完全离线档需要 100 TOPS 级边缘算力，课程只讲档位与边界，不承诺学员能独立部署':
+    'The fully-offline tier needs 100-TOPS-class edge compute; the course only explains the tier and its boundaries, not a promise that students can deploy it alone',
+  '完成部署与验证，并留下可复核的记录':
+    'Complete deployment and verification, leaving re-checkable records',
+  对照三种部署判断选型: 'Judge selection against the three deployments',
+  '小组用自己的项目走完需求到验证，现场跑通并提交复盘':
+    'Groups run their own project from requirements to verification, get it working on site and submit a retrospective',
+  '工业隔离区语音交互：纯局域网内的语音查询与设备状态播报':
+    'Voice interaction in industrial isolation zones: voice queries and device-state announcements purely inside the LAN',
+  '工具链安装与环境 → 需求工程与黄金追问 → 方案探索与工况诊断':
+    'Toolchain install and environment → requirements engineering and golden follow-ups → solution exploration and condition diagnosis',
+  工具链认知与环境: 'Toolchain awareness and environment',
+  '开场演示：Watcher 语音查库存': 'Opening demo: Watcher voice stock query',
+  '必需 / 可选配件、物理兼容性评级、成本量级，把「看起来能接」变成「确认能接」':
+    'Required / optional accessories, physical compatibility ratings, cost order of magnitude — turning looks-connectable into confirmed-connectable',
+  总结答疑与带走: 'Wrap-up Q&A and takeaways',
+  '把仓储换成展厅导览、设备巡检或会议室调度，需求卡的写法不变，AI 出的方案会完全不同——这本身就是最好的选型练习。':
+    "Swap warehousing for showroom guiding, equipment inspection or meeting-room scheduling: the requirements card is written the same way but AI's solution comes out completely different — that itself is the best selection exercise.",
+  '把场景、工况、约束、验收写成一页需求；AI 给出的方案与设备清单逐条回官方页核对，留下差异记录。':
+    "Write scenario, conditions, constraints and acceptance into a one-page requirement; check AI's solution and device list line by line against official pages, keeping a difference record.",
+  '把工况、约束与验收标准写成 AI 能用的需求':
+    'Write operating conditions, constraints and acceptance criteria into requirements AI can use',
+  '把现场需求描述清楚，让 AI 出方案、设备清单与成本量级':
+    'Describe site requirements clearly so AI produces a solution, device list and cost order of magnitude',
+  '按行业搜方案、看端侧价值、回官方落地页与 GitHub 核验工况可行性':
+    'Search solutions by industry, see edge-side value, and verify condition feasibility on official landing pages and GitHub',
+  换一个现场: 'Switch to another site',
+  '提需求 + 档位谱系': 'Raise requirements + the tier spectrum',
+  '提需求 → 方案 → 设备 → BOM → 成本量级':
+    'Raise requirements → solution → devices → BOM → cost order of magnitude',
+  '故意给一条过时或含糊的需求，看 AI 如何自信地给出错误 BOM，再带学员回产品页逐条推翻。这比讲十遍「要验证」有效。':
+    'Deliberately give an outdated or vague requirement, watch AI confidently produce a wrong BOM, then take students back to product pages to overturn it line by line. More effective than saying verify ten times.',
+  '数据放哪是选型决策：云端版、数据存本地（RK3576）、完全离线（Jetson）三种部署对应不同硬件与合规要求；课程讲清怎么选，不教部署 WMS 与桥接细节。':
+    'Where data lives is a sizing decision: cloud edition, data-stays-local (RK3576) and fully-offline (Jetson) map to different hardware and compliance requirements; the course explains how to choose, not WMS deployment or bridging details.',
+  '断网时只保证方案检索与预置案例讲解，部署与云端模型调用不可用':
+    'During an outage only solution search and preset case walkthroughs are guaranteed; deployment and cloud model calls are unavailable',
+  '方案 + BOM + 成本量级（人已逐条核对）':
+    'Solution + BOM + cost order of magnitude (human-checked line by line)',
+  '方案与 BOM 选型表': 'Solution and BOM selection sheet',
+  方案探索与诊断: 'Solution exploration and diagnosis',
+  方案门户: 'Solution portal',
+  '方案门户主案例：AI 语音仓库管理三种部署对比（云端 / 数据存本地 / 完全离线）':
+    'Solution-portal main case: AI voice warehouse management, three deployments compared (cloud / data-stays-local / fully-offline)',
+  '模块 0–2': 'Modules 0–2',
+  '模块 3–5': 'Modules 3–5',
+  '每组写一张需求卡，讲师逐组投屏让 AI 输出方案、设备与成本量级':
+    'Each group writes one requirements card; the instructor screens each group in turn while AI outputs solution, devices and cost order of magnitude',
+  '每组写需求卡让 AI 出方案 → 对应到 Watcher / RK3576 / Jetson 三种部署':
+    'Each group writes a requirements card for AI to produce a solution → mapped to the three deployments Watcher / RK3576 / Jetson',
+  '每组用预装应用跑一次语音查询与一次视觉触发，再完成选型 4 问初判':
+    'Each group runs one voice query and one visual trigger with pre-installed apps, then completes a first pass at the 4 sizing questions',
+  '演示 + 认知 + 看方案': 'Demo + awareness + see solutions',
+  '独立完成 BOM 选型与兼容性核对': 'Complete BOM selection and compatibility check independently',
+  '环节 1–3 · 约 55 min': 'Steps 1–3 · about 55 min',
+  '环节 4–5 · 约 45 min': 'Steps 4–5 · about 45 min',
+  '环节 6–7 · 约 70 min': 'Steps 6–7 · about 70 min',
+  '现场说一句话查库存、录出入库，先让人看到「说话就能办业务」':
+    'On site, check stock and log inbound/outbound with one sentence, so people first see that speaking gets business done',
+  现成方案浏览: 'Browse ready-made solutions',
+  '用 AI 完成一套可交付的方案': 'Use AI to complete a deliverable solution',
+  '用 AI 把语音与多模态需求变成可落地的方案':
+    'Use AI to turn voice and multimodal requirements into deployable solutions',
+  '用 AI 把语音与多模态需求变成可落地的方案：先看现成案例，再让 AI 出方案与设备清单，人逐条验证后亲手体验一次。':
+    'Use AI to turn voice and multimodal requirements into deployable solutions: first look at ready-made cases, then let AI produce a solution and device list, verify line by line, and experience it once yourself.',
+  '用 AI 把需求变成方案': 'Use AI to turn requirements into solutions',
+  '看懂能做什么，判断该不该做': 'Understand what can be done and judge whether to do it',
+  '看懂语音查询如何经工具调用接到业务系统，判断可行性与边界':
+    'Understand how voice queries reach business systems via tool calls, and judge feasibility and boundaries',
+  '看懂语音查询怎么接到业务系统，知道哪一步必须人来做':
+    'Understand how voice queries connect to business systems, and know which step a human must do',
+  '看现成方案 + 提一次需求 + 亲手体验终端':
+    'See ready-made solutions + raise one requirement + experience the terminal yourself',
+  '端侧多模态终端 · 语音与视觉体验入口':
+    'Edge multimodal terminal · entry point for voice and vision experience',
+  '端侧多模态终端，语音查询与视觉触发的体验载体':
+    'Edge multimodal terminal, the experience carrier for voice queries and visual triggers',
+  端到端部署验证记录与复盘: 'End-to-end deployment verification record and retrospective',
+  '约 3 小时 · 7 个环节 · 看方案、提需求、亲手体验一次':
+    'About 3 hours · 7 steps · see solutions, raise requirements, experience once yourself',
+  '给自己的项目做一次 go / no-go 初判': 'Make a first go / no-go judgement for your own project',
+  职业院校与应用型本科相关专业师生:
+    'Teachers and students of related majors at vocational colleges and applied undergraduate programmes',
+  视觉事件触发与自动化任务联动: 'Visual event triggers linked with automation tasks',
+  视觉触发一次: 'One visual trigger',
+  '让 AI 出错': 'Let AI make mistakes',
+  '让 AI 搜方案并出清单': 'Let AI search solutions and produce a list',
+  讲清三种部署的分界: 'Explain clearly the boundaries among the three deployments',
+  '设备与平台：档位谱系': 'Devices and platforms: the tier spectrum',
+  语音查询一次: 'One voice query',
+  '语音查询与视觉触发 → 我的项目选型 4 问 → 总结答疑':
+    'Voice query and visual trigger → 4 sizing questions for my project → wrap-up Q&A',
+  '语音识别、视觉感知、Agent 工具调用与业务系统集成；配四个行业案例卡片':
+    'Speech recognition, visual perception, Agent tool calls and business-system integration; with four industry case cards',
+  '语音识别准确率受现场底噪、口音与行业词库影响，不承诺特定场景的识别准确率':
+    'Speech-recognition accuracy depends on site background noise, accents and industry vocabulary; no promised accuracy in specific scenes',
+  '说清语音与多模态 AI 能做什么、不能做什么':
+    'State what voice and multimodal AI can and cannot do',
+  '说清语音与多模态 AI 能解决什么问题、边界在哪':
+    'State what problems voice and multimodal AI solve, and where the boundaries lie',
+  '读懂并验证 AI 给出的方案与 BOM，不直接采信':
+    "Read and verify AI's solution and BOM; do not take them on trust",
+  '课堂主体是「看方案 + 提需求 + 验产出」，不是 Watcher 配置课，也不是 WMS 部署课。':
+    'The class body is see solutions + raise requirements + verify outputs — not a Watcher configuration course nor a WMS deployment course.',
+  '课堂认准三个载体：看方案的门户、AI 选型的工具链、亲手体验的终端。':
+    'The class fixes on three carriers: the portal for seeing solutions, the toolchain for AI sizing, and the terminal for hands-on experience.',
+  '边缘业务主机 · 跑 Docker 化业务系统与 MCP 桥接':
+    'Edge business host · runs Dockerised business systems and MCP bridging',
+  '边缘业务主机，运行业务系统与 MCP 桥接':
+    'Edge business host running business systems and MCP bridging',
+  '选型 4 问：我的项目能不能做、还缺什么':
+    '4 sizing questions: can my project be done, and what is still missing',
+  部署与验证: 'Deployment and verification',
+  部署与验证记录: 'Deployment and verification record',
+  '集摄像头、麦克风、扬声器与屏幕于一体，课前预装好应用。学员用它体验「说一句话就办成一件事」，不需要自己配置设备。':
+    'Camera, microphone, speaker and screen in one unit, with apps pre-installed before class. Students use it to experience getting one thing done with one spoken sentence, without configuring devices themselves.',
+  '需求 → 方案 → BOM → 部署 → 验证，五步走完':
+    'The full loop of requirements → solution → BOM → deployment → verification',
+  需求工程: 'Requirements engineering',
+  '项目分享、扫码带走学员手册、预告 L2 的交付安排':
+    "Project sharing, scan to take the student handbook, preview of L2's delivery loop",
+  '项目收尾 + 复盘': 'Project close-out + retrospective',
+  // M4
+  '2–3 天': '2–3 days',
+  '2–3 天 · 单路部署 + 参数热改 + 多路汇聚':
+    '2–3 days · single-channel deployment + hot parameter changes + multi-channel aggregation',
+  '8GB 版本，PoE 供电同时出 RTSP 流，适合接入边缘主机做多路汇聚。生产部署里最常见的一档。':
+    'The 8GB version: PoE-powered while emitting an RTSP stream, suited to feeding an edge host for multi-channel aggregation. The most common tier in production deployments.',
+  'BOM 选型与兼容性防呆 → 单路部署、verify 与排障':
+    'BOM selection with compatibility fool-proofing → single-channel deployment, verify and troubleshooting',
+  'Day 3（可选）· 4–6h': 'Day 3 (optional) · 4–6h',
+  'Docker / TensorRT（多路汇聚）': 'Docker / TensorRT (multi-channel aggregation)',
+  'Jetson Orin NX 16GB，多路视频汇聚、高帧率与大模型推理的选择。课堂上做档位认知与防呆演示，不做 NVR 录像。':
+    'Jetson Orin NX 16GB, the choice for multi-channel video aggregation, high frame rates and large-model inference. In class it serves tier awareness and fool-proofing demos, not NVR recording.',
+  'L1 一台相机就能上；L2 要多路才需要 PoE 交换机与边缘主机。':
+    'L1 runs with a single camera; only L2 multi-channel needs a PoE switch and an edge host.',
+  'L1 只需一台相机 + 笔记本；L2 需要 PoE 交换机与边缘主机才能跑多路。':
+    'L1 needs only one camera + a laptop; L2 needs a PoE switch and an edge host to run multiple channels.',
+  'L1 的目标是「看懂并敢判断」：知道约 40 个现成方案可切换、知道 AI 能出方案、亲手装过一次。L2 的目标是「能交付」：单路部署、参数热改、多路汇聚，并把每一步验证记录下来。':
+    'L1 aims at understand and dare to judge: know that ~40 ready-made solutions can be switched between, know AI can produce a solution, and have installed one yourself. L2 aims at can deliver: single-channel deployment, hot parameter changes, multi-channel aggregation, with every verification step recorded.',
+  'L1 约 3 小时 / L2 2–3 天': 'L1 ~3 hours / L2 2–3 days',
+  'L1：园区 / 门店 / 工厂 / 仓库 / 养老机构的项目负责人与采购决策人':
+    'L1: project owners and purchasing decision-makers in parks / stores / factories / warehouses / eldercare facilities',
+  'RK3576 NPU、8GB 内存、约 6 TOPS，低功耗、预算友好。几路视频汇聚与推理够用，由 solution-cli 完成部署。':
+    'RK3576 NPU, 8GB RAM, ~6 TOPS: low power and budget-friendly. Enough for a few channels of video aggregation and inference; deployment done by solution-cli.',
+  'RTSP 推流': 'RTSP streaming',
+  'USB-C 5V2A 供电、支持 PoE、带三脚架螺纹与磁吸。Console 应用画廊里装一个应用就能出结果，是 L1 学员亲手实操的那一台。':
+    'USB-C 5V2A powered, PoE-capable, with tripod thread and magnetic mount. Install one app from the Console gallery and get results — the unit L1 students handle themselves.',
+  'reCamera 2002 Basic 视觉 AI 一体机': 'reCamera 2002 Basic vision AI all-in-one',
+  'reCamera 2002 HQ PoE 相机': 'reCamera 2002 HQ PoE camera',
+  'reCamera 2002 系列': 'reCamera 2002 series',
+  'reCamera Console 应用画廊': 'reCamera Console app gallery',
+  'reCamera → RTSP / 画廊应用 → 边缘主机': 'reCamera → RTSP / gallery apps → edge host',
+  'reComputer Super J4012 边缘主机': 'reComputer Super J4012 edge host',
+  'reComputer Super J4012（114110314，多路可选）':
+    'reComputer Super J4012 (114110314, optional for multi-channel)',
+  'solution-cli 安装、Agent 宿主挂载、人用 App 与 AI 用 CLI 的分工、断网降级':
+    'solution-cli install, Agent host mounting, division between the human App and the AI CLI, offline degradation',
+  '一台相机 + 一台主机就能跑通一条视觉链路；不同档位对应不同的路数与算力。':
+    'One camera + one host runs a whole vision chain; different tiers map to different channel counts and compute.',
+  '不做 NVR 录像与长期存储方案': 'No NVR recording or long-term storage design',
+  不包含人脸身份识别与生物特征追踪: 'No face identification or biometric tracking',
+  '不承诺特定场景下的识别准确率，受光照、距离、遮挡与场景复杂度影响':
+    'No promised recognition accuracy in specific scenes; it depends on lighting, distance, occlusion and scene complexity',
+  不用于毫秒级生命安全制动控制: 'Not for millisecond life-safety braking control',
+  '五步装一个应用 → 我的项目选型 4 问 → 总结答疑':
+    'Install an app in five steps → 4 sizing questions for my project → wrap-up Q&A',
+  '五步装应用 · 推流进边缘主机': 'Five-step app install · stream into the edge host',
+  '交付：方案 + BOM + 部署计划、现场验证记录（部署成功或明确定位失败）、复盘。不做人脸识别，不做模型训练与量化。':
+    'Delivery: solution + BOM + deployment plan, on-site verification record (success or clearly located failure), retrospective. No face recognition, no model training or quantization.',
+  '产出 AI 需求卡与核对记录、亲手装好的一个应用、每人一份选型 4 问初判。':
+    'Outputs: AI requirements card with check record, one app installed by hand, and a per-person first pass at the 4 sizing questions.',
+  '亲手体验：五步装一个应用': 'Hands-on: install an app in five steps',
+  '亲手在 reCamera 上走通五步，装好一个应用':
+    'Walk the five steps on a reCamera yourself and finish installing one app',
+  '亲手装应用 + 4 问初判': 'Install an app by hand + first pass at 4 questions',
+  '关键转折点 · 从「装一个应用」到「交付一条链路」':
+    'Key turning point · from installing one app to delivering a whole chain',
+  '判断单点位一体机、轻量边缘主机、高算力主机该怎么选':
+    'Judge how to choose among single-point all-in-ones, lightweight edge hosts and high-compute hosts',
+  '单点位 AI 一体机 · 学员亲手装应用':
+    'Single-point AI all-in-one · students install apps themselves',
+  '单点位 AI 一体机，镜头与算力在同一台设备里':
+    'Single-point AI all-in-one: lens and compute in the same device',
+  '单点位的目标检测、分类、计数与文字识别':
+    'Single-point object detection, classification, counting and text recognition',
+  '单路部署流程、verify_required、退出码与排障上限':
+    'Single-channel deployment flow, verify_required, exit codes and troubleshooting limits',
+  '参数分层、可热改项与必须重启的项，人机分工的护栏':
+    'Parameter layers, hot-changeable items versus restart-required items, and human-machine guardrails',
+  '参数热改与护栏 → 多路 RTSP 汇聚 → 项目收尾与复盘':
+    'Hot parameter changes and guardrails → multi-channel RTSP aggregation → project close-out and review',
+  参数热改与管理: 'Hot parameter changes and management',
+  '另配 PoE 交换机、千兆路由器、便携显示器与 Cat6 跳线；场景模拟物料包（工件、安全帽标贴、文字卡、二维码）用于搭建检测场景。':
+    'Also PoE switch, gigabit router, portable monitor and Cat6 patch cables; a scene-simulation kit (workpieces, helmet stickers, text cards, QR codes) builds detection scenes.',
+  '可选 · 展示产品线算力上限': 'Optional · shows the compute ceiling of the product line',
+  '含 Console 装应用步骤、推流参数、verify 结果与排障过程；多路时记录码率与算力占用。':
+    'Includes Console app-install steps, streaming parameters, verify results and troubleshooting; for multi-channel, record bitrate and compute usage.',
+  '含相机档位、主机档位、必需配件与可选配件，标注兼容性评级（VERIFIED / REQUIRES_ADAPTER / INCOMPATIBLE）与成本量级。':
+    'Covers camera tiers, host tiers, required and optional accessories, with compatibility ratings (VERIFIED / REQUIRES_ADAPTER / INCOMPATIBLE) and cost order of magnitude.',
+  '固定机位 · 模拟现场高低位视角': 'Fixed mount · simulates high and low site viewpoints',
+  '在 reCamera 上亲手装好一个应用并看到效果':
+    'Install one app on a reCamera yourself and see the effect',
+  '场景、工况、约束、验收的完整描述与黄金追问：室内外、光照、距离、要不要利旧':
+    'Full description of scenario, operating conditions, constraints and acceptance, plus golden follow-ups: indoor/outdoor, lighting, distance, reuse of existing gear',
+  '多机位主力 · PoE 单线供电推流': 'Multi-camera workhorse · PoE single-cable power and streaming',
+  '多机位主力，PoE 单线供电推流': 'Multi-camera workhorse, PoE single-cable power and streaming',
+  '多路 RTSP 接入边缘主机、码率与算力取舍，最后提交自己项目的收尾复盘':
+    'Multi-channel RTSP into the edge host, bitrate versus compute trade-offs, then submit a closed-loop retrospective of your own project',
+  多路汇聚与项目复盘: 'Multi-channel aggregation and project retrospective',
+  '多路相机的 RTSP 汇聚与边缘推理': 'RTSP aggregation of multiple cameras and edge inference',
+  '完成单路部署与参数热改，并能复现':
+    'Complete single-channel deployment and hot parameter changes, reproducibly',
+  '工具链与环境 → 需求工程与黄金追问 → 方案探索与工况诊断':
+    'Toolchain and environment → requirements engineering and golden follow-ups → solution exploration and condition diagnosis',
+  应对真实光照与误报: 'Cope with real lighting and false alarms',
+  '开场演示：镜头前先看效果': 'Opening demo: see the effect in front of the lens first',
+  '必需 / 可选配件、兼容性评级（VERIFIED / REQUIRES_ADAPTER / INCOMPATIBLE）、成本量级':
+    'Required / optional accessories, compatibility ratings (VERIFIED / REQUIRES_ADAPTER / INCOMPATIBLE), cost order of magnitude',
+  '把场景、工况、约束、验收写成一页需求；AI 给出的方案与设备清单逐条回方案门户核对，留下差异记录。':
+    "Write scenario, conditions, constraints and acceptance into a one-page requirement; check AI's solution and device list line by line against the solution portal, keeping a difference record.",
+  '把多路相机汇聚到边缘主机，走通 RTSP 接入':
+    'Aggregate multiple cameras onto the edge host and get RTSP ingestion working',
+  '把现场需求写成 AI 能用的需求卡，拿到方案与设备清单':
+    'Write site requirements into a requirements card AI can use, and get a solution and device list',
+  '提需求 + 档位': 'Raise requirements + tiers',
+  '提需求 → 方案 → BOM → 部署 → 热改':
+    'Raise requirements → solution → BOM → deployment → hot changes',
+  '方案门户约 40 个行业案例 + 选型配置器，先建立「不用从零开发」的认知':
+    'Around 40 industry cases plus a sizing configurator on the solution portal, first building the awareness that you need not develop from zero',
+  核心链路: 'Core chain',
+  '检测 / 分类 / 文字识别 / 计数，配行业例子与误报边界':
+    'Detection / classification / text recognition / counting, with industry examples and false-alarm boundaries',
+  '模块 3–4': 'Modules 3–4',
+  '模块 5–6': 'Modules 5–6',
+  '模型训练、量化部署、源码级改造不在课程内，由 AI 辅助或专业团队承接':
+    'Model training, quantised deployment and source-level modification are out of course scope, handled with AI assistance or by specialist teams',
+  '每组一张需求卡，讲师逐组投屏让 AI 输出方案、设备与成本量级':
+    'One requirements card per group; the instructor screens each group in turn while AI outputs solution, devices and cost order of magnitude',
+  '每组写需求卡让 AI 出方案 → 一体机 / 轻量主机 / 高算力主机怎么选':
+    'Each group writes a requirements card for AI to produce a solution → how to choose among all-in-one / lightweight host / high-compute host',
+  '每组走通登录 → 应用页 → 安装 → 启用 → 调试，再完成选型 4 问初判':
+    'Each group walks login → app page → install → enable → tune, then completes a first pass at the 4 sizing questions',
+  '现场打开一个已装好的应用，让人先看到「它真的认得出来」':
+    'Open an installed app on site so people first see that it really recognises things',
+  '用 AI 完成方案检索、BOM 选型与部署验证':
+    'Use AI for solution search, BOM selection and deployment verification',
+  '用 AI 调方案、选设备、做部署': 'Use AI to tune solutions, pick devices and deploy',
+  '用 AI 调方案、选设备、做部署：单点位用 reCamera 一体机即装即用，多路汇聚上边缘主机，每一步产出都由人验证。':
+    'Use AI to tune solutions, pick devices and deploy: single points use the reCamera all-in-one install-and-go, multi-channel aggregation goes to an edge host, and every output is human-verified.',
+  画廊装应用并启用: 'Install and enable apps from the gallery',
+  '登录 Console': 'Log in to Console',
+  '看懂视觉 AI，判断该不该做': 'Understand vision AI and judge whether to do it',
+  '看现成方案 + 提一次需求 + 亲手装一个应用':
+    'See ready-made solutions + raise one requirement + install an app yourself',
+  '约 3 小时 · 7 个环节 · 看方案、提需求、亲手装一个应用':
+    'About 3 hours · 7 steps · see solutions, raise requirements, install an app yourself',
+  '给出兼容性核对结论，并留下验证记录':
+    'Give compatibility-check conclusions and leave verification records',
+  '装应用很快，但交付要考虑机位、供电、码率、网络与多路汇聚。哪一步 AI 说得对、哪一步必须到现场看，是这门课真正要教会的东西。':
+    'Installing an app is quick, but delivery must consider camera placement, power, bitrate, network and multi-channel aggregation. Which steps AI gets right and which must be checked on site is what this course really teaches.',
+  '视觉 AI 能做什么': 'What vision AI can do',
+  '视觉分析用于辅助决策与事件告警，不用于毫秒级生命安全控制；课堂与交付均不包含人脸身份识别。':
+    'Visual analysis supports decision-making and event alarms, not millisecond life-safety control; neither class nor delivery includes face identification.',
+  '设备与平台：旧 / 新、单路 / 多路':
+    'Devices and platforms: old / new, single-channel / multi-channel',
+  '设备管理 API': 'Device management API',
+  '说清检测 / 分类 / 识别 / 计数各能解决什么问题':
+    'State what detection / classification / recognition / counting each solve',
+  '说清视觉 AI 能做什么、不能做什么，边界在哪':
+    'State what vision AI can and cannot do, and where the boundaries lie',
+  '读懂 AI 的答案：一体机 / 轻量主机 / 高算力主机的档位与成本量级':
+    "Read AI's answer: tiers and cost order of magnitude of all-in-ones / lightweight hosts / high-compute hosts",
+  '读懂并验证 AI 给出的方案、BOM 与成本量级':
+    "Read and verify AI's solution, BOM and cost order of magnitude",
+  '调试效果、按需推流': 'Tune the effect, stream on demand',
+  '轻量边缘主机 · 几路以内汇聚与推理':
+    'Lightweight edge host · aggregation and inference within a few channels',
+  '轻量边缘主机，几路以内一台搞定': 'Lightweight edge host: one unit handles a few channels',
+  '迷你三脚架（114993412）': 'Mini tripod (114993412)',
+  部署交付与多路汇聚: 'Deployment delivery and multi-channel aggregation',
+  部署验证记录与复盘: 'Deployment verification record and retrospective',
+  '镜头前看效果 → 视觉 AI 能做什么 → 约 40 个案例与选型配置器':
+    'See the effect in front of the lens → what vision AI can do → around 40 cases and a sizing configurator',
+  '门店客流、园区安全、仓储物流、养老看护等场景的事件告警':
+    'Event alarms for store footfall, park security, warehousing logistics, elder care and similar scenes',
+  '需求 → 方案 → BOM → 部署 → 参数热改 → 验证':
+    'Requirements → solution → BOM → deployment → hot parameter changes → verification',
+  '项目分享、扫码带走学员手册、预告 L2 的部署与验证':
+    "Project sharing, scan to take the student handbook, preview of L2's deployment and verification",
+  '高算力主机 · 多路高帧率可选': 'High-compute host · multi-channel high frame rate optional',
+  '高算力主机，多路高帧率与大模型可选':
+    'High-compute host, with multi-channel high frame rate and large models optional',
+  // M5
+  'Home Assistant（L2 看板）': 'Home Assistant (L2 dashboard)',
+  'L1 · I2C 接 Wio，营内不配 Beginner Kit 整板':
+    'L1 · I2C to Wio; no full Beginner Kit board in camp',
+  'L1 一块屏就能上；L2 才需要节点、网关与看板三段。':
+    'L1 runs with one screen; only L2 needs the three stages of node, gateway and dashboard.',
+  'L1 体验档 · 彩色屏 + Wi-Fi，气象站上屏':
+    'L1 experience tier · color screen + Wi-Fi, weather station on screen',
+  'L1 体验档：最快看到「测什么 → 数据上屏」':
+    'L1 experience tier: the fastest way to see what to measure and data on screen',
+  'L1 带走 AI 需求卡与选型 4 问初判；L2 交付节点分配表、部署验证记录与告警配置，并提交复盘。':
+    'L1 takes away an AI requirements card and a first pass at the 4 sizing questions; L2 delivers a node allocation sheet, deployment verification records and alarm configuration, plus a review.',
+  'L1 的目标是「看懂并敢判断」：知道测什么、怎么传、数据去哪，亲手让读数上屏。L2 的目标是「能交付」：把节点接进网关、把数据接出看板、把告警配到能用。':
+    'L1 aims at understand and dare to judge: know what to measure, how it travels, where data goes, and put readings on screen yourself. L2 aims at can deliver: join nodes to the gateway, bring data out to a dashboard, configure alarms until usable.',
+  'L1 约 3 小时 / L2 约 2 天': 'L1 ~3 hours / L2 ~2 days',
+  'L1 走 Wi-Fi 上屏，不需要网关；L2 才进入 LoRaWAN 的节点、网关与平台。':
+    'L1 goes on-screen over Wi-Fi, no gateway needed; only L2 enters LoRaWAN nodes, gateways and platforms.',
+  'L1：农业园区 / 温室 / 果园 / 仓储 / 市政水务 / 园区运营的项目负责人与采购决策人':
+    'L1: project owners and purchasing decision-makers in agricultural parks / greenhouses / orchards / warehousing / municipal water / park operations',
+  'L2 · 土壤水分 / EC / 温度三合一': 'L2 · soil moisture / EC / temperature 3-in-1',
+  'L2 · 本地 HA 看板与阈值告警': 'L2 · local HA dashboard and threshold alarms',
+  'L2 · 空气温湿度与 CO₂ 节点': 'L2 · air temperature/humidity and CO₂ node',
+  'L2 · 节点汇聚与上行': 'L2 · node aggregation and uplink',
+  'L2 主线：土壤水分 / EC / 温度': 'L2 main line: soil moisture / EC / temperature',
+  'L2 主线：空气温湿度与 CO₂': 'L2 main line: air temperature/humidity and CO₂',
+  'L2：把节点数据汇聚上行': 'L2: aggregate node data and send it uplink',
+  'L2：本地 HA 看板与告警': 'L2: local HA dashboard and alarms',
+  'LoRaWAN 传感网': 'LoRaWAN sensor network',
+  'LoRaWAN 无线节点，测空气温湿度与 CO₂，电池供电、免布线。课堂上作为「室内环境」那一类点位的主力节点。':
+    'A LoRaWAN wireless node measuring air temperature/humidity and CO₂, battery-powered and wiring-free. In class it is the workhorse node for the indoor-environment class of points.',
+  'LoRaWAN 网关是区域中心：节点把数据发给它，它再上行到平台。课堂上看清「节点 → 网关 → 平台 → 看板」这条链。':
+    'The LoRaWAN gateway is the regional centre: nodes send data to it and it uplinks to the platform. In class, see the whole chain node → gateway → platform → dashboard clearly.',
+  'LoRaWAN 节点入网、网关回传与云端解码':
+    'LoRaWAN node joining, gateway backhaul and cloud decoding',
+  'LoRaWAN 链路 + 看板': 'LoRaWAN link + dashboard',
+  'LoRaWAN 频段（AS923 / EU868 / US915）是采购决策，不可配置互换':
+    'LoRaWAN bands (AS923 / EU868 / US915) are a purchasing decision, not swappable by configuration',
+  'Open API 深度集成、模型训练与源码级改造不在课程内':
+    'Deep Open API integration, model training and source-level modification are outside the course',
+  'RS485 / 4G / LoRaWAN / Wi-Fi 四条链路对比，各自适合什么点位、数据去哪':
+    'Comparing the four links RS485 / 4G / LoRaWAN / Wi-Fi: which points each suits and where data goes',
+  'SenseCAP M2 LoRaWAN 网关': 'SenseCAP M2 LoRaWAN gateway',
+  'SenseCAP M2 LoRaWAN 网关（L2）': 'SenseCAP M2 LoRaWAN gateway (L2)',
+  'SenseCAP M2 网关': 'SenseCAP M2 gateway',
+  'SenseCAP S2103 / S2105（L2 主线）': 'SenseCAP S2103 / S2105 (L2 main line)',
+  'SenseCAP S2103 CO₂ 温湿度节点（L2）': 'SenseCAP S2103 CO₂ temperature/humidity node (L2)',
+  'SenseCAP S2103 环境节点': 'SenseCAP S2103 environment node',
+  'SenseCAP S2105 土壤三合一节点（L2）': 'SenseCAP S2105 soil 3-in-1 node (L2)',
+  'SenseCAP S2105 土壤节点': 'SenseCAP S2105 soil node',
+  'Wio Terminal + 独立 Grove 模块': 'Wio Terminal + discrete Grove modules',
+  'Wio Terminal + 独立 Grove 温湿度 / 气压模块（L1）':
+    'Wio Terminal + discrete Grove temperature/humidity / pressure modules (L1)',
+  'Wio Terminal 与 Grove 传感器模块': 'Wio Terminal and Grove sensor modules',
+  'Wio Terminal 套件是体验与评估载体，工业部署需 S210x 节点加网关链路':
+    'The Wio Terminal kit is an experience and evaluation vehicle; industrial deployment needs S210x nodes plus a gateway link',
+  'Wio Terminal 自带 2.4 吋彩屏与 Wi-Fi，接上独立的温湿度、气压模块就能在本机显示读数。营内不配 Grove Beginner Kit 整板，只按官方图讲一句。':
+    'Wio Terminal has a built-in 2.4-inch color screen and Wi-Fi; plug in discrete temperature/humidity and pressure modules and readings show on-device. Camp does not issue the full Grove Beginner Kit board — one sentence against the official diagram only.',
+  'Wio Terminal（L1 体验档）': 'Wio Terminal (L1 experience tier)',
+  'reComputer RK3576-0864（L2 · HA 看板）': 'reComputer RK3576-0864 (L2 · HA dashboard)',
+  'solution-cli 安装与环境；逐一认识 S2103 / S2105 / M2 网关，建立设备角色表':
+    'solution-cli install and environment; meet S2103 / S2105 / M2 gateway one by one and build a device role sheet',
+  '上报间隔与阈值热改；阈值 / 趋势突变 / 设备离线 / 电量低四级告警与通知渠道':
+    'Hot changes to reporting interval and thresholds; four alarm levels — threshold / trend jump / device offline / low battery — and notification channels',
+  '不做传感器校准实验室级标定，读数按出厂量程使用':
+    'No laboratory-grade sensor calibration; readings used within factory ranges',
+  '不包含声音 / 噪声检测': 'No sound / noise detection',
+  '不包含烟感 / 烟雾报警与消防合规相关设计':
+    'No smoke sensing / smoke alarm or fire-code compliance design',
+  不包含视频录像与视觉识别: 'No video recording or visual recognition',
+  '不承诺在无信号、极端温湿度或强电磁环境下的稳定通信':
+    'No promise of stable communication with no signal, extreme temperature/humidity or strong electromagnetic environments',
+  '与 M1 共用同一台底座，跑 Home Assistant 做本地看板与阈值告警。数据留在内网，适合不希望上公网的客户。':
+    'Shares the same base unit with M1, running Home Assistant for a local dashboard and threshold alarms. Data stays on the intranet — suited to customers who do not want the public internet.',
+  '交付：节点分配表、方案与 BOM、部署验证记录、告警配置、复盘。不含声音 / 噪声、烟感、视频录像。':
+    'Delivery: node allocation sheet, solution & BOM, deployment verification record, alarm configuration, retrospective. No sound / noise, smoke sensing or video recording.',
+  '产出 AI 需求卡与核对记录、亲手搭出的模拟气象站、每人一份选型 4 问初判。':
+    'Outputs: AI requirements card with check record, a simulated weather station built by hand, and a per-person first pass at the 4 sizing questions.',
+  '亲手体验：搭一个模拟气象站': 'Hands-on: build a simulated weather station',
+  '亲手搭 + 4 问初判': 'Build by hand + first pass at 4 questions',
+  '亲手搭一个模拟气象站，让温度、湿度、气压上屏':
+    'Build a simulated weather station by hand and put temperature, humidity and pressure on screen',
+  '亲手让模拟气象站显示温度、湿度、气压':
+    'Make the simulated weather station show temperature, humidity and pressure yourself',
+  '体验档一块屏就能看到读数；工业档要节点、网关与看板三段才成一条链路。':
+    'The experience tier shows readings on one screen; the industrial tier needs node, gateway and dashboard — three stages — to form a chain.',
+  '关键转折点 · 从「看到读数」到「能长期跑」':
+    'Key turning point · from seeing readings to running long-term',
+  '写清监测参数、点位、上报周期、供电联网条件与验收标准；AI 给的方案逐条回方案门户核对。':
+    'Write monitoring parameters, points, reporting interval, power/network conditions and acceptance criteria clearly; check the AI solution line by line against the solution portal.',
+  写清监测参数与点位: 'Write monitoring parameters and points clearly',
+  '农业 / 仓储 / 市政 / 工业四类场景，传感器分类与「测什么 → 管什么」；T1000-E 现场演示':
+    'Four scene families — agriculture / warehousing / municipal / industrial — sensor taxonomy and what to measure versus what to manage; live T1000-E demo',
+  '农业园区、温室、仓储、市政水务、园区运营等场景':
+    'Agricultural parks, greenhouses, warehousing, municipal water, park operations and similar scenes',
+  '判断 RS485 / 4G / LoRaWAN / Wi-Fi 四条链路各自适合什么点位':
+    'Judge which points each of the four links — RS485 / 4G / LoRaWAN / Wi-Fi — suits',
+  参数热改与多级告警: 'Hot parameter changes and multi-level alarms',
+  '取独立模块 → 断电接线 → 同伴互查 → 上电上屏 → 制造变化看读数':
+    'Take discrete modules → wire with power off → peer check → power on and display → create a change and watch readings',
+  '另配 USB-C 数据线与 Grove 连接线；T1000-E 按课堂共用 1–2 台做工业节点演示。':
+    'Also USB-C data cables and Grove cables; 1–2 shared T1000-E units per class demo industrial nodes.',
+  '含节点型号、网关、频段、防护等级与配件，标注量程精度与成本量级。':
+    'Covers node models, gateway, band, IP rating and accessories, with range/accuracy and cost order of magnitude.',
+  告警配置与复盘: 'Alarm configuration and retrospective',
+  回方案门户核对频段与量程: 'Check band and range back on the solution portal',
+  '土壤三合一节点，探针插入土层测水分、EC 与温度，IP 防护适合户外长期部署。对应「农业园区」那一类点位。':
+    'A soil 3-in-1 node: probe inserted into the soil measures moisture, EC and temperature; IP protection suits long-term outdoor deployment. Matches the agricultural-park class of points.',
+  '在温室、河道、库房布 LoRaWAN 传感网：节点、网关、看板、告警串成一条线。':
+    'Lay a LoRaWAN sensor network across greenhouses, river channels and stores: node, gateway, dashboard and alarms strung into one line.',
+  '在温室、河道、库房布一张 LoRaWAN 传感网：节点 → 网关 → 看板 → 告警，端到端交付。':
+    'Lay a LoRaWAN sensor network across greenhouses, river channels and stores: node → gateway → dashboard → alarms, delivered end to end.',
+  '完成节点入网、网关回传与数据解码': 'Complete node joining, gateway backhaul and data decoding',
+  '工具链与设备清点 → 需求工程 → 方案探索 → BOM 选型与频段核对':
+    'Toolchain and device inventory → requirements engineering → solution exploration → BOM selection and band check',
+  工具链认知与设备清点: 'Toolchain awareness and device inventory',
+  '开场演示：气象站已经在报数': 'Opening demo: the weather station is already reporting',
+  '把 LoRaWAN 节点接进网关，数据上看板并配阈值告警':
+    'Join LoRaWAN nodes to the gateway, put data on a dashboard and configure threshold alarms',
+  把数据接出来做看板与多级告警: 'Pull the data out for dashboards and multi-level alarms',
+  '把自己的点位从需求做到验证，提交节点分配表与复盘':
+    'Take your own points from requirements to verification, submitting a node allocation sheet and retrospective',
+  接出数据做阈值告警: 'Pull data out for threshold alarms',
+  '接线、上电、上屏、制造变化 → 我的项目选型 4 问 → 总结答疑':
+    'Wire, power on, display, create a change → 4 sizing questions for my project → wrap-up Q&A',
+  '提需求 + 四条链路': 'Raise requirements + four links',
+  '提需求 → 方案 → BOM → 频段与防护核对':
+    'Raise requirements → solution → BOM → band and protection check',
+  '搜农业环境监测 / 气象 / 定位 / 震动四类方案，看户外、偏远、断网工况下的可行性':
+    'Search four solution families — agricultural environmental monitoring / weather / positioning / vibration — and check feasibility under outdoor, remote and offline conditions',
+  '数据接出到看板、阈值与离线告警': 'Data extraction to dashboards, threshold and offline alarms',
+  '方案门户走读四个方案：气象站、农业环境监测、室内外定位、震动检测':
+    'Walk four solutions on the portal: weather station, agricultural environmental monitoring, indoor/outdoor positioning, vibration detection',
+  '本地 ChirpStack / 自建看板属进阶延伸，不是必做交付':
+    'Local ChirpStack / self-built dashboards are advanced extensions, not required deliverables',
+  '模块 0–3': 'Modules 0–3',
+  '模块 4–6': 'Modules 4–6',
+  '每个节点的位置、测量项、上报间隔、入网状态与解码结果，以及 verify 与排障过程。':
+    "Each node's location, measurement items, reporting interval, join state and decoding results, plus the verify and troubleshooting process.",
+  '每人完成选型 4 问初判，项目分享，扫码带走学员手册，预告 L2':
+    'Everyone completes a first pass at the 4 sizing questions, shares projects, scans to take the student handbook, and gets a preview of L2',
+  '每组一张需求卡，按「AI 说法 → 官方页面写法 → 结论 → 证据 URL」逐条验真':
+    'One requirements card per group, verifying line by line as AI claim → official-page wording → conclusion → evidence URL',
+  '每组写需求卡让 AI 出方案 → RS485 / 4G / LoRaWAN / Wi-Fi 怎么选':
+    'Each group writes a requirements card for AI to produce a solution → how to choose among RS485 / 4G / LoRaWAN / Wi-Fi',
+  '气象站报数 → 四类场景与传感器 → 四个现成方案':
+    'Weather station reporting → four scene families and sensors → four ready-made solutions',
+  '独立 Grove 温湿度 / 气压模块': 'Discrete Grove temperature/humidity / barometric modules',
+  环境感知能做什么: 'What environmental sensing can do',
+  '环境数据用于监测与告警辅助，不用于生命安全控制；涉及烟感、消防的场景不属于本课程范围。':
+    'Environmental data supports monitoring and alarm assistance, not life-safety control; smoke-sensing and fire-protection scenes are out of course scope.',
+  '现场打开搭好的模拟气象站，Wio 屏与 HA 面板实时刷新，先看到「数据真的在动」':
+    'Open the built simulated weather station on site, with the Wio screen and HA panel refreshing live, so people first see that the data really moves',
+  '监测场景、点位、工况、约束、验收；四问：测什么参数、多久报一次、供电联网条件、数据给谁看':
+    'Monitoring scenario, points, conditions, constraints, acceptance; four questions: which parameters, how often to report, power/network conditions, who sees the data',
+  '看懂环境监测，判断该不该做': 'Understand environmental monitoring and judge whether to do it',
+  '看现成方案 + 提一次需求 + 亲手搭一个气象站':
+    'See ready-made solutions + raise one requirement + build a weather station yourself',
+  稳稳接进看板: 'Bring them steadily onto the dashboard',
+  '空气温湿度、CO₂、土壤水分 / EC / 温度等环境参数采集':
+    'Collection of environmental parameters such as air temperature/humidity, CO₂, soil moisture / EC / temperature',
+  '约 2 天': 'About 2 days',
+  '约 2 天 · 12–16h': 'About 2 days · 12–16h',
+  '约 2 天 · 节点 → 网关 → 看板 → 告警的端到端交付':
+    'About 2 days · end-to-end delivery of node → gateway → dashboard → alarms',
+  '约 3 小时 · 7 个环节 · 看方案、提需求、亲手搭一个气象站':
+    'About 3 hours · 7 steps · see solutions, raise requirements, build a weather station yourself',
+  约2天: 'About 2 days',
+  给出频段与防护等级的选型结论: 'Give selection conclusions on band and IP rating',
+  网关回传与解码: 'Gateway backhaul and decoding',
+  '节点 OTAA 入网': 'Node OTAA join',
+  '节点 OTAA 入网 → 网关回传 → 云端解码出数 → 再把数据接出来':
+    'Node OTAA join → gateway backhaul → cloud decoding into readings → then pull the data out',
+  '节点 → LoRaWAN 网关 → 平台 / HA 看板': 'Node → LoRaWAN gateway → platform / HA dashboard',
+  '节点 → 网关 → 看板 → 告警的端到端交付':
+    'End-to-end delivery of node → gateway → dashboard → alarms',
+  '节点与网关选型、频段匹配、防护等级、成本量级；S2100 只作官网图认知':
+    'Node and gateway selection, band matching, IP rating, cost order of magnitude; S2100 appears only as an official-site image for awareness',
+  '节点入网 → 网关 → 解码 → 看板 / 告警': 'Node join → gateway → decoding → dashboard / alarms',
+  '节点入网与解码出数 → 数据接出与看板 → 多级告警 → 项目收尾与复盘':
+    'Node join and decoding into readings → data extraction and dashboard → multi-level alarms → project close-out and review',
+  '节点分配表、部署验证记录与复盘':
+    'Node allocation sheet, deployment verification record and retrospective',
+  节点分配表与部署验证记录: 'Node allocation sheet and deployment verification record',
+  '设备与链路：四条路怎么选': 'Devices and links: how to choose among four paths',
+  '说清传感器测什么、数据怎么到看板':
+    'State clearly what sensors measure and how data reaches the dashboard',
+  '说清要监测什么参数、多久报一次、数据给谁看':
+    'State which parameters to monitor, how often to report, and who sees the data',
+  '读数上屏只是第一步。频段对不对、防护等级够不够、电池能撑多久、断网了数据还在不在——这些才是环境监测项目真正会翻车的地方。':
+    'Getting readings on screen is only step one. Whether the band is right, the IP rating sufficient, the battery lasts, and data survives an outage — these are where environmental-monitoring projects really fail.',
+  '部署一张 LoRaWAN 传感器网络': 'Deploy a LoRaWAN sensor network',
+  '部署与验证：节点入网到看板': 'Deployment and verification: from node join to dashboard',
+  '采样周期通常 1–60 分钟，属低频物联，不适合毫秒级实时反馈控制':
+    'Sampling interval is usually 1–60 minutes: low-frequency IoT, not suited to millisecond closed-loop control',
+  '阈值 / 趋势突变 / 离线 / 低电量四类告警的配置，以及哪些结论 AI 给对了、哪些必须人改。':
+    'Configuring four alarm types — threshold / trend jump / offline / low battery — plus which conclusions AI got right and which humans must change.',
+  项目迁移与复盘: 'Project migration and retrospective',
+
+  // ── levelMeta（两档标签） ──
+  'L1 · 体验与决策': 'L1 · Experience & Decision',
+  '半天看懂方案，判断该不该做、要配什么':
+    'Half a day to understand the solution and judge whether to do it and what to kit',
+  'L2 · 实战与交付': 'L2 · Hands-on & Delivery',
+  亲手部署一套能交付给客户的系统: 'Deploy a system yourself that can be handed to a customer',
+  // ── 2026-12 M6 定稿补译 ──
+  '在桌面机械臂上，从网页直控、主从遥操到手拖示教，最后让 AI 替你看、替你护着去抓取。':
+    'On a desktop robot arm, go from web cockpit control and leader–follower teleoperation to hand-guided teaching, then let AI watch and guard while it grasps for you.',
+  '不教机器人学：先判该用哪一档机械臂，再亲手用三种方式让它动起来，最后让 AI 替你看、替你护着去抓取。':
+    'Not a robotics class: first decide which arm tier you need, then make it move yourself in three ways, and finally let AI watch and guard while it grasps for you.',
+  '让 AI 替你看、替你护着去抓取': 'let AI watch and guard while it grasps for you',
+  'L1 约 110 分钟 / L2 核心 195 分钟 + 选做 40 分钟':
+    'L1 ~110 min / L2 core 195 min + optional 40 min',
+  'L1 不要求技术背景，但必须全程遵守安全红线；L2 须课前按环境准备指南装好 Python、uv、rebot-companion 与 TRAE，现场每个通电站点有人守断电开关':
+    'L1 needs no technical background but requires following the safety red lines throughout; for L2, install Python, uv, rebot-companion and TRAE before class per the environment prep guide, and every powered station must have someone guarding its cutoff switch on site.',
+  '展厅展位与教学演示：语音/视觉交互迎宾、命名点位巡游演示':
+    'Exhibition booths and teaching demos: voice/visual interactive greeting and named-pose patrol demos',
+  '实训与教研：主从示教采集、模仿学习推理的动手入口':
+    'Labs and teaching research: a hands-on entry to leader–follower demonstration collection and imitation-learning inference',
+  'SenseCraft Solution 方案（rebot_agent_arm）':
+    'SenseCraft Solution reference design (rebot_agent_arm)',
+  'armd 网页驾驶舱': 'armd web cockpit',
+  'SenseCraft Robotics（主从遥操与云端训练）':
+    'SenseCraft Robotics (leader–follower teleoperation and cloud training)',
+  '3D 沙盒 reBot Cyclops': '3D sandbox reBot Cyclops',
+  'rebot-mcp 工具链（TRAE 客户端）': 'rebot-mcp toolchain (TRAE client)',
+  'reBot Arm B601-DM（6 关节 + 力控夹爪，进阶档）':
+    'reBot Arm B601-DM (6 joints + force-controlled gripper, advanced tier)',
+  'reCamera 2002 8GB + B4 CAN 底板 + 天线（装在夹爪上）':
+    'reCamera 2002 8GB + B4 CAN baseboard + antenna (mounted on the gripper)',
+  'SO-ARM101 主从臂套装（入门档）': 'SO-ARM101 leader–follower arm kit (entry tier)',
+  '24V 成品电源、6 寸 G 字夹 ×2 与独立开关排插':
+    '24V off-the-shelf power supply, two 6-inch G-clamps and a switched power strip',
+  '第 2 个 USB 相机（双视角采数）与 3D 打印相机支架':
+    'A second USB camera (dual-view data collection) and a 3D-printed camera mount',
+  '说清入门档与进阶档各能做什么、不能做什么':
+    'Explain what the entry and advanced tiers can and cannot do',
+  '用三种方式让机械臂动起来：网页直控、主从遥操、手拖示教':
+    'Make the arm move in three ways: web cockpit control, leader–follower teleoperation and hand-guided teaching',
+  '把 reCamera 装到夹爪上，开启端侧检测并读懂检测框与 ArUco 位姿':
+    'Mount the reCamera on the gripper, enable on-device detection and read detection boxes and ArUco poses',
+  '经 MCP 让 AI 控臂，同时知道哪些动作必须人盯着':
+    'Let AI drive the arm through MCP while knowing which actions a human must watch',
+  '判断自己的工位该买哪一档，以及安全底线在哪':
+    'Decide which tier your own station should buy and where the safety bottom line lies',
+  'L1：想知道机械臂能替自己干什么、该买哪一档的创客、教师、方案商与企业决策者':
+    'L1: makers, teachers, solution providers and business decision-makers who want to know what an arm can do for them and which tier to buy',
+  'L2：要把机械臂落到具体工位的方案商、工程师与进阶创客':
+    'L2: solution providers, engineers and advanced makers who need to land an arm on a concrete station',
+  准备开这门课的导师: 'Mentors preparing to teach this course',
+  安全红线卡与三种控制方式对比表:
+    'Safety red-line card and a comparison table of the three control modes',
+  '沙盒通关记录与项目 1 页设想': 'Sandbox clear records and a one-page project concept',
+  需求工作单与工位接入验证记录: 'Requirements worksheet and station onboarding verification record',
+  采数自检表与复盘一页: 'Data-collection self-check sheet and a one-page retrospective',
+  让一台机械臂替你干活: 'Let one robot arm work for you',
+  '先判该用哪一档，再亲手让它动起来':
+    'First decide which tier to use, then make it move with your own hands',
+  '约 110 分钟': '~110 min',
+  '三种控制方式各上手一次：驾驶舱直控、主从遥操、重力补偿手拖':
+    'Try each of the three control modes once: cockpit direct control, leader–follower teleoperation, gravity-compensated hand guiding',
+  '填出两档怎么选，并按上手体验改判开场选的档位':
+    'Fill in the two-tier choice sheet and revise the tier picked at the opening based on hands-on experience',
+  '复述安全红线：断电开关在哪、首跑限速 0.3、哪台臂没有急停':
+    'Recite the safety red lines: where the cutoff switch is, the 0.3 first-run speed limit, and which arm has no emergency stop',
+  把机械臂落到具体工位: 'Land the robot arm on a concrete station',
+  '端侧视觉、示教采数与 AI 控臂，落到具体工位':
+    'On-device vision, demonstration data collection and AI arm control, landed on a concrete station',
+  '核心 195 分钟 + 选做 40 分钟': 'Core 195 min + optional 40 min',
+  '开启端侧检测，读懂检测框与 ArUco 位姿':
+    'Enable on-device detection and read detection boxes and ArUco poses',
+  '采 15–20 条示教，发起云端训练并加载预训模型推理':
+    'Collect 15–20 demonstrations, launch cloud training and load a pretrained model for inference',
+  '让 AI 体检部署、设禁入区读回，再完成一次识别与抓放':
+    'Let AI health-check the deployment, set a keep-out zone and read it back, then complete one detect and pick-and-place',
+  '约 90 分钟（体验课 · L1 压缩版）': '~90 min (Experience course · L1 compressed)',
+  核心工具链: 'Core toolchain',
+  'armd / SenseCraft Robotics / rebot-mcp / 3D 沙盒':
+    'armd / SenseCraft Robotics / rebot-mcp / 3D sandbox',
+  '进阶档 · 6 关节 + 力控夹爪；套件不含电源与固定夹':
+    'Advanced tier · 6 joints + force-controlled gripper; the kit includes neither power supply nor fixing clamps',
+  'reCamera 2002 8GB + B4 CAN 底板 + 天线': 'reCamera 2002 8GB + B4 CAN baseboard + antenna',
+  '装在夹爪上 · 板上跑 armd 与视觉检测；标准版 2002 无无线，下单确认整机带无线与 B4、天线':
+    'Mounted on the gripper · runs armd and vision detection on board; the standard 2002 has no wireless, so confirm at order time that the unit ships with wireless, B4 and antenna',
+  'SO-ARM101 主从臂套装': 'SO-ARM101 leader–follower arm kit',
+  '入门档 · 5 关节 + 夹爪，主从遥操与示教采集；套装只带 1 个 USB 相机':
+    'Entry tier · 5 joints + gripper, leader–follower teleoperation and demonstration collection; the kit ships with only one USB camera',
+  '24V 成品电源 + 独立开关排插': '24V off-the-shelf power supply + switched power strip',
+  软件急停不能替代物理断电: 'A software emergency stop cannot replace a physical power cut',
+  '6 寸 G 字夹 ×2': '6-inch G-clamps ×2',
+  把底座夹牢在桌面: 'Clamp the base firmly to the tabletop',
+  '第 2 个 USB 相机（32×32 mm）': 'Second USB camera (32×32 mm)',
+  '双视角采数必备 · 官方训练指南要求双相机':
+    'Required for dual-view data collection · the official training guide requires two cameras',
+  '3D 打印相机支架（官方 v5）': '3D-printed camera mount (official v5)',
+  '眼在手上 · 套件装配第 1 步就是打印它': 'Eye-in-hand · printing it is step 1 of the kit assembly',
+  '教具 + 5 cm ArUco 标记': 'Teaching props + 5 cm ArUco markers',
+  抓取对象与标定基准: 'Grasping targets and calibration reference',
+  '两档机械臂硬件 + 一块装在夹爪上的相机，构成「看得见、抓得着」的最小可交付组合。这里的入门档 / 进阶档指硬件，与上面的 L1 / L2 课程档位是两回事。':
+    'Two arm hardware tiers plus one camera mounted on the gripper form the smallest loop that can see and grasp. Entry / advanced here refer to hardware, which is different from the L1 / L2 course tiers above.',
+  '进阶档：手拖示教、网页直控、经 MCP 让 AI 控臂':
+    'Advanced tier: hand-guided teaching, web cockpit control, AI arm control via MCP',
+  '6 关节 + 力控平行夹爪，支持重力补偿手拖与命名点位。碰撞守卫默认关闭、阈值未在真机标定；租约看门狗 2.5 s，软件急停依赖网络与进程，课上必须有人守在断电开关旁。':
+    '6 joints + force-controlled parallel gripper, supporting gravity-compensated hand guiding and named poses. The collision guard is off by default and its threshold is not calibrated on the real machine; the lease watchdog is 2.5 s and the software emergency stop depends on network and processes, so someone must guard the cutoff switch during class.',
+  'reBot Arm B601-DM 机械臂': 'reBot Arm B601-DM robot arm',
+  '入门档：主从遥操与示教采集':
+    'Entry tier: leader–follower teleoperation and demonstration collection',
+  '5 关节 + 1 夹爪的总线舵机方案，主臂动、从臂跟。无重力补偿、无机械零位校验、无物理急停——安全条款按这一档写。':
+    'A bus-servo design with 5 joints + 1 gripper: the leader moves and the follower follows. No gravity compensation, no mechanical zero calibration, no physical emergency stop — the safety clauses are written for this tier.',
+  'SO-ARM101 主从机械臂': 'SO-ARM101 leader–follower robot arms',
+  'reCamera 2002 装在夹爪上': 'reCamera 2002 mounted on the gripper',
+  '眼在手上：检测从「看见」变成「抓走」':
+    'Eye-in-hand: detection goes from seeing to grasping away',
+  '同一块 reCamera，在 M4 里看场景，在 M6 里装到夹爪上，板上跑 armd 与视觉检测。YOLO 权重不随安装包来，设备无模型时只剩 ArUco 可用。':
+    'The same reCamera watches scenes in M4 and mounts on the gripper in M6, running armd and vision detection on board. YOLO weights do not ship with the installer; without a model on the device only ArUco remains available.',
+  'reCamera 2002 视觉相机': 'reCamera 2002 vision camera',
+  '另配 24V 成品电源（官方建议 24V 14.6A）、6 寸 G 字夹 ×2、独立开关排插、第 2 个 USB 相机、纸杯 / 积木 / 料盒与 A4 打印的 5 cm ArUco 标记。B601-DM 与 reCamera 是两件独立商品，不按「一套机器人」下单。':
+    'Also prepare a 24V off-the-shelf supply (official recommendation 24V 14.6A), two 6-inch G-clamps, a switched power strip, a second USB camera, paper cups / blocks / bins and A4-printed 5 cm ArUco markers. B601-DM and reCamera are two separate products; do not order them as one robot kit.',
+  '驾驶舱 + 遥操': 'Cockpit + teleoperation',
+  '网页直控 · 主从遥操 · 手拖示教':
+    'Web direct control · leader–follower teleoperation · hand-guided teaching',
+  连上驾驶舱认点位: 'Connect to the cockpit and learn the poses',
+  主从遥操走一遍: 'Run through leader–follower teleoperation once',
+  '重力补偿手拖存 3 个命名点位': 'Hand-guide with gravity compensation and save 3 named poses',
+  '视觉 + MCP 控臂': 'Vision + MCP arm control',
+  '端侧检测 · AI 调工具控臂': 'On-device detection · AI calls tools to drive the arm',
+  '相机装到夹爪上（眼在手上）': 'Mount the camera on the gripper (eye-in-hand)',
+  '开启检测读懂框与 ArUco 位姿': 'Enable detection and read boxes and ArUco poses',
+  '经 MCP 让 AI 体检、设禁入区再抓放':
+    'Via MCP let AI health-check, set a keep-out zone, then pick and place',
+  '关键转折点 · 从「它能动」到「它敢让它动」':
+    'Key turning point · from it can move to daring to let it move',
+  '机械臂动起来很容易，难的是知道什么动作可以让 AI 发起、什么必须人按下去。碰撞守卫默认关闭、没有物理急停的那一档，边界写不清就会出事。':
+    'Making the arm move is easy; the hard part is knowing which actions AI may initiate and which a human must press. On the tier whose collision guard is off by default and which has no physical emergency stop, unclear boundaries lead to accidents.',
+  '安装与部署都在课前完成，课堂不留安装时间；断网时沙盒与大模型演示走录屏兜底。':
+    'Installation and deployment are completed before class; no class time is reserved for installation. When offline, sandbox and LLM demos fall back to screen recordings.',
+  '安全红线 + 先判一档': 'Safety red lines + pick a tier first',
+  '断电开关、首跑限速 0.3、哪台臂没有急停；看 1 分钟语音抓取案例，写下今天想让它干什么':
+    'Cutoff switch, 0.3 first-run speed limit, which arm has no emergency stop; watch a 1-minute voice-grasping case and write down what you want it to do today',
+  '机械臂在干什么：案例 + 沙盒 + AI 出方案':
+    'What the arm is doing: cases + sandbox + AI drafts a plan',
+  '沙盒通关 level1_coffee 与 level6_so101，记 5 轴 / 6 轴一句差别；看讲师向 AI 提纸杯分拣工位，对照方案与护栏':
+    'Clear sandbox levels level1_coffee and level6_so101 and note the one-line difference between 5 and 6 axes; watch the instructor ask AI for a paper-cup sorting station and compare the plan and guardrails',
+  '3D 沙盒 + solution-cli': '3D sandbox + solution-cli',
+  网页驾驶舱直控: 'Web cockpit direct control',
+  '关节滑块 → 笛卡尔 XYZ / RPY → 虚拟摇杆；沙盒模式跑通 PASS 后走「部署到真机」向导四步，首跑 ≤ 0.30×':
+    'Joint sliders → Cartesian XYZ / RPY → virtual joystick; after a PASS in sandbox mode, walk the four-step deploy-to-real-robot wizard, first run ≤ 0.30×',
+  主从臂遥操: 'Leader–follower teleoperation',
+  '端口绑定、标定确认，手操主臂让从臂抓放积木 ≥ 1 次':
+    'Port binding and calibration check, then move the leader by hand so the follower picks and places blocks at least once',
+  '重力补偿手拖 + 点位巡游': 'Gravity-compensated hand guiding + pose patrol',
+  '拖到 3 个位置存为命名点位，在 Poses 抽屉以 speed_scale ≤ 0.3 逐个巡游':
+    'Drag to 3 positions and save them as named poses, then patrol them one by one from the Poses drawer at speed_scale ≤ 0.3',
+  '收束：两档怎么选 + 改判': 'Wrap-up: how to choose between the two tiers + revise the call',
+  '填三种控制方式对比表与两档选型表，回到开场改判并写原因':
+    'Fill in the three-control-mode comparison table and the two-tier selection sheet, then revisit the opening choice and write down why it changed',
+  'L2 · 视觉抓取': 'L2 · vision grasping',
+  '开启端侧检测叠加，读懂检测框与 ArUco 位姿；点框抓取与 CONFIG 分拣待真机走查后再定是否进判据':
+    'Enable the on-device detection overlay and read detection boxes and ArUco poses; box-pick grasping and CONFIG sorting enter the criteria only after the real-robot walkthrough',
+  'L2 · 主从臂采集与训练': 'L2 · leader–follower collection and training',
+  '标定 + 采 15–20 条示教 + 发起云端训练 + 加载预训模型推理；双视角采数按自检表核对':
+    'Calibration + collecting 15–20 demonstrations + launching cloud training + loading a pretrained model for inference; check dual-view collection against the self-check sheet',
+  'SO-ARM101 + 双相机': 'SO-ARM101 + dual cameras',
+  'L2 · 用 AI 体检部署、配护栏、再控臂':
+    'L2 · let AI health-check the deployment, set guardrails, then drive the arm',
+  '手机关扭矩放手让 AI 体检（get_state / describe_safety），设 1 个禁入区并读回，再自然语言完成一次识别与抓放，判读返回值':
+    'Turn torque off from the phone and let go so AI can health-check (get_state / describe_safety), set one keep-out zone and read it back, then complete one detect and pick-and-place in natural language, reading the return values',
+  'L2 · 复盘与互评': 'L2 · retrospective and peer review',
+  '每组 2 分钟讲最大的 1 个坑，回答「AI 做的，你怎么验证」':
+    'Each group spends 2 minutes on its biggest pitfall and answers: AI did it — how do you verify?',
+  'L2 · 从仿真到真机（选做）': 'L2 · from simulation to the real robot (optional)',
+  '沙盒 / MuJoCo 备策略 + 预检 + 真机迁移；不计入必做判据':
+    'Prepare a policy in the sandbox / MuJoCo + pre-checks + transfer to the real robot; not counted in the mandatory criteria',
+  'rebot-sim（讲师机）': 'rebot-sim (instructor machine)',
+  '点框抓取、轨迹回放、手眼标定官方只在仿真验证，真机走查通过前不进必做判据；YOLO 权重不随安装包来，无模型时只剩 ArUco。站上不写价格与开课时间。':
+    'Box-pick grasping, trajectory replay and hand-eye calibration are officially validated only in simulation; they enter the mandatory criteria only after the real-robot walkthrough passes. YOLO weights do not ship with the installer; without a model only ArUco remains. The site publishes no prices or start dates.',
+  '约 110 分钟（压缩版 90 分钟）': '~110 min (compressed 90 min)',
+  约110min: '~110min',
+  约195min: '~195min',
+  '约 110 分钟 · 6 个环节（0–5）· 讲师开口 ≤ 20 min':
+    '~110 min · 6 segments (0–5) · instructor talk ≤ 20 min',
+  '环节 0–1 · 约 30 min': 'Segments 0–1 · ~30 min',
+  '安全红线 + 沙盒与 AI 出方案': 'Safety red lines + sandbox and AI plan',
+  '断电开关与先判一档 → 案例 + 沙盒两关 + 讲师向 AI 提需求':
+    'Cutoff switch and pick a tier first → case + two sandbox levels + instructor asks AI for a plan',
+  '环节 2–4 · 70 min 轮换': 'Segments 2–4 · 70 min rotation',
+  三站点各上手一次: 'Hands-on once at each of the three stations',
+  '驾驶舱直控 → 主从遥操 → 重力补偿手拖 + 命名点位巡游':
+    'Cockpit direct control → leader–follower teleoperation → gravity-compensated hand guiding + named-pose patrol',
+  '环节 5 · 约 10 min': 'Segment 5 · ~10 min',
+  '两档怎么选 + 改判': 'How to choose between the two tiers + revise the call',
+  '对比表与选型表填完，回到开场改判并写原因':
+    'Finish the comparison and selection sheets, then revisit the opening choice and write down why',
+  '产出安全红线卡、三种控制方式对比表、沙盒通关记录与项目 1 页设想。':
+    'Produces the safety red-line card, the three-control-mode comparison table, sandbox clear records and a one-page project concept.',
+  '核心 195 分钟 + 选做 40 分钟 · 6 组 · 讲师开口 ≤ 30 min':
+    'Core 195 min + optional 40 min · 6 groups · instructor talk ≤ 30 min',
+  '模块 1 · 50 min': 'Module 1 · 50 min',
+  视觉抓取: 'Vision grasping',
+  '开启端侧检测叠加，读懂检测框与 ArUco 位姿':
+    'Enable the on-device detection overlay and read detection boxes and ArUco poses',
+  '模块 2 · 65 min': 'Module 2 · 65 min',
+  采集与训练: 'Collection and training',
+  '双视角采 15–20 条示教 → 发起云端训练 → 加载预训模型推理':
+    'Collect 15–20 demonstrations from two views → launch cloud training → load a pretrained model for inference',
+  '模块 3 · 45 min': 'Module 3 · 45 min',
+  'AI 控臂': 'AI arm control',
+  'AI 体检部署 → 设禁入区并读回 → 自然语言识别与抓放，判读返回值':
+    'AI health-checks the deployment → sets a keep-out zone and reads it back → detect and pick-and-place in natural language, reading the return values',
+  '模块 4 · 15 min + 4A 选做 40 min': 'Module 4 · 15 min + 4A optional 40 min',
+  '复盘 / 仿真到真机': 'Retrospective / simulation to real robot',
+  '三种指导方式的边界与「AI 做的，你怎么验证」；4A 不计入必做':
+    'The boundaries of the three guidance modes and AI did it — how do you verify?; 4A is not mandatory',
+  '交付：需求工作单、工位接入验证记录、采数自检表、复盘一页。每 2–4 人一组，L2 按 6 组规划。':
+    'Deliverables: requirements worksheet, station onboarding verification record, data-collection self-check sheet and a one-page retrospective. Groups of 2–4 people; L2 is planned for 6 groups.',
+  'L1 一场不超过 12 人；只配 1 套 B601-DM 时直控与手拖同机串行轮换。安装与部署课前完成，课堂不留安装时间。':
+    'L1 caps at 12 people per session; with only one B601-DM kit, direct control and hand guiding rotate serially on the same arm. Installation and deployment finish before class; no class time is reserved for installation.',
+  'L1 带走安全红线卡、三种控制方式对比表与项目 1 页设想；L2 交付需求工作单、工位接入验证记录、采数自检表与复盘。':
+    'L1 takes home the safety red-line card, the three-control-mode comparison table and a one-page project concept; L2 delivers the requirements worksheet, station onboarding verification record, data-collection self-check sheet and retrospective.',
+  '断电开关位置、夹持范围、人的站位；网页直控 / 主从遥操 / 手拖示教各自适合什么场景。':
+    'Cutoff switch location, gripper reach and where people stand; which scenarios suit web direct control, leader–follower teleoperation and hand-guided teaching respectively.',
+  '工位尺寸、抓取对象、节拍要求与验收标准；夹持方式、命名点位与接入验证结果。':
+    'Station dimensions, grasping targets, cycle-time requirements and acceptance criteria; gripping method, named poses and onboarding verification results.',
+  采数自检表: 'Data-collection self-check sheet',
+  '双视角位置、光照、轨迹完整性与失败样本记录，供后续训练或复盘使用。':
+    'Dual-view positions, lighting, trajectory completeness and failure-sample records, for later training or retrospective use.',
+  复盘一页: 'One-page retrospective',
+  '哪些动作 AI 可以发起、哪些必须人按下去，以及这次工位接入踩到的坑。':
+    'Which actions AI may initiate, which a human must press, and the pitfalls hit during this station onboarding.',
+  '把安全边界与验证判据，落实到机械臂的每次抓取':
+    'Bring safety boundaries and verification criteria down to every grasp of the arm',
+  落实到机械臂的每次抓取: 'down to every grasp of the arm',
+  'M6 学员不写代码：课程用 SenseCraft Solution 的现成方案 rebot_agent_arm，从三种控制方式上手，到端侧检测、示教采数与经 MCP 让 AI 控臂。讲师开口上限 L1 20 min、L2 30 min，配套安全告知书、课前预演检查与录屏兜底。':
+    'M6 learners write no code: the course uses the ready-made SenseCraft Solution design rebot_agent_arm, from hands-on with the three control modes to on-device detection, demonstration collection and AI arm control via MCP. Instructor talk caps at 20 min for L1 and 30 min for L2, backed by a safety notice, a pre-class rehearsal checklist and screen-recording fallbacks.',
+  '把沙盒与课堂的纸杯分拣工位换成自己的对象：纸杯、积木、料盒尺寸统一，抓取参数才不漂移；引导学员按材质与姿态改判档位。':
+    'Swap the sandbox and classroom paper-cup sorting station for your own objects: keep paper cups, blocks and bins uniform in size so grasping parameters do not drift; guide learners to revise their tier choice by material and pose.',
+  守住真机资格: 'Hold the real-robot qualification',
+  '上真机前先在自己电脑的沙盒模式跑通 PASS，再走「部署到真机」向导四步；首跑限速 0.3，每个通电站点有人守断电开关。':
+    'Before touching the real robot, get a PASS in sandbox mode on your own computer, then walk the four-step deploy-to-real-robot wizard; first run limited to 0.3, and every powered station has someone guarding its cutoff switch.',
+  把验证留在课上: 'Keep verification in class',
+  'L2 模块 3 让学员判读 describe_safety 与 detect 的返回值，回答「AI 做的，你怎么验证」；课后还原禁入区与点位。':
+    'In L2 module 3 learners read the return values of describe_safety and detect and answer: AI did it — how do you verify? Restore keep-out zones and poses after class.',
+  '安全条款按能力最弱的入门档写：无重力补偿、无机械零位校验、无物理急停，因此每个通电站点旁必须有人守着断电开关。':
+    'Safety clauses are written for the weakest tier, the entry one: no gravity compensation, no mechanical zero calibration, no physical emergency stop — so every powered station must have someone guarding its cutoff switch.',
+  '两条臂都靠断电来停：屏幕急停是软件急停，依赖网络与进程；断电时不在停车位的臂可能失力下坠。':
+    'Both arms stop by cutting power: the on-screen emergency stop is software, dependent on network and processes; an arm away from its park pose may lose force and drop when power is cut.',
+  '首跑任何新动作限速 speed_scale ≤ 0.3；先沙盒模式跑通 PASS，再走部署到真机向导四步。':
+    "Any new motion's first run is limited to speed_scale ≤ 0.3; first get a PASS in sandbox mode, then walk the four-step deploy-to-real-robot wizard.",
+  '桌面级机械臂的遥操、示教采集与网页直控':
+    'Teleoperation, demonstration collection and web direct control of desktop-class arms',
+  夹爪上的端侧视觉检测与抓取触发: 'On-device vision detection on the gripper and grasp triggering',
+  '经 MCP 让 AI 发起受限动作': 'Letting AI initiate restricted actions via MCP',
+  '创客、教师、方案商的选型判断与工位预演':
+    'Tier-selection judgment and station rehearsal for makers, teachers and solution providers',
+  '点框抓取、轨迹回放、手眼标定官方只在仿真验证，课堂不承诺真机跑通':
+    'Box-pick grasping, trajectory replay and hand-eye calibration are officially validated only in simulation; class does not promise they run on the real robot',
+  '碰撞守卫默认关闭且阈值未在真机标定，不承诺碰撞保护':
+    'The collision guard is off by default and its threshold is not calibrated on the real machine; no collision protection is promised',
+  'YOLO 权重不随安装包来；设备无模型时只剩 ArUco 可用':
+    'YOLO weights do not ship with the installer; without a model on the device only ArUco remains available',
+  '云端训练不承诺现场收敛；大模型与沙盒都要联网，断网走录屏':
+    'Cloud training does not promise on-site convergence; the LLM and the sandbox both need network, and offline sessions fall back to recordings',
+  '相机热点与外网不可兼得；同一网络内任何人都能控臂（API 无鉴权），须用课堂专用 SSID':
+    'The camera hotspot and external internet cannot coexist; anyone on the same network can drive the arm (the API has no authentication), so a class-dedicated SSID is required',
+  '不替代工业机器人所需的安全围栏、光栅与急停回路':
+    'Does not replace the safety fencing, light curtains and emergency-stop circuits required for industrial robots',
+  不承诺在有人进入工作半径时的自动停机:
+    'No promise of automatic stopping when someone enters the working radius',
+  '本地 LeRobot 录制与策略路径不作兜底；兜底只有预训模型与录屏':
+    'Local LeRobot recording and policy paths are not a fallback; the only fallbacks are pretrained models and screen recordings',
+  'M0 不按 L1/L2 分级，而是三条硬件平台路线：A 感知（Grove × Codecraft）/ B 交互（Wio Terminal × BMAD）/ C 视觉（XIAO ESP32S3 Sense），各约 1 天。':
+    'M0 is not split into L1/L2 tiers but into three hardware-platform routes: A sensing (Grove × Codecraft) / B interaction (Wio Terminal × BMAD) / C vision (XIAO ESP32S3 Sense), about one day each.',
+  // ── M0 上课现场：真实课堂证据链 ──
+  '从基地车全国巡游，到先锋官与基地在地开课。这里不看“活动办过没有”，只看学生做出了什么、怎样修改，以及课程能否在本地继续开下去。':
+    'From the Mobile Base Vehicle’s national tour to classes run locally by Pioneers and partner bases. The question is not whether an event took place, but what learners made, how they improved it, and whether the course can continue locally.',
+  '从公益工作坊到本地开课，课程在真实场景中迭代':
+    'From public-interest workshops to regular local classes, the course evolves in real-world settings',
+  '工作坊覆盖教育、社区、科普与产业场景，含国际 Fab 合作；Codecraft 氛围编程聚焦零基础自然语言控制硬件。':
+    'The workshops span education, community, science popularisation and industry, including international Fab collaborations. Codecraft vibe coding helps complete beginners control hardware with natural language.',
+  '108 场': '108',
+  公益工作坊: 'Public-interest workshops',
+  '89 场': '89',
+  'Codecraft 氛围编程': 'Codecraft vibe-coding workshops',
+  参与人次: 'Participant attendances',
+  '教育 54 场': 'Education · 54',
+  '社区 28 场': 'Community · 28',
+  '科普 20 场': 'Science popularisation · 20',
+  '产业/其他 6 场': 'Industry / other · 6',
+  '相关背景：柴火基地车完整旅程': 'Background: full Mobile Base Vehicle journey',
+  '贵阳 WEBB LAB 课堂上，学员双手操作 Wio Terminal，屏幕显示自己完成的作品。':
+    'In a WEBB LAB class in Guiyang, a learner operates a Wio Terminal displaying their own project.',
+  '先锋官在地开课 · 职业院校': 'Pioneer-led local class · Vocational education',
+  '59 名中职学生，不写一行代码，让硬件按自己的想法运行':
+    '59 vocational students make hardware follow their ideas without writing a line of code',
+  '2026.09.23 · 贵阳市女子职业学校 · WEBB LAB 陆志荣':
+    '23 Sep 2026 · Guiyang Women’s Vocational School · Lu Zhirong, WEBB LAB',
+  '学生描述需求、观察运行、反馈修改。有人做小游戏与屏幕动画，有人体验图像识别，有人读取传感器数据。':
+    'Learners describe requirements, observe the result and request changes. Some create games and screen animations, others try image recognition or read sensor data.',
+  '59 名学员': '59 learners',
+  本地先锋官授课: 'Taught by a local Pioneer',
+  了解先锋官计划: 'Explore the Pioneer programme',
+  'CRADLE-X 课堂上，一名学生手持 Wio Terminal 测试自己的作品。':
+    'At CRADLE-X, a learner holds a Wio Terminal while testing their project.',
+  '基地常态化开课 · K12': 'Regular classes at a partner base · K12',
+  '50 名六年级学生，完成自己的第一件交互作品':
+    '50 Grade 6 learners complete their first interactive hardware project',
+  '2026.09.11 · 华阳中学附属学校 · CRADLE-X':
+    '11 Sep 2026 · The School Affiliated to Huayang Middle School · CRADLE-X',
+  '从连接设备、描述需求，到按键计数、切换画面，再尝试加入自己的玩法。':
+    'From connecting the device and describing requirements to button counting and screen switching, then adding their own ideas.',
+  '50 名学员': '50 learners',
+  '图像 + 按键 + 文字': 'Images + buttons + text',
+  了解基地计划: 'Explore the partner base programme',
+  '深圳大学工业设计系训练营的真实课堂，以及学生完成的番茄钟和互动硬件原型。':
+    'A real Industrial Design bootcamp at Shenzhen University and learner-built Pomodoro timers and interactive hardware prototypes.',
+  '完整项目训练 · 高校': 'Complete project training · Higher education',
+  '从零基础到完整项目，不只是“跑通一次”':
+    'From complete beginner to a complete project — not just a one-off demo',
+  '2026.03–04 · 深圳大学工业设计系 · 两轮训练营':
+    'Mar–Apr 2026 · Industrial Design, Shenzhen University · Two bootcamps',
+  '设计系学生从想法出发，做出智能番茄钟、老人智能提醒装置、创意互动感应灯等交互原型，并完成演示。':
+    'Design students turn ideas into interactive prototypes, including a smart Pomodoro timer, a reminder device for older adults and a creative interactive sensor light, then present their work.',
+  '10 人小班 → 30 人大班': '10-learner pilot → 30-learner class',
+  '原型 + 演示': 'Prototype + presentation',
+  查看深大试点先导课: 'View the Shenzhen University pilot introduction',
 };

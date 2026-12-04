@@ -1,0 +1,49 @@
+---
+import { modules } from '../../../data/modules';
+import type { Locale } from '../../../i18n';
+import { localizePath } from '../../../i18n';
+import { translateModule } from '../../../i18n/helpers';
+import { t } from '../../../i18n/translations';
+
+// 课程详情页的跨课导航：M0–M6 一行排开，当前课高亮，点击直接跳到对应课程。
+interface Props {
+  currentId: string;
+  locale: Locale;
+}
+
+const { currentId, locale } = Astro.props as Props;
+const items = modules.map((m) => {
+  const tm = translateModule(m, locale);
+  return {
+    id: m.id,
+    code: m.code,
+    label: `${m.code} · ${tm.title}`,
+    href: localizePath(locale, `/courses/${m.slug}`),
+  };
+});
+---
+
+<nav
+  class="border-b border-neutral-2 bg-background"
+  aria-label={t(locale, 'course.moduleNav.aria')}
+>
+  <div class="container-page flex items-center gap-1 overflow-x-auto py-2">
+    {
+      items.map((item) => (
+        <a
+          href={item.href}
+          aria-current={item.id === currentId ? 'page' : undefined}
+          aria-label={item.label}
+          title={item.label}
+          class={`focus-ring shrink-0 rounded-md px-3 py-1.5 font-mono text-sm font-bold transition-colors ${
+            item.id === currentId
+              ? 'bg-module text-module-foreground'
+              : 'text-neutral-7 hover:bg-neutral-2 hover:text-foreground'
+          }`}
+        >
+          {item.code}
+        </a>
+      ))
+    }
+  </div>
+</nav>

@@ -50,7 +50,7 @@ const zh: TranslationDict = {
   // Courses
   'courses.title': '学习体系',
   'courses.description':
-    '七个模块（M0–M6），每个模块分 L1 / L2 / L3 三档深度。每行是一个模块，每列是一档深度；格子内部是这一档的课名、天数和一句话内容，点任意一格看这门课的详情。',
+    '七个模块（M0–M6）。M1–M6 分 L1 体验与决策、L2 实战与交付两档：L1 半天看懂该不该做，L2 一到三天亲手交付一套系统。每行是一个模块，每列是一档；格子内部是这一档的课名、时长和一句话内容，点任意一格看这门课的详情。M0 按硬件平台分三条路线，M3 仅海外交付。',
 
   // Course detail
   'course.complianceBoundary': '能力边界与合规约束',
@@ -86,7 +86,8 @@ const zh: TranslationDict = {
   'cta.about': '关于学园',
   'course.direction': '所属方向',
   'course.nav.aria': '本页目录',
-  'course.nav.levels': '三档深度',
+  'course.moduleNav.aria': '课程模块导航',
+  'course.nav.levels': '两档：体验与交付',
   'course.nav.outcomes': '学完能做什么',
   'course.nav.equipment': '设备',
   'course.nav.syllabus': '大纲与排课',
@@ -105,7 +106,7 @@ const zh: TranslationDict = {
   'course.syllabusSubtitle': '共 {n} 个教学模块。先看有哪几种排课形态，完整大纲在下面展开。',
   'course.syllabusDetails': '展开 {n} 个教学模块的完整大纲与各形态日程',
   'course.sampleLesson': '其中一节',
-  'course.fieldTitle': '上课现场',
+  'course.fieldTitle': '真实课堂，真实作品',
   'contact.mailCta': '发邮件联系',
 };
 
@@ -155,7 +156,7 @@ const en: TranslationDict = {
 
   'courses.title': 'Learning System',
   'courses.description':
-    "Seven modules (M0–M6), each offered at three depths: L1, L2 and L3. Each row is a module and each column a depth; a cell gives that level's course title, length in days and a one-line summary. Select any cell to open the course.",
+    'Seven modules (M0–M6). M1–M6 run in two tiers: L1 experience & judgement and L2 hands-on delivery — L1 spends half a day deciding whether to do it, L2 spends one to three days delivering a working system yourself. Each row is a module and each column a tier; a cell gives the course title, length and a one-line summary at that tier. Select any cell to open the course. M0 splits into three hardware-platform routes; M3 is delivered only outside mainland China.',
 
   'course.complianceBoundary': 'Scope Boundaries & Compliance',
   'course.compliance.applicable': 'In Scope',
@@ -186,6 +187,7 @@ const en: TranslationDict = {
   'cta.about': 'About the Academy',
   'course.direction': 'Track',
   'course.nav.aria': 'On this page',
+  'course.moduleNav.aria': 'Course modules',
   'course.nav.levels': 'Levels',
   'course.nav.outcomes': 'Outcomes',
   'course.nav.equipment': 'Hardware',
@@ -206,7 +208,7 @@ const en: TranslationDict = {
     '{n} teaching units in total. The delivery formats come first; the full syllabus expands below.',
   'course.syllabusDetails': 'Show the full syllabus of {n} units and the schedule for each format',
   'course.sampleLesson': 'One of the lessons',
-  'course.fieldTitle': 'In the classroom',
+  'course.fieldTitle': 'Real classrooms, real projects',
   'contact.mailCta': 'Email us',
 };
 
@@ -254,7 +256,7 @@ const ja: TranslationDict = {
 
   'courses.title': '学習体系',
   'courses.description':
-    '7つのモジュール（M0〜M6）を、それぞれL1・L2・L3の3段階の深さで提供します。行がモジュール、列が深さで、各セルにはそのレベルの講座名、日数、ひとことの内容を記載しています。セルを選ぶと講座の詳細を確認できます。',
+    '7つのモジュール（M0〜M6）。M1〜M6 は L1 体験と判断・L2 実戦と納品の2段階：L1 は半日で「やるべきか」を判断し、L2 は1〜3日で自分の手でシステムを1式納品。行がモジュール、列が段階で、各セルにはその段階の講座名、所要時間、ひとことの内容を記載。セルを選ぶと講座の詳細を開く。M0 はハードウェアプラットフォーム別の3ルート、M3 は海外のみ交付。',
 
   'course.complianceBoundary': '能力範囲とコンプライアンス',
   'course.compliance.applicable': '適用範囲',
@@ -285,7 +287,8 @@ const ja: TranslationDict = {
   'cta.about': '学園について',
   'course.direction': '方向',
   'course.nav.aria': 'このページの内容',
-  'course.nav.levels': '3段階',
+  'course.moduleNav.aria': 'コースモジュールナビ',
+  'course.nav.levels': '2段階：体験と納品',
   'course.nav.outcomes': '到達点',
   'course.nav.equipment': '機器',
   'course.nav.syllabus': 'シラバス',
@@ -305,7 +308,7 @@ const ja: TranslationDict = {
     '教育ユニットは全{n}個。まず開講形態を示し、シラバス全体は下で展開できます。',
   'course.syllabusDetails': '全{n}ユニットのシラバスと形態別の日程を表示',
   'course.sampleLesson': '授業の一例',
-  'course.fieldTitle': '授業の現場',
+  'course.fieldTitle': '実際の教室、実際の作品',
   'contact.mailCta': 'メールで相談する',
 };
 
@@ -355,7 +358,7 @@ const es: TranslationDict = {
 
   'courses.title': 'Sistema de Aprendizaje',
   'courses.description':
-    'Siete módulos (M0–M6), cada uno en tres niveles de profundidad: L1, L2 y L3. Cada fila es un módulo y cada columna un nivel; la celda indica el título del curso, su duración en días y un resumen de una línea. Seleccione cualquier celda para abrir el curso.',
+    'Siete módulos (M0–M6). M1–M6 se ofrecen en dos niveles: L1 experiencia y juicio, y L2 práctica y entrega: L1 dedica media jornada a decidir si conviene hacerlo; L2 dedica de uno a tres días a entregar un sistema funcionando con sus propias manos. Cada fila es un módulo y cada columna un nivel; la celda indica el título del curso, su duración y un resumen de una línea en ese nivel. Seleccione cualquier celda para abrir el curso. M0 se divide en tres rutas por plataforma de hardware; M3 se imparte solo fuera de China continental.',
 
   'course.complianceBoundary': 'Límites de Alcance y Cumplimiento',
   'course.compliance.applicable': 'Alcance',
@@ -386,6 +389,7 @@ const es: TranslationDict = {
   'cta.about': 'Sobre la academia',
   'course.direction': 'Itinerario',
   'course.nav.aria': 'En esta página',
+  'course.moduleNav.aria': 'Navegación de módulos',
   'course.nav.levels': 'Niveles',
   'course.nav.outcomes': 'Resultados',
   'course.nav.equipment': 'Hardware',
@@ -407,7 +411,7 @@ const es: TranslationDict = {
   'course.syllabusDetails':
     'Ver el temario completo de {n} unidades y el calendario de cada formato',
   'course.sampleLesson': 'Una de las clases',
-  'course.fieldTitle': 'En el aula',
+  'course.fieldTitle': 'Aulas reales, proyectos reales',
   'contact.mailCta': 'Escríbanos',
 };
 
@@ -456,7 +460,7 @@ const ptBR: TranslationDict = {
 
   'courses.title': 'Sistema de Aprendizagem',
   'courses.description':
-    'Sete módulos (M0–M6), cada um em três níveis de profundidade: L1, L2 e L3. Cada linha é um módulo e cada coluna um nível; a célula traz o título do curso, a duração em dias e um resumo de uma linha. Selecione qualquer célula para abrir o curso.',
+    'Sete módulos (M0–M6). M1–M6 têm dois níveis: L1 experiência e julgamento, e L2 prática e entrega: L1 usa meio dia para decidir se convém fazer; L2 usa de um a três dias para entregar um sistema funcionando com as próprias mãos. Cada linha é um módulo e cada coluna um nível; a célula traz o título do curso, a duração e um resumo de uma linha naquele nível. Selecione qualquer célula para abrir o curso. M0 se divide em três rotas por plataforma de hardware; M3 é entregue apenas fora da China continental.',
 
   'course.complianceBoundary': 'Limites de Escopo e Conformidade',
   'course.compliance.applicable': 'No Escopo',
@@ -487,6 +491,7 @@ const ptBR: TranslationDict = {
   'cta.about': 'Sobre a Academia',
   'course.direction': 'Trilha',
   'course.nav.aria': 'Nesta página',
+  'course.moduleNav.aria': 'Navegação de módulos',
   'course.nav.levels': 'Níveis',
   'course.nav.outcomes': 'Resultados',
   'course.nav.equipment': 'Hardware',
@@ -508,7 +513,7 @@ const ptBR: TranslationDict = {
   'course.syllabusDetails':
     'Ver o programa completo de {n} unidades e o cronograma de cada formato',
   'course.sampleLesson': 'Uma das aulas',
-  'course.fieldTitle': 'Em sala de aula',
+  'course.fieldTitle': 'Salas reais, projetos reais',
   'contact.mailCta': 'Envie um e-mail',
 };
 

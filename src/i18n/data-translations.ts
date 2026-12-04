@@ -33,32 +33,32 @@ const zh: Record<string, string> = {
   'course.toolchainTitle': 'Codecraft 帮你"敢做"，aily-blockly 帮你"做完"',
   'course.toolchainSubtitle':
     'M0 不用 Arduino IDE 手写 C++，而是采用 Seeed Studio（矽递科技）自研的双平台接力工具链。前半程零安装、5 分钟见效；后半程把作品搬回自己的电脑，变成能带走、能继续演进的工程。',
-  'course.toolchainTitle.m1': 'ESPHome 把设备接进来，Node-RED 把业务串起来',
+  'course.toolchainTitle.m1': 'Solution CLI 出方案，HA 接设备，E1003 把状态放到桌面',
   'course.toolchainSubtitle.m1':
-    '先用 ESPHome + HA OS 完成设备固件烧录与统一接入，再用 Node-RED 做跨系统业务编排——从单平台联动走向业务集成。',
-  'course.toolchainTitle.m2': '从云端多模态配置到本地离线部署',
+    '先让 AI 出方案与设备清单，人回官方页面逐条核对；再在 RK3576 的 Home Assistant 里接入温湿度表与三色灯，用 E1003 电子纸面板看状态、按按钮。',
+  'course.toolchainTitle.m2': 'Solution CLI 出方案，Watcher 做体验，三种部署看数据放哪',
   'course.toolchainSubtitle.m2':
-    'SenseCraft AI 负责快速配置与验证，MCP 桥接把业务数据留在局域网，Jetson 离线管线彻底切断公网依赖。',
+    '用 solution-cli 把语音与多模态需求变成方案与清单；Watcher 负责亲手体验；云端、数据存本地、完全离线三种部署，对应不同硬件与合规要求。',
   'course.toolchainTitle.m3': 'Meshtastic 组网，Node-RED 上云，PlatformIO 定制',
   'course.toolchainSubtitle.m3':
     '先用 Meshtastic 打通离网通信，再经 Node-RED 接入公网与监控大屏，最后用 PlatformIO 裁剪自己的终端固件。',
-  'course.toolchainTitle.m4': 'reCamera 端侧推理，Frigate 多路汇聚，YOLO 自训模型',
+  'course.toolchainTitle.m4': 'Solution CLI 出方案，reCamera 装应用，边缘主机接多路',
   'course.toolchainSubtitle.m4':
-    '从单点位即插即用的端侧检测，到多路 NVR 集中分析与自定义模型量化部署，覆盖视觉方案的三级深度。',
-  'course.toolchainTitle.m5': 'SenseCAP 上云，Modbus 接线，Open API 私有化',
+    '单点位用 reCamera 一体机即装即用；几路以内接 RK3576 轻量主机；很多路或跑大模型才上 J40 高算力主机。模型训练与量化部署不在课程内。',
+  'course.toolchainTitle.m5': 'Solution CLI 出方案，Wio 搭气象站，LoRaWAN 接工业节点',
   'course.toolchainSubtitle.m5':
-    '工业传感器开箱接入云端看板，RS485 总线并联多传感器，再用 Open API 与 Grafana 搭私有化数据看板。',
-  'course.toolchainTitle.m6': '从零代码遥操到确定性工程抓取',
+    'L1 用 Wio Terminal 套件搭模拟气象站看数据上屏；L2 用 S210x 节点加 M2 网关走通到看板的链路。频段与防护等级是采购决策，不是配置项。',
+  'course.toolchainTitle.m6': 'Solution CLI 出方案，驾驶舱与主从臂上手，MCP 让 AI 控臂',
   'course.toolchainSubtitle.m6':
-    'SenseCraft Robotics 完成开箱遥操演示，Python + Pinocchio + Motorbridge 实现真机空间抓取，LeRobot 与 Isaac Sim 补齐具身智能与仿真验证。',
+    '先判入门 / 进阶两档；网页驾驶舱直控、主从遥操、重力补偿手拖三种方式各上手一次；L2 经 rebot-mcp 让 AI 体检部署、设禁入区再识别抓放。学员不写代码，安装与部署都在课前完成。',
   'course.kitsSubtitle':
-    '完整版人手一套三件；短形态只发对应的那一件。子套件按硬件平台划分，不代表 L1／L2／L3 的掌握深度。',
+    '完整版人手一套三件；短形态只发对应的那一件。子套件按硬件平台划分，不代表深浅等级。',
 
-  'course.ladderTitle': '三档深度，各学到哪一步',
+  'course.ladderTitle': '两档：先判断，再交付',
 
   'courseMatrix.swipeHint': '← 左右滑动查看完整矩阵 →',
   'courseMatrix.srCaption':
-    '学习矩阵：横轴为 L1–L3 三个层级，纵轴为 M0–M6 七个模块；每格列出该模块在该层级的模块标题、时长与产出。',
+    '学习矩阵：横轴为 L1 体验与交付、L2 实战与交付两档，纵轴为 M0–M6 七个模块；每格列出该模块在该档的标题、时长与产出。M0 与 M3 以整行说明呈现。',
   'courseMatrix.srHeader': '模块 / 层级',
 
   'partnership.features': '包含什么',
@@ -203,32 +203,37 @@ const en: Record<string, string> = {
   'course.toolchainTitle': 'Codecraft helps you dare to make, aily-blockly helps you finish it',
   'course.toolchainSubtitle':
     'M0 adopts dual-platform relay toolchain for zero-install, 5-minute results.',
-  'course.toolchainTitle.m1': 'ESPHome Brings Devices In, Node-RED Wires Up the Business',
+  'course.toolchainTitle.m1':
+    'Solution CLI drafts the solution, HA onboards devices, E1003 puts state on the desk',
   'course.toolchainSubtitle.m1':
-    'Start with ESPHome + HA OS for firmware flashing and unified access, then use Node-RED for cross-system orchestration — from single-platform automation to business integration.',
-  'course.toolchainTitle.m2': 'From Cloud Multimodal Setup to Local Offline Deployment',
+    'Let AI produce a solution and device list first, then check it line by line on official pages; onboard the temperature/humidity meter and tri-color lamp into Home Assistant on the RK3576, and use the E1003 e-paper panel to read state and press buttons.',
+  'course.toolchainTitle.m2':
+    'Solution CLI drafts the solution, Watcher carries the experience, three deployments decide where data lives',
   'course.toolchainSubtitle.m2':
-    'SenseCraft AI handles fast configuration and validation, the MCP bridge keeps business data on the LAN, and the Jetson offline pipeline removes public-internet dependency entirely.',
+    'solution-cli turns voice and multimodal requirements into a solution and a list; Watcher is the hands-on experience; cloud, data-stays-local and fully-offline deployments map to different hardware and compliance requirements.',
   'course.toolchainTitle.m3':
     'Meshtastic Meshes, Node-RED Bridges to the Cloud, PlatformIO Customizes',
   'course.toolchainSubtitle.m3':
     'Use Meshtastic for off-grid communication, bridge mesh data to the public network and monitoring dashboards via Node-RED, then tailor your own device firmware with PlatformIO.',
   'course.toolchainTitle.m4':
-    'reCamera Edge Inference, Frigate Multi-Channel Aggregation, YOLO Custom Models',
+    'Solution CLI drafts the solution, reCamera installs apps, edge hosts take multiple channels',
   'course.toolchainSubtitle.m4':
-    'From plug-and-play single-point edge detection to multi-channel NVR analysis and quantized custom-model deployment — three depths of a vision solution.',
-  'course.toolchainTitle.m5': 'SenseCAP to the Cloud, Modbus Wiring, Open API On-Prem',
+    'Single points use the reCamera all-in-one install-and-go; up to a few channels go to a lightweight RK3576 host; many channels or large models call for the J40 high-compute host. Model training and quantised deployment are out of course scope.',
+  'course.toolchainTitle.m5':
+    'Solution CLI drafts the solution, Wio builds a weather station, LoRaWAN connects industrial nodes',
   'course.toolchainSubtitle.m5':
-    'Industrial sensors connect out of the box to cloud dashboards, RS485 buses parallel multiple sensors, and the Open API plus Grafana builds an on-prem data loop.',
-  'course.toolchainTitle.m6': 'From No-Code Teleoperation to Deterministic Engineering Grasping',
+    'L1 builds a simulated weather station with the Wio Terminal kit and watches data reach the screen; L2 runs S210x nodes plus an M2 gateway through to the dashboard. Band and IP rating are purchasing decisions, not configuration items.',
+  'course.toolchainTitle.m6':
+    'Solution CLI drafts the plan, cockpit and leader-follower arms get hands-on, MCP lets AI drive the arm',
   'course.toolchainSubtitle.m6':
-    'SenseCraft Robotics delivers out-of-the-box teleoperation demos, Python + Pinocchio + Motorbridge enables real-machine spatial grasping, and LeRobot with Isaac Sim covers embodied intelligence and simulation validation.',
-  'course.kitsSubtitle': 'Sub-kits divided by hardware platform, not L1/L2/L3 mastery depth.',
-  'course.ladderTitle': 'Three depths and where each one gets you',
+    'First decide between the entry and advanced hardware tiers; try each of the three control modes once: web cockpit direct control, leader-follower teleoperation, gravity-compensated hand guiding. In L2, rebot-mcp lets AI health-check the deployment, set a keep-out zone, then detect and pick-and-place. Learners write no code; installation and deployment happen before class.',
+  'course.kitsSubtitle':
+    'The full version gives everyone a three-piece set; short formats hand out only the matching piece. Sub-kits are divided by hardware platform, not by depth tier.',
+  'course.ladderTitle': 'Two tiers: judge first, then deliver',
 
   'courseMatrix.swipeHint': '← Swipe to view full matrix →',
   'courseMatrix.srCaption':
-    'Learning matrix: horizontal = L1-L3 levels, vertical = M0-M6 modules; each cell shows the module title, duration, and outcomes for that module at that level.',
+    'Learning matrix: columns are the two tiers — L1 experience & delivery and L2 hands-on & delivery; rows are the seven modules M0–M6. Each cell lists the title, duration and outcomes of that module at that tier. M0 and M3 appear as full-row notes.',
   'courseMatrix.srHeader': 'Module / Level',
 
   'partnership.features': 'What it includes',
@@ -273,13 +278,13 @@ const en: Record<string, string> = {
   'course.day': 'day',
   'cta.module.title': 'Put {code} on your timetable',
   'cta.module.desc':
-    'Budgets are based on participant count and hardware requirements. Email us your expected group size and target depth to receive a detailed syllabus and kit plan within 3 business days.',
+    'Course budgets are calculated from class size and the hardware kits required. Email us your expected headcount and target tier; we return a detailed scheduling and configuration plan within 3 business days.',
   'fact.founded.unit': '',
   'fact.founded.desc':
     'Chaihuo Makerspace was founded in Shenzhen, one of the earliest makerspaces in China.',
   'fact.courses.unit': 'courses',
   'fact.courses.desc':
-    'M0 is the beginner entry point; M1–M6 each tackle a practical field problem. Every course offers three depth levels, complete with hardware kit, textbook, and lab manual.',
+    'M0 is the zero-experience entry; M1–M6 each address one class of field problem. Every course runs in two tiers, L1 experience and L2 hands-on, with kit, textbook and lab manual included.',
   'fact.pioneers.unit': 'Pioneers',
   'fact.pioneers.desc':
     "Chaihuo's local teaching partners, running classes in {countries} countries, with the first {bases} partner bases officially signed.",
@@ -293,7 +298,7 @@ const en: Record<string, string> = {
   'partnership.suitable': 'Suited to',
   'faq.q5.q': 'Can we bring in just one module or one depth level?',
   'faq.q5.a':
-    'Yes. Each of M0–M6 can be run on its own, and you can take only one of L1 / L2 / L3. We will suggest the smallest combination that meets your goal.',
+    'Yes. Each of M0–M6 can run on its own, and you can take just one of L1 / L2. We will suggest the smallest combination that meets your goal.',
   'faq.q6.q': 'Do you work with partners outside China?',
   'faq.q6.a':
     'Yes. The M3 mesh-networking module is delivered only outside mainland China. For other modules, email us to arrange teaching language and instructor travel.',
@@ -329,7 +334,7 @@ const ja: Record<string, string> = {
     '一度整備すれば繰り返し使えます。学習教材、ハードウェアリスト、プロジェクト課題は複数回の実施で再利用可能です。',
   'faq.q1.q': '最初のメールから開講までどのくらいかかりますか？',
   'faq.q1.a':
-    '初回の調整は通常3営業日以内にミーティングを設定します。標準教学キットは迅速に発送・開講可能です。フルデリバリーと講師トレーニングは、要件確認から開講まで通常2〜4週間です。',
+    '初回の調整は通常3営業日以内にミーティングを設定します。標準教育キットは迅速に発送・開講可能です。フルデリバリーと講師トレーニングは、要件確認から開講まで通常2〜4週間です。',
   'faq.q2.q': 'コースのハードウェアキットは指定されたハードウェアを購入する必要がありますか？',
   'faq.q2.a':
     '単体ハードウェアキットと標準教育キットは配套の標準ハードウェアを使用し、実験と教材の一致を保証しています。パートナーが自前のハードウェアプラットフォームで適合させることも可能ですが、実験マニュアルや教材はすべてこの標準ハードウェアを基準にしています。',
@@ -409,7 +414,7 @@ const ja: Record<string, string> = {
   'course.audienceTitle': 'こんな方におすすめ',
   'course.deliverablesTitle': '修了時に得られるもの',
   'course.curriculumModuleOutput': 'モジュール / 成果物',
-  'course.curriculumCoverage': 'つの教学モジュールの各排課形態におけるカバー深度',
+  'course.curriculumCoverage': 'つの教育モジュールの各排課形態におけるカバー深度',
   'course.curriculumChooseFormat': '排課形態を選択',
   'course.curriculumCoverageLabels.full': '完全',
   'course.curriculumCoverageLabels.part': '簡略',
@@ -422,30 +427,35 @@ const ja: Record<string, string> = {
     'Codecraftが「やってみよう」を支え、aily-blocklyが「やり遂げる」を支える',
   'course.toolchainSubtitle':
     'M0はArduino IDEでC++を手書きするのではなく、Seeed自社開発のデュアルプラットフォームリレーツールチェーンを採用しています。前半はゼロインストールで5分で効果を実感、後半は作品を自分のPCに移し、持ち帰って進化させ続けられるエンジニアリングにします。',
-  'course.toolchainTitle.m1': 'ESPHomeで設備をつなぎ、Node-REDで業務を編む',
+  'course.toolchainTitle.m1':
+    'Solution CLI がソリューションを出し、HA が機器をつなぎ、E1003 が状態をデスクに置く',
   'course.toolchainSubtitle.m1':
-    'ESPHome + HA OSでファームウェア書き込みと統合接続を済ませ、Node-REDでシステム横断の業務オーケストレーションへ——単一プラットフォームの連動から業務統合へ。',
-  'course.toolchainTitle.m2': 'クラウドのマルチモーダル設定からローカル・オフライン展開へ',
+    'まず AI にソリューションと機器リストを出させ、人が公式ページで1件ずつ照合。次に RK3576 の Home Assistant へ温湿度計と三色灯を接続し、E1003 電子ペーパーパネルで状態を見てボタンを押す。',
+  'course.toolchainTitle.m2':
+    'Solution CLI がソリューションを出し、Watcher が体験を担い、3つのデプロイ形態でデータの置き場所を決める',
   'course.toolchainSubtitle.m2':
-    'SenseCraft AIが素早い設定と検証を担い、MCPブリッジが業務データをLAN内に留め、Jetsonオフラインパイプラインが公網依存を完全に断ちます。',
+    'solution-cli で音声・マルチモーダル要件をソリューションとリストに変換。Watcher は実機体験を担当。クラウド・データローカル保存・完全オフラインの3形態は、異なるハードウェアとコンプライアンス要件に対応。',
   'course.toolchainTitle.m3': 'Meshtasticで組網、Node-REDでクラウド接続、PlatformIOでカスタム',
   'course.toolchainSubtitle.m3':
     'Meshtasticでオフグリッド通信を確立し、Node-REDでメッシュデータを公網と監視ダッシュボードへ橋渡し、最後にPlatformIOで端末ファームウェアを自作します。',
-  'course.toolchainTitle.m4': 'reCameraのエッジ推論、Frigateの多路集約、YOLOの自前モデル',
+  'course.toolchainTitle.m4':
+    'Solution CLI がソリューションを出し、reCamera にアプリを導入、エッジホストが複数チャンネルを受ける',
   'course.toolchainSubtitle.m4':
-    '単点で即時使えるエッジ検出から、多路NVRの集中分析、カスタムモデルの量子化展開まで、ビジョン方案の三段階の深さをカバーします。',
-  'course.toolchainTitle.m5': 'SenseCAPでクラウドへ、Modbusで配線、Open APIでオンプレ化',
+    '単一点は reCamera 一体型で設置後すぐ使用。数チャンネル以内は RK3576 軽量ホスト。多チャンネルや大規模モデルは J40 高算力ホスト。モデル訓練と量子化デプロイはコース範囲外。',
+  'course.toolchainTitle.m5':
+    'Solution CLI がソリューションを出し、Wio で気象ステーションを組み、LoRaWAN で産業ノードをつなぐ',
   'course.toolchainSubtitle.m5':
-    '産業用センサーは開箱でクラウドダッシュボードに接続し、RS485バスで複数センサーを並列、Open APIとGrafanaでオンプレのデータループを構築します。',
-  'course.toolchainTitle.m6': 'ノーコード遠隔操作から決定論的な工程グラスピングへ',
+    'L1 は Wio Terminal キットでシミュレーション気象ステーションを組み、データが画面に上がるのを見る。L2 は S210x ノードと M2 ゲートウェイでダッシュボードまでのチェーンを疎通。帯域と防護等級は購入時の決定事項で、設定項目ではない。',
+  'course.toolchainTitle.m6':
+    'Solution CLI がソリューションを提示、コックピットと主従アームで実機操作、MCP で AI がアームを制御',
   'course.toolchainSubtitle.m6':
-    'SenseCraft Roboticsが開箱の遠隔操作デモを担い、Python + Pinocchio + Motorbridgeが実機の空間グラスピングを実現、LeRobotとIsaac Simが身体化知能とシミュレーション検証を補完します。',
+    'まず入門／進階の2段階を判断；ウェブコックピット直接制御・主従テレオペ・重力補償ハンドドラッグの3方式をそれぞれ1回体験；L2 では rebot-mcp 経由で AI にデプロイ診断、禁止領域の設定、その後の認識と把持・配置を行わせる。受講者はコードを書かない。インストールとデプロイはすべて授業前に完了する。',
   'course.kitsSubtitle':
-    '完全版は1人1セットの3点キット、短縮形態は該当する1点のみ配布。サブキットはハードウェアプラットフォーム別に区分され、L1/L2/L3の習熟深度を表すものではありません。',
-  'course.ladderTitle': '3段階の深さと、それぞれの到達点',
+    '完全版は1人1セットの3点キット、短縮形態は該当する1点のみ配布。サブキットはハードウェアプラットフォーム別に区分され、深浅の段階を表すものではない。',
+  'course.ladderTitle': '2段階：まず判断、次に納品',
   'courseMatrix.swipeHint': '← 左右にスワイプしてマトリックス全体を表示 →',
   'courseMatrix.srCaption':
-    '学習マトリックス：横軸はL1〜L3の3レベル、縦軸はM0〜M6の7モジュール。各マスには該当モジュール・レベルのモジュールタイトル、時間数、成果物を表示。',
+    '学習マトリックス：横軸は L1 体験と納品・L2 実戦と納品の2段階、縦軸は M0〜M6 の7モジュール。各マスには該当モジュール・段階のタイトル、所要時間、成果物を表示。M0 と M3 は行全体の説明で表示。',
   'courseMatrix.srHeader': 'モジュール / レベル',
   'partnership.features': '含まれるもの',
   'partnership.deliverables': '納品内容',
@@ -487,12 +497,12 @@ const ja: Record<string, string> = {
   'course.day': '日間',
   'cta.module.title': '{code}を時間割に組み込む',
   'cta.module.desc':
-    'お見積りはクラス形態と規模に応じます。受講人数と希望する深さをメールでお知らせいただければ、3営業日以内にご提案をお送りします。',
+    '開講予算は受講者規模と必要ハードキットで算定。予定人数と希望段階をメールでお知らせいただければ、3営業日以内に詳細な排課と構成案をお送りします。',
   'fact.founded.unit': '年',
   'fact.founded.desc': '深圳で柴火創客空間を設立。中国最初期のメイカースペースの一つ。',
   'fact.courses.unit': '講座',
   'fact.courses.desc':
-    'M0は未経験者向けの入門、M1〜M6は現場の課題にそれぞれ対応。全講座に3段階の深さがあり、キット、教材、実験マニュアルが揃っています。',
+    'M0 は未経験からの入門、M1〜M6 はそれぞれ1類の現場問題に対応。各コースは L1 体験と L2 実戦の2段階に分かれ、キット・教材・実験マニュアルがコースに付随。',
   'fact.pioneers.unit': '名のパイオニア',
   'fact.pioneers.desc':
     '各地で活動する柴火の教育パートナー。{countries}カ国で開講を継続しており、第1期として{bases}拠点が参画しています。',
@@ -505,7 +515,7 @@ const ja: Record<string, string> = {
   'partnership.suitable': '対象',
   'faq.q5.q': '1つのモジュールだけ、または1つのレベルだけ導入できますか？',
   'faq.q5.a':
-    'できます。M0〜M6はそれぞれ単独で開講でき、L1 / L2 / L3のいずれか一つだけの受講も可能です。目的に合わせて最小限の組み合わせをご提案します。',
+    'できます。M0〜M6 はそれぞれ単独で開講でき、L1 / L2 のいずれか1段階だけの受講も可能です。目的に合わせて最小限の組み合わせをご提案します。',
   'faq.q6.q': '海外との協業は可能ですか？',
   'faq.q6.a':
     '可能です。M3（メッシュネットワーク）は中国本土以外でのみ提供しています。その他のモジュールの海外開講（授業言語や講師派遣）についてはメールでご相談ください。',
@@ -641,34 +651,36 @@ const es: Record<string, string> = {
   'course.toolchainTitle': 'Codecraft le ayuda a "atreverse", aily-blockly le ayuda a "terminar"',
   'course.toolchainSubtitle':
     'M0 no utiliza Arduino IDE para escribir C++ manualmente, sino que emplea una cadena de herramientas de doble plataforma desarrollada por Seeed. La primera mitad: cero instalación, resultados en 5 minutos; la segunda mitad: traslade el proyecto a su propio ordenador, convirtiéndolo en un proyecto portable y evolutivo.',
-  'course.toolchainTitle.m1': 'ESPHome conecta los dispositivos, Node-RED teje el negocio',
+  'course.toolchainTitle.m1':
+    'Solution CLI propone la solución, HA conecta los equipos y E1003 lleva el estado al escritorio',
   'course.toolchainSubtitle.m1':
-    'Primero ESPHome + HA OS para grabar firmware y unificar el acceso; después Node-RED para orquestar procesos entre sistemas: de la automatización de una sola plataforma a la integración de negocio.',
+    'Primero la IA genera una solución y una lista de equipos, y una persona la comprueba línea a línea en las páginas oficiales; después se conectan el medidor de temperatura/humedad y la lámpara tricolor al Home Assistant del RK3576, y el panel de papel electrónico E1003 muestra el estado y ofrece botones.',
   'course.toolchainTitle.m2':
-    'De la configuración multimodal en la nube al despliegue local sin conexión',
+    'Solution CLI propone la solución, Watcher aporta la experiencia y tres implantaciones deciden dónde viven los datos',
   'course.toolchainSubtitle.m2':
-    'SenseCraft AI se encarga de la configuración y validación rápidas, el puente MCP mantiene los datos de negocio en la LAN y el pipeline offline de Jetson elimina por completo la dependencia de internet.',
+    'solution-cli convierte requisitos de voz y multimodales en solución y lista; Watcher es la experiencia práctica; las implantaciones en nube, datos en local y totalmente offline corresponden a hardware y requisitos de cumplimiento distintos.',
   'course.toolchainTitle.m3':
     'Meshtastic crea la malla, Node-RED la sube a la nube, PlatformIO personaliza',
   'course.toolchainSubtitle.m3':
     'Meshtastic resuelve la comunicación fuera de red, Node-RED conecta los datos de malla a la red pública y a los paneles de monitoreo, y PlatformIO permite adaptar el firmware del terminal.',
   'course.toolchainTitle.m4':
-    'Inferencia en el borde con reCamera, agregación multicanal con Frigate, modelos YOLO propios',
+    'Solution CLI propone la solución, reCamera instala apps y los hosts edge reciben varios canales',
   'course.toolchainSubtitle.m4':
-    'De la detección en el borde plug-and-play en un punto, al análisis centralizado multicanal con NVR y al despliegue cuantizado de modelos propios: tres niveles de profundidad de una solución de visión.',
-  'course.toolchainTitle.m5': 'SenseCAP a la nube, cableado Modbus, Open API on-premise',
+    'Los puntos únicos usan el todo-en-uno reCamera instalar-y-usar; hasta unos pocos canales van a un host ligero RK3576; muchos canales o modelos grandes requieren el host de alta potencia J40. El entrenamiento de modelos y el despliegue cuantizado quedan fuera del curso.',
+  'course.toolchainTitle.m5':
+    'Solution CLI propone la solución, Wio monta una estación meteorológica y LoRaWAN conecta nodos industriales',
   'course.toolchainSubtitle.m5':
-    'Los sensores industriales se conectan listos para usar a paneles en la nube, el bus RS485 pone en paralelo varios sensores y la Open API con Grafana construye un circuito de datos on-premise.',
+    'L1 monta una estación meteorológica simulada con el kit Wio Terminal y ve los datos llegar a la pantalla; L2 recorre con nodos S210x y un gateway M2 la cadena hasta el panel. La banda y el grado IP son decisiones de compra, no elementos de configuración.',
   'course.toolchainTitle.m6':
-    'De la teleoperación sin código a la captura de ingeniería determinista',
+    'Solution CLI propone el plan, la cabina y los brazos líder-seguidor se practican, y MCP deja que la IA controle el brazo',
   'course.toolchainSubtitle.m6':
-    'SenseCraft Robotics ofrece demostraciones de teleoperación listas para usar, Python + Pinocchio + Motorbridge logra la captura espacial en máquina real, y LeRobot con Isaac Sim cubre la inteligencia corporizada y la validación por simulación.',
+    'Primero decide entre el nivel de entrada y el avanzado; prueba una vez cada uno de los tres modos de control: control directo desde la cabina web, teleoperación líder-seguidor y guiado manual con compensación de gravedad. En L2, rebot-mcp permite que la IA revise el despliegue, defina una zona prohibida y luego detecte y agarre-suelte. Los alumnos no escriben código; la instalación y el despliegue se completan antes de la clase.',
   'course.kitsSubtitle':
-    'En la versión completa, cada persona recibe un juego de tres kits; en las modalidades cortas, solo se entrega el kit correspondiente. Los sub-kits se dividen por plataforma de hardware, no representan la profundidad de dominio L1/L2/L3.',
-  'course.ladderTitle': 'Tres niveles y hasta dónde llega cada uno',
+    'La versión completa entrega a cada persona un juego de tres piezas; los formatos cortos solo entregan la pieza correspondiente. Los sub-kits se dividen por plataforma de hardware, no por nivel de profundidad.',
+  'course.ladderTitle': 'Dos niveles: primero juzgar, después entregar',
   'courseMatrix.swipeHint': '← Deslice para ver la matriz completa →',
   'courseMatrix.srCaption':
-    'Matriz de aprendizaje: eje horizontal con los tres niveles L1–L3, eje vertical con los siete módulos M0–M6; cada celda muestra el título del módulo, la duración y los entregables para ese módulo en ese nivel.',
+    'Matriz de aprendizaje: el eje horizontal son los dos niveles —L1 experiencia y entrega, L2 práctica y entrega— y el vertical los siete módulos M0–M6; cada celda muestra el título, la duración y los entregables de ese módulo en ese nivel. M0 y M3 se presentan como notas de fila completa.',
   'courseMatrix.srHeader': 'Módulo / Nivel',
   'partnership.features': 'Qué incluye',
   'partnership.deliverables': 'Contenido de la entrega',
@@ -711,13 +723,13 @@ const es: Record<string, string> = {
   'course.day': 'día',
   'cta.module.title': 'Incorpore {code} a su programación',
   'cta.module.desc':
-    'El presupuesto depende del formato y del tamaño de la clase. Indíquenos por correo el número de participantes y el nivel deseado y enviaremos una propuesta en 3 días hábiles.',
+    'El presupuesto del curso se calcula según el tamaño del grupo y los kits de hardware necesarios. Envíenos por correo el número previsto de participantes y el nivel objetivo; en 3 días hábiles recibirá un plan detallado de programación y configuración.',
   'fact.founded.unit': '',
   'fact.founded.desc':
     'Fundación de Chaihuo Makerspace en Shenzhen, uno de los primeros makerspaces de China.',
   'fact.courses.unit': 'cursos',
   'fact.courses.desc':
-    'M0 para iniciarse desde cero; M1–M6 abordan problemas prácticos de campo. Cada curso ofrece tres niveles de profundidad, con kit, manual y guía de prácticas incluidos.',
+    'M0 es la entrada sin experiencia previa; M1–M6 abordan cada uno una clase de problema de campo. Cada curso se ofrece en dos niveles, L1 experiencia y L2 práctica, con kit, manual y guía de laboratorio incluidos.',
   'fact.pioneers.unit': 'Pioneros',
   'fact.pioneers.desc':
     'Socios docentes de Chaihuo en distintas regiones, que imparten cursos en {countries} países; las primeras {bases} bases asociadas ya están formalizadas.',
@@ -731,7 +743,7 @@ const es: Record<string, string> = {
   'partnership.suitable': 'Indicado para',
   'faq.q5.q': '¿Se puede incorporar solo un módulo o solo un nivel?',
   'faq.q5.a':
-    'Sí. Cada módulo de M0 a M6 puede impartirse por separado y también es posible cursar solo uno de los niveles L1 / L2 / L3. Le propondremos la combinación mínima que cumpla su objetivo.',
+    'Sí. Cada módulo de M0 a M6 puede impartirse por separado y también es posible cursar solo uno de los niveles L1 / L2. Le propondremos la combinación mínima que cumpla su objetivo.',
   'faq.q6.q': '¿Colaboran con socios de fuera de China?',
   'faq.q6.a':
     'Sí. El módulo M3 de redes en malla solo se imparte fuera de China continental. Para los demás módulos, escríbanos para acordar el idioma de impartición y el desplazamiento de instructores.',
@@ -865,32 +877,36 @@ const ptBR: Record<string, string> = {
     'Codecraft ajuda você a "ousar fazer", aily-blockly ajuda você a "concluir"',
   'course.toolchainSubtitle':
     'O M0 não usa o Arduino IDE para escrever C++ manualmente, mas adota a cadeia de ferramentas em dois estágios desenvolvida pela Seeed. A primeira metade: zero instalação, resultados em 5 minutos; a segunda metade: traga o projeto para seu próprio computador, transformando-o em uma engenharia que pode ser levada e continuamente evoluída.',
-  'course.toolchainTitle.m1': 'ESPHome conecta os dispositivos, Node-RED costura o negócio',
+  'course.toolchainTitle.m1':
+    'Solution CLI propõe a solução, o HA conecta os dispositivos e o E1003 leva o estado à mesa',
   'course.toolchainSubtitle.m1':
-    'Comece com ESPHome + HA OS para gravar firmware e unificar o acesso; depois use Node-RED para orquestrar processos entre sistemas — da automação de uma plataforma à integração de negócio.',
-  'course.toolchainTitle.m2': 'Da configuração multimodal na nuvem à implantação local offline',
+    'Primeiro a IA gera uma solução e uma lista de dispositivos, e uma pessoa confere linha a linha nas páginas oficiais; depois o medidor de temperatura/umidade e a lâmpada tricolor entram no Home Assistant do RK3576, e o painel de papel eletrônico E1003 mostra o estado e oferece botões.',
+  'course.toolchainTitle.m2':
+    'Solution CLI propõe a solução, o Watcher traz a experiência e três implantações decidem onde os dados ficam',
   'course.toolchainSubtitle.m2':
-    'O SenseCraft AI cuida da configuração e validação rápidas, a ponte MCP mantém os dados de negócio na LAN e o pipeline offline do Jetson elimina totalmente a dependência da internet pública.',
+    'O solution-cli transforma requisitos de voz e multimodais em solução e lista; o Watcher é a experiência prática; as implantações em nuvem, dados locais e totalmente offline correspondem a hardware e requisitos de conformidade distintos.',
   'course.toolchainTitle.m3':
     'Meshtastic forma a malha, Node-RED leva à nuvem, PlatformIO personaliza',
   'course.toolchainSubtitle.m3':
     'O Meshtastic resolve a comunicação fora da rede, o Node-RED conecta os dados da malha à rede pública e aos painéis de monitoramento, e o PlatformIO permite adaptar o firmware do terminal.',
   'course.toolchainTitle.m4':
-    'Inferência na borda com reCamera, agregação multicanal com Frigate, modelos YOLO próprios',
+    'Solution CLI propõe a solução, o reCamera instala apps e hosts edge recebem vários canais',
   'course.toolchainSubtitle.m4':
-    'Da detecção plug-and-play em um ponto ao NVR multicanal com análise centralizada e à implantação quantizada de modelos próprios — três níveis de profundidade de uma solução de visão.',
-  'course.toolchainTitle.m5': 'SenseCAP na nuvem, cabeamento Modbus, Open API on-premise',
+    'Pontos únicos usam o tudo-em-um reCamera instalar-e-usar; até poucos canais vão a um host leve RK3576; muitos canais ou modelos grandes pedem o host de alta computação J40. Treinamento de modelos e implantação quantizada ficam fora do curso.',
+  'course.toolchainTitle.m5':
+    'Solution CLI propõe a solução, o Wio monta uma estação meteorológica e o LoRaWAN conecta nós industriais',
   'course.toolchainSubtitle.m5':
-    'Os sensores industriais conectam prontos para uso a painéis na nuvem, o barramento RS485 coloca vários sensores em paralelo e a Open API com Grafana monta um ciclo de dados on-premise.',
-  'course.toolchainTitle.m6': 'Da teleoperação no-code à captura de engenharia determinística',
+    'L1 monta uma estação meteorológica simulada com o kit Wio Terminal e vê os dados chegarem à tela; L2 percorre com nós S210x e um gateway M2 a cadeia até o painel. Banda e grau IP são decisões de compra, não itens de configuração.',
+  'course.toolchainTitle.m6':
+    'Solution CLI propõe o plano, a cabine e os braços líder-seguidor são praticados, e o MCP deixa a IA controlar o braço',
   'course.toolchainSubtitle.m6':
-    'O SenseCraft Robotics entrega demonstrações de teleoperação prontas para uso, Python + Pinocchio + Motorbridge realiza a captura espacial na máquina real, e LeRobot com Isaac Sim cobre a inteligência corporificada e a validação por simulação.',
+    'Primeiro decida entre o nível de entrada e o avançado; experimente uma vez cada um dos três modos de controle: controle direto pela cabine web, teleoperação líder-seguidor e guiado manual com compensação de gravidade. No L2, o rebot-mcp permite que a IA verifique a implantação, defina uma zona proibida e depois detecte e pegue-solte. Os alunos não escrevem código; instalação e implantação acontecem antes da aula.',
   'course.kitsSubtitle':
-    'Na versão completa, cada aluno recebe o conjunto de três peças; nos formatos reduzidos, apenas o kit correspondente. Os subkits são divididos por plataforma de hardware, não representando profundidade de domínio L1/L2/L3.',
-  'course.ladderTitle': 'Três níveis e até onde cada um leva',
+    'A versão completa entrega a cada pessoa um conjunto de três peças; os formatos curtos entregam apenas a peça correspondente. Os subkits são divididos por plataforma de hardware, não por nível de profundidade.',
+  'course.ladderTitle': 'Dois níveis: primeiro julgar, depois entregar',
   'courseMatrix.swipeHint': '← Deslize para os lados para ver a matriz completa →',
   'courseMatrix.srCaption':
-    'Matriz de aprendizado: eixo horizontal com três níveis L1–L3, eixo vertical com sete módulos M0–M6; cada célula exibe o título do módulo, carga horária e entregáveis daquele módulo naquele nível.',
+    'Matriz de aprendizado: o eixo horizontal são os dois níveis — L1 experiência e entrega, L2 prática e entrega — e o vertical os sete módulos M0–M6; cada célula mostra o título, a duração e os entregáveis daquele módulo naquele nível. M0 e M3 aparecem como notas de linha inteira.',
   'courseMatrix.srHeader': 'Módulo / Nível',
   'partnership.features': 'O que inclui',
   'partnership.deliverables': 'Conteúdo da entrega',
@@ -933,13 +949,13 @@ const ptBR: Record<string, string> = {
   'course.day': 'dia',
   'cta.module.title': 'Inclua o {code} na sua grade',
   'cta.module.desc':
-    'O orçamento depende do formato e do tamanho da turma. Informe por e-mail o número de participantes e o nível desejado e enviaremos uma proposta em até 3 dias úteis.',
+    'O orçamento do curso é calculado pelo tamanho da turma e pelos kits de hardware necessários. Envie por e-mail o número previsto de participantes e o nível desejado; em 3 dias úteis retornamos um plano detalhado de programação e configuração.',
   'fact.founded.unit': '',
   'fact.founded.desc':
     'Fundação do Chaihuo Makerspace em Shenzhen, um dos primeiros makerspaces da China.',
   'fact.courses.unit': 'cursos',
   'fact.courses.desc':
-    'M0 para iniciantes do zero; M1–M6 tratam de problemas práticos de campo. Cada curso oferece três níveis de profundidade, com kit, apostila e guia de práticas incluídos.',
+    'M0 é a entrada sem experiência prévia; M1–M6 tratam cada um de uma classe de problema de campo. Cada curso tem dois níveis, L1 experiência e L2 prática, com kit, apostila e manual de laboratório incluídos.',
   'fact.pioneers.unit': 'Pioneiros',
   'fact.pioneers.desc':
     'Parceiros de ensino da Chaihuo em diversas regiões, com cursos ativos em {countries} países e as primeiras {bases} bases parceiras já formalizadas.',
@@ -953,7 +969,7 @@ const ptBR: Record<string, string> = {
   'partnership.suitable': 'Indicado para',
   'faq.q5.q': 'É possível adotar apenas um módulo ou apenas um nível?',
   'faq.q5.a':
-    'Sim. Cada módulo de M0 a M6 pode ser oferecido separadamente e também é possível fazer apenas um dos níveis L1 / L2 / L3. Vamos sugerir a menor combinação que atenda ao seu objetivo.',
+    'Sim. Cada módulo de M0 a M6 pode ser oferecido separadamente e também é possível fazer apenas um dos níveis L1 / L2. Vamos sugerir a menor combinação que atenda ao seu objetivo.',
   'faq.q6.q': 'Vocês trabalham com parceiros de fora da China?',
   'faq.q6.a':
     'Sim. O módulo M3 de redes em malha é oferecido apenas fora da China continental. Para os demais módulos, envie um e-mail para combinarmos o idioma das aulas e o deslocamento de instrutores.',

@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import FinalCtaSection from '../../components/sections/FinalCtaSection.astro';
 import CoursesOverview from '../../components/sections/courses/CoursesOverview.astro';
+import CourseModuleNav from '../../components/sections/courses/CourseModuleNav.astro';
 import { modules } from '../../data/modules';
 import { coursesFinalCta } from '../../data/site';
 import { tracks } from '../../data/tracks';
@@ -14,6 +15,7 @@ const translatedModules = translateModules(modules, locale);
 ---
 
 <Layout title={t(locale, 'courses.title')}>
+  <CourseModuleNav currentId="" locale={locale} />
   <CoursesOverview
     modules={translatedModules}
     tracks={translateTracks(tracks, locale)}

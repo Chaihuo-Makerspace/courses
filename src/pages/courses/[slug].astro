@@ -6,6 +6,7 @@ import CourseDetailHero from '../../components/sections/courses/CourseDetailHero
 import CourseFieldPhotos from '../../components/sections/courses/CourseFieldPhotos.astro';
 import CourseEquipment from '../../components/sections/courses/CourseEquipment.astro';
 import CourseLevels from '../../components/sections/courses/CourseLevels.astro';
+import CourseModuleNav from '../../components/sections/courses/CourseModuleNav.astro';
 import CourseProjects from '../../components/sections/courses/CourseProjects.astro';
 import CourseSectionNav from '../../components/sections/courses/CourseSectionNav.astro';
 import CourseSyllabus from '../../components/sections/courses/CourseSyllabus.astro';
@@ -32,7 +33,38 @@ if (!rawModule) {
 }
 const module = translateModule(rawModule, locale);
 const relatedTracks = translateTracks(getTracksForModule(module.id), locale);
-const totalDays = Object.values(module.cells).reduce((sum, cell) => sum + cell.durationDays, 0);
+// 时长有两种写法：durationDays（数字天）与 durationLabel（如「约 3 小时」「1–2 天」）。
+// 结构化数据统一换算成 ISO 8601 区间，避免只有 label 时输出 P0D。
+const DAYS_RE = /(\d+)\s*(?:–|-|~)?\s*(\d+)?\s*天/;
+const HOURS_RE = /(\d+)\s*小时/;
+const MINS_RE = /(\d+)\s*分钟/;
+
+const cellDurationIso = (cell: { durationDays?: number; durationLabel?: string }) => {
+  if (cell.durationDays) return `P${cell.durationDays}D`;
+  const label = cell.durationLabel ?? '';
+  const days = label.match(DAYS_RE);
+  if (days) return `P${days[2] ?? days[1]}D`;
+  const hours = label.match(HOURS_RE);
+  if (hours) return `PT${hours[1]}H`;
+  const mins = label.match(MINS_RE);
+  if (mins) return `PT${mins[1]}M`;
+  return undefined;
+};
+
+const cellDays = (cell: { durationDays?: number; durationLabel?: string }) => {
+  const iso = cellDurationIso(cell);
+  if (!iso) return 0;
+  const d = iso.match(/^P(\d+)D$/);
+  if (d) return Number(d[1]);
+  const h = iso.match(/^PT(\d+)H$/);
+  if (h) return Number(h[1]) / 8;
+  const m = iso.match(/^PT(\d+)M$/);
+  if (m) return Number(m[1]) / 480;
+  return 0;
+};
+
+const totalDays =
+  Math.round(Object.values(module.cells ?? {}).reduce((sum, cell) => sum + cellDays(cell), 0) * 2) / 2;
 const cta = translateCta(moduleFinalCta, locale, { code: module.code });
 
 const siteOrigin = (Astro.site?.toString() ?? 'https://opc.chaihuo.org/').replace(/\/$/, '');
@@ -50,8 +82,8 @@ const courseJsonLd = {
   courseCode: module.code,
   about: module.subtitle,
   teaches: module.capabilities,
-  timeRequired: `P${totalDays}D`,
-  educationalLevel: ['Beginner', 'Intermediate', 'Advanced'],
+  ...(totalDays > 0 ? { timeRequired: `P${totalDays}D` } : {}),
+  educationalLevel: ['Beginner', 'Intermediate'],
   provider: {
     '@type': 'Organization',
     name: 'Chaihuo Maker Academy',
@@ -62,11 +94,11 @@ const courseJsonLd = {
     '@type': 'EducationalAudience',
     educationalRole: role,
   })),
-  hasPart: Object.entries(module.cells).map(([levelId, cell]) => ({
+  hasPart: Object.entries(module.cells ?? {}).map(([levelId, cell]) => ({
     '@type': 'Course',
     name: `${module.code} · ${levelId} · ${cell.title}`,
     description: cell.subtitle,
-    timeRequired: `P${cell.durationDays}D`,
+    ...(cellDurationIso(cell) ? { timeRequired: cellDurationIso(cell) } : {}),
     teaches: cell.outcomes,
     inLanguage: localeHtmlLang[locale],
   })),
@@ -82,6 +114,7 @@ const courseJsonLdSafe = JSON.stringify(courseJsonLd).replace(/</g, '\\u003c');
     is:inline
     set:html={courseJsonLdSafe}
   />
+  <CourseModuleNav currentId={module.id} locale={locale} />
   <CourseDetailHero module={module} tracks={relatedTracks} locale={locale} />
   <CourseSectionNav module={module} locale={locale} />
   <CourseLevels module={module} locale={locale} />

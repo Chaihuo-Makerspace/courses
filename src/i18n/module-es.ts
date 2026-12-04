@@ -2,13 +2,6 @@
 // 按原文在数据里首次出现的模块分组。改中文原文时必须同步改这里的 key。
 export const esDict: Record<string, string> = {
   // ── L1 / L2 / L3 层级说明（levelMeta） ──
-  'L1 · 展示层': 'L1 · Nivel de Demostración',
-  '看得懂、讲得清、能当场演示': 'Lo entiende, lo explica y lo demuestra en el momento',
-  'L2 · 顾问层': 'L2 · Nivel de Consultor',
-  能独立配出一套可用系统: 'Configura por su cuenta un sistema utilizable',
-  'L3 · 设计层': 'L3 · Nivel de Diseño',
-  '能做业务集成与定制：API 对接、模型训练、私有化部署':
-    'Integra y personaliza para el negocio: integración por API, entrenamiento de modelos, despliegue privado',
 
   // ── M0 ──
   零基础智能硬件入门: 'Introducción al Hardware Inteligente',
@@ -45,23 +38,6 @@ export const esDict: Record<string, string> = {
   '一个有结构的完整项目（如智能番茄钟）':
     'Un Proyecto Completo Estructurado (ej. Temporizador Pomodoro Inteligente)',
   '边缘 AI 图像分类 demo': 'Demo de Clasificación de Imágenes con IA en el Borde',
-  'A · 感知': 'A · Percepción',
-  '用 Grove 套件在 Codecraft 完成第一个可运行原型':
-    'Completar el Primer Prototipo Funcional con Kit Grove en Codecraft',
-  '建立「感知→逻辑→输出」心智模型': 'Establecer Modelo Mental "Percepción→Lógica→Salida"',
-  '掌握 AI 辅助编程 5 大法则': 'Dominar las 5 reglas de programación asistida por IA',
-  'B · 交互': 'B · Interacción',
-  '用 Wio Terminal 彩屏实现人机交互界面': 'Implementar HMI con Pantalla a Color de Wio Terminal',
-  '以 BMAD 五角色工作流完成有结构的完整项目':
-    'Completar un proyecto estructurado usando el flujo de trabajo de cinco roles BMAD',
-  交付如智能番茄钟等可演示作品:
-    'Entregar proyectos demostrables como el Temporizador Pomodoro Inteligente',
-  'C · 视觉': 'C · Visión',
-  '用 XIAO 摄像头实现图像分类与边缘 AI 推理':
-    'Implementar Clasificación de Imágenes e Inferencia de IA en el Borde con Cámara XIAO',
-  '体验 SenseCraft AI 无代码模型部署':
-    'Experimentar Despliegue de Modelos Sin Código con SenseCraft AI',
-  理解边缘视觉的基本流程: 'Comprender el flujo de trabajo básico de visión en el borde',
   难度: 'Dificultad',
   时长: 'Duración',
   '完整版 16–20 小时': 'Versión Completa 16–20 Horas',
@@ -273,310 +249,45 @@ export const esDict: Record<string, string> = {
 
   // ── M1 ──
   设备互联与智能管控: 'Conectividad de Dispositivos y Control Inteligente',
-  '把不同品牌的空调、照明、电表接进一个本地平台，看清每条回路用了多少电。':
-    'Conecte climatización, iluminación y contadores eléctricos de distintas marcas a una plataforma local y vea cuánta energía consume cada circuito.',
-  '基于 Home Assistant 与 ESPHome，在局域网内统一接入多协议设备，实现能耗监控与自动化联动。':
-    'Con Home Assistant y ESPHome, integra dispositivos multiprotocolo en la red local para monitorizar el consumo de energía y automatizar controles.',
-  统一接入多协议设备: 'integra dispositivos multiprotocolo en la red local',
-  '商业楼宇、老旧设施、酒店公寓与工厂辅助车间里，空调、照明、安防常年各跑各的，运维人员要在不同平台间来回切换，数据互不相通。没有回路级计量，通常只能看到总表账单，查不出哪台设备在耗电、哪个时段在空跑。传统 BA 系统采用封闭协议，后期增改设备全依赖原厂，改造成本高且周期长。':
-    'En edificios comerciales, instalaciones antiguas, hoteles y talleres auxiliares, la climatización, iluminación y seguridad suelen operar de forma aislada; los técnicos deben alternar plataformas y los datos no se comunican. Sin medición por circuitos, solo se dispone de la factura general sin poder localizar consumos excesivos ni horarios de despilfarro. Los sistemas de automatización tradicionales usan protocolos propietarios que encarecen y alargan cualquier ampliación al depender del fabricante.',
-  'L1 1 天 / L2 2–3 天 / L3 3–5 天': 'L1 1 día / L2 2–3 días / L3 3–5 días',
-  商业楼宇与办公园区智能化增量改造:
-    'Transformación incremental inteligente de edificios comerciales y campus de oficinas',
-  老旧设施电气与环境监测利旧升级:
-    'Reutilización y actualización de monitoreo eléctrico y ambiental en instalaciones antiguas',
-  '酒店、公寓与公共空间的统一环境管控与能耗审计':
-    'Control ambiental unificado y auditoría energética en hoteles, apartamentos y espacios públicos',
-  工厂辅助车间温湿度监视与用电回路计量:
-    'Monitoreo de temperatura y humedad y medición de circuitos eléctricos en talleres auxiliares de fábrica',
-  园区配电回路能耗分项计量与异常告警:
-    'Medición de consumo por circuito de distribución del campus y alertas de anomalías',
   '多子系统割裂，数据互不相通':
     'Múltiples subsistemas aislados, datos que no se comunican entre sí',
-  '能耗流向不明，缺乏回路级计量':
-    'Flujo de consumo energético poco claro, falta de medición a nivel de circuito',
-  '专有协议锁定，扩展改造成本高':
-    'Bloqueo por protocolos propietarios, costos elevados de expansión y transformación',
-  'reComputer R1125 / R1225 工业物联网网关': 'Gateway IoT industrial reComputer R1125 / R1225',
-  'XIAO ESP32-C6 开发板': 'Placa de desarrollo XIAO ESP32-C6',
-  'DDSU666 单相导轨式智能电表': 'Contador inteligente monofásico para riel DIN DDSU666',
-  'XY-MD02 工业温湿度变送器': 'Transmisor industrial de temperatura y humedad XY-MD02',
   'XIAO RS485 扩展板': 'Placa de expansión XIAO RS485',
-  多协议设备统一接入与管理: 'Acceso y gestión unificados de dispositivos multiprotocolo',
-  回路级能耗计量与监控看板搭建:
-    'Medición de consumo a nivel de circuito y construcción de paneles de monitoreo',
-  '基于 YAML 与 Node-RED 的跨设备自动化编排':
-    'Orquestación de automatizaciones entre dispositivos mediante YAML y Node-RED',
-  '第三方系统 API / MQTT 对接': 'Integración con sistemas de terceros vía API / MQTT',
-  系统备份与灾难恢复: 'Respaldo del sistema y recuperación ante desastres',
   方案顾问与商务销售: 'Consultores de soluciones y ventas comerciales',
   实训讲师与教研团队: 'Instructores de formación práctica y equipos de investigación educativa',
   职业院校与应用型本科师生:
     'Docentes y estudiantes de institutos profesionales y universidades aplicadas',
   企业运维与智能化改造工程师:
     'Ingenieros de operaciones empresariales y transformación inteligente',
-  系统部署拓扑与网络配置说明:
-    'Topología de despliegue del sistema y documentación de configuración de red',
-  '接入设备清单与 Modbus 寄存器映射表':
-    'Inventario de dispositivos conectados y tabla de mapeo de registros Modbus',
-  '能耗看板与自动化 YAML / Node-RED 流程配置文件':
-    'Archivos de configuración del panel de energía y flujos de automatización YAML / Node-RED',
-  系统备份恢复与日常运维指南:
-    'Guía de recuperación de respaldo y operaciones de mantenimiento diario',
-  平台初识与基础设备接入: 'Introducción a la plataforma y acceso básico de dispositivos',
-  在一个面板里看到各品牌设备的状态:
-    'Vea en un solo panel el estado de los dispositivos de todas las marcas',
-  '理解 Home Assistant 基础架构与核心概念（实体、服务、状态、自动化）':
-    'Comprender la arquitectura básica y los conceptos clave de Home Assistant (entidades, servicios, estados, automatizaciones)',
-  '掌握ESPHome固件配置与XIAO ESP32-C6传感器接入流程':
-    'Dominar la configuración de firmware ESPHome y el proceso de acceso de sensores XIAO ESP32-C6',
-  能在Lovelace仪表盘中配置卡片并监控设备状态:
-    'Capacidad para configurar tarjetas en el panel Lovelace y realizar monitoreo de estados',
-  工业总线对接与场景联动: 'Integración de buses industriales y vinculación de escenarios',
-  '接入 Modbus 电表与变送器，做出能耗看板和跨设备联动':
-    'Incorpore contadores y transmisores Modbus y cree un panel de energía y automatizaciones entre dispositivos',
-  '掌握 Modbus RTU 协议接线、调试与 YAML 寄存器配置':
-    'Dominar el cableado, depuración y configuración de registros YAML con Modbus RTU',
-  独立搭建完整的能耗计量与监控看板:
-    'Construir de forma independiente un panel completo de medición y monitoreo de consumo',
-  掌握多条件自动化编排与异常告警配置:
-    'Dominar la orquestación de automatización multicondición y la configuración de alertas de anomalías',
-  业务集成与系统运维: 'Integración de negocio y operaciones del sistema',
-  '对接外部系统，做好备份与运维，数据留在本地':
-    'Integre sistemas externos y organice copias de seguridad y operación, con los datos en sus instalaciones',
-  '掌握 HA 与外部管理系统的数据集成方法（REST API / MQTT / Webhook）':
-    'Dominar la integración de datos entre HA y sistemas externos (REST API / MQTT / Webhook)',
-  '能够使用 Node-RED 编排复杂业务流':
-    'Capacidad para orquestar flujos de trabajo complejos mediante Node-RED',
-  具备独立交付可维护系统与实施灾难备份的能力:
-    'Capacidad para entregar de forma independiente sistemas mantenibles e implementar respaldos ante desastres',
   '1 天（体验课 · L1）': '1 día (curso de iniciación · L1)',
-  '3 层：体验 / 实战 / 交付': '3 niveles: iniciación / práctica / entrega',
   核心协议: 'Protocolo central',
-  '工业物联网网关 · HA中枢主机': 'Gateway IoT industrial · host central HA',
-  'Wi-Fi 6 + BLE 5 微控制器 · 传感器/执行器节点':
-    'Microcontrolador Wi-Fi 6 + BLE 5 · nodo sensor/actuador',
-  '工业总线桥接 · Modbus RTU': 'Puente de bus industrial · Modbus RTU',
-  'DDSU666 智能电表': 'Contador inteligente DDSU666',
-  '单相导轨式 · 回路级能耗计量':
-    'Monofásico para riel DIN · medición de consumo a nivel de circuito',
   'XY-MD02 温湿度变送器': 'Transmisor de temperatura y humedad XY-MD02',
-  '工业级 · Modbus RTU 环境传感': 'Grado industrial · sensor ambiental Modbus RTU',
-  '本课程的教学核心设备，围绕「统一管控中枢 + 多协议接入」构建。':
-    'El equipamiento didáctico central de este curso se construye en torno a un «centro de control unificado + acceso multiprotocolo».',
-  '现场中枢主机，运行Home Assistant平台与能耗看板':
-    'Host central en sitio, ejecuta la plataforma Home Assistant y el panel de consumo energético',
-  '国内版为 R1125，海外带 LoRa 版为 R1225。作为局域网边缘中枢，统一接入多协议设备，运行能耗监控与自动化联动。':
-    'Versión doméstica R1125 o versión global R1225 con LoRa. Actúa como pasarela de borde local, unificando dispositivos multiprotocolo y ejecutando monitorización y automatizaciones.',
-  '双频Wi-Fi 6 + BLE 5微控制器主控':
-    'Controlador principal de microcontrolador Wi-Fi 6 de doble banda + BLE 5',
-  '分别用于灯带控制节点、RS485通信节点与备用节点。通过ESPHome固件配置实现传感器采集与执行器控制，支持OTA管理。':
-    'Se utiliza respectivamente para nodos de control de tiras LED, nodos de comunicación RS485 y nodos de respaldo. Mediante la configuración de firmware ESPHome para lograr la recolección de sensores y el control de actuadores, con soporte para gestión OTA.',
-  为XIAO开发板扩展工业RS485接口:
-    'Expande la interfaz industrial RS485 para la placa de desarrollo XIAO',
-  '连接温湿度变送器与电表，支持 Modbus RTU 寄存器读取，是消费级主控连接工业总线的桥接硬件。':
-    'Conecta transmisores de temperatura/humedad y contadores eléctricos mediante Modbus RTU, actuando como puente entre microcontroladores y buses industriales.',
-  'XIAO W5500 以太网开发套件（PoE 蓝牙代理网关）':
-    'Kit de desarrollo Ethernet XIAO W5500 (gateway proxy Bluetooth PoE)',
-  '免布线蓝牙网关，接收BLE设备广播并接入平台':
-    'Gateway Bluetooth sin cableado, recibe transmisiones de dispositivos BLE y se conecta a la plataforma',
-  '基于 PoE 供电的有线网络蓝牙代理网关，采集米家蓝牙温湿度计等 BLE 广播设备数据，通过有线网络回传给 Home Assistant，解决蓝牙信号覆盖受限的问题。':
-    'Pasarela Bluetooth Proxy con alimentación PoE y conexión cableada que captura datos de balizas BLE y los reenvía a Home Assistant por red cableada, superando el alcance limitado del Bluetooth.',
-  'XIAO W5500 以太网开发套件': 'Kit de desarrollo Ethernet XIAO W5500',
-  'SenseCAP Indicator 4英寸 RGB 触控屏': 'Pantalla tactil RGB SenseCAP Indicator de 4 pulgadas',
-  '桌面触控中枢，展示环境参数与设备快捷控制':
-    'Central tactil de escritorio, muestra parametros ambientales y control rapido de dispositivos',
-  '4英寸RGB触控显示屏，作为本地人机交互界面，实时展示环境参数与设备状态，并提供快捷控制入口，适用于无需外接显示器的轻量部署场景。':
-    'Pantalla tactil RGB de 4 pulgadas, como interfaz local hombre-maquina, muestra en tiempo real parametros ambientales y estado de dispositivos, y proporciona acceso de control rapido, adecuada para escenarios de despliegue ligero sin necesidad de monitor externo.',
-  '60GHz 毫米波人体存在与跌倒检测模块':
-    'Modulo de deteccion de presencia humana y caidas por radar milimetrico de 60GHz',
-  '人体微动感知与跌倒监测，联动报警自动化':
-    'Percepcion de micro-movimientos humanos y monitoreo de caidas, vinculacion con automatizacion de alarmas',
-  '60GHz 毫米波雷达模块（MR60FDA2），可检测人体存在、微动与跌倒姿态，不采集图像保护隐私，通过 ESPHome 接入 HA 后触发人员在位联动与异常告警。':
-    'Módulo de radar de ondas milimétricas de 60 GHz (MR60FDA2) que detecta presencia, micromovimientos y caídas sin cámaras, activando automatizaciones y alertas en HA mediante ESPHome.',
-  '另配 DDSU666 单相导轨式智能电表、XY-MD02 工业温湿度变送器、屏幕、整体电源箱与工业路由器等实训配件。':
-    'También incluye medidor inteligente monofásico para carril DIN DDSU666, transmisor industrial de temperatura y humedad XY-MD02, pantalla, caja de alimentación integrada y router industrial.',
-  '固件配置 + 统一平台 · YAML 驱动':
-    'Configuración de firmware + plataforma unificada · impulsado por YAML',
-  设备固件烧录: 'Flasheo de firmware de dispositivos',
-  多协议接入: 'Acceso multiprotocolo',
-  看板与基础自动化: 'Panel y automatizacion basica',
-  '可视化流程编排 · 第三方系统对接':
-    'Orquestación de flujos visuales · integración con sistemas de terceros',
-  'REST API/MQTT 对接': 'Integración REST API/MQTT',
-  复杂业务流编排: 'Orquestación de flujos de negocio complejos',
-  备份与灾难恢复: 'Respaldo y recuperación ante desastres',
-  '关键转折点 · 从平台内自动化到跨系统业务编排':
-    'Punto de inflexión clave · de la automatización dentro de la plataforma a la orquestación de negocio entre sistemas',
-  'HA 内置的自动化适合处理「条件满足即触发」的单平台联动；Node-RED 则带来跨系统、多分支和定时轮询的复杂编排能力，让联动真正贴合现场的实际业务流程。':
-    'Las automatizaciones integradas en HA gestionan disparadores directos; Node-RED añade orquestación multisistema, flujos ramificados y sondeos programados adaptados a los procesos del entorno.',
-  '另需 EMQX / Mosquitto MQTT Broker（承载多节点异步报文）、HACS（社区集成与前端主题扩展）。':
-    'Requiere además un broker MQTT (EMQX / Mosquitto para mensajería asíncrona) y HACS para integraciones y temas comunitarios.',
   课前准备与环境预检: 'Preparación previa al curso y verificación de entorno',
-  '硬件台架清点、网络环境配置、网关固件预置、教学资料下发':
-    'Inventario de banco de hardware, configuracion de entorno de red, preinstalacion de firmware de gateway, distribucion de materiales docentes',
-  HA平台架构与核心概念: 'Arquitectura de plataforma HA y conceptos centrales',
-  '实体（Entity）、服务（Service）、状态（State）、自动化（Automation）与 Lovelace 仪表盘基础配置':
-    'Entidades (Entity), servicios (Service), estados (State), automatizaciones (Automation) y configuración básica del panel Lovelace',
-  消费级智能硬件接入: 'Conexion de hardware inteligente de consumo',
-  '标准 Wi-Fi / Zigbee 智能插座与照明设备接入流程，设备状态同步与手动控制':
-    'Flujo de integración de enchufes inteligentes y luminarias Wi-Fi / Zigbee estándar, sincronización de estado y control manual',
-  'XIAO ESP32 + ESPHome传感器节点': 'Nodo sensor XIAO ESP32 + ESPHome',
-  '用 ESPHome 编写温湿度采集配置、在线编译与烧录固件，完成 HA 自动发现与实体映射':
-    'Crear la configuración de lectura térmica y de humedad en ESPHome, compilar y grabar el firmware en línea y validar el autodescubrimiento y mapeo en HA',
-  'HA Energy 能耗看板初识': 'Introducción al panel HA Energy',
-  '能源看板配置结构与数据流向，了解能耗监控的基本框架':
-    'Estructura de configuracion del panel de energia y flujo de datos, comprension del marco basico del monitoreo de consumo',
-  'Modbus RTU 协议与 RS485 接线': 'Protocolo Modbus RTU y cableado RS485',
-  'RS485差分总线接线规范、波特率/数据位/校验位/从机地址配置、寄存器类型与数据解析':
-    'Normas de cableado de bus diferencial RS485, configuración de baudios/bits de datos/bit de paridad/dirección de esclavo, tipos de registros y análisis de datos',
-  工业传感器与电表接入: 'Conexión de sensores industriales y contadores',
-  '使用 XIAO RS485 扩展板读取 XY-MD02 温湿度变送器，接入 DDSU666 电表读取电压、电流、功率与累计电量':
-    'Utilizar la placa de expansión RS485 para XIAO con el transmisor XY-MD02 y conectar el contador DDSU666 para registrar voltaje, corriente, potencia y consumo acumulado',
-  能源监控看板搭建: 'Construccion de panel de monitoreo de energia',
-  '在 HA Energy 模块中绑定电表累计电量实体，生成实时功率曲线与分时能耗统计':
-    'Vincular la entidad de energía acumulada en el módulo HA Energy para generar curvas de potencia en tiempo real y estadísticas por franjas horarias',
-  场景自动化策略配置: 'Configuración de estrategias de automatización por escenarios',
-  '多条件联动规则：温度超限启动风扇、光照低于阈值开灯、非工作时间异常功耗告警':
-    'Reglas de vinculación multicondición: activación de ventilador por temperatura excedida, encendido de luces por iluminación por debajo del umbral, alerta de consumo anómalo fuera del horario laboral',
-  'HA REST API 与 WebSocket 鉴权（Long-Lived Access Token）、MQTT 发布订阅（EMQX Broker）与 Webhook 外部触发':
-    'Autenticación en REST API y WebSocket de HA (tokens de larga duración), publicación/suscripción MQTT con EMQX Broker y disparadores externos por Webhook',
-  'Node-RED 业务逻辑开发': 'Desarrollo de lógica operativa con Node-RED',
-  '安装配置 Node-RED Add-on，编排复杂分支逻辑、定时轮询与外部系统数据转发':
-    'Instalar y configurar el complemento Node-RED para orquestar ramas condicionales, consultas programadas y reenvío de datos externos',
-  '自动化备份策略配置（本地备份与网络挂载）、灾难恢复流程验证与系统迁移演练':
-    'Configuracion de estrategia de respaldo automatico (respaldo local y montaje de red), verificacion de proceso de recuperacion ante desastres y practica de migracion de sistemas',
   方案复盘与交付总结: 'Revisión de soluciones y resumen de entrega',
-  '各组项目方案演练与配置评审、现场总线稳定性与网络拓扑复盘、交付文档与配置归档':
-    'Práctica de solución de proyecto de cada grupo y revisión de configuraciones, revisión de estabilidad de bus en sitio y topología de red, archivo de documentos de entrega y configuraciones',
-  '体验课（taster）聚焦 L1 平台接入与传感器节点，不含工业总线与业务集成；实战课（workshop）覆盖 L1+L2 完整工业总线与能耗看板；交付课（bootcamp）全覆盖 L1+L2+L3。':
-    'La clase de experiencia (taster) se enfoca en la conexión a plataforma y nodos sensores L1, no incluye bus industrial ni integración de negocio; la clase práctica (workshop) cubre el bus industrial completo y el panel de consumo L1+L2; la clase de entrega (bootcamp) cubre completamente L1+L2+L3.',
-  '体验课 · L1展示层': 'Curso de iniciación · capa de demostración L1',
   '1 天 · 6–8h': '1 día · 6–8 h',
   体验: 'Iniciación',
   '1天': '1 día',
-  '实战课 · L1+L2': 'Curso práctico · L1+L2',
   '2–3 天 · 14–20h': '2–3 días · 14–20 h',
   实战: 'Práctica',
   '2–3天': '2–3 días',
-  '交付课 · L1+L2+L3': 'Curso de entrega · L1+L2+L3',
   '3–5 天 · 24–35h': '3–5 días · 24–35 h',
   交付: 'Entrega',
   '3–5天': '3–5 días',
-  '1 天 · 6–8h · L1 展示层 · 聚焦平台接入与传感器节点':
-    '1 día · 6–8h · L1 capa de demostración · enfocado en conexión a plataforma y nodos sensores',
   '模块 01 + 02 + 03': 'Módulos 01 + 02 + 03',
-  '环境预检 → HA架构概念 → 消费级设备接入':
-    'Verificacion previa del entorno → conceptos de arquitectura HA → conexion de dispositivos de consumo',
   '模块 04 + 05 + 13(精简)': 'Modulos 04 + 05 + 13 (reducido)',
-  'XIAO传感器节点 → 能耗看板初识 → 总结复盘':
-    'Nodo sensor XIAO → introducción al panel de consumo → resumen y revisión',
-  '不含工业总线与业务集成。': 'No incluye bus industrial ni integración de negocio.',
   实战课: 'Curso Práctico',
-  '2–3 天 · 14–20h · L1+L2 · 工业总线对接 + 能耗看板 + 自动化联动':
-    '2–3 días · 14–20h · L1+L2 · conexión a bus industrial + panel de consumo energético + vinculación de automatización',
   '模块 01–05': 'Módulos 01–05',
-  '环境预检 → HA架构 → 消费级接入 → XIAO节点 → 能耗看板初识':
-    'Verificacion previa del entorno → arquitectura HA → conexion de dispositivos de consumo → nodo XIAO → introduccion al panel de consumo',
-  '模块 06–09': 'Módulos 06–09',
-  'Modbus协议接线 → 工业传感器电表接入 → 能源看板搭建 → 自动化策略配置':
-    'Cableado de protocolo Modbus → conexión de sensores y contadores industriales → construcción de panel de energía → configuración de estrategias de automatización',
   'Day 3（可选）': 'Día 3 (opcional)',
-  '模块 12(精简) + 13': 'Modulo 12 (reducido) + 13',
-  '系统备份基础 → 方案复盘与交付总结':
-    'Fundamentos de respaldo de sistema → revision de solucion y resumen de entrega',
-  '实战课交付 1 个 Modbus 设备/电表接入、1 个实时能耗看板、至少 2 套自动化联动规则。学员基础要求：能读懂 YAML 配置文件。':
-    'La clase práctica entrega 1 conexión de dispositivo/contador Modbus, 1 panel de consumo en tiempo real y al menos 2 conjuntos de reglas de vinculación de automatización. Requisitos básicos de los estudiantes: capacidad para leer archivos de configuración YAML.',
   交付课: 'Curso de Entrega',
-  '3–5 天 · 24–35h · L1+L2+L3 · 全覆盖含跨系统集成与灾难恢复':
-    '3–5 días · 24–35h · L1+L2+L3 · cobertura completa incluyendo integración entre sistemas y recuperación ante desastres',
-  '模块 01–09': 'Módulos 01–09',
-  'L1+L2 完整内容（平台接入 + 工业总线 + 能耗看板 + 自动化）':
-    'Contenido completo L1+L2 (conexión a plataforma + bus industrial + panel de consumo + automatización)',
-  '模块 10': 'Modulo 10',
-  '第三方系统 API/MQTT 对接实操': 'Practica de integracion API/MQTT con sistemas de terceros',
   '模块 11': 'Modulo 11',
-  'Node-RED 复杂业务流开发': 'Desarrollo de flujos de negocio complejos Node-RED',
   '模块 12 + 13': 'Modulos 12 + 13',
-  '系统备份与灾难恢复演练 → 方案复盘与交付归档':
-    'Practica de respaldo de sistema y recuperacion ante desastres → revision de solucion y archivo de entrega',
-  '交付课目标是具备独立交付可维护系统的能力。学员基础要求：有 YAML/Node-RED 与网络基础，熟悉 L1–L2 能力。':
-    'El objetivo de la clase de entrega es poseer la capacidad de entregar de forma independiente sistemas mantenibles. Requisitos básicos de los estudiantes: conocimientos básicos de YAML/Node-RED y redes, familiaridad con las capacidades L1–L2.',
-  '体验课 1 天上完，不用做工业接线，做到「设备能接入、数据能看见」为止。适合展会、技术开放日和第一次接触的客户。':
-    'El curso de iniciación dura un día, no requiere cableado industrial y llega hasta «los dispositivos se conectan y los datos se ven». Es adecuado para ferias, jornadas de puertas abiertas y primeros contactos con un cliente.',
-  '实战课的 Day 3 为可选弹性日：若学员基础较好可压缩为 2 天（Day 2 下午合并备份与复盘）；若需更多自动化调优时间则用满 3 天。':
-    'El Day 3 de la clase práctica es un día flexible opcional: si los estudiantes tienen buena base puede comprimirse a 2 días (la tarde del Day 2 combina el respaldo y la revisión); si se necesita más tiempo para la optimización de automatización se usan los 3 días completos.',
-  'DDSU666 电表接线涉及 AC 220V 强电回路，必须由讲师或持证电工完成进线与负载接线，学员仅操作 RS485 通信侧。严禁学员自行插拔强电端子。':
-    'El cableado del contador DDSU666 involucra circuito de alta tensión AC 220V; la conexión de línea y carga debe ser realizada por el instructor o un electricista certificado, los estudiantes solo operan el lado de comunicación RS485. Queda estrictamente prohibido que los estudiantes conecten o desconecten terminales de alta tensión por sí mismos.',
-  'RS485 总线接线需注意 A/B 线序与终端电阻匹配，总线长度超过 10 米时建议在末端加装 120Ω 终端电阻，否则可能出现通信丢包或寄存器读取失败。':
-    'El cableado del bus RS485 requiere atención al orden de los cables A/B y la coincidencia de resistencias terminales; cuando la longitud del bus supera los 10 metros se recomienda instalar una resistencia terminal de 120Ω en el extremo, de lo contrario pueden producirse pérdidas de paquetes de comunicación o fallos de lectura de registros.',
-  '体验课不包含工业总线内容，请勿向客户承诺体验课学员能独立完成 Modbus 设备接入——那是实战课的交付标准。':
-    'La clase de experiencia no incluye contenido de bus industrial; no prometa al cliente que los estudiantes de la clase de experiencia pueden completar de forma independiente la conexión de dispositivos Modbus — ese es el estándar de entrega de la clase práctica.',
   '以下为完整版（交付课）交付；实战课交付前 4 项；体验课交付第 1、2 项的精简版。':
     'Lo siguiente corresponde a la entrega de la versión completa (clase de entrega); la clase práctica entrega los primeros 4 elementos; la clase de experiencia entrega la versión reducida de los elementos 1 y 2.',
-  '含现场局域网拓扑图、IP 地址分配表、VLAN/隔离策略、网关与路由器配置参数。':
-    'Incluye diagrama de topología de red local en sitio, tabla de asignación de direcciones IP, estrategias de VLAN/aislamiento, parámetros de configuración de gateway y router.',
-  '含所有接入设备型号、从机地址（Slave ID）、寄存器地址、数据类型与缩放系数。':
-    'Incluye modelos de todos los dispositivos conectados, direcciones de esclavo (Slave ID), direcciones de registros, tipos de datos y factores de escala.',
-  '含 HA Energy 配置、Lovelace 仪表盘卡片配置、自动化规则 YAML 及 Node-RED 流程 JSON（L3）。':
-    'Incluye configuración HA Energy, configuración de tarjetas de panel Lovelace, reglas de automatización YAML y flujo JSON Node-RED (L3).',
-  '含自动化备份策略配置、灾难恢复步骤、系统迁移流程与日常巡检清单。':
-    'Incluye configuración de estrategia de respaldo automático, pasos de recuperación ante desastres, proceso de migración de sistemas y lista de inspección diaria.',
-  'XIAO 传感器节点 ESPHome 固件配置工程':
-    'Proyecto de configuración de firmware ESPHome para nodo sensor XIAO',
-  '含各节点 YAML 配置文件、固件编译与 OTA 升级操作记录。':
-    'Incluye archivos de configuración YAML de cada nodo, registro de operaciones de compilación de firmware y actualización OTA.',
-  '跨系统 API/MQTT 对接验证记录': 'Registro de verificacion de integracion API/MQTT entre sistemas',
-  '含 REST API 调用示例、MQTT 主题规划、Webhook 配置与联调测试结果（L3）。':
-    'Incluye ejemplos de llamadas REST API, planificación de temas MQTT, configuración Webhook y resultados de pruebas de integración (L3).',
-  '以标准化方法打通多品牌、多协议存量设备的统一接入':
-    'Dominar métodos estandarizados para la integración unificada de equipos multiprotocolo y multimarca existentes',
-  把存量设备接进来: 'Conectar los dispositivos existentes',
-  'M1 并不是让学员重复配置智能家居，而是针对楼宇与辅助车间中多品牌、多协议设备相互割裂的实际情况，建立跨协议本地管控的工程能力。课程提供从台架接线、协议转换到看板搭建的完整技术链路，讲师可根据实际教学目标灵活剪裁与扩展。':
-    'M1 no es una práctica repetitiva de domótica doméstica; capacita para unificar localmente equipos multimarca y multiprotocolo en naves y edificios reales. Proporciona toda la secuencia técnica, desde el cableado de banco y la conversión de protocolos hasta los cuadros de mando, lista para que los docentes la adapten.',
-  换场景: 'Cambiar de escenario',
-  '模块 09 的联动规则支持自由替换。讲师可将实训场景延伸至机房温控、冷链仓储或车间环境监管，引导学员根据实际业务阈值编写联动策略。':
-    'Las reglas de automatización de la unidad 09 son totalmente personalizables. El docente puede adaptar las prácticas a climatización de centros de datos, cámaras frigoríficas o monitorización de plantas, guiando la redacción de políticas de control según umbrales reales.',
-  接设备: 'Conectar equipos',
-  '实训台架支持在模块 06 之后接入合作企业或校内现有的 RS485 与 Modbus 仪表，让学员面对真实设备完成点位映射与调试。':
-    'El banco de trabajo permite conectar medidores RS485 y Modbus reales de la institución o de empresas colaboradoras tras la unidad 06, permitiendo a los alumnos practicar el mapeo de registros y la depuración con equipos auténticos.',
-  '讲师在强弱电隔离、总线拓扑布线、常见通信丢包排查等现场交付经验上的补充，能帮学员避开很多实际施工中才会踩到的坑。':
-    'La aportación del docente basada en la experiencia real de instalación —separación de potencia y señal, topologías de bus y resolución de pérdidas de paquetes— evita que el alumnado cometa errores habituales en obra.',
-  '仅做单向状态监视，不执行反向控制。':
-    'Solo se realiza monitoreo de estado unidireccional, no se ejecuta control inverso.',
-  跨品牌设备状态聚合与统一监控看板:
-    'Agregacion de estado de dispositivos de multiples marcas y panel de monitoreo unificado',
-  回路级能耗计量与分时能耗统计:
-    'Medición de consumo a nivel de circuito y estadísticas de consumo por franjas horarias',
-  '环境参数（温湿度、光照、人体存在）监视与阈值告警':
-    'Monitoreo de parametros ambientales (temperatura, humedad, luz, presencia humana) y alertas por umbrales',
-  '非安全关键系统的自动化联动（照明、风扇、插座等低压执行器）':
-    'Vinculacion de automatizacion de sistemas no criticos para la seguridad (actuadores de baja tension como iluminacion, ventiladores, enchufes)',
-  '第三方系统数据对接（REST API / MQTT / Webhook 单向数据透传）':
-    'Integracion de datos con sistemas de terceros (transmision transparente unidireccional REST API / MQTT / Webhook)',
-  '严禁介入消防、电梯控制、高压配电等安全关键生命系统':
-    'Queda estrictamente prohibido intervenir en sistemas de seguridad vital crítica como incendios, control de ascensores y distribución de alta tensión',
-  严禁扩展到高压强电回路的直接通断控制与安全制动系统:
-    'Queda estrictamente prohibido extender al control directo de conexión/desconexión de circuitos de alta tensión y fuerza eléctrica ni a sistemas de frenado de seguridad',
-  不替代法定消防系统与电梯安全保护系统:
-    'No sustituye los sistemas legales contra incendios ni los sistemas de protección de seguridad de ascensores',
-  '不承诺特定场景的具体节电百分比（节能效果受现场设备、使用习惯与气候条件影响）':
-    'No se garantiza un porcentaje específico de ahorro energético para escenarios determinados (el efecto de ahorro depende de los dispositivos en sitio, los hábitos de uso y las condiciones climáticas)',
-  不包含长周期驻场代运维服务:
-    'No incluye servicios de operación y mantenimiento subrogado de larga duración en sitio',
-  '控制类场景仅限低压直流执行器（LED 灯带、5V / 12V 继电器模块等），严禁通过本系统控制 AC 220V 及以上强电负载':
-    'Los escenarios de control se limitan a actuadores de corriente continua de baja tensión (tiras LED, relés de 5V / 12V); queda terminantemente prohibido controlar cargas de 220V CA o superiores mediante este sistema',
   '多模态 AI 交互': 'Interacción de IA Multimodal',
   '对着终端说话就能查库存、录出入库、控设备；也可以整套跑在本地，断网可用。':
     'Hable con el terminal para consultar existencias, registrar entradas y salidas y controlar dispositivos. Todo puede ejecutarse en local y seguir funcionando sin conexión.',
-  '基于物理 AI 终端，融合边缘视觉、语音与业务系统 API，实现多模态空间交互。':
-    'Basado en terminales de IA físicos, integra visión en el borde, voz y APIs de sistemas de negocio para lograr interacción espacial multimodal.',
-  多模态空间交互: 'interacción espacial multimodal',
   '仓储管理、展厅导览、智能前台等场景中，现场人员要查业务数据，需停下手头操作，在手机或电脑键盘上手动检索，效率受限。传统交互终端缺乏视觉上下文，无法主动感知人员靠近或异常动作。智能终端多为封闭生态，难以与存量 WMS、ERP、CRM 系统对接；部分工业与政企场景禁止音频与业务数据上传公网。':
     'En almacenes, salas de exposición y recepciones inteligentes, consultar datos exige pausar el trabajo manual para buscar en móviles o teclados, limitando la eficiencia. Los terminales tradicionales carecen de contexto visual y no detectan la aproximación de personas ni acciones anómalas. Muchos terminales inteligentes forman ecosistemas cerrados difíciles de integrar con sistemas WMS, ERP y CRM existentes; ciertos entornos industriales y gubernamentales prohíben subir audio y datos operativos a la nube pública.',
   进阶: 'Avanzado',
-  'L1 适合零基础或首次接触边缘 AI 交互设备；L2 需具备 Docker 基础与 REST API 调用经验；L3 需具备 Linux、PyTorch / Jetson 基础与 Shell 操作能力':
-    'L1 apto para principiantes o personas sin contacto previo con dispositivos de IA en el borde; L2 requiere nociones de Docker y consumo de REST API; L3 exige conocimientos de Linux, PyTorch / Jetson y manejo de shell',
   '智慧仓储与车间管理：免手动查库存、语音录入出入库、异常物料视觉提醒':
     'Almacenes inteligentes y gestión de talleres: consulta de inventario sin operaciones manuales, registro de entrada/salida por voz, alertas visuales de materiales anómalos',
   '展厅与公共导览：主动人员识别、多语种语音讲解、展位联动控制':
@@ -585,261 +296,24 @@ export const esDict: Record<string, string> = {
     'Recepción inteligente y espacios de reunión: atención a visitantes, control por voz de dispositivos del espacio, consulta automatizada de agendas',
   '辅助看护与空间服务：特定行为感知告警、语音求助与远程联动':
     'Cuidado asistido y servicios espaciales: alertas de detección de comportamientos específicos, solicitud de ayuda por voz y vinculación remota',
-  '工业隔离区语音交互：纯局域网离线语音查询与设备状态播报':
-    'Interacción por voz en zonas industriales aisladas: consulta de voz offline en red local pura y reporte de estados de dispositivos',
   '现场查询交互繁琐，需停下手工操作':
     'Interacción de consulta en sitio engorrosa, requiere detener operaciones manuales',
   固定终端缺乏空间感知与视觉上下文:
     'Terminales fijos carecen de percepción espacial y contexto visual',
-  '业务系统封闭，难以与存量WMS/ERP对接':
-    'Sistemas de negocio cerrados, difíciles de integrar con WMS/ERP existentes',
   '隐私与离网诉求，数据禁止出域':
     'Demandas de privacidad y desconexión de red, datos prohibidos de salir del dominio',
   'MCP 协议（Model Context Protocol）': 'Protocolo MCP (Model Context Protocol)',
-  'LLM（Qwen2.5-7B-Instruct 4-bit量化）': 'LLM (Qwen2.5-7B-Instruct cuantizado 4-bit)',
-  'SenseCAP Watcher（小智英文版）': 'SenseCAP Watcher (versión en inglés XiaoZhi)',
-  'reComputer RK3588-40 边缘智能控制器': 'Controlador inteligente en el borde reComputer RK3588-40',
-  'reTerminal D1001 8 英寸智能触控屏': 'reTerminal D1001 Pantalla táctil inteligente de 8 pulgadas',
-  'reComputer J4012（Jetson Orin NX 16GB）': 'reComputer J4012 (Jetson Orin NX 16 GB)',
-  端侧视觉目标检测与事件触发: 'Detección de objetos visuales en el borde y activación de eventos',
-  '自然语言语音查询与 Agent 角色配置':
-    'Consultas por voz en lenguaje natural y configuración de roles de Agent',
-  '基于 MCP 协议的业务系统工具调用':
-    'Llamada a herramientas de sistemas de negocio basada en el protocolo MCP',
-  '本地 WMS 系统 Docker 部署与 API 集成':
-    'Despliegue en Docker del sistema WMS local e integración de API',
-  '纯本地离线语音 AI 管线部署（VAD → ASR → LLM → TTS）':
-    'Despliegue de canalización de IA de voz local y desconectada (VAD → ASR → LLM → TTS)',
-  企业信息化与智能化工程师: 'Ingenieros de informatización e inteligencia empresarial',
-  'Watcher 硬件配置与视觉模型参数说明书':
-    'Manual de configuración de hardware y parámetros de visión para Watcher',
-  '多模态 Agent 角色提示词与记忆策略配置文件':
-    'Archivos de configuración de prompts y estrategias de memoria para Agent multimodal',
-  '本地业务系统与 MCP 桥接服务部署指南':
-    'Guía de despliegue para el sistema de negocio local y el servicio de puente MCP',
-  'OpenClaw 自动化工具配置脚本':
-    'Scripts de configuración de herramientas de automatización OpenClaw',
-  '本地离线语音 AI 管线部署与调优手册（L3）':
-    'Manual de despliegue y optimización de la canalización de IA de voz local (L3)',
-  多模态交互能力体验: 'Experiencia de capacidades de interacción multimodal',
-  '用语音向 Watcher 查询数据、控制设备':
-    'Consulte datos y controle dispositivos hablando con el Watcher',
-  '理解边缘视觉与大模型 Agent 结合的技术架构':
-    'Comprender la arquitectura técnica que combina visión en el borde y agentes basados en LLM',
-  '掌握 MCP 协议在端侧 AI 与业务系统对接中的核心作用':
-    'Dominar el papel clave del protocolo MCP en la integración entre IA en el terminal y sistemas de negocio',
-  掌握云端协同与本地部署在不同业务场景下的选型依据:
-    'Dominar los criterios de selección entre arquitectura nube-borde y despliegue local según el caso de uso',
-  业务系统集成与联动配置: 'Integración de sistemas de negocio y configuración de vinculación',
-  '通过 MCP 把语音接到仓储等业务系统':
-    'Conecte la voz con el almacén y otros sistemas de negocio mediante MCP',
-  '独立配置 Watcher 视觉与语音 Agent 参数':
-    'Configurar de manera autónoma los parámetros de visión y voz del Agent en Watcher',
-  '掌握基于 Docker 的本地业务系统与 MCP 桥接服务部署':
-    'Dominar el despliegue con Docker de sistemas de negocio locales y servicios de puente MCP',
-  '掌握基于 MCP 协议扩展新业务 API 的方法':
-    'Dominar la ampliación de nuevas APIs de negocio mediante el protocolo MCP',
-  端到端本地离线语音AI管线部署:
-    'Despliegue de pipeline de IA de voz offline local extremo a extremo',
-  '语音管线全部跑在本地，断网可用，数据不出内网':
-    'Ejecute todo el flujo de voz en local: funciona sin conexión y los datos no salen de la intranet',
-  '掌握 VAD → ASR → LLM → TTS 完整本地端到端语音管线架构':
-    'Dominar la arquitectura completa de canalización de voz local de extremo a extremo (VAD → ASR → LLM → TTS)',
-  '掌握在 Jetson 边缘计算硬件上量化与部署优化大模型的方法':
-    'Dominar la cuantización, despliegue y optimización de modelos LLM en hardware de borde Jetson',
-  '具备在强隐私与工业隔离网环境下交付 AI 交互方案的能力':
-    'Capacidad para desplegar soluciones de interacción con IA en entornos industriales aislados y con altos requisitos de privacidad',
-  'L3 离线算力': 'Potencia offline L3',
-  '端侧多模态交互终端 · 语音采集与视觉识别入口':
-    'Terminal de interaccion multimodal en dispositivo · entrada de captura de voz y reconocimiento visual',
-  '边缘智能控制器 · 业务系统与 MCP 桥接主机':
-    'Controlador inteligente de borde · Host de sistemas de negocio y puente MCP',
-  '8 英寸工业智能触控屏 · 工位人机界面':
-    'Pantalla táctil industrial inteligente de 8 pulgadas · HMI de estación de trabajo',
-  'L3 进阶算力主机 · 纯本地离线语音管线':
-    'Host de computación avanzada L3 · Canalización de voz local desconectada',
-  '本课程以「看得见的 AI 终端 + 本地推理算力」为核心教具。':
-    'Este curso emplea como material didáctico central los «terminales de IA visibles + potencia de cómputo local de inferencia».',
-  '端侧多模态交互终端，语音采集与视觉识别入口':
-    'Terminal de interacción multimodal en el borde, entrada de captura de voz y reconocimiento visual',
-  '集成音视频采集与屏幕显示，支持目标检测、人员靠近感知与自然语言语音交互，通过 Wi-Fi 接入 SenseCraft AI 平台，每组标准配置 2 台。':
-    'Integra captura de audio/video y pantalla, admitiendo detección de objetos, presencia humana e interacción por voz en lenguaje natural mediante Wi-Fi con SenseCraft AI; 2 unidades por grupo.',
-  '运行业务系统与 MCP 桥接服务的边缘主机':
-    'Host de borde que ejecuta sistemas de negocio y el servicio de puente MCP',
-  '配备 16GB 内存与 6 TOPS 算力，运行 Docker 容器化 WMS 仓储系统与 MCP Bridge 桥接服务，实现局域网业务数据与大模型工具调用的对接，配独立电源适配器。':
-    'Equipado con 16 GB de RAM y 6 TOPS de cálculo, ejecuta el sistema WMS en contenedores Docker y servicios MCP Bridge para conectar datos de negocio locales con llamadas a herramientas de LLM; incluye adaptador de corriente dedicado.',
-  '工位人机界面，仓管业务数据录入与状态监视':
-    'Interfaz hombre-maquina de estacion de trabajo, entrada de datos de negocio de almacenamiento y monitoreo de estado',
-  '8 英寸工业智能触控终端，集成摄像头与双麦克风。作为工位人机交互界面，用于仓管数据录入与状态监视，可直连主机展示 WMS 管理控制台与交互日志。':
-    'Terminal táctil industrial inteligente de 8 pulgadas con cámara y micrófono dual. Actúa como HMI de puesto de trabajo para entrada de datos de almacén y monitorización, conectándose directamente al host para mostrar la consola y los registros.',
-  'L3 进阶边缘算力主机，部署纯本地离线语音管线':
-    'Host de computación de borde avanzada L3 para desplegar la canalización de voz offline',
-  '具备 100 TOPS 级端侧算力，预置完整 JetPack、CUDA 与 TensorRT 环境，部署纯本地离线语音 AI 管线，断网环境下依然稳定可用。':
-    'Proporciona 100 TOPS de potencia perimetral con entornos JetPack, CUDA y TensorRT preconfigurados, desplegando un pipeline de IA de voz completamente local y funcional sin conexión a internet.',
-  '另配便携式现场显示器（13.3" 1080P）、CUDY AX3000 Wi-Fi 6路由器、供电排插、六类千兆网线、智能仓管WMS实操模拟物料包（条码标贴/货位标签/实体样本盒）、Watcher桌面支架等通用配件。':
-    'Adicionalmente se incluyen monitor portatil de sitio (13.3" 1080P), router CUDY AX3000 Wi-Fi 6, regleta de alimentacion, cables de red gigabit categoria 6, paquete de materiales de simulacion practica de WMS de gestion inteligente de almacenes (etiquetas de codigo de barras/etiquetas de ubicacion/cajas de muestra fisicas), soporte de escritorio Watcher y otros accesorios generales.',
-  '云端大模型 + 端侧多模态终端 · 零代码配置':
-    'Grandes modelos en nube + terminal multimodal en dispositivo · configuración sin código',
-  Watcher配网绑定: 'Configuración de red y vinculación Watcher',
-  视觉模型与Agent角色配置: 'Configuracion de modelo visual y rol de Agent',
-  语音查询与MCP工具调用体验: 'Experiencia de consulta por voz y llamadas a herramientas MCP',
-  '标准协议桥接 · 局域网业务数据不出内网':
-    'Puente con protocolos estándar · Los datos operativos nunca salen de la red interna',
-  '本地WMS Docker部署': 'Despliegue Docker de WMS local',
-  'MCP桥接config.yml配置': 'Configuración config.yml del puente MCP',
-  OpenClaw自动化工具注册与联调: 'Registro e integración de herramientas de automatización OpenClaw',
-  'Jetson Orin NX + 离线语音管线': 'Jetson Orin NX + pipeline de voz offline',
-  'VAD → ASR → LLM → TTS 纯本地全流程 · 零公网依赖':
-    'Flujo completo puramente local VAD → ASR → LLM → TTS · Cero dependencia de internet',
-  JetPack环境验证: 'Verificación de entorno JetPack',
-  量化模型部署与显存调优: 'Despliegue de modelo cuantizado y optimizacion de memoria de video',
-  断网联调与延迟优化: 'Integracion sin red y optimizacion de latencia',
-  '关键转折点 · 从云端协同到本地离线私有化部署':
-    'Punto de inflexión clave · de la colaboración en nube al despliegue privatizado local y offline',
-  'SenseCraft AI 云端方案适合前期快速打通原型；MCP 桥接让库存与业务数据留在局域网内流转，不向外网泄露；Jetson 离线管线则彻底切断公网依赖，在严苛的隔离网和高保密环境下实现纯本地语音交互。':
-    'La solución en la nube SenseCraft AI permite validar prototipos con rapidez; el puente MCP mantiene el inventario y los registros en la red local; la canalización offline con Jetson elimina dependencias externas para operar en redes aisladas y de alta privacidad.',
-  'L1/L2 依赖互联网连接大模型服务；L3 需 100 TOPS 级别边缘算力（Jetson Orin NX 16GB），RK3588-40（6 TOPS）无法承载本地大模型推理。':
-    'L1/L2 requieren conexión a internet para los servicios LLM; L3 necesita 100 TOPS de potencia en el borde (Jetson Orin NX 16GB); el procesador RK3588-40 (6 TOPS) no admite inferencia de LLM en local.',
-  '硬件台架清点、网络连通性测试、Watcher 固件预检与平台账号初始化、RK3588-40 Docker 环境与 WMS 镜像预置、J4012 JetPack 环境预载与教学物料准备':
-    'Inventario del banco de trabajo, verificación de red, revisión del firmware de Watcher, imágenes Docker y WMS en RK3588-40, preparación de JetPack en J4012 y materiales didácticos',
-  多模态交互架构与核心概念: 'Arquitectura de interacción multimodal y conceptos centrales',
-  '边缘视觉、语音 Agent、MCP 协议与云边协同架构解析；云端协同与本地离线两种部署形态的技术差异与选型依据':
-    'Análisis de visión en el borde, agentes de voz, protocolo MCP y arquitectura nube-borde; diferencias técnicas y criterios de selección entre despliegue en la nube y offline',
-  端侧轻量视觉推理体验: 'Experiencia de inferencia visual ligera en dispositivo',
-  'Watcher 目标检测模型体验（物料识别、人员靠近、特定动作感知）、SenseCraft AI 零代码视觉模型适配、UART 与网络数据输出格式解析':
-    'Prácticas con modelos de detección en Watcher (reconocimiento de piezas, detección de proximidad y gestos), adaptación sin código con SenseCraft AI y formatos de datos por UART/red',
-  场景化语音问答与Agent机制: 'Preguntas y respuestas por voz contextualizadas y mecanismo de Agent',
-  '仓储与零售场景自然语言实时查询演示、语音输入 → 推理 → 语音合成播报全链路体验、Agent 提示词与角色设定、对话记忆机制对比（无记忆 / 短期 / 长期）':
-    'Consultas en tiempo real para logística y retail, ciclo de voz completo (entrada → inferencia → reproducción TTS), configuración de prompts/roles y comparativa de memoria (sin memoria / corto / largo plazo)',
-  'MCP 工具调用与业务集成演示':
-    'Demostración de llamadas a herramientas MCP e integración operativa',
-  '基于 MCP 协议的外部工具调用演示（实时查询仓储数据库）、智慧仓管全链路演示（语音查库存 / 入库 / 出库）、OpenClaw 桌面自动化联动演示':
-    'Demostración de llamadas a herramientas externas con MCP (consultas a base de datos de almacén), flujo completo de almacén inteligente y automatización con OpenClaw',
-  'Watcher 视觉 AI 与端侧网络配置': 'IA de visión en Watcher y configuración de red local',
-  'Watcher 联网配置与 SenseCraft 平台绑定、视觉模型选择与置信度 / 触发阈值参数调优、事件上报规则配置（目标出现、区域检测）':
-    'Conexión de red de Watcher y vinculación a SenseCraft, selección de modelos de visión y ajuste de umbrales, y reglas de notificación de eventos (presencia, detección de zonas)',
-  '语音 Agent 与角色提示词配置': 'Configuración de Agent de voz y prompts de rol',
-  '定义 Agent 角色（仓管助手 / 展厅讲解员）、配置 System Prompt 与交互风格、记忆模式切换与效果验证':
-    'Definición de roles del Agent (asistente de almacén / guía de exposición), configuración de System Prompt y estilo conversacional, y validación de modos de memoria',
-  '本地业务管理系统 Docker 部署': 'Despliegue con Docker del sistema de gestión local',
-  '使用 Docker 与 Git 在 RK3588-40 上部署示例 WMS（suharvest/warehouse_system）、访问管理控制台完成管理员初始化与 API Key 生成、导入演示物料与库位数据':
-    'Despliegue del sistema WMS de prueba (suharvest/warehouse_system) con Docker y Git en RK3588-40, configuración del panel de control, generación de claves API e importación de datos',
-  'MCP 桥接服务配置与联调': 'Configuración y pruebas del servicio de puente MCP',
-  '获取 Watcher MCP 接入端点与鉴权信息、编辑 config.yml 配置本地业务系统 API 地址与 API Key、启动 MCP Bridge 服务并验证端点握手状态':
-    'Obtención de endpoints y credenciales MCP para Watcher, configuración de config.yml con URL y claves de la API local, inicio del servicio MCP Bridge y validación de conectividad',
-  'OpenClaw 自动化任务联动': 'Integración de tareas automatizadas con OpenClaw',
-  '部署 OpenClaw 自动化工具环境、将自动化脚本注册为 MCP 可调用工具、配置语音指令触发自动化查询与定时任务':
-    'Despliegue del entorno de automatización OpenClaw, registro de scripts como herramientas MCP y configuración de comandos de voz para consultas programadas y tareas',
-  全链路整合联调与故障排查: 'Integración de cadena completa y depuración de fallos',
-  '执行典型业务指令联调（库存查询、入库提交、物流追踪）、常见网络超时 / API 鉴权失效 / 端口冲突排查':
-    'Validación de comandos operativos habituales (consulta de stock, registro de entradas, seguimiento) y resolución de problemas de timeout, fallos de autenticación o puertos',
-  本地离线语音管线架构解析: 'Analisis de arquitectura de pipeline de voz offline local',
-  'VAD / ASR / LLM / TTS 各模块职责与数据流转时延分析、离线方案与云端方案指标对比（端到端延迟、并发限制、显存占用与隐私合规）':
-    'Análisis de responsabilidades y latencias en cada módulo (VAD/ASR/LLM/TTS); comparativa entre arquitectura local y en la nube (latencia, concurrencia, memoria de vídeo y privacidad)',
-  'Jetson 运行环境与模型部署调优':
-    'Entorno de ejecución Jetson y ajuste en el despliegue de modelos',
-  '验证 JetPack / CUDA / TensorRT / PyTorch 运行环境、部署 ASR 语音识别模型（Whisper / FunASR）、部署 4-bit 量化本地 LLM（Qwen2.5-7B-Instruct）与 TTS 引擎（ChatTTS / Piper）、将 Watcher 音频流定向至本地服务端口':
-    'Validación del entorno JetPack/CUDA/TensorRT/PyTorch, despliegue de ASR (Whisper/FunASR), LLM local cuantizado a 4 bits (Qwen2.5-7B-Instruct) y motores TTS (ChatTTS/Piper), y enrutamiento del audio de Watcher',
-  '物理断开外网连接验证局域网独立运行、测试各环节耗时、调优模型上下文长度与采样参数':
-    'Verificacion de operacion de ciclo cerrado autonomo de red local mediante desconexion fisica de internet, medicion de tiempo de cada etapa, optimizacion de longitud de contexto y parametros de muestreo del modelo',
-  '各组成果展示与业务场景适配答辩、云端 SaaS 架构与本地边缘计算架构成本选型复盘、业务系统 API 扩展规范与标准化交付文档归档':
-    'Presentación de proyectos por equipos, comparativa de costes y arquitectura (SaaS en la nube frente a computación en el borde), estándares de ampliación de APIs y archivo documental',
-  '体验课（taster）聚焦 L1 端侧体验与 MCP 工具调用演示，不含本地业务系统部署与离线管线；实战课（workshop）覆盖 L1+L2 完整 Watcher 配置、WMS 部署与 MCP 桥接；交付课（bootcamp）全覆盖 L1+L2+L3，含 Jetson 离线语音管线部署。':
-    'El curso de toma de contacto (taster) se centra en la experiencia L1 en el dispositivo y demos de MCP, sin despliegue de WMS local ni canalización offline; el curso práctico (workshop) cubre L1+L2 con configuración de Watcher, WMS y puente MCP; el intensivo (bootcamp) abarca L1+L2+L3 completo con la canalización offline en Jetson.',
-  '1 天 · 6–8h · L1 展示层 · 聚焦端侧体验与 MCP 工具调用演示':
-    '1 día · 6–8h · Capa L1 · Centrado en la experiencia en el borde y demostración de herramientas MCP',
-  '环境预检 → 多模态架构概念 → 端侧视觉推理体验':
-    'Verificacion previa del entorno → conceptos de arquitectura multimodal → experiencia de inferencia visual en dispositivo',
-  '模块 04 + 05 + 15(精简)': 'Módulos 04 + 05 + 15 (simplificado)',
-  '语音问答与 Agent 机制 → MCP 工具调用与业务集成演示 → 总结复盘':
-    'Preguntas y respuestas por voz con Agent → Demostración de herramientas MCP e integración operativa → Resumen y conclusiones',
-  '不含本地业务系统部署与离线语音管线。':
-    'No incluye despliegue de sistemas de negocio locales ni pipeline de voz offline.',
-  '2–3 天 · 14–20h · L1+L2 · Watcher 配置 + 本地 WMS 部署 + MCP 桥接 + 自动化联动':
-    '2–3 días · 14–20h · L1+L2 · Configuración de Watcher + despliegue WMS local + puente MCP + automatización',
-  '环境预检 → 多模态架构 → 端侧视觉 → 语音Agent → MCP工具调用演示':
-    'Verificacion previa del entorno → arquitectura multimodal → vision en dispositivo → Agent de voz → demostracion de llamadas a herramientas MCP',
-  'Watcher 视觉配置 → Agent 角色提示词 → WMS Docker 部署 → MCP 桥接联调':
-    'Configuración de visión en Watcher → Prompts de rol de Agent → Despliegue de WMS en Docker → Pruebas de integración MCP',
-  '模块 10 + 11 + 15': 'Modulos 10 + 11 + 15',
-  'OpenClaw自动化联动 → 全链路整合联调 → 方案复盘与交付总结':
-    'Vinculación de automatización OpenClaw → integración de cadena completa → revisión de solución y resumen de entrega',
-  '实战课交付 1 套包含视觉感知、语音 Agent、本地 WMS 与自动化工具的完整多模态系统联调。学员基础要求：具备 Docker 基础与 REST API 调用经验。':
-    'El curso práctico entrega 1 entorno funcional de sistema multimodal con percepción visual, Agent de voz, WMS local y automatización. Requisitos: nociones de Docker y consumo de REST API.',
-  '3–5 天 · 24–35h · L1+L2+L3 · 全覆盖含 Jetson 离线语音管线部署与断网验证':
-    '3–5 días · 24–35h · L1+L2+L3 · Cobertura integral con canalización de voz offline en Jetson y pruebas desconectadas',
-  '模块 01–11': 'Modulos 01–11',
-  'L1+L2 完整内容（端侧体验 + Watcher配置 + WMS部署 + MCP桥接 + 全链路联调）':
-    'Contenido completo L1+L2 (experiencia en dispositivo + configuración Watcher + despliegue WMS + puente MCP + integración de cadena completa)',
-  '模块 12': 'Modulo 12',
   '模块 13': 'Modulo 13',
-  'Jetson运行环境与ASR/LLM/TTS模型部署调优':
-    'Entorno de ejecución Jetson y optimización de despliegue de modelos ASR/LLM/TTS',
-  '模块 14 + 15': 'Modulos 14 + 15',
-  '断网联调与延迟优化 → 方案复盘与交付归档':
-    'Integracion sin red y optimizacion de latencia → revision de solucion y archivo de entrega',
-  '交付课目标是具备在强隐私与工业隔离网环境下交付 AI 交互方案的能力。学员基础要求：具备 Linux、PyTorch / Jetson 基础与 Shell 操作能力，熟悉 L1–L2 能力。':
-    'El objetivo del curso intensivo es capacitar para entregar soluciones de IA en entornos industriales aislados y con altos requisitos de privacidad. Requisitos: conocimientos de Linux, PyTorch / Jetson, manejo de shell y dominio de L1–L2.',
-  '体验课 1 天上完，不用部署业务系统，做到「语音能查询、视觉能触发」为止。适合展会、技术开放日和第一次接触的客户。':
-    'El curso de iniciación dura un día, no requiere desplegar sistemas de negocio y llega hasta «la voz consulta y la visión dispara acciones». Es adecuado para ferias, jornadas de puertas abiertas y primeros contactos con un cliente.',
-  '实战课的 Day 3 为可选弹性日：若学员基础较好可压缩为 2 天（Day 2 下午合并 OpenClaw 与全链路联调）；若需更多 MCP 桥接调优时间则用满 3 天。':
-    'El Day 3 de la clase práctica es un día flexible opcional: si los estudiantes tienen buena base puede comprimirse a 2 días (la tarde del Day 2 combina OpenClaw y la integración de cadena completa); si se necesita más tiempo para la optimización del puente MCP se usan los 3 días completos.',
-  'L1/L2 云端协同方案要求现场具备稳定上行互联网带宽，用于 SenseCraft AI 平台与大模型服务调用；无外网环境下 L1/L2 无法运行，需切换至 L3 离线方案。':
-    'La solución de colaboración en nube L1/L2 requiere que el sitio cuente con ancho de banda de internet ascendente estable para llamadas a la plataforma SenseCraft AI y servicios de grandes modelos; en entornos sin internet L1/L2 no pueden ejecutarse y se debe cambiar a la solución offline L3.',
-  '语音识别准确率受现场环境底噪、方言口音及专业行业词库影响，高噪声工业现场需配置定向收音设备，不承诺远场盲收效果。':
-    'La precision del reconocimiento de voz se ve afectada por el ruido de fondo del entorno, los acentos dialectales y el vocabulario profesional de la industria; en sitios industriales de alto ruido se requiere configurar equipos de captacion direccional, no se garantiza el efecto de captacion ciega de campo lejano.',
-  'L3 纯本地方案依赖 100 TOPS 级别边缘 GPU 硬件（Jetson Orin NX 16GB 及以上），6 TOPS 的 RK3588-40 无法承载本地大模型推理。':
-    'La solución puramente local L3 depende de hardware GPU en el borde de nivel 100 TOPS (Jetson Orin NX 16GB o superior), el RK3588-40 de 6 TOPS no puede soportar inferencia de grandes modelos locales.',
-  '体验课不包含本地业务系统部署与离线语音管线，请勿向客户承诺体验课学员能独立完成 WMS 部署或离线管线搭建——那是实战课与交付课的交付标准。':
-    'La clase de experiencia no incluye despliegue de sistemas de negocio locales ni pipeline de voz offline; no prometa al cliente que los estudiantes de la clase de experiencia pueden completar de forma independiente el despliegue WMS o la construcción de pipeline offline — ese es el estándar de entrega de la clase práctica y la clase de entrega.',
-  '含Watcher设备配网记录、视觉模型选择与置信度/触发阈值参数、事件上报规则配置清单。':
-    'Incluye registro de configuración de red del dispositivo Watcher, selección de modelo visual y parámetros de confianza/umbral de activación, lista de configuración de reglas de reporte de eventos.',
-  '含Agent角色System Prompt、交互风格设定、对话记忆模式（无记忆/短期/长期）配置与效果验证记录。':
-    'Incluye System Prompt de rol de Agent, configuración de estilo de interacción, configuración de modos de memoria de diálogo (sin memoria/corto plazo/largo plazo) y registro de verificación de efectos.',
-  '含Docker Compose部署文件、WMS管理控制台初始化步骤、MCP Bridge config.yml配置模板与API Key管理规范。':
-    'Incluye archivo de despliegue Docker Compose, pasos de inicialización de consola de administración WMS, plantilla de configuración config.yml de MCP Bridge y especificaciones de gestión de API Key.',
-  '含OpenClaw环境部署步骤、自动化脚本注册为MCP可调用工具的配置、语音指令触发自动化查询与定时任务的配置示例。':
-    'Incluye pasos de despliegue del entorno OpenClaw, configuración para registrar scripts de automatización como herramientas invocables por MCP, ejemplos de configuración para activación de consultas de automatización y tareas programadas mediante comandos de voz.',
-  '含VAD→ASR→LLM→TTS各模块部署步骤、Jetson显存分配与量化模型优化参数、断网联调测试记录与端到端延迟测试报告。':
-    'Incluye pasos de despliegue de cada módulo VAD→ASR→LLM→TTS, parámetros de asignación de memoria de video Jetson y optimización de modelos cuantizados, registro de pruebas de integración sin red y informe de pruebas de latencia de extremo a extremo.',
-  打通物理端侧交互与企业存量业务逻辑:
-    'Conectar la interacción física en el extremo con la lógica empresarial existente',
-  把业务系统接进语音交互: 'Integrar sistemas de negocio en la interacción por voz',
-  'M2 聚焦于把视觉感知、语音交互与企业存量业务系统（如 WMS、ERP）深层串联。课程带着学员完成物理终端接入、MCP 工具调用以及纯局域网离线部署，为讲师提供全套开箱即可验证的软硬件环境。':
-    'M2 se centra en vincular profundamente la percepción visual, la interacción por voz y los sistemas de gestión existentes (como WMS y ERP). El curso guía a través de la integración de terminales físicos, llamadas a herramientas MCP y despliegues sin conexión en red local, facilitando un entorno listo para verificar.',
-  '模块 04 的语音查询内容支持自由定制。讲师可将仓储盘点替换为展厅导览、设备状态巡检或会议室调度，引导学员根据实际业务语义设计多轮对话策略。':
-    'El contenido de consulta por voz de la unidad 04 es totalmente personalizable. El docente puede sustituir el inventario por visitas guiadas, rondas de mantenimiento o reserva de salas, enseñando a diseñar diálogos adaptados a operaciones reales.',
-  接系统: 'Conectar sistemas',
-  '在模块 08 之后，讲师可将示例库存系统替换为实验库房系统或企业现有业务 API，实操通过自然语音查询与更新真实业务数据。':
-    'Tras la unidad 08, el instructor puede sustituir el inventario de ejemplo por el sistema del laboratorio o APIs empresariales reales, practicando la consulta y actualización de datos mediante voz natural.',
-  '把现场底噪、远场拾音限制以及大模型工具调用时的幻觉防护等工程细节讲透，让学员明白真实环境和实验室 demo 的差别。':
-    'Explica las limitaciones del entorno real —ruido de fondo, límites de captación lejana y prevención de alucinaciones al invocar herramientas— para que el alumnado distinga un entorno productivo de un prototipo de laboratorio.',
-  'L1/L2业务数据经本地MCP桥接在局域网内流转，核心数据不出域；L3纯本地离线运行，零公网依赖。':
-    'Los datos de negocio L1/L2 circulan dentro de la red local mediante el puente MCP local, los datos centrales no salen del dominio; L3 se ejecuta puramente local y offline, con cero dependencia de red pública.',
   现场目标感知与结构化业务语音问答:
     'Percepcion de objetos en sitio y preguntas y respuestas por voz de negocio estructuradas',
-  '基于MCP协议的WMS/ERP/CRM系统工具调用':
-    'Llamadas a herramientas de sistemas WMS/ERP/CRM basadas en protocolo MCP',
-  边缘视觉事件触发与自动化任务联动:
-    'Activacion por eventos de vision en el borde y vinculacion de tareas de automatizacion',
   '智慧仓储、展厅导览、智能前台等场景的多模态交互':
     'Interaccion multimodal en escenarios como almacenamiento inteligente, guia de salas de exposicion y recepcion inteligente',
-  '强隐私与工业隔离网环境下的纯本地离线语音交互（L3）':
-    'Interacción de voz puramente local y offline en entornos de alta privacidad y redes aisladas industriales (L3)',
   '不替代高并发、长链路的专用人工客服系统':
     'No sustituye los sistemas dedicados de atención al cliente humana de alta concurrencia y enlaces largos',
-  '不承诺对模糊主观多轮逻辑的 100% 准确推理':
-    'No garantiza el 100% de precisión deductiva en lógicas subjetivas, ambiguas o de múltiples turnos',
   '不包含对客户未开放 API 的封闭旧系统的反向破解开发':
     'No incluye ingeniería inversa ni desarrollo sobre sistemas heredados cerrados sin API accesible',
   '不适用于高噪声工业现场的远场盲收（需配置定向收音）':
     'No es aplicable a la captación ciega de campo lejano en sitios industriales de alto ruido (se requiere configurar captación direccional)',
-  'L1/L2 方案依赖互联网连接大模型服务，无外网环境须切换至 L3 离线方案':
-    'Las arquitecturas L1/L2 dependen de conexión a internet para los servicios LLM; sin acceso exterior, debe adoptarse la alternativa desconectada L3',
-  'L3 离线方案需 100 TOPS 级别边缘算力（Jetson Orin NX 16GB 及以上），RK3588-40（6 TOPS）无法承载本地大模型推理':
-    'La solución offline L3 requiere 100 TOPS en el borde (Jetson Orin NX 16GB o superior); RK3588-40 (6 TOPS) no admite inferencia de LLM en local',
-  '语音识别准确率受现场环境底噪、方言口音及专业行业词库影响，不承诺特定场景下的识别准确率指标':
-    'La precision del reconocimiento de voz se ve afectada por el ruido de fondo del entorno, los acentos dialectales y el vocabulario profesional de la industria; no se garantiza un indicador de precision de reconocimiento en escenarios especificos',
   自组网与韧性通信: 'Red Autónoma y Comunicación Resiliente',
   '在没有公网的地方，用 LoRa Mesh 发消息、报位置、回传传感数据。套件仅面向海外频段。':
     'Donde no hay red pública, use LoRa Mesh para enviar mensajes, informar de posiciones y recuperar datos de sensores. El kit solo cubre bandas de frecuencia de fuera de China.',
@@ -848,8 +322,6 @@ export const esDict: Record<string, string> = {
   '无公网依赖、多跳中继': 'sin dependencia de red pública y con repetidores multisalto',
   '野外勘探、隧道施工、应急搜救等场景缺乏蜂窝基站覆盖，传统对讲机视距受限，无法回传坐标与传感数据。单点中继台依赖市电与高位节点，一旦受损整网中断；卫星电话终端昂贵且存在遮挡盲区，临时专网架设周期长、成本高。':
     'En prospecciones de campo, obras en túneles o rescates de emergencia, las redes móviles suelen ser inexistentes; los walkie-talkies tradicionales sufren por falta de línea de visión y no transmiten coordenadas ni lecturas de sensores. Los repetidores fijos dependen de red eléctrica y mástiles elevados: si uno falla, toda la red cae. El teléfono satelital es caro y tiene zonas de sombra, y desplegar enlaces dedicados requiere plazos y presupuestos elevados.',
-  'L1 适合会使用智能手机与蓝牙配对、了解基础物联网概念的学员；L2 需具备 Node-RED 或 MQTT 基础，能配置网络与 Broker；L3 需熟悉 C/C++ 与 PlatformIO，能阅读并修改开源固件源码':
-    'L1 adecuado para quienes manejan emparejamiento Bluetooth en móviles y conceptos básicos de IoT; L2 requiere base de Node-RED o MQTT y configuración de brokers; L3 exige dominio de C/C++ y PlatformIO para adaptar el firmware libre',
   '野外勘探与户外赛事：队员位置实时追踪、分组文字通信、SOS 告警广播':
     'Exploración de campo y eventos al aire libre: seguimiento en tiempo real de la ubicación de los miembros, comunicación de texto por grupos, difusión de alertas SOS',
   '应急搜救与抢险救灾：受灾失联区域多跳中继搭建、前线搜救态势标绘':
@@ -868,7 +340,6 @@ export const esDict: Record<string, string> = {
   'Wio 追踪器开发板 L1 Pro (114993649)': 'Placa de desarrollo rastreadora Wio L1 Pro (114993649)',
   'SenseCAP Meshtastic & LoRa 太阳能节点 P1-Pro (114993633)':
     'Nodo solar SenseCAP Meshtastic & LoRa P1-Pro (114993633)',
-  'XIAO ESP32S3 & Wio-SX1262 Kit (102010611)': 'Kit XIAO ESP32S3 & Wio-SX1262 (102010611)',
   'Grove BME280 环境传感器 (101020193)': 'Sensor ambiental Grove BME280 (101020193)',
   '构建 LoRa Mesh 去中心化自组网': 'Construir red autónoma descentralizada LoRa Mesh',
   配置信道加密与多跳中继路由:
@@ -892,41 +363,16 @@ export const esDict: Record<string, string> = {
     'Manual de configuración rápida de red de dispositivos y cifrado de canales',
   'LoRa-MQTT 网关固件配置与 Node-RED 监控流程文件':
     'Configuración de firmware de gateway LoRa-MQTT y archivos de flujo de monitoreo Node-RED',
-  '离网传感定制固件源码与编译工程（L3）':
-    'Código fuente de firmware personalizado para sensores off-grid y proyecto de compilación (L3)',
   基础组网与离线通信: 'Red básica y comunicación offline',
   '3 个以上节点组网，无公网互发消息、共享位置':
     'Conecte tres o más nodos e intercambie mensajes y posiciones sin red pública',
   '理解 LoRa 物理特性与 Meshtastic 路由拓扑原理':
     'Comprender las características físicas de LoRa y los principios de topología de enrutamiento Meshtastic',
-  '熟练配置节点角色（Client / Repeater / Router）与信道加密（256 位 AES PSK）':
-    'Configurar con soltura roles de nodos (Client / Repeater / Router) y cifrado de canales (AES PSK de 256 bits)',
-  掌握离网环境下终端通信与地图定位实操:
-    'Dominar la práctica de comunicación de terminales y localización por mapas en entornos off-grid',
-  '完成至少 3 节点现场组网，实现点对点、群组广播及位置共享':
-    'Completar la red en sitio con al menos 3 nodos, logrando punto a punto, difusión grupal y compartición de ubicación',
   '状态监控与 MQTT 桥接': 'Monitoreo de estados y puente MQTT',
   '把 Mesh 数据桥接到 MQTT，在看板上看节点位置与电量':
     'Lleve los datos de la malla a MQTT y vea en un panel la posición y la batería de cada nodo',
   '掌握 LoRa Mesh 与局域网或公网的 MQTT 桥接方法':
     'Dominar el enlace entre LoRa Mesh y redes locales o públicas mediante MQTT',
-  '掌握基于 Node-RED 的 Mesh 遥测数据解析与自动化流编排':
-    'Dominar el análisis de datos de telemetría Mesh y la orquestación de flujos automatizados basados en Node-RED',
-  具备搭建全网通信态势监控看板的能力:
-    'Capacidad para construir paneles de monitoreo de situación de comunicación de dominio completo',
-  '完成 1 套 LoRa-MQTT 网关上线，看板实时显示节点坐标与电量状态':
-    'Completar la puesta en marcha de 1 gateway LoRa-MQTT, con panel mostrando en tiempo real coordenadas de nodos y estado de batería',
-  离网传感集成与固件定制: 'Integración de sensores off-grid y personalización de firmware',
-  '改 Meshtastic 固件，给节点接上环境传感器':
-    'Modifique el firmware de Meshtastic y conecte un sensor ambiental a un nodo',
-  '掌握 Meshtastic 开源固件架构与 C++ 源码定制流程':
-    'Dominar la arquitectura de firmware de código abierto Meshtastic y el proceso de personalización de código C++',
-  '掌握基于 PlatformIO 的嵌入式编译与固件烧录':
-    'Dominar la compilación embebida y la grabación de firmware basadas en PlatformIO',
-  具备独立设计与构建离网环境监测节点的能力:
-    'Capacidad para diseñar y construir de forma independiente nodos de monitoreo ambiental off-grid',
-  '完成集成 BME280 环境传感器的 Wio Tracker L1 Pro 定制固件编译与实机验证':
-    'Completar la compilación de firmware personalizado para Wio Tracker L1 Pro con sensor ambiental BME280 integrado y verificación en dispositivo real',
   'Meshtastic 应急通信套件': 'Kit de comunicación de emergencia Meshtastic',
   '自组网标准实训包 · 4 台 T1000-E 卡片终端':
     'Paquete estandar de formacion de red autoorganizada · 4 terminales tipo tarjeta T1000-E',
@@ -948,8 +394,6 @@ export const esDict: Record<string, string> = {
     'Kit de comunicación de emergencia Meshtastic Hazard Response Mission Pack',
   '带屏手持开发终端，支持位置追踪与固件定制':
     'Terminal de desarrollo de mano con pantalla, soporta seguimiento de ubicación y personalización de firmware',
-  '带 1.3" OLED 屏幕的手持开发终端，内置 GPS 与 2000mAh 电池。适用于 L3 端侧固件定制开发，支持屏幕 UI 自定义与 I2C/UART 传感器扩展。基于 PlatformIO 编译 Meshtastic 源码，目标板型为 seeed_wio_tracker_L1。':
-    'Terminal de desarrollo de mano con pantalla OLED de 1.3", GPS integrado y batería de 2000 mAh。adecuado para el desarrollo de personalización de firmware en el dispositivo de L3, soporta personalización de UI en pantalla y expansión de sensores I2C/UART. Compila el código fuente de Meshtastic basado en PlatformIO, con placa objetivo seeed_wio_tracker_L1.',
   'Wio 追踪器开发板 L1 Pro': 'Placa de desarrollo rastreadora Wio L1 Pro',
   '野外免维护中继基站，太阳能自供电':
     'Estación base repetidora sin mantenimiento para exteriores, autoalimentada por energía solar',
@@ -961,8 +405,6 @@ export const esDict: Record<string, string> = {
     'Nodo gateway con firmware Meshtastic preinstalado de fábrica. Puentea los mensajes LoRa Mesh hacia el Broker MQTT de la red local y los paneles de monitoreo grandes, soporta conexión Wi-Fi, reenvío de datos ascendente y difusión de comandos descendente. Adecuado para la fusión con red pública y el monitoreo de situación de L2.',
   高精度温湿度与气压测量传感器:
     'Sensor de medición de alta precisión de temperatura, humedad y presión atmosférica',
-  '通过 Grove I2C 接口连接至 Wio Tracker L1 Pro，采集温湿度与气压数据。作为自定义遥测数据注入 Mesh 网络，适用于 L3 离网环境监测节点开发。':
-    'Se conecta al Wio Tracker L1 Pro mediante la interfaz Grove I2C para recolectar datos de temperatura, humedad y presión. Como datos de telemetría personalizados se inyectan en la red Mesh,adecuado para el desarrollo de nodos de monitoreo ambiental off-grid de L3.',
   'Grove BME280 环境传感器': 'Sensor ambiental Grove BME280',
   '另配 Grove 4P 连接线（20cm，连接 BME280 至 Wio Tracker L1 Pro）、屏幕、整体电源设计、路由器等通用配件。':
     'Adicionalmente se incluyen cable de conexion Grove 4P (20cm, para conectar BME280 a Wio Tracker L1 Pro), pantalla, diseno de alimentacion general, router y otros accesorios generales.',
@@ -1027,17 +469,11 @@ export const esDict: Record<string, string> = {
     'Compilación de firmware a medida, volcado en Wio Tracker L1 Pro por USB / serie y comprobación de retransmisión multisalto de sensores en la red Mesh',
   '复杂遮挡环境下信号衰减、中继跳数与丢包率数据复盘，应急通信网络部署拓扑与频段合规规范归档，硬件采购清单与备件建议':
     'Evaluación de atenuación, saltos y tasa de pérdidas en entornos complejos; archivo de topologías y normativa de radiofrecuencia; consolidación de lista de materiales y repuestos',
-  '体验课（taster）聚焦 L1 基础组网与离线通信，不含 MQTT 桥接与固件定制；实战课（workshop）覆盖 L1+L2 完整网关搭建与态势监控；交付课（bootcamp）全覆盖 L1+L2+L3。':
-    'La clase de experiencia (taster) se enfoca en la red básica y comunicación offline L1, no incluye puente MQTT ni personalización de firmware; la clase práctica (workshop) cubre la construcción completa de gateway y monitoreo de situación L1+L2; la clase de entrega (bootcamp) cubre completamente L1+L2+L3.',
-  '1 天 · 6–8h · L1 展示层 · 聚焦 Meshtastic 组网与离线通信':
-    '1 día · 6–8h · L1 capa de demostración · enfocado en red Mesh Meshtastic y comunicación offline',
   '环境预检 → LoRa / Mesh 原理 → 终端与中继初始化':
     'Comprobación previa → Fundamentos de LoRa / Mesh → Inicialización de terminales y repetidores',
   '信道加密 → 离线通信与定位实测 → 总结复盘':
     'Cifrado de canal → medición real de comunicación offline y posicionamiento → resumen y revisión',
   '不含 MQTT 桥接与固件定制。': 'No incluye puente MQTT ni personalización de firmware.',
-  '2–3 天 · 14–20h · L1+L2 · Mesh 组网 + MQTT 桥接 + 态势监控':
-    '2–3 días · 14–20h · L1+L2 · red Mesh + puente MQTT + monitoreo de situación',
   '环境预检 → 原理 → 终端初始化 → 信道加密 → 离线通信实测':
     'Verificacion previa del entorno → principios → inicializacion de terminal → cifrado de canal → medicion real de comunicacion offline',
   '模块 06–08': 'Modulos 06–08',
@@ -1045,11 +481,7 @@ export const esDict: Record<string, string> = {
     'Construcción de gateway MQTT → análisis de datos Node-RED → panel grande de visualización de mapa',
   '实战课交付 1 套 LoRa-MQTT 网关上线、1 个态势监控看板、至少 1 套 SOS 告警联动规则。学员基础要求：具备 Node-RED 或 MQTT 基础。':
     'La clase práctica entrega 1 puesta en marcha de gateway LoRa-MQTT, 1 panel de monitoreo de situación y al menos 1 conjunto de reglas de vinculación de alertas SOS. Requisitos básicos de los estudiantes: conocimientos básicos de Node-RED o MQTT.',
-  '3–5 天 · 24–35h · L1+L2+L3 · 全覆盖含固件定制与传感集成':
-    '3–5 días · 24–35h · L1+L2+L3 · cobertura completa incluyendo personalización de firmware e integración de sensores',
   '模块 01–08': 'Modulos 01–08',
-  'L1+L2 完整内容（组网 + MQTT 桥接 + 态势监控）':
-    'Contenido completo L1+L2 (red Mesh + puente MQTT + monitoreo de situación)',
   '模块 09 + 10': 'Modulos 09 + 10',
   'BME280 传感器调试 → PlatformIO 环境搭建':
     'Depuración de sensor BME280 → configuración de entorno PlatformIO',
@@ -1080,14 +512,11 @@ export const esDict: Record<string, string> = {
     'Incluye pasos de despliegue de Meshtastic Map, configuración de panel de monitoreo de estado de nodos y configuración de alertas por geovalla (L2).',
   离网传感定制固件源码与编译工程:
     'Codigo fuente de firmware personalizado para sensores off-grid y proyecto de compilacion',
-  '含 Meshtastic 源码修改记录、platformio.ini 配置、BME280 传感器集成代码与编译产物（L3）。':
-    'Incluye registro de modificaciones del código fuente Meshtastic, configuración platformio.ini, código de integración del sensor BME280 y productos de compilación (L3).',
   应急通信网络部署与运维指南:
     'Guía de despliegue y operación de redes de comunicación de emergencia',
   '含天线架设规范、频段合规要求、日常巡检清单与故障排查流程。':
     'Incluye especificaciones de instalación de antenas, requisitos de cumplimiento de bandas, lista de inspección diaria y proceso de depuración de fallos.',
   在没有公网信号的地方搭起自组网: 'Desplegar una red en malla propia donde no hay señal pública',
-  无公网环境下把人和数据连起来: 'Conectar personas y datos en entornos sin red publica',
   'M3 针对无公网、无基站覆盖环境下的信息互通需求。课程基于开源 LoRa Mesh 协议与轻量节点，带学员完整经历通信拓扑规划、离线轨迹回传与自建网关上云的全过程。全部讲义与工程源码支持讲师按需二次裁剪。':
     'M3 responde a las necesidades de intercambio de información en entornos sin cobertura pública ni estaciones base. Mediante el protocolo abierto LoRa Mesh y nodos ligeros, el curso abarca desde la planificación topológica y el retorno de trayectorias sin conexión hasta la integración en la nube con pasarelas propias.',
   '模块 05 支持在校园开阔地、地下车库或野外做拉距与穿墙测试，让学员直观观察遮挡、天线极化与跳数累加对丢包率的影响。':
@@ -1108,8 +537,6 @@ export const esDict: Record<string, string> = {
     'Planificación y despliegue de red de repetidores de múltiples saltos descentralizada',
   'LoRa Mesh 与公网 MQTT 的桥接与数据可视化（L2）':
     'Puente entre LoRa Mesh y MQTT de red pública y visualización de datos (L2)',
-  '基于 Meshtastic 开源固件的端侧定制开发（L3）':
-    'Desarrollo personalizado en dispositivo basado en firmware de código abierto Meshtastic (L3)',
   '严禁用于国内无线频段应用，当前套件频段为 433 / 868 / 915 MHz（Meshtastic 社区频段），仅面向海外市场交付':
     'Queda estrictamente prohibido su uso en frecuencias de China continental; el kit opera en 433 / 868 / 915 MHz (bandas comunitarias de Meshtastic) para uso exclusivo en mercados internacionales',
   '受 LoRa 物理带宽限制（几百 bps ～ 数 kbps），不支持语音通话、实时视频与大文件传输':
@@ -1125,15 +552,8 @@ export const esDict: Record<string, string> = {
   '边缘视觉 AI': 'IA de Visión en el Borde',
   '让摄像头在事件发生时就告警：目标检测、区域入侵、联动声光。不做人脸识别。':
     'Las cámaras avisan en el momento en que ocurre algo: detección de objetos, intrusión en zonas y alarmas luminosas y sonoras vinculadas. Sin reconocimiento facial.',
-  '基于轻量边缘摄像头与工业级多路 AI 计算主机，构建目标检测、区域入侵告警与自动化联动的边缘视觉方案。':
-    'Basado en cámaras ligeras de borde y servidores industriales de IA multicanal, construye soluciones de visión en el borde con detección de objetos, alertas de intrusión en zona y vinculación automatizada.',
-  '目标检测、区域入侵告警与自动化联动':
-    'detección de objetos, alertas de intrusión en zona y vinculación automatizada',
   '传统监控大多只能事后调录像回溯，风险发生的当下给不出结构化告警；普通移动侦测又受光线变化、雨雪晃动干扰严重，误报率高。视觉 AI 定制开发周期长，往往需要专门算法工程师与专用服务机架，方案商很难在单点嵌入式设备与多路集中服务器之间权衡性能与成本。':
     'La videovigilancia tradicional suele limitarse a la reproducción forense y no genera alertas estructuradas en tiempo real; la detección de movimiento convencional genera falsas alarmas por cambios de luz o lluvia. Desarrollar IA visual a medida implica ciclos largos, ingenieros especializados y racks dedicados, dificultando equilibrar rendimiento y costes entre nodos embebidos y servidores centralizados.',
-  高级: 'Avanzado',
-  'L1 具备基础网络与浏览器操作经验，能连接 Wi-Fi 与访问 Web 界面；L2 理解 IP 网络、Docker 与 MQTT 基础，能编辑 YAML 配置文件；L3 具备 Python 与 Linux 命令行基础，了解目标检测基本原理':
-    'L1 requiere experiencia básica de red y navegador (conexión Wi-Fi y acceso web); L2 requiere conocimientos básicos de redes IP, Docker y MQTT, y edición de YAML; L3 requiere bases de Python, consola Linux y nociones de detección de objetos.',
   '物业与园区安防：周界防范、人员越界告警、夜间异常驻留检测':
     'Seguridad de propiedades y campus: protección perimetral, alertas de cruce de límites por personas, detección de permanencia anómala nocturna',
   '工业制造与安全生产：未佩戴安全帽/反光衣检测、危险区域人员闯入、输送带状态监控':
@@ -1151,253 +571,8 @@ export const esDict: Record<string, string> = {
   '视觉 AI 落地与工程门槛高': 'Implementación de visión por IA con barreras de ingeniería elevadas',
   '边缘算力适配困难，单点与多路选型难':
     'Dificultad de adaptación de cómputo en el borde, selección compleja entre un solo punto y multicanal',
-  'reCamera 2002 HQ PoE 8GB (100029708)': 'reCamera 2002 HQ PoE 8 GB (100029708)',
-  'reServer Industrial J4012 (Jetson Orin NX 16GB, 114110247)':
-    'reServer Industrial J4012 (Jetson Orin NX 16 GB, 114110247)',
-  '8+2 口千兆 PoE 工业交换机 (802.3af/at)':
-    'Conmutador industrial PoE gigabit de 8+2 puertos (802.3af/at)',
-  'CUDY AX3000 Wi-Fi 6 千兆路由器': 'Router gigabit CUDY AX3000 Wi-Fi 6',
-  '配置 reCamera 端侧目标检测与 RTSP 推流':
-    'Configurar detección de objetos en el dispositivo reCamera y transmisión RTSP',
-  '编排 Node-RED 视觉事件与声光告警联动':
-    'Orquestar la vinculación de eventos visuales Node-RED con alertas audiovisuales',
-  '搭建 Frigate 多路 RTSP 汇聚与 NVR 录像管理':
-    'Construir agregación multicanal RTSP de Frigate y gestión de grabación NVR',
-  '配置检测区域（Zones）与置信度阈值调优':
-    'Configurar zonas de detección (Zones) y optimización de umbrales de confianza',
-  '集成 Home Assistant 跨系统自动化联动':
-    'Integrar vinculación automatizada entre sistemas con Home Assistant',
-  '训练 YOLO 自定义模型并完成 TensorRT / cvimodel 量化部署':
-    'Entrenar modelos YOLO a medida y desplegarlos con cuantización en TensorRT / cvimodel',
-  物业园区安防与运维工程师: 'Ingenieros de seguridad y operaciones de campus y propiedades',
-  工业制造安全生产管理人员: 'Personal de gestión de seguridad en fabricación industrial',
-  智慧商业与客流分析从业者: 'Profesionales de comercio inteligente y análisis de tráfico',
-  农业与户外监控系统集成商: 'Integradores de sistemas de monitoreo agrícola y exterior',
-  'AIoT 与计算机视觉开发工程师': 'Ingenieros de desarrollo de AIoT y visión por computadora',
-  视觉系统架构设计图与网络拓扑说明:
-    'Diagrama de diseño de arquitectura del sistema visual y documentación de topología de red',
-  'reCamera Node-RED 联动流程配置文件':
-    'Archivo de configuración de flujo de vinculación reCamera Node-RED',
-  'Frigate 配置文件（frigate.yml）与 HA 自动化脚本':
-    'Archivo de configuración Frigate (frigate.yml) y scripts de automatización HA',
-  误报率调优前后测试对比记录表:
-    'Tabla de registro comparativa de pruebas antes y después de la optimización de tasa de falsas alarmas',
-  '自定义数据集、训练配置与量化后模型文件（L3）':
-    'Conjunto de datos personalizado, configuración de entrenamiento y archivos de modelo cuantizado (L3)',
-  双线体验与基础配置: 'Experiencia de doble línea y configuración básica',
-  '配好一台 reCamera，划定区域并识别目标':
-    'Configure una reCamera, delimite una zona y detecte objetivos',
-  '理解帧率、分辨率、置信度阈值与 IoU 等视觉核心概念':
-    'Comprender conceptos visuales centrales como tasa de fotogramas, resolución, umbral de confianza e IoU',
-  '独立完成 reCamera 设备的网络配置与视频流输出':
-    'Completar de forma independiente la configuración de red y la salida de flujo de video del dispositivo reCamera',
-  掌握轻节点与强节点方案的适用边界与选型依据:
-    'Dominar los límites de aplicabilidad y criterios de selección entre soluciones de nodo ligero y nodo potente',
-  '完成 1 台 reCamera 节点的网络配置与基础目标识别验证':
-    'Completar la configuración de red de 1 nodo reCamera y la verificación básica de reconocimiento de objetivos',
-  双线场景联动与多路汇聚: 'Vinculación de escenarios de doble línea y agregación multicanal',
-  '多路摄像头接入 Frigate，调低误报并联动声光告警':
-    'Conecte varias cámaras a Frigate, reduzca las falsas alarmas y active alertas luminosas y sonoras',
-  '掌握在 reCamera 上使用 Node-RED 实现边缘事件的本地联动':
-    'Dominar el uso de Node-RED en reCamera para lograr la vinculación local de eventos en el borde',
-  '掌握 Frigate frigate.yml 的多路配置、区域绘制与参数调优':
-    'Dominar la configuración multicanal, dibujo de zonas y optimización de parámetros en frigate.yml de Frigate',
-  '掌握 Frigate 与 Home Assistant 联动配置与跨系统事件驱动逻辑':
-    'Dominar la configuración de vinculación entre Frigate y Home Assistant y la lógica de activación de eventos entre sistemas',
-  '完成 1 套包含 2 路以上 RTSP 接入、Frigate 检测、HA 联动与误报调优的完整系统':
-    'Completar 1 sistema completo con más de 2 canales de acceso RTSP, detección Frigate, vinculación HA y optimización de falsas alarmas',
-  模型定制与边缘部署优化: 'Personalización de modelos y optimización de despliegue en el borde',
-  训练自己的检测模型并部署到边缘硬件:
-    'Entrene su propio modelo de detección y despliéguelo en hardware de borde',
-  '掌握视觉 AI 从数据标注、模型训练到边缘部署的完整工程流程':
-    'Dominar el ciclo de ingeniería completo de visión por IA, desde anotación de datos y entrenamiento de modelos hasta despliegue en el borde',
-  '掌握 TensorRT 与嵌入式模型量化转换的关键工具链':
-    'Dominar las cadenas de herramientas clave para la conversión de cuantización de modelos TensorRT y embebidos',
-  具备独立设计和交付垂直行业视觉识别方案的能力:
-    'Capacidad para diseñar y entregar de forma independiente soluciones de reconocimiento visual para industrias verticales',
-  '交付 1 套自定义训练的目标检测模型，并在硬件上完成实跑验证':
-    'Entregar 1 modelo de detección de objetos entrenado personalizado y completar la verificación de ejecución en hardware',
-  双硬件主线: 'Doble línea principal de hardware',
-  'reCamera（轻节点）+ Jetson Orin NX（强节点）':
-    'reCamera (nodo ligero) + Jetson Orin NX (nodo potente)',
-  '轻量边缘节点 · 端侧NPU推理 · RTSP推流':
-    'Nodo ligero en el borde · inferencia NPU en dispositivo · transmision RTSP',
-  'PoE主力机位 · 多路NVR汇聚': 'Posición de cámara principal PoE · agregación NVR multicanal',
-  '轻量推理主机 · 6 TOPS NPU · Node-RED联动':
-    'Host de inferencia ligero · 6 TOPS NPU · vinculacion Node-RED',
-  'Jetson Orin NX 16GB · Frigate多路汇聚 · TensorRT':
-    'Jetson Orin NX 16GB · agregación multicanal Frigate · TensorRT',
-  '8+2口千兆PoE交换机': 'Conmutador PoE gigabit de 8+2 puertos',
-  '802.3af/at · PoE供电与流量汇聚': '802.3af/at · alimentación PoE y agregación de tráfico',
-  '本课程以「开源 AI 相机 + 边缘推理盒子」为核心教具，覆盖从采集、推理到告警的整条流程。':
-    'Este curso emplea como material didáctico central las «cámaras de IA de código abierto + cajas de inferencia en el borde», cubriendo toda la cadena, de la captura y la inferencia a las alertas.',
-  '轻量视觉推理主机，8GB 内存，6 TOPS 算力':
-    'Host de inferencia visual ligero, 8 GB de memoria, 6 TOPS de potencia de cómputo',
-  '运行事件联动与轻量视频监控看板的边缘智能控制器。配备 8GB 内存与 6 TOPS NPU 算力，适用于 L1/L2 阶段的轻量视觉推理与 Node-RED 事件联动。可作为 Frigate 与 Home Assistant 的轻量部署主机。':
-    'Controlador inteligente en el borde que ejecuta la vinculación de eventos y el panel ligero de videovigilancia. Equipado con 8 GB de memoria y 6 TOPS de potencia NPU,adecuado para la inferencia visual ligera y la vinculación de eventos Node-RED en las etapas L1/L2. Puede servir como host de despliegue ligero para Frigate y Home Assistant.',
-  'reComputer RK3576-30 边缘 AI 盒子': 'Caja de IA en el Borde reComputer RK3576-30',
-  '单机位视觉节点，端侧轻量目标检测与 RTSP 推流':
-    'Nodo visual de una sola cámara, detección de objetos ligera en el dispositivo y transmisión RTSP',
-  '模块化开源 AI 相机，2002w 支持 Wi-Fi/AP 模式，2002 支持百兆有线以太网。内置 NPU 推理与 Node-RED 零代码编排，即插即用，适用于 L1 单点轻量节点体验与 L2 端侧自动化联动。支持 RTSP 视频流输出（554 端口）。':
-    'Cámara de IA modular de código abierto, el modelo 2002w soporta modo Wi-Fi/AP, el 2002 soporta Ethernet cableado de 100 Mbps. Con inferencia NPU integrada y orquestación sin código Node-RED, plug and play,adecuado para la experiencia de nodo ligero de un solo punto de L1 y la vinculación automatizada en el dispositivo de L2. Soporta salida de flujo de video RTSP (puerto 554).',
-  'reCamera 2002w/2002 开源 AI 相机': 'Cámara de IA de código abierto reCamera 2002w/2002',
-  '多机位主力相机，PoE 单线供电推流':
-    'Cámara principal de múltiples posiciones, alimentación y transmisión por un solo cable PoE',
-  '模块化开源 AI 相机，支持 PoE 交换机单线供电与视频推流。8GB 内存配置，适用于多路 NVR 汇聚分析的主力机位。通过 RTSP 接入 Frigate，支持检测区域与置信度阈值配置。':
-    'Cámara de IA modular de código abierto, soporta alimentación por un solo cable desde conmutador PoE y transmisión de video. Configuración de 8 GB de memoria,adecuado para la posición principal de cámara para análisis de agregación NVR multicanal. Se integra a Frigate mediante RTSP, soporta configuración de zonas de detección y umbrales de confianza.',
-  'reCamera 2002 HQ PoE 8GB 开源 AI 相机':
-    'Cámara de IA de código abierto reCamera 2002 HQ PoE 8 GB',
-  'reCamera Pro AI 相机 (100092895)': 'Camara AI reCamera Pro (100092895)',
-  '高性能开源 AI 视觉相机，进阶视觉开发与更高算力模型验证':
-    'Camara visual AI de codigo abierto de alto rendimiento, para desarrollo visual avanzado y verificacion de modelos de mayor potencia de computo',
-  '可选扩展设备，reCamera 系列高性能型号，适用于进阶视觉开发与更高算力模型验证。可承担更复杂的端侧推理任务与多模型并行验证，作为 L2/L3 阶段的进阶算力选项。':
-    'Dispositivo de expansion opcional, modelo de alto rendimiento de la serie reCamera, adecuado para desarrollo visual avanzado y verificacion de modelos de mayor potencia de computo. Puede manejar tareas de inferencia en dispositivo mas complejas y verificacion paralela de multiples modelos, como opcion de computo avanzado en las etapas L2/L3.',
-  'reCamera Pro AI 相机': 'Camara AI reCamera Pro',
-  '高性能视频中枢，工业级 Jetson 边缘服务器':
-    'Central de video de alto rendimiento, servidor en el borde Jetson de grado industrial',
-  '工业级 Jetson Orin NX 16GB 边缘计算服务器，运行 Frigate NVR 汇聚多路检测。支持 GPU 硬件解码与 TensorRT 量化加速，适用于 L2 多路视频流汇聚与 L3 自定义模型推理部署。需刷写 JetPack 镜像并配置 Docker --runtime nvidia，Frigate 使用 stable-tensorrt-jp6 镜像。':
-    'Servidor de computo en el borde industrial Jetson Orin NX 16GB, ejecuta Frigate NVR para agregar deteccion multicanal. Soporta decodificacion de hardware GPU y aceleracion por cuantizacion TensorRT, adecuado para la agregacion de flujos de video multicanal L2 y el despliegue de inferencia de modelos personalizados L3. Requiere flashear la imagen JetPack y configurar Docker --runtime nvidia, Frigate usa la imagen stable-tensorrt-jp6.',
-  集中供电与高速组网: 'Alimentación centralizada y red de alta velocidad',
-  '8+2 口千兆 PoE 交换机，符合 802.3af/at 标准。为 PoE 相机供电并汇聚局域网流量，适用于多路 reCamera HQ PoE 集中部署与 Frigate NVR 汇聚场景。':
-    'Conmutador PoE gigabit de 8+2 puertos, cumple con el estándar 802.3af/at. Alimenta las cámaras PoE y agrega el tráfico de la red local,adecuado para el desplieguecentralizado de múltiples reCamera HQ PoE y los escenarios de agregación Frigate NVR.',
-  '8+2 口千兆 PoE 工业交换机': 'Conmutador industrial PoE gigabit de 8+2 puertos',
-  '另配 CUDY AX3000 Wi-Fi 6 千兆路由器、迷你三脚架 × 3（114993412）、便携式 13.3" 1080P 现场显示器（含 mini HDMI 与 Type-C 线）、六类千兆网线 × 4（1m）、公牛 3 位五孔 + 3×USB 供电排插、场景模拟物料包（安全帽 / 反光背心标贴、测试工件模型）。':
-    'Incluye además router gigabit Wi-Fi 6 CUDY AX3000, minitrípode × 3 (114993412), pantalla portátil de 13,3" 1080P (con cables mini HDMI y Type-C), 4 cables de red Cat6 (1 m), regleta de enchufes y paquete de simulación (adhesivos de casco / chaleco reflectante y modelos de piezas de prueba).',
-  '端侧 NPU 推理 + 零代码编排 · RTSP / MQTT':
-    'Inferencia en NPU de borde + flujos sin código · RTSP / MQTT',
-  设备上电联网: 'Encendido y conexion a red de dispositivos',
-  RTSP视频流输出: 'Salida de flujo de video RTSP',
-  预置模型目标检测: 'Detección de Objetos con Modelo Pre-entrenado',
-  'Node-RED事件联动': 'Vinculación de eventos Node-RED',
-  '多路 RTSP 硬件解码 + 区域检测 + MQTT 告警':
-    'Decodificación hardware de múltiples RTSP + detección de zona + alertas MQTT',
-  多路RTSP接入: 'Acceso RTSP multicanal',
-  'Zones/Masks配置': 'Configuración Zones/Masks',
-  置信度阈值调优: 'Optimizacion de umbrales de confianza',
-  HA自动化联动: 'Vinculación de automatización HA',
-  '数据标注 + 迁移学习 + 量化部署':
-    'Anotacion de datos + aprendizaje por transferencia + despliegue cuantizado',
-  数据集采集标注: 'Recoleccion y anotacion de conjuntos de datos',
-  YOLO迁移训练: 'Entrenamiento por transferencia YOLO',
-  ONNX导出: 'Exportación ONNX',
-  'TensorRT/cvimodel量化': 'Cuantización TensorRT/cvimodel',
-  边缘端实跑: 'Ejecucion real en el borde',
-  '关键转折点 · 从单点端侧推理到多路集中 NVR 汇聚':
-    'Punto de inflexión clave · De inferencia en el borde local a agregación NVR multicanal centralizada',
-  'reCamera 负责单点位即插即用的端侧检测与就地联动；Frigate 与 Jetson 则提供多路视频流汇聚、统一区域规则设定与跨系统告警输出，从单点感知走向多路集中分析。':
-    'reCamera resuelve la detección local plug-and-play y la vinculación en el propio punto; Frigate y Jetson aportan la agregación de múltiples transmisiones de vídeo, reglas de zona unificadas y emisión de alertas entre sistemas, pasando de la detección puntual al análisis centralizado de múltiples flujos.',
-  '另需 Mosquitto MQTT Broker（承载结构化告警事件，1883 端口）、InfluxDB + Grafana（L3 检测统计与时序看板）、CVAT / Roboflow（L3 数据集标注平台）。':
-    'Requiere además Mosquitto MQTT Broker (eventos de alerta estructurados, puerto 1883), InfluxDB + Grafana (estadísticas y panel temporal de L3) y CVAT / Roboflow (plataforma de etiquetado en L3).',
-  '硬件台架清点、网络环境配置、reCamera固件预置与Node-RED/SSCMA插件验证、Frigate容器部署与GPU直通配置、教学资料下发':
-    'Inventario de banco de hardware, configuracion de entorno de red, preinstalacion de firmware reCamera y verificacion de complementos Node-RED/SSCMA, despliegue de contenedor Frigate y configuracion de paso directo GPU, distribucion de materiales docentes',
-  '视觉 AI 核心概念与双主线架构': 'Conceptos clave de IA visual y arquitectura de doble vía',
-  '帧率FPS、分辨率、置信度阈值、IoU交并比；reCamera轻节点与Jetson强节点技术指标、成本与适用边界对比':
-    'Tasa de frames FPS, resolución, umbrales de confianza, IoU (intersección sobre unión); comparación de indicadores técnicos, costos y límites de aplicabilidad entre nodo ligero reCamera y nodo potente Jetson',
-  'reCamera 单点轻节点配置': 'Configuración de nodo ligero reCamera en punto único',
-  '上电联网（2002w Wi-Fi/AP、2002百兆有线、HQ PoE交换机供电）、Web界面访问、RTSP视频流验证（554端口）、预置模型切换':
-    'Encendido y conexión a red (2002w Wi-Fi/AP, 2002 Ethernet de 100 Mbps, HQ alimentado por conmutador PoE), acceso a interfaz Web, verificación de flujo de video RTSP (puerto 554), cambio de modelos preinstalados',
-  基础入侵检测与区域绘制: 'Detección básica de intrusiones y dibujo de zonas',
-  '绘制基础检测框、观察目标进入触发事件、端侧NPU推理帧率与置信度变化观察':
-    'Dibujo de cuadros de deteccion basicos, observacion de eventos activados por entrada de objetos, observacion de cambios en tasa de frames de inferencia NPU y confianza en dispositivo',
-  'Jetson 多路 NVR 架构演示': 'Demostración de arquitectura NVR multicanal con Jetson',
-  'Frigate多路RTSP接入与GPU硬件解码展示、目标检测与录像管理、检测到入侵→MQTT推送→声光报警联动演示':
-    'Demostración de acceso multicanal RTSP de Frigate y decodificación de hardware GPU, detección de objetos y gestión de grabación, demostración de vinculación: detección de invasión→push MQTT→alarma audible y luminosa',
-  'Node-RED 视觉事件编排': 'Orquestación de eventos visuales con Node-RED',
-  'SSCMA模型节点配置、置信度过滤与目标类型过滤、Dashboard实时画面与告警状态仪表盘搭建':
-    'Configuración de nodo de modelo SSCMA, filtrado de confianza y filtrado por tipo de objeto, construcción de panel de imagen en tiempo real y tablero de estado de alertas Dashboard',
-  多通道告警联动: 'Vinculación de alertas multicanal',
-  'MQTT消息发布驱动智能灯泡变色与蜂鸣器鸣响、Webhook节点推送告警至企业微信群机器人':
-    'Publicación de mensajes MQTT que impulsa el cambio de color de bombillas inteligentes y el sonido de zumbadores; nodo Webhook que envía alertas al bot de grupo de WeChat Work',
-  'Frigate 多路摄像头配置': 'Configuración multicámara en Frigate',
-  'frigate.yml配置结构解析、多台reCamera RTSP地址添加、检测帧率配置（5–10FPS）、Zones与Masks定义':
-    'Análisis de estructura de configuración frigate.yml, adición de direcciones RTSP de múltiples reCamera, configuración de tasa de frames de detección (5–10FPS), definición de Zones y Masks',
-  'Home Assistant 深度集成': 'Integración profunda con Home Assistant',
-  'Frigate HA集成插件安装配置、摄像头实体与传感器状态映射、基于时间段与区域入侵的自动化YAML脚本编写':
-    'Instalación y configuración del plugin de integración Frigate HA, mapeo de entidades de cámara y estados de sensores, escritura de scripts YAML de automatización basados en franjas horarias e invasión de zonas',
-  误报率调优实操: 'Practica de optimizacion de tasa de falsas alarmas',
-  '置信度阈值调整（Min Score/Threshold）、Zones坐标优化排除树枝晃动/反光/背景杂物、调优前后误报数据对比记录':
-    'Ajuste de umbrales de confianza (Min Score/Threshold), optimizacion de coordenadas Zones para excluir movimiento de ramas/reflejos/objetos de fondo, registro de datos comparativos de falsas alarmas antes y despues de la optimizacion',
-  数据集采集与标注: 'Recoleccion y anotacion de conjuntos de datos',
-  '现场数据采集策略（光照变化/角度多源/正负样本平衡）、CVAT或Roboflow目标检测框标注、数据集划分7:2:1与数据增强':
-    'Estrategia de recoleccion de datos en sitio (variaciones de iluminacion/multiples angulos/balance de muestras positivas y negativas), anotacion de cuadros de deteccion de objetos en CVAT o Roboflow, division de conjunto de datos 7:2:1 y aumento de datos',
-  'YOLO 模型迁移学习': 'Aprendizaje por transferencia con modelo YOLO',
-  'YOLO目标检测原理与骨干网络解析、PyTorch训练环境与预训练权重配置、Loss收敛曲线与mAP@0.5指标监控':
-    'Principios de detección de objetos YOLO y análisis de red backbone, entorno de entrenamiento PyTorch y configuración de pesos preentrenados, monitoreo de curva de convergencia de Loss e indicador mAP@0.5',
-  边缘端模型转换与部署: 'Conversion y despliegue de modelos en el borde',
-  'ONNX格式导出、Jetson TensorRT Engine转换、reCamera TPU-MLIR INT8量化转cvimodel、端侧推理延迟/FPS/显存实测':
-    'Exportación de formato ONNX, conversión a TensorRT Engine en Jetson, cuantización INT8 TPU-MLIR de reCamera a cvimodel, medición real de latencia de inferencia/FPS/memoria de video en dispositivo',
-  结构化数据汇聚与看板: 'Agregacion de datos estructurados y panel',
-  '目标检测统计数据写入InfluxDB时序数据库、Grafana告警频次统计/区域热度/合规率趋势看板搭建':
-    'Escritura de datos estadisticos de deteccion de objetos en base de datos de series temporales InfluxDB, construccion de panel de tendencias de frecuencia de alertas/popularidad por zona/tasa de cumplimiento en Grafana',
-  '各组项目方案演练与误报调优效果答辩、边缘算力开销与网络带宽占用复盘、交付物与配置文件归档':
-    'Práctica de solución de proyecto de cada grupo y defensa de efectos de optimización de falsas alarmas, revisión de gasto de cómputo en el borde y uso de ancho de banda de red, archivo de entregables y archivos de configuración',
-  '体验课（taster）聚焦 L1 双线体验与基础配置，Jetson NVR 为演示观摩不含实操；实战课（workshop）覆盖 L1+L2 完整 Node-RED 联动与 Frigate 多路汇聚；交付课（bootcamp）全覆盖 L1+L2+L3 含自定义模型训练与边缘部署。':
-    'El curso de toma de contacto (taster) se centra en la experiencia y configuración básica de L1, con el NVR Jetson como demostración guiada sin práctica; el taller práctico (workshop) cubre L1+L2 con vinculación completa en Node-RED y agregación en Frigate; el curso de entrega (bootcamp) abarca L1+L2+L3 con entrenamiento de modelos propios y despliegue en el borde.',
-  '1 天 · 6–8h · L1 展示层 · 聚焦 reCamera 单点配置与双主线架构认知':
-    '1 Día · 6–8h · L1 Exposición · Centrado en la configuración de nodo reCamera y la arquitectura de doble vía',
-  '环境预检 → 视觉 AI 核心概念 → reCamera 单点轻节点配置':
-    'Comprobación previa → Conceptos clave de IA visual → Configuración de nodo ligero reCamera',
-  '模块 04 + 05(演示) + 15(精简)': 'Modulos 04 + 05 (demostracion) + 15 (reducido)',
-  '基础入侵检测 → Jetson NVR 架构演示 → 总结复盘':
-    'Detección básica de intrusión → Demostración de NVR en Jetson → Conclusiones',
-  'Jetson 多路 NVR 为观摩演示，不含实操。':
-    'El NVR multicanal con Jetson es una demostración guiada; no incluye prácticas.',
-  '2–3 天 · 14–20h · L1+L2 · Node-RED 告警联动 + Frigate 多路汇聚 + HA 自动化 + 误报调优':
-    '2–3 Días · 14–20h · L1+L2 · Vinculación de alarmas en Node-RED + Agregación en Frigate + Automatización en HA + Ajuste de falsos positivos',
-  '环境预检 → 视觉概念 → reCamera 配置 → 基础检测 → Jetson NVR 演示':
-    'Comprobación previa → Conceptos visuales → Configuración de reCamera → Detección básica → Demo de NVR Jetson',
-  'Node-RED 视觉事件编排 → 多通道告警联动 → Frigate 多路摄像头配置':
-    'Flujo de eventos en Node-RED → Vinculación multicanal de alertas → Configuración multicámara en Frigate',
-  '模块 09 + 10 + 15': 'Modulos 09 + 10 + 15',
-  'HA 深度集成 → 误报率调优实操 → 方案复盘与交付总结':
-    'Integración profunda en HA → Práctica de reducción de falsas alarmas → Conclusiones y entrega',
-  '实战课交付 1 套包含 2 路以上 RTSP 接入、Frigate 检测、HA 联动与误报调优的完整系统。学员基础要求：理解 IP 网络、Docker 与 MQTT 基础，能编辑 YAML 配置文件。':
-    'La clase práctica entrega 1 sistema completo que incluye acceso RTSP de 2 o más canales, detección Frigate, vinculación HA y optimización de falsas alarmas. Requisitos básicos de los estudiantes: comprensión de redes IP, Docker y conocimientos básicos de MQTT, capacidad para editar archivos de configuración YAML.',
-  '3–5 天 · 24–35h · L1+L2+L3 · 全覆盖含自定义模型训练与边缘部署优化':
-    '3–5 días · 24–35h · L1+L2+L3 · cobertura completa incluyendo entrenamiento de modelos personalizados y optimización de despliegue en el borde',
-  '模块 01–10': 'Modulos 01–10',
-  'L1+L2 完整内容（reCamera 配置 + Node-RED 联动 + Frigate 多路汇聚 + HA 集成 + 误报调优）':
-    'Contenido completo de L1+L2 (configuración de reCamera + Node-RED + agregación en Frigate + integración HA + ajuste de falsos positivos)',
-  '模块 11 + 12': 'Modulos 11 + 12',
-  '数据集采集与标注 → YOLO 模型迁移学习':
-    'Recopilación y etiquetado de datos → Aprendizaje por transferencia con YOLO',
-  '模块 13 + 14': 'Modulos 13 + 14',
-  '边缘端模型转换与部署 → 结构化数据汇聚与看板搭建':
-    'Conversion y despliegue de modelos en el borde → agregacion de datos estructurados y construccion de panel',
-  '模块 15': 'Módulo 15',
-  方案复盘与交付归档: 'Revisión de soluciones y archivado de entrega',
-  '交付课目标是具备独立设计和交付垂直行业视觉识别方案的能力。学员基础要求：具备 Python 与 Linux 命令行基础，了解目标检测基本原理，熟悉 L1–L2 能力。':
-    'El objetivo de la clase de entrega es poseer la capacidad de diseñar y entregar de forma independiente soluciones de reconocimiento visual para industrias verticales. Requisitos básicos de los estudiantes: conocimientos básicos de Python y línea de comandos Linux, comprensión de los principios básicos de detección de objetos, familiaridad con las capacidades L1–L2.',
-  '体验课 1 天上完，不涉及模型训练，做到「摄像头能出流、目标能检测、告警能触发」为止。适合展会、技术开放日和第一次接触的客户。':
-    'El curso de iniciación dura un día, no requiere entrenar modelos y llega hasta «la cámara emite, los objetivos se detectan y las alertas saltan». Es adecuado para ferias, jornadas de puertas abiertas y primeros contactos con un cliente.',
-  '实战课的 Day 3 为可选弹性日：若学员基础较好可压缩为 2 天（Day 2 下午合并 HA 集成与误报调优）；若需更多 Frigate 配置调优时间则用满 3 天。':
-    'El Day 3 de la clase práctica es un día flexible opcional: si los estudiantes tienen buena base puede comprimirse a 2 días (la tarde del Day 2 combina la integración HA y la optimización de falsas alarmas); si se necesita más tiempo para la optimización de configuración Frigate se usan los 3 días completos.',
-  'PoE 交换机与 reCamera HQ PoE 接线需确认交换机端口支持 802.3af/at 标准，非标准 PoE 注入器可能损坏相机网口。严禁将非 PoE 端口误接为 PoE 供电。':
-    'El cableado del conmutador PoE y reCamera HQ PoE requiere confirmar que los puertos del conmutador cumplen con el estándar 802.3af/at; los inyectores PoE no estándar pueden dañar el puerto de red de la cámara. Queda estrictamente prohibido conectar erróneamente puertos no PoE como alimentación PoE.',
-  'Jetson reServer J4012 需刷写 JetPack 镜像并配置 Docker --runtime nvidia，Frigate 必须使用 stable-tensorrt-jp6 镜像，普通 CPU 镜像无法启用 GPU 硬件解码与 TensorRT 加速。':
-    'El Jetson reServer J4012 requiere flashear la imagen JetPack y configurar Docker --runtime nvidia; Frigate debe usar la imagen stable-tensorrt-jp6, las imágenes CPU normales no pueden activar la decodificación de hardware GPU ni la aceleración TensorRT.',
-  '体验课不包含 Frigate 多路配置与 Node-RED 实操，请勿向客户承诺体验课学员能独立完成多路 NVR 汇聚——那是实战课的交付标准。':
-    'La clase de experiencia no incluye configuración multicanal Frigate ni práctica Node-RED; no prometa al cliente que los estudiantes de la clase de experiencia pueden completar de forma independiente la agregación NVR multicanal — ese es el estándar de entrega de la clase práctica.',
-  '合规红线：本课程所有检测模型与场景均限于物体/行为/区域检测，严禁人脸身份识别与生物特征追踪。项目交付前须与客户书面确认检测边界。':
-    'Línea roja de cumplimiento: todos los modelos de detección y escenarios de este curso se limitan a la detección de objetos/comportamientos/zonas; queda estrictamente prohibido el reconocimiento facial de identidad y el rastreo de características biométricas. Antes de la entrega del proyecto se debe confirmar por escrito con el cliente los límites de detección.',
-  '含双硬件主线拓扑图、现场局域网IP地址规划表、PoE供电方案、RTSP流地址与端口分配（554/5000/8123/1883）。':
-    'Incluye diagrama de topología de doble línea principal de hardware, tabla de planificación de direcciones IP de red local en sitio, solución de alimentación PoE, asignación de direcciones de flujo RTSP y puertos (554/5000/8123/1883).',
-  '含 SSCMA 模型节点配置、置信度与目标类型过滤规则、MQTT 发布节点、Webhook 告警推送流程 JSON。':
-    'Incluye configuración de nodo de modelo SSCMA, reglas de filtrado por confianza y tipo de objeto, nodo de publicación MQTT, flujo JSON de envío de alertas Webhook.',
-  '含多路 RTSP 摄像头配置、Zones/Masks 区域定义、检测帧率与置信度阈值、Home Assistant 自动化 YAML 规则。':
-    'Incluye configuración de cámaras RTSP multicanal, definición de zonas Zones/Masks, tasa de frames de detección y umbrales de confianza, reglas YAML de automatización Home Assistant.',
-  '含调优前误报频次统计、置信度阈值与 Zones 调整记录、调优后误报率对比数据、光照与遮挡条件备注。':
-    'Incluye estadísticas de frecuencia de falsas alarmas antes de la optimización, registro de ajustes de umbrales de confianza y Zones, datos comparativos de tasa de falsas alarmas después de la optimización, notas sobre condiciones de iluminación y obstrucción.',
-  '含标注数据集（Train/Val/Test 7:2:1）、YOLO 训练配置与权重、ONNX 导出文件、TensorRT Engine（Jetson）与 cvimodel（reCamera）量化模型、推理延迟与 FPS 基准测试报告。':
-    'Incluye conjunto de datos anotado (Train/Val/Test 7:2:1), configuración y pesos de entrenamiento YOLO, archivo de exportación ONNX, modelos cuantizados TensorRT Engine (Jetson) y cvimodel (reCamera), informe de pruebas de referencia de latencia de inferencia y FPS.',
-  'InfluxDB 时序数据与 Grafana 看板配置（L3）':
-    'Datos de series temporales InfluxDB y configuración de panel Grafana (L3)',
-  '含检测统计数据表结构、Grafana 告警频次/区域热度/合规率趋势看板配置 JSON。':
-    'Incluye estructura de tabla de datos de estadísticas de detección, configuración JSON de panel de tendencias de frecuencia de alertas/popularidad por zona/tasa de cumplimiento en Grafana.',
   '让视觉模型走出实验室，去应对真实光照与误报':
     'Llevar los modelos de visión más allá del laboratorio para afrontar la luz real y las falsas alarmas',
-  把视觉AI从演示台架搬到客户现场:
-    'Lleva la IA visual del banco de demostración al sitio del cliente',
   'M4 围绕边缘摄像头部署、端侧 NPU 推理、多路视频流汇聚以及工程现场的误报调优展开，带学员走通交付全流程。课程提供由浅入深的实操台架，讲师可依据实训时长在轻量端侧方案与多路集中分析架构间灵活选型。':
     'M4 se centra en el despliegue de cámaras en el borde, inferencia en NPU local, agregación de múltiples flujos de vídeo y ajuste de falsas alarmas, guiando a los alumnos por todo el ciclo de entrega. Con bancos de trabajo progresivos, los instructores pueden adaptar la formación desde esquemas ligeros hasta arquitecturas centralizadas según la duración.',
   '模块 04 与 08 支持学员自选周界防范区域，例如实训室后门、特定危险工位或设备隔离带，根据物理环境标定报警边界。':
@@ -1407,36 +582,7 @@ export const esDict: Record<string, string> = {
     'Permite integrar cámaras de seguridad RTSP ya instaladas en el centro para análisis concurrente, validando la interoperabilidad con fuentes de vídeo heterogéneas.',
   '把现场常见的光照突变、树枝晃动、反光干扰等真实工况引入实训，带着学员调试置信度阈值与遮罩区域，掌握排除误报的工程方法。':
     'Lleva al aula condiciones reales como cambios bruscos de iluminación, ramas oscilantes y reflejos, guiando a los alumnos en el ajuste de umbrales y máscaras de exclusión para mitigar falsas alarmas.',
-  '仅做物体/行为/区域检测与事件告警，严禁人脸身份识别与生物特征追踪。':
-    'Solo se realiza detección de objetos/comportamientos/zonas y alertas de eventos; queda estrictamente prohibido el reconocimiento facial de identidad y el rastreo de características biométricas.',
-  '通用与特定目标检测（人/车/安全帽/反光衣/工件等物体类别）':
-    'Deteccion de objetos generales y especificos (categorias de objetos como personas/vehiculos/cascos de seguridad/chalecos reflectantes/piezas de trabajo)',
-  '区域入侵与越界检测、夜间异常驻留检测':
-    'Detección de invasión y cruce de límites por zona, detección de permanencia anómala nocturna',
-  '多路 RTSP 视频流汇聚分析与 NVR 录像管理':
-    'Análisis de agregación de flujos de video RTSP multicanal y gestión de grabación NVR',
-  '结构化检测事件通过 MQTT/Webhook 推送至声光告警与第三方系统':
-    'Eventos de deteccion estructurados enviados mediante MQTT/Webhook a alarmas audibles y luminosas y sistemas de terceros',
-  '区域人流计数与驻留时长统计（匿名聚合，不关联个人身份）':
-    'Conteo de flujo de personas por zona y estadística de duración de permanencia (agregación anónima, sin asociación a identidad personal)',
-  '自定义目标检测模型训练与边缘端量化部署（L3）':
-    'Entrenamiento de modelo personalizado de deteccion de objetos y despliegue cuantizado en el borde (L3)',
-  '严禁人脸身份识别与生物特征追踪（合规红线），全文所有模型与场景均限于物体/行为/区域检测':
-    'Queda estrictamente prohibido el reconocimiento facial de identidad y el rastreo de características biométricas (línea roja de cumplimiento); todos los modelos y escenarios en este documento se limitan a la detección de objetos/comportamientos/zonas',
-  '严禁用于毫秒级生命安全制动控制（如自动驾驶、医疗诊断、工业安全联锁）':
-    'Queda estrictamente prohibido su uso en control de frenado de seguridad vital de nivel de milisegundos (como conducción autónoma, diagnóstico médico, enclavamientos de seguridad industrial)',
-  不替代法定安防监控系统与消防报警系统:
-    'No sustituye los sistemas legales de monitoreo de seguridad ni los sistemas de alarma contra incendios',
-  '不承诺在极端恶劣天气（暴雨、大雾、强逆光）下的 100% 识别率':
-    'No se garantiza una tasa de reconocimiento del 100% en condiciones climáticas extremadamente adversas (lluvia intensa, niebla densa, contraluz fuerte)',
-  'reCamera 单机为单摄像头轻量方案，支持 1 路 1080P 实时推理；多路并发需部署边缘主机（RK3576 / J4012）并合理规划检测分辨率与抽帧率（通常 5–10 FPS）':
-    'reCamera individual es una solución ligera de una sola cámara, soporta 1 canal de inferencia en tiempo real 1080P; para concurrencia multicanal se requiere desplegar un host en el borde (RK3576 / J4012) y planificar razonablemente la resolución de detección y tasa de muestreo de frames (generalmente 5–10 FPS)',
   环境感知与数据采集: 'Detección Ambiental y Recolección de Datos',
-  '在温室、河道、库房里装上工业传感器，数据直接进手机。4G 或 LoRaWAN 两种接法，不用布线。':
-    'Instale sensores industriales en invernaderos, ríos y almacenes y consulte los datos en el móvil. Conexión por 4G o LoRaWAN, sin cableado.',
-  '工业级传感器与4G/LoRaWAN双链路，实现广域场景低功耗环境监测与数据采集。':
-    'Sensores de grado industrial y doble enlace 4G/LoRaWAN para lograr el monitoreo ambiental de bajo consumo y la recolección de datos en escenarios de amplia cobertura.',
-  '工业级传感器与4G/LoRaWAN双链路': 'Sensores de grado industrial y doble enlace 4G/LoRaWAN',
   '面向连栋温室大棚、设施园艺、河道水质监测、城市内涝点与工业仓储等广域分散场景，偏远点位布线取电成本高，野外山地与河流断面上百米至数公里铺设线缆工程量巨大。现场多厂商传感器各自定义私有协议，二次开发与协议适配周期长；霜冻、水质恶化、土壤干旱等异常依赖人工定期巡检，故障发现晚且耗费人力；采集到的环境数据停留在云端大屏或手机 App，无法与既有灌溉、风机等执行机构联动，也无法对接第三方业务系统。':
     'En entornos dispersos como invernaderos multitúnel, horticultura tecnificada, calidad del agua en ríos, zonas inundables urbanas y almacenes industriales, llevar cableado eléctrico y de red a puntos remotos resulta inviable por coste y complejidad. Los sensores de diversos fabricantes suelen emplear protocolos propietarios que alargan los desarrollos; anomalías como heladas, degradación del agua o sequía dependen de inspecciones manuales lentas y costosas. Además, los datos ambientales quedan aislados en paneles en la nube o apps móviles, sin poder accionar actuadores locales (riego o ventilación) ni integrarse con sistemas de terceros.',
   '智慧农业与设施园艺：土壤温湿度/EC监测、温室CO2浓度调控、精准水肥灌溉联动':
@@ -1455,233 +601,8 @@ export const esDict: Record<string, string> = {
     'Respuesta tardía a anomalías e inspecciones manuales que consumen tiempo',
   缺乏标准化自动化与第三方对接能力:
     'Falta de automatización estandarizada y capacidad de integración con terceros',
-  '4G全网通': '4G multibanda global',
-  '4G多通道数据采集器（114992169）': 'Registrador de datos multicanal 4G (114992169)',
-  '七合一气象环境传感器（101991050）': 'Sensor ambiental meteorológico 7 en 1 (101991050)',
-  '耘小果多要素农业监测仪（114993122）': 'Monitor agrícola multifactorial Yunxiaoguo (114993122)',
-  '4G土壤墒情监测仪（114993646）': 'Monitor de humedad del suelo 4G (114993646)',
-  '叶面温湿度传感器（314990737）': 'Sensor de temperatura y humedad de hoja (314990737)',
-  'reComputer R1025-10（113991274）': 'reComputer R1025-10 (113991274)',
-  '多环境要素采集（土壤 / 气象 / 气体 / 水质）':
-    'Adquisición multielemento ambiental (suelo / meteorología / gases / calidad de agua)',
-  '无线广域传输（4G 蜂窝直连 / LoRaWAN）':
-    'Transmisión inalámbrica de amplio alcance (celular 4G directo / LoRaWAN)',
-  云端报表与多条件告警配置: 'Informes en la nube y configuración de alertas multicondición',
-  'SenseCAP Open API 数据对接与提取':
-    'Integración y extracción de datos mediante SenseCAP Open API',
-  'Node-RED 本地阈值联动控制编排': 'Orquestación de control local por umbrales con Node-RED',
-  '时序数据库存储与 Grafana 私有化看板':
-    'Almacenamiento en base de datos temporal y panel privado en Grafana',
-  教研团队与实训讲师: 'Equipos de investigación educativa e instructores de formación práctica',
-  '农业、环保、市政工程技术人员':
-    'Personal técnico de agricultura, protección ambiental e ingeniería municipal',
-  合作院校与政企实训学员:
-    'Estudiantes de formación práctica de instituciones colaboradoras y entidades gubernamentales/empresariales',
-  传感器网络部署图与电气接线定义表:
-    'Diagrama de despliegue de red de sensores y tabla de definición de cableado eléctrico',
-  'Modbus RTU 从机地址与寄存器映射字典':
-    'Diccionario de mapeo de registros y direcciones de esclavo Modbus RTU',
-  'SenseCraft Data告警策略配置清单':
-    'Lista de configuración de estrategias de alerta de SenseCraft Data',
-  'Node-RED 自动化流程文件（.json）与 API 集成调用示例代码（L3）':
-    'Flujo de automatización Node-RED (.json) y código de ejemplo para API (L3)',
-  'Grafana 监控大屏配置文件（L3）':
-    'Archivo de configuración del panel de monitorización Grafana (L3)',
-  环境感知网络架构与数据监视: 'Arquitectura de red de detección ambiental y monitoreo de datos',
-  '设备上电后，在网页和 App 上看到环境数据':
-    'Encienda los equipos y vea los datos ambientales en la web y en la aplicación',
-  '理解 4G DTU 与 LoRaWAN 网关在物联网数据采集中的不同拓扑结构与适用条件':
-    'Comprender las distintas topologías y casos de uso entre DTU 4G y pasarelas LoRaWAN en la recolección de datos IoT',
-  '熟练使用 SenseCraft Data 网页端与移动端 App 查看多维度环境参数与历史趋势曲线':
-    'Manejar con fluidez la consola web y la app móvil de SenseCraft Data para consultar lecturas ambientales y tendencias históricas',
-  '了解土壤、水质、气象等典型工业传感器的测量原理与部署注意事项':
-    'Conocer los principios de medición y las consideraciones de despliegue de sensores industriales típicos como los de suelo, calidad de agua y meteorología',
-  '传感器接线、Modbus配置与规则告警':
-    'Cableado de sensores, configuración Modbus y alertas por reglas',
-  '接好 RS485 传感器，配置轮询与三类以上告警':
-    'Cablee sensores RS485 y configure el sondeo y tres o más reglas de alerta',
-  '掌握 RS485 差分接线、5V / 12V 电源分配与 Modbus RTU 寄存器寻址配置':
-    'Dominar el cableado diferencial RS485, distribución eléctrica de 5V / 12V y direccionamiento de registros Modbus RTU',
-  '熟练完成 4G 数据采集器（或 LoRaWAN 网关）的设备绑定与轮询周期设置':
-    'Completar con soltura la vinculación de registradores 4G (o pasarelas LoRaWAN) y ajuste de intervalos de sondeo',
-  '配置 3 类以上业务告警策略（温度上限报警、土壤水分过低告警、设备离线通知）':
-    'Configurar 3 o más estrategias de alerta operativa (alerta de temperatura máxima, déficit de humedad del suelo, desconexión de equipo)',
-  API数据集成与本地边缘自动化: 'Integración de datos API y automatización local en el borde',
-  '用 Open API 取数，接入 Grafana 与本地自动化':
-    'Obtenga datos con la Open API y llévelos a Grafana y a automatizaciones locales',
-  '掌握 SenseCAP Open API 鉴权（Access ID / Access Key，HTTP Basic Auth）与遥测数据提取接口调用':
-    'Dominar la autenticación de SenseCAP Open API (Access ID / Access Key, HTTP Basic Auth) y la consulta de telemetría',
-  '在 reComputer R1025 上部署 Node-RED 编排本地自动化控制流，根据传感器数值触发执行机构':
-    'Desplegar Node-RED en reComputer R1025 para crear flujos locales de automatización que activen actuadores según lecturas de sensores',
-  '将环境时序数据接入 InfluxDB 与 Grafana，设计私有化数据监控大屏':
-    'Integrar series temporales ambientales en InfluxDB y Grafana para diseñar un panel privado de monitorización',
-  'Modbus RTU / RS485 / LoRaWAN / 4G 全网通': 'Modbus RTU / RS485 / LoRaWAN / 4G multibanda global',
-  双通信路线: 'Doble ruta de comunicación',
-  '4G 蜂窝直连版（国内）/ LoRaWAN 广域版（海外免布线）':
-    'Versión 4G celular directa (China) / Versión LoRaWAN de área amplia (internacional, sin cableado)',
-  '4路RS485工业数采仪 · 4G蜂窝上报':
-    'Registrador de datos industrial de 4 canales RS485 · reporte celular 4G',
-  '超声波风速风向/雷达雨量 · RS485':
-    'Velocidad y direccion del viento por ultrasonido / precipitacion por radar · RS485',
-  '温湿度/光照/CO2一体化 · RS485': 'Temperatura/humedad/luz/CO2 integrado · RS485',
-  '管式多层土壤监测 · 4G+太阳能': 'Monitoreo de suelo multicapa tipo tubo · 4G + energia solar',
-  '边缘自动化主机 · Node-RED/API': 'Host de automatizacion en el borde · Node-RED/API',
-  '本课程以「4G 数据采集 + 多类传感终端」为核心教具，覆盖农田、气象到园区的感知采集。':
-    'Este curso emplea como material didáctico central la «recolección de datos 4G + múltiples terminales de sensores», abarcando la captura de datos desde campos de cultivo y estaciones meteorológicas hasta parques industriales.',
-  '4路RS485工业数采仪，经4G上报云平台':
-    'Registrador de datos industrial de 4 canales RS485, reporta a la plataforma en la nube mediante 4G',
-  '数采中枢，支持4路RS485通道，可经分线器扩展至最多32个传感器；4G蜂窝全网通直连，插卡即用，标准Modbus RTU协议，12V/2A电源适配器供电。':
-    'Central de recolección de datos, soporta 4 canales RS485, expandible hasta 32 sensores mediante divisor; conexión directa 4G celular multibanda global, plug and play al insertar la tarjeta SIM, protocolo estándar Modbus RTU, alimentado por adaptador de 12V/2A.',
-  '4G多通道数据采集器': 'Registrador de datos multicanal 4G',
-  '工业七合一气象站，RS485/SDI-12输出':
-    'Estación meteorológica industrial 7 en 1, salida RS485/SDI-12',
-  '集成超声波风速风向、雷达雨量、光照、温湿压与太阳总辐射；12~24V DC供电，IP66一体式防护，用于气象多参数总线解析实操。':
-    'Integra velocidad y dirección del viento ultrasónicas, lluvia por radar, luz, temperatura/humedad/presión y radiación solar total; alimentación 12~24V CC, protección integrada IP66,utilizado para la práctica de análisis de bus de múltiples parámetros meteorológicos.',
-  七合一气象环境传感器: 'Sensor ambiental meteorológico 7 en 1',
-  '一体化微气象农业监测仪，RS485输出':
-    'Monitor agrícola micrometeorológico integrado, salida RS485',
-  '集成空气温湿度、光照度、CO2紧凑型一体化监测；12V DC供电，农业室外防护等级，用于农业多要素采集教学对比与扩展测试。':
-    'Monitoreo integrado compacto de temperatura y humedad del aire, iluminancia y CO2; alimentación 12V CC, grado de protección para exteriores agrícolas,utilizado para la comparación didáctica y pruebas de expansión de recolección multifactorial agrícola.',
-  耘小果多要素农业监测仪: 'Monitor agrícola multifactorial Yunxiaoguo',
-  '管式土壤多层监测仪，内置4G与太阳能':
-    'Monitor de suelo multicapa tipo tubo, con 4G y energía solar integrados',
-  '免布线深层土壤水分与温度连续监测；太阳能+锂电自供电，IP68防护，4G全网通无线直发，适用于野外无人值守土壤墒情监测。':
-    'Monitoreo continuo de humedad y temperatura del suelo en profundidad sin cableado; autoalimentado por energía solar + batería de litio, protección IP68, transmisión inalámbrica directa 4G multibanda,adecuado para el monitoreo de humedad del suelo en exteriores sin supervisión.',
-  '4G土壤墒情监测仪': 'Monitor de humedad del suelo 4G',
-  '仿生叶片表面温湿度监测探头，RS485接口':
-    'Sonda de monitoreo de temperatura y humedad de superficie de hoja biónica, interfaz RS485',
-  '监测叶面温湿度与叶面结露时长；5~24V DC供电，IP67防护，用于作物叶面微气候监测与病害预警实验。':
-    'Monitorea la temperatura y humedad de la hoja y la duración de rocío en la superficie; alimentación 5~24V CC, protección IP67,utilizado para el monitoreo de microclima en hojas de cultivos y experimentos de alerta temprana de enfermedades.',
-  叶面温湿度传感器: 'Sensor de Temperatura y Humedad de Hoja',
-  '本地自动化主机，运行Node-RED与API对接':
-    'Host de automatización local, ejecuta Node-RED e integración de API',
-  '带隔离RS485与双网口的边缘智能控制器；通过官方安装脚本部署Node-RED，访问http://[设备IP]:1880完成本地自动化编排，实现阈值判断与执行机构联动；12V/2A独立供电。':
-    'Controlador inteligente en el borde con RS485 aislado y doble puerto Ethernet; despliega Node-RED mediante el script de instalación oficial, accede a http://[IP del dispositivo]:1880 para la orquestación de automatización local, logrando la evaluación de umbrales y la vinculación de actuadores; alimentación independiente de 12V/2A.',
-  '另配SenseCAP Outdoor Gateway（114992982）、SenseCAP S2100 Data Logger（114992872）、SenseCAP S2105土壤传感器（114992871）、SenseCAP S2103 CO2/温湿度传感器（114992869）等LoRaWAN路线硬件（待补图），以及4G物联网SIM卡、屏幕、整体电源设计、路由器等通用配件。':
-    'Adicionalmente se incluyen hardware de ruta LoRaWAN como SenseCAP Outdoor Gateway (114992982), SenseCAP S2100 Data Logger (114992872), sensor de suelo SenseCAP S2105 (114992871), sensor de CO2/temperatura/humedad SenseCAP S2103 (114992869) (imagenes pendientes), asi como tarjeta SIM IoT 4G, pantalla, diseno de alimentacion general, router y otros accesorios generales.',
-  'SenseCAP 传感器 + SenseCraft Data': 'Sensores SenseCAP + SenseCraft Data',
-  '工业传感器开箱接入 · 云端SaaS看板':
-    'Conexión inmediata de sensores industriales · panel SaaS en nube',
-  传感器接线: 'Cableado de sensores',
-  '4G采集器/网关绑定': 'Vinculación de recolector 4G/gateway',
-  云端实时数据与报表: 'Datos y reportes en tiempo real en la nube',
-  'Modbus RTU + RS485 总线': 'Bus Modbus RTU + RS485',
-  '寄存器映射配置 · 多传感器并联与告警编排':
-    'Configuración de mapeo de registros · conexión en paralelo de múltiples sensores y orquestación de alertas',
-  RS485差分接线: 'Cableado diferencial RS485',
-  从机地址与寄存器配置: 'Configuración de dirección de esclavo y registros',
-  多级阈值告警策略: 'Estrategia de alertas por umbrales multinivel',
-  'REST API数据提取 · 本地阈值联动 · 私有化看板':
-    'Extracción de datos REST API · vinculación de umbrales locales · panel privatizado',
-  'Open API鉴权与遥测提取': 'Autenticación Open API y extracción de telemetría',
-  'Node-RED本地自动化编排': 'Orquestación de automatización local Node-RED',
-  'InfluxDB+Grafana私有化大屏': 'Panel grande privatizado InfluxDB+Grafana',
-  '关键转折点 · 从云端数据监视到本地边缘联动控制':
-    'Punto de inflexión clave · del monitoreo de datos en nube al control de ciclo cerrado en el borde local',
-  'SenseCraft Data 云端打通了数据监视与告警推送；SenseCAP Open API 为系统提供跨平台数据提取能力，配合 reComputer 边缘端运行的 Node-RED，实现本地阈值判断与执行机构联动，从环境监测走向数据集成与自动化控制。':
-    'SenseCraft Data en la nube resuelve la visibilidad de datos y el envío de alertas; SenseCAP Open API aporta extracción entre plataformas para que Node-RED en el reComputer local ejecute lógica de umbrales y accione actuadores, pasando de la monitorización ambiental a la integración de datos y el control automatizado.',
-  '另需 4G 物联网 SIM 卡（承载蜂窝数据回传）、SenseCraft App（移动端设备绑定与告警推送）、InfluxDB 时序数据库（L3 私有化数据存储）。':
-    'Requiere además tarjeta SIM IoT 4G (retorno de telemetría móvil), SenseCraft App (vinculación móvil y alertas) y base de datos InfluxDB (almacenamiento privado en L3).',
-  '硬件台架清点（4G采集器/传感器/R1025）、物联网SIM卡激活、SenseCraft Data账号初始化、教学资料下发':
-    'Inventario de banco de hardware (recolector 4G/sensores/R1025), activacion de tarjeta SIM IoT, inicializacion de cuenta SenseCraft Data, distribucion de materiales docentes',
-  环境感知网络架构解析: 'Analisis de arquitectura de red de percepcion ambiental',
-  '4G直连架构（RS485传感器→4G采集器→云平台）与LoRaWAN架构（无线节点→户外网关→云平台→边缘主机）双拓扑对比与选型依据':
-    'Comparación de doble topología y base de selección entre arquitectura 4G directa (sensor RS485→recolector 4G→plataforma en nube) y arquitectura LoRaWAN (nodo inalámbrico→gateway exterior→plataforma en nube→host en el borde)',
-  传感器测量原理与典型场景: 'Principios de medición de sensores y escenarios típicos',
-  '土壤水分/温度/EC测量原理及墒情监测；七合一气象站构造；农业多要素传感与叶面温湿度探头部署要点':
-    'Principios de medición de humedad/temperatura/EC del suelo y monitoreo de humedad del suelo; construcción de estación meteorológica 7 en 1; puntos clave de despliegue de sensores multifactoriales agrícolas y sondas de temperatura/humedad de hojas',
-  'SenseCraft Data平台数据监控': 'Monitoreo de datos de plataforma SenseCraft Data',
-  '网页端控制台：设备管理、实时数据卡片、历史趋势折线图与空间地理点位标绘；移动端SenseCraft App扫码绑定设备并查看状态与实时数据':
-    'Consola web: gestion de dispositivos, tarjetas de datos en tiempo real, graficos de lineas de tendencias historicas y trazado de puntos geograficos; app movil SenseCraft App para vincular dispositivos mediante escaneo de codigo QR y ver estado y datos en tiempo real',
-  数据报表导出与移动端操作: 'Exportacion de reportes de datos y operacion en dispositivo movil',
-  '按小时/天/月聚合数据导出（CSV/Excel格式）与历史归档；移动端告警消息中心操作演示':
-    'Exportación de datos agregados por hora/día/mes (formato CSV/Excel) y archivo histórico; demostración de operación del centro de mensajes de alertas en dispositivo móvil',
-  RS485传感器接线实操: 'Práctica de cableado de sensores RS485',
-  '航空插头引脚定义（VCC/GND/RS485-A/RS485-B）、传感器电源供电匹配（5V/12V DC）、多传感器并联（RS485分线器）与从机地址（Slave ID）防冲突设置':
-    'Definicion de pines de conector aeronautico (VCC/GND/RS485-A/RS485-B), coincidencia de alimentacion de sensores (5V/12V CC), conexion en paralelo de multiples sensores (divisor RS485) y configuracion anti-conflicto de direccion de esclavo (Slave ID)',
-  'RS485 / 接线工具': 'RS485 / herramientas de cableado',
-  数据采集器配置与平台绑定: 'Configuracion de recolector de datos y vinculacion a plataforma',
-  '4G采集器设备EUI与Key绑定、通道命名、采样间隔与上传周期设置；LoRaWAN网关入网与节点绑定流程':
-    'Vinculación de EUI y Key del dispositivo recolector 4G, nomenclatura de canales, configuración de intervalo de muestreo y período de carga; proceso de registro en red del gateway LoRaWAN y vinculación de nodos',
-  '4G采集器 / SenseCraft Data': 'Recolector 4G / SenseCraft Data',
-  'Modbus RTU寄存器映射配置': 'Configuración de mapeo de registros Modbus RTU',
-  '采集器与传感器Modbus寄存器映射表配置（起始地址、读取长度、数据类型解析与缩放系数）；寄存器读取调试与数据校验':
-    'Configuracion de tabla de mapeo de registros Modbus de recolector y sensores (direccion inicial, longitud de lectura, analisis de tipo de datos y factor de escala); depuracion de lectura de registros y verificacion de datos',
-  多级业务告警规则配置: 'Configuración de reglas de alertas de negocio multinivel',
-  '阈值告警（土壤温度<5°C霜冻预警、环境温度>35°C高温通风预警）；突变与趋势告警；设备运行状态告警（采集器离线/传感器掉线/电池低电量）；通知渠道配置（App推送/邮件/Webhook）':
-    'Alertas por umbrales (alerta de helada por temperatura del suelo <5°C, alerta de ventilacion por alta temperatura ambiental >35°C); alertas por cambios bruscos y tendencias; alertas de estado de operacion de dispositivos (recolector offline/sensor desconectado/bateria baja); configuracion de canales de notificacion (push de app/correo/Webhook)',
-  'SenseCraft Data 告警': 'Alertas SenseCraft Data',
-  'SenseCAP Open API调用': 'Llamadas a SenseCAP Open API',
-  '在SenseCraft Data平台创建Access ID与Access Key，HTTP Basic Auth鉴权；编写HTTP请求获取最新遥测数据、历史时序数据与设备在线状态；JSON报文字段解析与数据清洗':
-    'Creación de Access ID y Access Key en la plataforma SenseCraft Data, autenticación HTTP Basic Auth; escritura de solicitudes HTTP para obtener los últimos datos de telemetría, datos de series temporales históricos y estado en línea de dispositivos; análisis de campos de mensajes JSON y limpieza de datos',
-  'reComputer R1025本地自动化编排': 'Orquestación de automatización local reComputer R1025',
-  '官方安装脚本在R1025上部署Node-RED；编写自动化流：定时轮询/HTTP请求拉取云端数据，判断环境阈值；经RS485通道下发控制指令（触发继电器/开启灌溉水阀）':
-    'Despliegue de Node-RED en R1025 mediante script de instalación oficial; escritura de flujo de automatización: sondeo programado/solicitudes HTTP para extraer datos de la nube, evaluación de umbrales ambientales; envío de comandos de control mediante canal RS485 (activación de relés/apertura de válvulas de riego)',
-  时序数据库与Grafana看板对接: 'Integracion de base de datos de series temporales y panel Grafana',
-  '将环境感知数据写入InfluxDB时序数据库；导入Grafana仪表盘模板，配置多区域环境对比大屏与私有化数据监控':
-    'Escritura de datos de percepción ambiental en la base de datos de series temporales InfluxDB; importación de plantillas de panel Grafana, configuración de panel grande de comparación ambiental multizona y monitoreo de datos privatizado',
-  '现场传感器布设抗干扰/防水等级（IP66/IP68）与防雷规范复盘；功耗预算计算（太阳能板瓦数与电池容量配比）；方案交付物与API接口说明文档归档':
-    'Revision de antiinterferencia/grado de impermeabilidad (IP66/IP68) y especificaciones de proteccion contra rayos para el despliegue de sensores en sitio; calculo de presupuesto de consumo (relacion entre vataje de panel solar y capacidad de bateria); archivo de entregables de solucion y documentacion de interfaces API',
-  '体验课（taster）聚焦 L1 平台架构认知与云端数据监视，不含RS485接线与API集成；实战课（workshop）覆盖 L1+L2 完整传感器接线、Modbus配置与告警编排；交付课（bootcamp）全覆盖 L1+L2+L3，含SenseCAP Open API对接与Node-RED本地自动化。':
-    'La clase de experiencia (taster) se enfoca en la comprensión de arquitectura de plataforma y monitoreo de datos en nube L1, no incluye cableado RS485 ni integración API; la clase práctica (workshop) cubre el cableado completo de sensores, configuración Modbus y orquestación de alertas L1+L2; la clase de entrega (bootcamp) cubre completamente L1+L2+L3, incluyendo integración SenseCAP Open API y automatización local Node-RED.',
-  '1 天 · 6–8h · L1 展示层 · 聚焦双通信架构认知与云端数据监视':
-    '1 día · 6–8h · L1 capa de demostración · enfocado en comprensión de arquitectura de doble comunicación y monitoreo de datos en la nube',
-  '环境预检 → 双通信架构解析 → 传感器测量原理与场景':
-    'Verificacion previa del entorno → analisis de arquitectura de doble comunicacion → principios de medicion de sensores y escenarios',
-  'SenseCraft Data平台监控 → 报表导出与移动端操作 → 总结复盘':
-    'Monitoreo de plataforma SenseCraft Data → exportación de reportes y operación móvil → resumen y revisión',
-  '不含RS485接线、Modbus配置与API集成。':
-    'No incluye cableado RS485, configuración Modbus ni integración API.',
-  '2–3 天 · 14–20h · L1+L2 · 传感器接线 + Modbus配置 + 多级告警编排':
-    '2–3 días · 14–20h · L1+L2 · cableado de sensores + configuración Modbus + orquestación de alertas multinivel',
-  '环境预检 → 双通信架构 → 传感器原理 → 云端数据监控 → 报表导出':
-    'Verificacion previa del entorno → arquitectura de doble comunicacion → principios de sensores → monitoreo de datos en nube → exportacion de reportes',
-  'RS485接线实操 → 采集器配置与绑定 → Modbus寄存器映射 → 多级告警规则配置':
-    'Práctica de cableado RS485 → configuración y vinculación de recolector → mapeo de registros Modbus → configuración de reglas de alertas multinivel',
-  '方案复盘与交付总结（含布设规范与功耗预算）':
-    'Revision de solucion y resumen de entrega (incluyendo especificaciones de despliegue y presupuesto de consumo)',
-  '实战课交付 1 套含2种以上传感器的RS485物理接线、1 份Modbus寄存器映射表、至少 3 类业务告警策略。学员基础要求：能读懂传感器接线图，具备RS485/Modbus或电子接线基础。':
-    'La clase práctica entrega 1 cableado físico RS485 con más de 2 tipos de sensores, 1 tabla de mapeo de registros Modbus y al menos 3 categorías de estrategias de alertas de negocio. Requisitos básicos de los estudiantes: capacidad para leer diagramas de cableado de sensores, conocimientos básicos de RS485/Modbus o cableado electrónico.',
-  '3–5 天 · 24–35h · L1+L2+L3 · 全覆盖含SenseCAP Open API对接与Node-RED本地自动化':
-    '3–5 días · 24–35h · L1+L2+L3 · cobertura completa incluyendo integración SenseCAP Open API y automatización local Node-RED',
-  'L1+L2 完整内容（架构认知 + 云端监视 + RS485接线 + Modbus配置 + 告警编排）':
-    'Contenido completo L1+L2 (comprensión de arquitectura + monitoreo en nube + cableado RS485 + configuración Modbus + orquestación de alertas)',
-  'SenseCAP Open API鉴权与遥测数据提取实操':
-    'Práctica de autenticación SenseCAP Open API y extracción de datos de telemetría',
-  'reComputer R1025上Node-RED本地自动化控制流开发':
-    'Desarrollo de flujo de control de automatización local Node-RED en reComputer R1025',
-  'InfluxDB+Grafana私有化看板 → 方案复盘与交付归档':
-    'Panel privatizado InfluxDB+Grafana → revisión de solución y archivo de entrega',
-  '交付课目标是具备独立交付环境监测系统与API数据集成的能力。学员基础要求：有HTTP API调用、JSON解析与Linux命令行基础，熟悉 L1–L2 能力。':
-    'El objetivo de la clase de entrega es poseer la capacidad de entregar de forma independiente sistemas de monitoreo ambiental e integración de datos API. Requisitos básicos de los estudiantes: conocimientos básicos de llamadas HTTP API, análisis JSON y línea de comandos Linux, familiaridad con las capacidades L1–L2.',
-  '体验课 1 天上完，不用接线，做到「传感器能接入、数据能上云、看板能看见」为止。适合展会、技术开放日和第一次接触的客户。':
-    'El curso de iniciación dura un día, no requiere cableado y llega hasta «los sensores se conectan, los datos llegan a la nube y el panel los muestra». Es adecuado para ferias, jornadas de puertas abiertas y primeros contactos con un cliente.',
-  '实战课的 Day 3 为可选弹性日：若学员基础较好可压缩为 2 天（Day 2 下午合并复盘与交付总结）；若需更多告警策略调优与接线排障时间则用满 3 天。':
-    'El Day 3 de la clase práctica es un día flexible opcional: si los estudiantes tienen buena base puede comprimirse a 2 días (la tarde del Day 2 combina la revisión y el resumen de entrega); si se necesita más tiempo para la optimización de estrategias de alertas y la depuración de cableado se usan los 3 días completos.',
-  '4G采集器与传感器供电涉及12V/24V DC直流回路，必须确认电源适配器规格与传感器供电要求匹配（5V/12V/24V DC），避免过压损坏传感器或欠压导致读数异常。学员操作前需由讲师确认接线无误后方可通电。':
-    'La alimentación del recolector 4G y los sensores involucra circuitos DC de 12V/24V; se debe confirmar que las especificaciones del adaptador de alimentación coincidan con los requisitos de alimentación de los sensores (5V/12V/24V CC) para evitar daños por sobretensión o lecturas anómalas por subtensión. Antes de que los estudiantes operen, el instructor debe confirmar que el cableado sea correcto antes de energizar.',
-  'RS485总线接线需注意A/B线序与终端电阻匹配，多传感器并联时通过分线器扩展并设置唯一从机地址（Slave ID）防止冲突；总线长度超过10米时建议在末端加装120Ω终端电阻，否则可能出现通信丢包或寄存器读取失败。':
-    'El cableado del bus RS485 requiere atención al orden de los cables A/B y la coincidencia de resistencias terminales; al conectar múltiples sensores en paralelo se expande mediante divisores y se configura una dirección de esclavo única (Slave ID) para evitar conflictos; cuando la longitud del bus supera los 10 metros se recomienda instalar una resistencia terminal de 120Ω en el extremo, de lo contrario pueden producirse pérdidas de paquetes o fallos de lectura de registros.',
-  '4G版需确认现场蜂窝信号强度，地下室或深山场景需外接高增益天线；每台采集器需插入有效物联网流量SIM卡。LoRaWAN版需评估网关与节点间的视距覆盖范围，野外长期节点需配套太阳能板与高低温环境电池。':
-    'La versión 4G requiere confirmar la intensidad de señal celular en sitio; en escenarios de sótanos o montañas profundas se requiere antena de alta ganancia externa; cada recolector necesita una tarjeta SIM IoT con datos activa. La versión LoRaWAN requiere evaluar el rango de cobertura con línea de vista entre gateway y nodos; los nodos de larga duración en exteriores requieren panel solar y batería de alta/baja temperatura.',
-  '体验课不包含RS485接线与Modbus配置内容，请勿向客户承诺体验课学员能独立完成传感器物理接线——那是实战课的交付标准。':
-    'La clase de experiencia no incluye contenido de cableado RS485 ni configuración Modbus; no prometa al cliente que los estudiantes de la clase de experiencia pueden completar de forma independiente el cableado físico de sensores — ese es el estándar de entrega de la clase práctica.',
-  '含现场传感器布点拓扑图、RS485总线接线图、航空插头引脚定义表（VCC/GND/RS485-A/RS485-B）、电源分配方案与从机地址（Slave ID）分配表。':
-    'Incluye diagrama de topología de ubicación de sensores en sitio, diagrama de cableado de bus RS485, tabla de definición de pines de conectores aeronáuticos (VCC/GND/RS485-A/RS485-B), solución de distribución de alimentación y tabla de asignación de direcciones de esclavo (Slave ID).',
-  '含所有接入传感器型号、从机地址、寄存器起始地址、读取长度、数据类型、缩放系数与物理量换算公式。':
-    'Incluye modelos de todos los sensores conectados, direcciones de esclavo, direcciones iniciales de registros, longitud de lectura, tipos de datos, factores de escala y fórmulas de conversión a magnitudes físicas.',
-  '含阈值告警（上下限绝对阈值）、突变与趋势告警、设备运行状态告警（离线/掉线/低电量）的完整配置参数与通知渠道（App推送/邮件/Webhook）设置记录。':
-    'Incluye parámetros de configuración completos de alertas por umbrales (umbrales absolutos superior/inferior), alertas por cambios bruscos y tendencias, alertas de estado de operación de dispositivos (offline/desconexión/batería baja) y registro de configuración de canales de notificación (push de app/correo/Webhook).',
-  数据报表与平台操作手册: 'Manual de reportes de datos y operacion de plataforma',
-  '含SenseCraft Data网页端与移动端App操作指南、数据报表导出流程（CSV/Excel）、历史数据归档方法与设备绑定步骤。':
-    'Incluye guía de operación de SenseCraft Data en versión web y app móvil, proceso de exportación de reportes de datos (CSV/Excel), método de archivo de datos históricos y pasos de vinculación de dispositivos.',
-  '含SenseCAP Open API鉴权配置（Access ID/Access Key，HTTP Basic Auth）、遥测数据提取HTTP请求示例、Node-RED阈值联动控制流JSON文件与RS485控制指令下发逻辑。':
-    'Incluye configuración de autenticación SenseCAP Open API (Access ID/Access Key, HTTP Basic Auth), ejemplos de solicitudes HTTP para extracción de datos de telemetría, archivo JSON de flujo de control de vinculación por umbrales Node-RED y lógica de envío de comandos de control RS485.',
-  '含InfluxDB时序数据库写入配置、Grafana数据源连接设置、多区域环境对比大屏仪表盘模板（JSON）与私有化部署说明。':
-    'Incluye configuración de escritura en base de datos de series temporales InfluxDB, configuración de conexión de fuente de datos Grafana, plantilla de panel grande de comparación ambiental multizona (JSON) e instrucciones de despliegue privatizado.',
   把分散在田间和管网的传感器稳稳接进看板:
     'Integrar con fiabilidad los sensores dispersos en campos y redes en el panel de control',
-  把广域分散的环境数据接进来: 'Conectar los datos ambientales dispersos de área amplia',
   'M5 针对农业、水务与市政管网等无公网布线条件的严苛场景，带着学员做工业变送器接线、4G / LoRaWAN 双路线选型评估以及云端私有化数据看板的搭建。课程提供完整的寄存器映射表与标准化接线图，讲师可以结合实训现场的具体工况灵活组织教学。':
     'M5 responde a entornos rigurosos sin infraestructura de red ni cableado (agricultura, aguas y redes municipales), guiando el cableado de transmisores industriales, la evaluación de doble ruta 4G / LoRaWAN y la creación de paneles en la nube o privados. Incluye tablas completas de registros y esquemas estandarizados para adaptar las clases a las condiciones de campo.',
   '模块 09 的多级告警规则完全开放。讲师可结合大棚霜冻预警、仓库温湿度恒定或水质监测等课题，设定符合真实环境标准的阈值。':
@@ -1691,354 +612,1201 @@ export const esDict: Record<string, string> = {
     'Tras la unidad 06, los alumnos pueden conectar sensores RS485 industriales propios, practicando el mapeo de direcciones y el análisis de datos a partir de manuales de registros.',
   '讲师把野外防雷防水、供电功耗平衡以及长期通信心跳保障等施工经验带进课堂，能让学员掌握野外环境下保障设备稳定运行的工程技能。':
     'La experiencia docente en protección contra rayos, estanqueidad, balance de consumo eléctrico y latidos de comunicación transmite a los alumnos los criterios necesarios para garantizar operaciones fiables en exteriores.',
-  '4G与LoRaWAN为两条独立交付路线，硬件不混用；环境数据属低频物联监测，不做毫秒级实时控制。':
-    '4G y LoRaWAN son dos rutas de entrega independientes, el hardware no se mezcla; los datos ambientales pertenecen a monitoreo IoT de baja frecuencia, no se realiza control de ciclo cerrado de nivel de milisegundos.',
-  '多环境要素采集（土壤温湿度/EC、气象七参数、CO2、叶面温湿度、水质pH等）与广域分散点位监测':
-    'Recolección de múltiples factores ambientales (temperatura/humedad/EC del suelo, siete parámetros meteorológicos, CO2, temperatura/humedad de hojas, pH de agua, etc.) y monitoreo de puntos dispersos de área amplia',
-  '4G蜂窝直连（国内）与LoRaWAN广域无线（海外/免布线）两种通信架构的选型、部署与数据回传':
-    'Selección, despliegue y retorno de datos de dos arquitecturas de comunicación: 4G celular directa (China) y LoRaWAN inalámbrica de área amplia (internacional/sin cableado)',
-  'SenseCraft Data云端实时看板、历史趋势分析、数据报表导出（CSV/Excel）与多条件阈值告警配置':
-    'Panel en tiempo real en nube SenseCraft Data, análisis de tendencias históricas, exportación de reportes de datos (CSV/Excel) y configuración de alertas por umbrales multicondición',
-  'SenseCAP Open API数据提取（HTTP Basic Auth，Access ID/Access Key鉴权）与第三方业务系统单向数据对接':
-    'Extracción de datos SenseCAP Open API (HTTP Basic Auth, autenticación Access ID/Access Key) e integración unidireccional de datos con sistemas de negocio de terceros',
-  'reComputer R1025边缘端Node-RED本地阈值联动控制（经RS485下发继电器/灌溉阀等低压执行器指令）':
-    'Control de vinculación de umbrales local Node-RED en el borde reComputer R1025 (envío de comandos a actuadores de baja tensión como relés/válvulas de riego mediante RS485)',
-  InfluxDB时序数据库存储与Grafana私有化数据监控大屏部署:
-    'Almacenamiento en base de datos de series temporales InfluxDB y despliegue de panel grande de monitoreo de datos privatizado Grafana',
-  '4G 与 LoRaWAN 硬件不混用：两条路线为独立交付套件，4G 采集器与 LoRaWAN 网关 / S210x 节点分属不同通信协议栈，不得在同一套教学台架中混合组网或交叉替换硬件。':
-    'No mezclar hardware 4G y LoRaWAN: las dos vías son kits independientes; el colector 4G y la pasarela LoRaWAN / nodos S210x usan pilas de protocolos distintas y no deben combinarse en la misma red.',
-  '数据主权与私有化部署边界：SenseCraft Data为云端SaaS平台，环境数据默认存储于Seeed云端；L3通过Open API提取数据至本地InfluxDB实现私有化存储，但原始数据仍先经云端中转，不提供纯离线/断网可用的本地化数据采集服务。私有化部署仅覆盖L3阶段的API拉取数据，不包含云端平台本身的私有化部署':
-    'Soberania de datos y limites de despliegue privatizado: SenseCraft Data es una plataforma SaaS en nube, los datos ambientales se almacenan por defecto en la nube de Seeed; L3 extrae datos mediante Open API a InfluxDB local para lograr almacenamiento privatizado, pero los datos originales aun pasan primero por la nube, no se ofrece un servicio de recoleccion de datos local puramente offline/utilizable sin red. El despliegue privatizado solo cubre la extraccion de datos por API en la etapa L3, no incluye el despliegue privatizado de la propia plataforma en nube',
-  '不适用于毫秒级实时运动控制：环境传感采样周期通常为1~60分钟（视现场功耗与电池策略配置），属于低频物联监测，不做高频伺服振动监测，不适用于毫秒级实时伺服系统':
-    'No es aplicable al control de movimiento de ciclo cerrado de nivel de milisegundos: el período de muestreo de sensores ambientales es generalmente de 1 a 60 minutos (según la configuración de consumo y estrategia de batería en sitio), pertenece a monitoreo IoT de baja frecuencia, no realiza monitoreo de vibración servo de alta frecuencia, no es aplicable a control de movimiento de ciclo cerrado de nivel de milisegundos ni sistemas servo en tiempo real',
-  '严禁介入消防、电梯控制、高压配电等安全关键生命系统的监测与控制':
-    'Queda estrictamente prohibido intervenir en el monitoreo y control de sistemas de seguridad vital crítica como incendios, control de ascensores y distribución de alta tensión',
-  不包含大面积土木施工与高空防雷工程实施:
-    'No incluye implementación de construcción civil de gran escala ni obras de protección contra rayos en alturas',
-  不包含对未开放协议的第三方老旧传感器的协议破解服务:
-    'No incluye servicios de descifrado de protocolos para sensores antiguos de terceros con protocolos no abiertos',
-  '不承诺由于极端自然灾害（淹没、雷击）导致的传感器硬件不可抗力损坏免责':
-    'No se ofrece exención de responsabilidad por daños de hardware de sensores causados por fuerza mayor debido a desastres naturales extremos (inundación, rayo)',
-  '控制类场景仅限经RS485下发的低压直流执行器（继电器模块、灌溉水阀电磁阀等），严禁通过本系统直接控制AC 220V及以上强电负载':
-    'Los escenarios de control se limitan a actuadores de baja tensión CC comandados mediante RS485 (módulos de relés, electroválvulas de riego, etc.); queda estrictamente prohibido controlar directamente mediante este sistema cargas de alta tensión AC 220V o superior',
-  '传感器测量精度受安装深度、土壤紧实度、电极表面洁净度等物理环境影响，需定期维护与校准，不承诺特定场景下的绝对测量精度':
-    'La precisión de medición de los sensores se ve afectada por entornos físicos como profundidad de instalación, compactación del suelo y limpieza de la superficie del electrodo; se requiere mantenimiento y calibración periódicos, no se garantiza una precisión de medición absoluta en escenarios específicos',
   机器人控制与具身智能: 'Control Robótico e Inteligencia Corporizada',
-  '在六轴桌面机械臂上，从主从遥操作一路做到按 3D 视觉结果抓取。':
-    'En un brazo robótico de sobremesa de seis ejes, pase de la teleoperación líder-seguidor al agarre guiado por visión 3D.',
-  '六轴桌面机械臂加多模态感知，实现主从遥操到3D空间精准抓取与具身智能开发。':
-    'Brazo robótico de escritorio de seis ejes con percepción multimodal, para llevar la teleoperación maestro-esclavo al agarre preciso en espacio 3D y el desarrollo de inteligencia corporizada.',
-  主从遥操到3D空间精准抓取: 'la teleoperación maestro-esclavo al agarre preciso en espacio 3D',
   '面向农产品外观分拣、轻量自动化产线辅助上下料、展厅展位迎宾演示与辅助作业工位等场景，传统机械臂教学多从运动学推导与电机控制讲起，应用侧人员上手周期长。大语言模型多局限于文本生成，缺乏接入物理执行机构的标准路径；从零搭建分拣与搬运演示需联调视觉识别、运动规划与抓取时序，多系统集成难度大；新手操作带动力机械臂，存在碰撞、误入工作空间等物理安全风险。':
     'En aplicaciones como el triaje visual de cosechas, carga y descarga en líneas ligeras, demostraciones interactivas en ferias y puestos auxiliares, la enseñanza tradicional de brazos robóticos arranca con cinemática y control de motores, retrasando la puesta en marcha de los ingenieros de aplicación. Los modelos lingüísticos suelen limitarse a generar texto sin vías estandarizadas hacia actuadores físicos; montar demostraciones de clasificación y traslado desde cero requiere sincronizar visión artificial, trayectoria y agarre entre sistemas heterogéneos; además, operar un brazo motorizado sin experiencia conlleva riesgos de colisión e intrusión en la zona de trabajo.',
-  'L1无（零基础，具备基本电脑操作技能）；L2掌握基础网络配置与系统联动概念；L3具备基础Python编程与Linux技能':
-    'L1 sin requisitos (sin base, con habilidades básicas de operación de computadora); L2 domina conceptos básicos de configuración de red y vinculación de sistemas; L3 tiene base en programación Python y habilidades Linux',
   '农产品与工业件外观分拣：合格品、瑕疵品与疑似品分类抓取':
     'Clasificación por apariencia de productos agrícolas y piezas industriales: captura clasificatoria de productos conformes, defectuosos y sospechosos',
   '轻量自动化产线辅助：物料移载、工件推送、按序码放':
     'Asistencia en líneas de producción automatizadas ligeras: transferencia de materiales, empuje de piezas, apilado ordenado',
-  '展厅展位与教学演示：语音/视觉交互迎宾、轨迹展示':
-    'Stands de exposición y demostraciones educativas: recepción con interacción por voz/visión, exhibición de trayectorias',
   '辅助作业与自动化工位：定时定点巡检摆拍、轻量协作抓取':
     'Trabajo asistido y estaciones automatizadas: inspección y fotografía programada en puntos específicos, captura colaborativa ligera',
-  '科研与实训：具身智能算法验证、机器人运动学教学实验':
-    'Investigación y formación práctica: validación de algoritmos de inteligencia corporizada y experimentos docentes de cinemática robótica',
   底层控制与算法门槛高: 'Barreras elevadas en control de bajo nivel y algoritmos',
   自然语言到物理执行断层: 'Brecha entre el lenguaje natural y la ejecución física',
   视觉与执行协同调试复杂: 'Depuración conjunta compleja entre visión y ejecución',
   现场运行安全风险: 'Riesgos de seguridad en la operación en sitio',
-  'Pinocchio（Python刚体运动学解算库）':
-    'Pinocchio (biblioteca de resolución cinemática de cuerpos rígidos en Python)',
-  'Motorbridge SDK（总线伺服舵机驱动）': 'Motorbridge SDK (controlador de servos de bus)',
-  'HTTP / MQTT消息通知': 'Notificaciones de mensajes HTTP / MQTT',
-  'LeRobot（动作数据集标准）': 'LeRobot (estándar de conjuntos de datos de acciones)',
-  'Isaac Sim（数字孪生仿真，L3选修）': 'Isaac Sim (simulación de gemelo digital, opcional en L3)',
-  'reBot DevArm B601-RS机械臂（100019336）': 'Brazo robótico reBot DevArm B601-RS (100019336)',
-  'Star Arm 102主控示教臂（100004723）': 'Brazo de enseñanza maestro Star Arm 102 (100004723)',
-  'reComputer Super J4012（114110314）': 'reComputer Super J4012 (114110314)',
-  '奥比中光Gemini 2 3D相机（101090144）': 'Cámara 3D Orbbec Gemini 2 (101090144)',
-  'ET-S231广角1080P USB摄像头（100035502）': 'Cámara USB gran angular 1080P ET-S231 (100035502)',
-  '双机位摄像头支架（100006505）': 'Soporte de cámara de doble posición (100006505)',
-  '机械臂数据采集光控箱（100094392）':
-    'Caja de control de luz para recolección de datos de brazo robótico (100094392)',
-  'reSpeaker Flex语音套件（100005504 / 100099135）':
-    'Kit de voz reSpeaker Flex (100005504 / 100099135)',
-  '工业级独立急停按钮（100091373）':
-    'Botón de parada de emergencia independiente de grado industrial (100091373)',
-  机械臂选型与商业取舍判断: 'Selección de brazos robóticos y juicio de compensaciones comerciales',
-  硬件急停与工作空间安全规范操作:
-    'Parada de emergencia de hardware y operación normativa de seguridad del espacio de trabajo',
-  主从臂遥操与语音指令控制: 'Teleoperación de brazo maestro-esclavo y control por comandos de voz',
-  多动作流程编排与安全确认机制配置:
-    'Orquestación de flujos de múltiples acciones y configuración de mecanismos de confirmación de seguridad',
-  工位视觉事件触发与微场景联调:
-    'Activación de eventos visuales en estación de trabajo y depuración conjunta de microescenarios',
-  'RGB-D 深度相机 3D 定位与手眼对齐':
-    'Posicionamiento 3D con cámara de profundidad RGB-D y calibración mano-ojo',
-  Pinocchio逆运动学求解与异常处理:
-    'Cálculo de cinemática inversa con Pinocchio y control de excepciones',
-  'Motorbridge 驱动真机空间抓取流程':
-    'Secuencia de agarre espacial en máquina real con Motorbridge',
-  '遥操动作数据集采集（LeRobot 标准）': 'Captura de dataset de teleoperación (estándar LeRobot)',
-  'VLA 具身大模型与 Isaac Sim 数字孪生初探':
-    'Iniciación en modelos fundacionales VLA y gemelo digital con Isaac Sim',
-  机器人与自动化工程技术人员: 'Personal técnico de ingeniería robótica y de automatización',
-  机械臂工作空间布置与安全操作记录:
-    'Distribución del espacio de trabajo del brazo robótico y registro de operaciones seguras',
-  'SenseCraft 动作流程配置与工位视觉联动演示系统':
-    'Configuración de secuencias en SenseCraft y sistema interactivo con visión artificial',
-  '3D 空间自动抓取 Python 工程源码（深度相机 + Pinocchio + Motorbridge）':
-    'Código fuente en Python para agarre automático 3D (cámara de profundidad + Pinocchio + Motorbridge)',
-  遥操动作数据集样本与方案设计交付文档:
-    'Muestras de conjuntos de datos de acciones de teleoperación y documento de entrega de diseño de solución',
-  '选型认知、安全规范与开箱上手':
-    'Conocimiento de selección, normativas de seguridad y puesta en marcha',
-  '遥操六轴机械臂，实时同步多自由度动作':
-    'Teleoperacion de brazo robotico de seis ejes, sincronizacion en tiempo real de movimientos de multiples grados de libertad',
-  '理解工业机械臂分类（直角坐标滑台、SCARA、Delta、六轴关节）与速度 / 精度 / 负载 / 安全 / 成本的商业选型权衡':
-    'Comprender las familias de manipuladores industriales (cartesiano, SCARA, Delta, 6 ejes articulados) y evaluar compromisos de velocidad, precisión, carga, seguridad y coste',
-  '掌握机械臂物理工作空间边界、硬件急停使用与安全操作规程':
-    'Dominar los límites del espacio de trabajo físico del brazo robótico, el uso de la parada de emergencia de hardware y los procedimientos de operación segura',
-  '掌握 SenseCraft 平台开箱连接，跑通主从遥操与语音指令夹取':
-    'Dominar la conexión inicial en SenseCraft, completando la teleoperación maestro-esclavo y el agarre guiado por voz',
-  '场景剖析、空间直觉与多模态编排':
-    'Análisis de escenarios, intuición espacial y orquestación multimodal',
-  '编排多步动作，按视觉事件触发抓取':
-    'Encadene movimientos de varios pasos y active el agarre con eventos de visión',
-  '能向客户清晰阐述 3D 场景为什么需要六轴机械臂及其选型边界':
-    'Explicar con claridad a clientes por qué las tareas espaciales 3D demandan un brazo de 6 ejes y delimitar su rango de aplicación',
-  '掌握 SenseCraft 多动作流程编排与「生成 → 3D 预览 → 人工确认 → 真机执行」安全确认机制':
-    'Dominar la creación de secuencias en SenseCraft y el protocolo de seguridad "Generar → Vista previa 3D → Validación humana → Ejecutar"',
-  '掌握基于工位视觉的事件触发与微场景搭建，连续 3 次稳定运行':
-    'Configurar disparadores basados en visión artificial en el puesto de trabajo y lograr 3 ciclos continuos estables',
-  '3D 空间抓取全流程与具身智能前瞻':
-    'Flujo completo de agarre espacial 3D y visión de IA física corporizada',
-  '用深度相机取 3D 坐标，Python 驱动真机抓取':
-    'Obtenga coordenadas 3D con una cámara de profundidad y mueva el brazo real desde Python',
-  '使用 RGB-D 深度相机获取目标 3D 物理坐标，通过 Python 调用 Pinocchio 完成电机角度自动换算，利用 Motorbridge 驱动真机完成空间抓取与异常处理':
-    'Obtener coordenadas físicas 3D con cámara RGB-D, calcular ángulos articulares mediante Pinocchio en Python y accionar el brazo real con gestión de excepciones vía Motorbridge',
-  '掌握主从遥操动作数据集采集流程（LeRobot 标准格式），理解 VLA 具身大模型与 Isaac Sim 数字孪生仿真基本原理':
-    'Dominar la captura de datasets por teleoperación (formato estándar LeRobot) y asimilar los conceptos de modelos VLA corporizados y simulación con Isaac Sim',
-  '交付完整 Python 抓取工程源码、遥操数据集与方案设计文档':
-    'Entregar código fuente completo en Python para agarre, dataset de teleoperación y memoria de diseño',
-  核心执行器: 'Actuador principal',
-  'reBot DevArm B601-RS 六轴机械臂': 'Brazo robótico de seis ejes reBot DevArm B601-RS',
+
+  // ── 2026-12 定稿课程补译（M1/M2/M4/M5） ──
+  // M1
+  '10.3 吋单色电子纸触控屏，通过 ESPHome 与 HA 通信，显示温湿度、灯状态并提供触控按钮。刷新慢、适合状态与数值，不做视频与高频曲线。':
+    'Pantalla táctil de papel electrónico monocromo de 10,3 pulgadas. Se comunica con HA mediante ESPHome, muestra temperatura, humedad y estado de las luces, y ofrece botones táctiles. Su refresco lento sirve para estados y valores, no para vídeo ni curvas de alta frecuencia.',
+  '10.3 吋墨水屏，墙上的状态与控制终端':
+    'Pantalla de tinta electrónica de 10,3 pulgadas: el terminal de estado y control en la pared',
+  '10.3 吋电子纸触控看板 · 墙上的状态与控制终端':
+    'Panel táctil de papel electrónico de 10,3 pulgadas · el terminal de estado y control en la pared',
+  '12V 三色信号灯，红 / 绿 / 蓝常亮与闪烁。出厂地址也是 01，课上必须改为 02，否则两台设备地址冲突会表现为「两个都不正常」。':
+    'Lámpara de señal tricolor de 12 V, rojo / verde / azul fijo y parpadeante. Su dirección de fábrica también es 01; en clase hay que cambiarla a 02, porque el conflicto de direcciones entre los dos equipos se manifiesta como «los dos fallan».',
+  '1–2 天': '1–2 días',
+  '1–2 天 · 8–14h': '1–2 días · 8–14 h',
+  '1–2 天 · 两台现场 485 设备进本地 HA + 读数上墙 + 阈值联动':
+    '1–2 días · dos equipos RS485 de campo al HA local + lecturas en la pared + encadenado por umbral',
+  '1–2天': '1–2 días',
+  '2 档：体验 / 实战': '2 niveles: experiencia / práctica',
+  '4 问 + 改判': '4 preguntas + reconsideración',
+  '8GB / 64GB 的 RK3576 边缘计算机，作为局域网本地中枢承载 Home Assistant、Modbus 采集、实体与自动化。数据不出内网，断网仍可看可控。':
+    'Ordenador edge RK3576 de 8 GB / 64 GB que actúa como núcleo local de la LAN para Home Assistant, sondeo Modbus, entidades y automatizaciones. Los datos no salen de la intranet; se puede ver y controlar incluso sin conexión.',
+  'AI / CLI：搜方案 + 出 BOM': 'IA / CLI: buscar soluciones + generar BOM',
+  'AI 工具链复核 + AI 护栏': 'Revisión de la cadena de herramientas IA + barreras de seguridad',
+  'BOM 验证表': 'Hoja de verificación de BOM',
+  'DN-100R3 RS485 三色信号灯': 'Lámpara de señal tricolor RS485 DN-100R3',
+  'DN-100R3 三色信号灯': 'Lámpara de señal tricolor DN-100R3',
+  'Day 2（可选）· 方案 Lab': 'Día 2 (opcional) · laboratorio de soluciones',
+  'E1003 上墙终端 → 485/Modbus 怎么变成实体 → Agent 搜方案出 BOM':
+    'Terminal de pared E1003 → cómo 485/Modbus se convierte en entidades → el Agent busca soluciones y genera el BOM',
+  'E1003 上屏与阈值自动化': 'Visualización en E1003 y automatización por umbral',
+  'E1003 是电子纸看板，只做状态、数值与按钮，不做视频与高频曲线':
+    'El E1003 es un panel de papel electrónico: solo estados, valores y botones, sin vídeo ni curvas de alta frecuencia',
+  'E1003 面板：ESPHome 烧录与双向控制': 'Panel E1003: flasheo con ESPHome y control bidireccional',
+  'E1003：HA 的墙上终端': 'E1003: el terminal de HA en la pared',
+  'HA 前端 / App': 'Frontend / App de HA',
+  'HA 是什么：本地中枢 / 实体 / 自动化': 'Qué es HA: núcleo local / entidades / automatizaciones',
+  'HA 自动化': 'Automatizaciones de HA',
+  'HA 进阶：网络、容器、备份与集成':
+    'HA avanzado: red, contenedores, copias de seguridad e integraciones',
+  'L1 体验与决策': 'L1 Experiencia y decisión',
+  'L1 带走认知与判断依据，L2 带走一套别人能复核的交付记录；每一步都要求人先验证 AI 的产出。':
+    'L1 se lleva comprensión y bases para juzgar; L2 se lleva un conjunto de registros de entrega que otros pueden comprobar; en cada paso una persona debe verificar antes la salida de la IA.',
+  'L1 用半天建立判断：这套系统能不能解决我的问题、要配什么、边界在哪。L2 用 1–2 天把判断变成可交付的部署——两台现场 485 设备进本地 HA、读数上墙、阈值联动跑通，并留下四件套。':
+    'L1 usa media jornada para formar un juicio: si este sistema resuelve mi problema, qué hay que configurar y dónde están los límites. L2 usa 1–2 días para convertir ese juicio en un despliegue entregable: dos equipos RS485 de campo al HA local, lecturas en la pared, encadenado por umbral funcionando, y el juego de cuatro registros.',
+  'L1 约 3 小时 / L2 1–2 天': 'L1 ~3 horas / L2 1–2 días',
+  'L2 实战与交付': 'L2 Práctica y entrega',
+  'Lab（可选）：网关与边缘工作台': 'Laboratorio (opcional): gateway y banco de trabajo edge',
+  'M1 不是让学员重复配置智能家居，而是走完「AI 出方案 → 人核对 → 真机部署 → 留下证据」全过程。两台现场 RS485 设备（一读一写）构成最小可交付链路，讲师可按现场工况替换场景，但验证环节不能省。':
+    'M1 no consiste en reconfigurar domótica; recorre el ciclo «la IA genera una solución → una persona la comprueba → despliegue en equipo real → quedan evidencias». Dos equipos RS485 de campo (uno de lectura, uno de escritura) forman la mínima cadena entregable; el instructor puede cambiar escenarios según las condiciones del sitio, pero el paso de verificación no se puede saltar.',
+  'Modbus RTU 实操：温湿度进 HA': 'Práctica Modbus RTU: temperatura/humedad al HA',
+  'XIAO + RS485 接现场设备': 'XIAO + RS485 a equipos de campo',
+  'XIAO ESP32C6 + RS485 扩展板': 'XIAO ESP32C6 + placa RS485',
+  'XIAO ESP32C6 开发板': 'Placa de desarrollo XIAO ESP32C6',
+  'XIAO ESP32C6 现场总线桥': 'Puente de bus de campo XIAO ESP32C6',
+  'XIAO RS485 扩展板（113991354）': 'Placa RS485 XIAO (113991354)',
+  'XIAO 烧 ESPHome，经 RS485 扩展板读 XY-MD02 寄存器，把温湿度变成实体并留寄存器记录':
+    'Flashea ESPHome en el XIAO, lee registros del XY-MD02 por la placa RS485, convierte temperatura/humedad en entidades y deja registro de registros',
+  'reComputer RK3576-0864 边缘主机': 'Host edge reComputer RK3576-0864',
+  'reTerminal E1003 电子纸触控看板': 'Panel táctil de papel electrónico reTerminal E1003',
+  '「485 是路，Modbus 是规则」：从 XIAO + RS485 扩展板到温度实体的完整链路':
+    '«485 es el camino, Modbus es la regla»: la cadena completa de XIAO + placa RS485 a una entidad de temperatura',
+  '一写：红绿蓝常亮与闪烁 · 12V': 'Una escritura: rojo/verde/azul fijo y parpadeante · 12 V',
+  '一读：环境温湿度，出厂地址 01':
+    'Una lectura: temperatura/humedad ambiente, dirección de fábrica 01',
+  '三色灯：第二个 485 设备': 'Lámpara tricolor: el segundo equipo 485',
+  '不依赖云平台：主线全本地，公网只用于装依赖与远程维护':
+    'Sin dependencia de plataforma en la nube: la línea principal es totalmente local; la red pública solo sirve para instalar dependencias y mantenimiento remoto',
+  '不包含现场电气施工（RS485 布线、12V 供电按现场规范由持证方完成）与长周期驻场运维':
+    'Sin obra eléctrica en sitio (cableado RS485 y alimentación 12 V según normativa local por personal certificado) ni O&M residente de largo plazo',
+  不含结课交付物: 'Sin entregable de cierre',
+  '不承诺固件与 HA 版本的长期兼容，版本以现场预演为准':
+    'No se promete compatibilidad a largo plazo de firmware / versiones de HA; las versiones siguen el ensayo en sitio',
+  '不承诺毫秒级实时控制回路；学员不碰强电，不接 AC 220V 及以上回路':
+    'Sin bucles de control en tiempo real de milisegundos; los alumnos no tocan potencia ni circuitos de CA 220 V o más',
+  '不替代消防、电梯、门禁强制联动等安全关键系统，不做安全级控制':
+    'No sustituye sistemas críticos de seguridad como interlocks de incendio, ascensor o control de accesos; sin control de grado seguridad',
+  '两台现场 RS485 设备进本地 HA，读数上墙、阈值联动':
+    'Dos equipos RS485 de campo al HA local, lecturas en la pared y encadenado por umbral',
+  '两档同一套硬件与同一套方案，差别在「看一遍」还是「自己部署一遍并留下可复核的记录」。':
+    'Mismo hardware y misma solución en ambos niveles; la diferencia es «ver una vez» o «desplegar uno mismo y dejar registros comprobables».',
+  '为 XIAO 扩展工业 RS485 接口': 'Añade una interfaz RS485 industrial al XIAO',
+  '交付四件套：需求工作单、BOM 验证表、设备接入验证记录、复盘。学员基础要求：能看懂网页后台与命令行，不要求会写代码。':
+    'Entrega de cuatro piezas: hoja de requisitos, hoja de verificación de BOM, registro de verificación de conexión de equipos, retrospectiva. Base del alumnado: leer una consola web y una línea de comandos; no se exige programar.',
+  '产出 HA 认知卡、每人登录与 HA↔E1003 双向控制证据、AI 方案与 BOM 要点、项目 4 问初判。':
+    'Resultados: tarjeta de认知 HA, inicio de sesión por persona y evidencia de control bidireccional HA↔E1003, puntos clave de solución y BOM IA, y primer juicio de las 4 preguntas del proyecto.',
+  '亲手在 HA 与 E1003 上各控制一次，看到双向同步':
+    'Controla una vez desde HA y otra desde E1003, y observa la sincronización bidireccional',
+  '人验证 AI 的产出': 'Las personas verifican la salida de la IA',
+  '体验课 · L1': 'Curso de experiencia · L1',
+  '作为现场 RS485 总线桥而不是网关：XIAO 上跑 ESPHome，经 RS485 扩展板接温湿度表与三色灯，再通过 Wi-Fi 把数据交给 Home Assistant。':
+    'Un puente de bus RS485 de campo, no un gateway: ESPHome en el XIAO conecta el medidor de temperatura/humedad y la lámpara tricolor por la placa RS485, y entrega los datos a Home Assistant por Wi-Fi.',
+  '先判一档 → HA 是什么 → 每人登录并控制一次':
+    'Juzgar un nivel primero → qué es HA → cada persona inicia sesión y controla una vez',
+  '先让 AI 出方案，再用真机验证每一步':
+    'Que la IA genere la solución primero y luego verificar cada paso en equipo real',
+  入门到进阶: 'De iniciación a intermedio',
+  '全流程不依赖云平台：HA 与 E1003 都在局域网内，断网仍可看可控。':
+    'Todo el flujo evita la nube: HA y E1003 están en la LAN; se puede ver y controlar sin conexión.',
+  '关键转折点 · 从照着方案部署，到回现场适配':
+    'Punto de giro · de desplegar según la solución a adaptar en el sitio',
+  '写清给谁做、解决什么、边界在哪、怎么验收；对照开场的判断留一份改判记录':
+    'Escribir con claridad para quién es, qué resuelve, dónde están los límites y cómo se acepta; dejar un registro de reconsideración frente al juicio inicial',
+  '写项目 4 问，对照开场判断做改判记录':
+    'Escribir las 4 preguntas del proyecto y registrar la reconsideración frente al juicio inicial',
+  '判断 + HA + 双向控制': 'Juicio + HA + control bidireccional',
+  '另配 1 个 12V/1A 电源与「二进四出」接线端子：传感器与灯共用这一个电源、分两路供电；RS485 扩展板不外供 12V，其 GND 须与电源负极共地。另配 Cat6 网线与场地路由器；RS485 继电器与 DDSU666 电表为 L2 可选件。':
+    'Además: una fuente 12 V/1 A y un bloque de terminales de dos entradas y cuatro salidas: sensor y lámpara comparten esa única fuente en dos ramas; la placa RS485 no entrega 12 V y su GND debe compartir masa con el negativo de la fuente. También cable Cat6 y router de sitio; relé RS485 y medidor DDSU666 son opcionales L2.',
+  '只做辅助监控与低风险控制，不替代安全 PLC 与法定安全系统。':
+    'Solo monitoreo auxiliar y control de bajo riesgo; nunca sustituye PLC de seguridad ni sistemas de seguridad legales.',
+  '台架支持在设备接入环节之后，接入合作企业或校内现有的 RS485 与 Modbus 仪表，让学员面对真实设备完成地址规划、点位映射与调试。':
+    'Tras la etapa de conexión, el banco acepta instrumentos RS485 / Modbus existentes de empresas colaboradoras o del centro, para que el alumnado haga planificación de direcciones, mapeo de puntos y depuración en equipos reales.',
+  '含结课交付物（四件套）': 'Incluye entregable de cierre (juego de cuatro piezas)',
+  '哪些结论 AI 给对了、哪些必须人改、失败定位到哪一步，以及迁移到自己项目的下一步动作。':
+    'Qué conclusiones acertó la IA, cuáles debe cambiar una persona, dónde se localizó el fallo y el siguiente paso para migrar a tu propio proyecto.',
+  '商业楼宇、老旧设施、酒店公寓与工厂辅助车间里，空调、照明、安防常年各跑各的，运维人员要在不同平台间来回切换，数据互不相通。现场的温湿度、信号灯、继电器多是 RS485 老设备，协议封闭，想多接一台、多加一条联动规则都得找原厂，改造成本高、周期长。':
+    'En edificios comerciales, instalaciones antiguas, apartamentos hoteleros y talleres auxiliares de fábrica, climatización, iluminación y seguridad funcionan por separado año tras año; el personal de O&M salta entre plataformas y los datos no se conectan. Los medidores de temperatura/humedad, lámparas de señal y relés de sitio son en su mayoría equipos RS485 antiguos de protocolo cerrado: añadir un equipo o una regla de encadenado exige volver al fabricante, por lo que el retrofit es caro y lento.',
+  商业楼宇与办公园区的设备增量改造:
+    'Retrofit incremental de equipos en edificios comerciales y parques de oficinas',
+  '在 HA 里配阈值判定与联动：越限即改变三色灯状态，并把结果推到 E1003 看板':
+    'Configurar juicio por umbral y encadenado en HA: al cruzar un límite cambia el estado de la lámpara tricolor y se envía el resultado al panel E1003',
+  '在 HA 里配阈值联动，让三色灯随现场状态变化':
+    'Configurar encadenado por umbral en HA para que la lámpara tricolor siga el estado del sitio',
+  '在局域网内做面板与中枢的双向控制：E1003 触控 → HA 实体 → 现场设备':
+    'Control bidireccional entre panel y núcleo dentro de la LAN: toque E1003 → entidad HA → equipo de campo',
+  '地址规划固定传感器 01、灯 02；灯出厂也是 01，不改址必然冲突。扩展板 GND 须与 12V 负极共地，学员不碰强电。讲师课前必须完成真机预演，未预演前 L2 内容按设计稿口径介绍。':
+    'La planificación de direcciones es fija: sensor 01, lámpara 02; la lámpara sale de fábrica en 01, así que sin cambiarla el conflicto es inevitable. El GND de la placa debe compartir masa con el negativo de 12 V; los alumnos no tocan potencia. El instructor debe completar un ensayo con equipo real antes de clase; hasta entonces el contenido L2 se presenta como fase de diseño.',
+  '场景、工况、约束与验收标准的完整描述，以及 AI 追问后补齐的信息，作为后续选型与部署的依据。':
+    'Descripción completa de escenario, condiciones, restricciones y criterios de aceptación, más la información completada tras las preguntas de la IA, como base para la selección y el despliegue posteriores.',
+  '复盘（现场卡点与下次改进）': 'Retrospectiva (bloqueos de sitio y mejoras siguientes)',
+  '多协议工业网关：Docker / MQTT / 点位规模 → 边缘命令工作台：API 验收与白名单':
+    'Gateway industrial multiprotocolo: Docker / MQTT / escala de puntos → banco de comandos edge: aceptación de API y lista blanca',
+  '多协议网关控制台与边缘命令工作台：看点位规模、MQTT 回执与 API 验收口径':
+    'Consola de gateway multiprotocolo y banco de comandos edge: escala de puntos, acuses MQTT y criterios de aceptación de API',
+  多门店统一看板与远程巡检: 'Panel unificado entre tiendas e inspección remota',
+  守住电气与预演底线: 'Mantener la línea base eléctrica y de ensayo',
+  '完成地址规划、寄存器读写与带回差的自动化':
+    'Completar planificación de direcciones, lectura/escritura de registros y automatización con histéresis',
+  '官方方案跑通只是起点。真正交付时，地址要按现场重排、供电要共地、点位要按客户回路命名，还要留下可复核的接入验证记录——这些都是 AI 替代不了、必须人到现场做的部分。':
+    'Que la solución oficial funcione es solo el inicio. La entrega real implica reordenar direcciones según el sitio, compartir masa de alimentación, nombrar puntos según circuitos del cliente y dejar registros de conexión comprobables: partes que la IA no sustituye y una persona debe hacer en sitio.',
+  '实战课 · L2': 'Curso práctico · L2',
+  '局域网与容器部署、备份恢复策略、集成方式的选择，为现场交付打底':
+    'Despliegue en LAN y contenedores, estrategia de copia/restauración, elección de integraciones: base para la entrega en sitio',
+  '工业级温湿度变送器，RS485 / Modbus RTU，出厂地址 01。课堂上作为「读」的那台设备，与三色灯共用一路 12V 电源、同一条总线。':
+    'Transmisor industrial de temperatura/humedad, RS485 / Modbus RTU, dirección de fábrica 01. En clase es el equipo de «lectura», compartiendo una alimentación 12 V y un bus con la lámpara tricolor.',
+  工厂辅助车间的温湿度监视与灯语告警:
+    'Monitoreo de temperatura/humedad y alarmas por lenguaje de lámparas en talleres auxiliares',
+  '开场：先判一档，再看 HA 已经在控制':
+    'Apertura: juzgar un nivel primero y luego ver que HA ya controla',
+  '找方案 + 出 BOM · 人核对官方页':
+    'Buscar soluciones + generar BOM · las personas comprueban páginas oficiales',
+  '把 XIAO 的串口转成 A/B 差分 RS485，支持 Modbus RTU 读写。是消费级主控连接工业总线的桥接硬件，接线时 GND 必须与 12V 负极共地。':
+    'Convierte el puerto serie del XIAO en RS485 diferencial A/B con lectura/escritura Modbus RTU. Hardware puente entre un controlador de consumo y un bus industrial; al cablear, el GND debe compartir masa con el negativo de 12 V.',
+  '把地址规划、寄存器映射、接入验证记录整理成可交接的交付件':
+    'Organizar planificación de direcciones, mapeo de registros y registros de verificación de conexión en entregables listos para traspaso',
+  '把现场 RS485 设备接进本地 HA，读数上墙、状态可视':
+    'Llevar equipos RS485 de campo al HA local, lecturas en la pared y estado visible',
+  '把现场 RS485 设备（温湿度变送器、三色信号灯，可选继电器与电表）接入本地 HA，统一读数与状态':
+    'Conectar equipos RS485 de campo (transmisor de temperatura/humedad, lámpara de señal tricolor, relé y medidor opcionales) al HA local con lecturas y estado unificados',
+  '把现场温湿度表和信号灯接进本地平台，读数上墙、阈值联动，数据不出内网。':
+    'Conectar el medidor de temperatura/humedad y la lámpara de señal de sitio a una plataforma local: lecturas en la pared, encadenado por umbral, los datos no salen de la intranet.',
+  '按温湿度阈值驱动三色灯，加回差避免临界点抖动，至少跑通一条完整联动':
+    'Accionar la lámpara tricolor por umbrales de temperatura/humedad, añadir histéresis para evitar oscilación en el límite y recorrer al menos un encadenado completo',
+  '按验收清单独立复核一遍，演示四件套并说明这套方案的能力边界':
+    'Revisar de forma independiente con la lista de aceptación, demostrar el juego de cuatro piezas y explicar los límites de capacidad de la solución',
+  描述现场需求: 'Describir requisitos de sitio',
+  搜官方可部署方案: 'Buscar soluciones oficialmente desplegables',
+  '改地址避冲突、写线圈控红绿蓝、两台设备同一条总线共用 12V，留地址规划记录':
+    'Cambiar direcciones para evitar conflictos, escribir bobinas para controlar rojo/verde/azul, dos equipos compartiendo un bus y una alimentación 12 V, dejando registro de planificación de direcciones',
+  '改造依赖公网云平台，断网即失能':
+    'El retrofit depende de plataformas de nube pública; un corte lo inutiliza',
+  '方案交付顾问的角色定位、本地中枢架构、四件套交付要求与不可逾越的安全边界':
+    'El rol del consultor de entrega de soluciones, la arquitectura de núcleo local, los requisitos de entrega de cuatro piezas y los límites de seguridad innegociables',
+  方案认知与亲手接入: 'Conocimiento de soluciones y conexión práctica',
+  本地中枢: 'Núcleo local',
+  '本地中枢 · 跑 Home Assistant，数据不出内网':
+    'Núcleo local · ejecuta Home Assistant, los datos no salen de la intranet',
+  '本地中枢主机，运行 Home Assistant': 'Host de núcleo local que ejecuta Home Assistant',
+  '本地优先：数据不出内网，断网仍可看、可控。':
+    'Local-first: los datos no salen de la intranet; se puede ver y controlar sin conexión.',
+  '本地部署 · 总线接入 · 看板与自动化':
+    'Despliegue local · conexión de bus · panel y automatización',
+  '本课程的教学核心设备，围绕「本地中枢 + 现场总线接入 + 触控看板」构建。':
+    'El equipo docente central de este curso, construido en torno a núcleo local + conexión de bus de campo + panel táctil.',
+  '模块 0–6': 'Módulos 0–6',
+  '模块 8–10': 'Módulos 8–10',
+  '每人在电脑和手机上登录，HA 与 E1003 各控制一次，留下双向同步的证据':
+    'Cada persona inicia sesión en ordenador y móvil, controla una vez desde HA y otra desde E1003, dejando evidencia de sincronización bidireccional',
+  '温湿度读取的原始帧与解析值、三色灯写控制的回执、E1003 面板与中枢的双向控制证据。':
+    'Tramas crudas y valores parseados de lecturas de temperatura/humedad, acuses de control de escritura de la lámpara tricolor y evidencia de control bidireccional entre panel E1003 y núcleo.',
+  '烧录电子纸面板固件，显示状态与数值、放按钮，验证面板与中枢的双向控制':
+    'Grabar el firmware del panel de papel electrónico, mostrar estado y valores, colocar botones y verificar el control bidireccional entre panel y núcleo',
+  '独立复核 + 复盘演示': 'Revisión independiente + demo de retrospectiva',
+  '独立把温湿度变送器与三色灯接进同一条 485 总线':
+    'Conectar de forma independiente el transmisor de temperatura/humedad y la lámpara tricolor al mismo bus 485',
+  '环节 0–2 · 约 80 min': 'Pasos 0–2 · unos 80 min',
+  '环节 3–5 · 约 70 min': 'Pasos 3–5 · unos 70 min',
+  '环节 6 · 约 25 min': 'Paso 6 · unos 25 min',
+  '现场 485 总线桥 · 跑 ESPHome，Wi-Fi 接 HA；已焊接排针版，勿与 C5（100010048）混淆':
+    'Puente de bus 485 de campo · ejecuta ESPHome y se une al HA por Wi-Fi; versión con pines soldados: no confundir con C5 (100010048)',
+  '现场执行，一写：HA 直控红绿蓝':
+    'Ejecución en sitio, una escritura: HA controla directamente rojo/verde/azul',
+  '现场环境读数，一读：Modbus RTU 输入':
+    'Lecturas ambientales en sitio, una lectura: entrada Modbus RTU',
+  '现场老设备协议封闭，多见一个数都要找原厂':
+    'Los equipos antiguos de sitio tienen protocolos cerrados; incluso leer un valor más exige acudir al fabricante',
+  '现场设备怎么变成 HA 实体': 'Cómo los equipos de campo se convierten en entidades HA',
+  '生成 BOM 并逐条核对': 'Generar un BOM y comprobarlo línea a línea',
+  '用 AI 搜出一个官方方案并生成 BOM，再回官方页核对':
+    'Usar la IA para encontrar una solución oficial y generar un BOM, y luego comprobar en la página oficial',
+  '用 Agent 搜官方 ePaper 方案、生成 BOM，再回官方页逐条核对型号、接口与供电':
+    'Usar Agent para buscar soluciones oficiales de ePaper y generar un BOM, y luego comprobar modelo, interfaz y alimentación línea a línea en la página oficial',
+  '用 ESPHome 把 XIAO 配成现场总线桥，按地址规划接多台设备':
+    'Usar ESPHome para configurar el XIAO como puente de bus de campo y conectar varios equipos según el plan de direcciones',
+  '用 RK3576 + Home Assistant 把现场 RS485 设备接进本地中枢，E1003 电子纸做触控看板，数据不出内网，断网仍可看可控。':
+    'Usar RK3576 + Home Assistant para llevar equipos RS485 de campo a un núcleo local, con el papel electrónico E1003 como panel táctil; los datos no salen de la intranet y se puede ver y controlar sin conexión.',
+  '用 Solution CLI / Agent 生成方案与 BOM，再回官方页面逐条核对':
+    'Usar Solution CLI / Agent para generar soluciones y BOMs y luego comprobar línea a línea en páginas oficiales',
+  '用 Solution CLI 生成方案与 BOM，再回官方页面逐条验真':
+    'Usar Solution CLI para generar soluciones y BOMs y luego verificar línea a línea en páginas oficiales',
+  留下别人能照着复核的设备接入验证记录:
+    'Dejar un registro de verificación de conexión que otros puedan recomprobar',
+  '留下可复核的接入验证记录，交给下一个人接手':
+    'Dejar un registro de verificación de conexión comprobable para que la siguiente persona continúe',
+  '登录 HA + 双向控制': 'Iniciar sesión en HA + control bidireccional',
+  '盲选 go / 先验证 / 暂不上；现场看 HA 点灯、E1003 同步刷新，先建立「这套东西已经在跑」的直觉':
+    'Elegir a ciegas go / verificar primero / esperar; en sitio ver HA encender la lámpara y E1003 refrescar en sincronía, para establecer primero la intuición de que «esto ya está funcionando»',
+  '看懂 HA 网页里的设备、实体、自动化三层结构，理解「数据留在内网」对客户意味着什么':
+    'Entender las tres capas —equipos, entidades, automatizaciones— de la web de HA y qué significa para el cliente que «los datos quedan en la intranet»',
+  '看懂一套已经在跑的本地系统，亲手控制一次':
+    'Entender un sistema local ya en marcha y controlarlo una vez',
+  '看板 + 实体链路 + AI 搜方案': 'Panel + cadena de entidades + búsqueda de soluciones IA',
+  '看面板布局、实体映射与电子纸刷新机制，明确它不是独立系统，而是 HA 的一块屏':
+    'Ver la disposición del panel, el mapeo de entidades y el refresco del papel electrónico, dejando claro que no es un sistema independiente sino una pantalla de HA',
+  '约 3 小时': 'Unas 3 horas',
+  '约 3 小时 · 7 个环节 · 看懂一套已经跑通的系统，判断该不该做':
+    'Unas 3 horas · 7 pasos · entender un sistema ya en marcha y juzgar si conviene hacerlo',
+  '约 3 小时 · 半天': 'Unas 3 horas · media jornada',
+  '约 3 小时（体验课 · L1）': 'Unas 3 horas (curso de experiencia · L1)',
+  约3h: 'Unas 3 h',
+  '老旧设施的 RS485 设备利旧升级':
+    'Reutilización y mejora de equipos RS485 en instalaciones antiguas',
+  '联动规则支持自由替换。讲师可把实训场景延伸到机房温控、冷链仓储或车间环境监管，让学员按自己的业务阈值改判定条件，再现场看灯与看板是否跟着变。':
+    'Las reglas de encadenado se pueden sustituir libremente. El instructor puede extender la escena de laboratorio a control térmico de salas de servidores, almacenes de cadena de frío o supervisión ambiental de talleres, dejando que el alumnado cambie las condiciones de juicio a sus propios umbrales de negocio y observe en sitio si lámpara y panel siguen.',
+  '自动化与控制：阈值 / 回差': 'Automatización y control: umbral / histéresis',
+  '角色、架构与安全边界': 'Roles, arquitectura y límites de seguridad',
+  '角色架构与安全边界 → HA 进阶（网络/容器/备份）→ Modbus RTU 读温湿度 → 三色灯改址写线圈 → E1003 面板 → 阈值与回差自动化 → AI 复核与复盘':
+    'Roles, arquitectura y límites de seguridad → HA avanzado (red/contenedores/copias) → lectura de temperatura/humedad por Modbus RTU → cambio de dirección y escritura de bobinas de la lámpara tricolor → panel E1003 → automatización por umbral e histéresis → revisión IA y retrospectiva',
+  '让 AI 出需求与 BOM，人逐条验真；明确哪些结论必须回官方文档核对，不能直接采信':
+    'Que la IA genere requisitos y BOM; las personas verifican línea a línea; dejar claro qué conclusiones deben comprobarse en documentos oficiales y no aceptarse sin más',
+  设备接入验证记录: 'Registro de verificación de conexión de equipos',
+  '设备接入验证记录（地址规划 + 寄存器映射 + 实测读数）':
+    'Registro de verificación de conexión de equipos (planificación de direcciones + mapeo de registros + lecturas medidas)',
+  '说清本地中枢、实体与自动化的关系，知道数据为什么不走云':
+    'Explicar la relación entre núcleo local, entidades y automatizaciones, y por qué los datos no pasan por la nube',
+  '跑 ESPHome，把 RS485 设备接进 Wi-Fi': 'Ejecutar ESPHome para llevar equipos RS485 a Wi-Fi',
+  '转 A/B 差分 · Modbus RTU 读写': 'Convierte a diferencial A/B · lectura/escritura Modbus RTU',
+  '逐条记录「AI 说法 → 官方页面写法 → 结论 → 证据链接」，含物理兼容性判定与成本量级。':
+    'Registrar línea a línea: afirmación IA → redacción oficial → conclusión → enlace de evidencia, con juicio de compatibilidad física y magnitud de coste.',
+  '部署 HA 并配置集成': 'Desplegar HA y configurar integraciones',
+  部署交付与双设备联动: 'Entrega de despliegue y encadenado de dos equipos',
+  '酒店、公寓与公共空间的环境状态上墙':
+    'Mostrar el estado ambiental en la pared en hoteles, apartamentos y espacios públicos',
+  需求工作单: 'Hoja de requisitos',
+  '项目 4 问 + 改判 + 收束': '4 preguntas del proyecto + reconsideración + cierre',
+  项目复盘: 'Retrospectiva del proyecto',
+  // M2
+  '100 TOPS 级端侧算力，用于理解三种部署中最贵的一种。课程不要求学员部署离线语音管线，只要求能说清什么场景才值得上这一档。':
+    'Potencia de cálculo edge de clase 100 TOPS, para entender la más cara de las tres implantaciones. El curso no exige desplegar un pipeline de voz offline, solo explicar en qué escenarios merece la pena este nivel.',
+  '1–2 天 · 用 AI 走完需求 → 方案 → BOM → 部署 → 验证':
+    '1–2 días · recorrer con IA requisitos → solución → BOM → despliegue → verificación',
+  '8GB / 64GB 的 RK3576 边缘计算机，跑 Docker 化的业务系统与 MCP 桥接服务，让库存与工单数据留在局域网内。L2 学员实操，L1 只做演示。':
+    'Ordenador edge RK3576 de 8 GB / 64 GB que ejecuta sistemas de negocio en contenedores y un servicio de puente MCP para que los datos de inventario y órdenes de trabajo permanezcan en la LAN. L2 practica; L1 solo demostración.',
+  'AI 现场选型：每组写需求卡':
+    'Selección con IA en vivo: cada grupo redacta una tarjeta de requisitos',
+  'AI 能很快给出一套方案和 BOM，但型号是否停产、接口是否够用、成本量级是否离谱，只有回官方方案页与产品页逐条核对才知道。这一步人不能省。':
+    'La IA genera rápido una solución y un BOM, pero si un modelo está descatalogado, si las interfaces bastan o si la magnitud de coste es disparatada solo se sabe comprobando línea a línea en las páginas oficiales de soluciones y productos. Este paso no lo puede saltar una persona.',
+  'AI 需求卡与 AI 产出核对记录':
+    'Tarjeta de requisitos IA y registro de comprobación de la salida IA',
+  'AI 需求卡与产出核对记录': 'Tarjeta de requisitos IA y registro de comprobación de resultados',
+  'BOM 选型与兼容性核对 → 部署与 MCP 桥接 → 项目收尾与复盘':
+    'Selección de BOM y comprobación de compatibilidad → despliegue y puente MCP → cierre del proyecto y retrospectiva',
+  'BOM 选型与防呆': 'Selección de BOM y prevención de errores',
+  'Day 2（可选）· 4–6h': 'Día 2 (opcional) · 4–6 h',
+  'L1 不要求技术背景；L2 需具备基本系统与网络基础，会看网页后台与命令行即可':
+    'L1 no exige formación técnica; L2 requiere bases de sistemas y redes: basta saber leer una consola web y una línea de comandos',
+  'L1 带走 AI 需求卡与选型 4 问初判；L2 走完需求 → 方案 → BOM → 部署 → 验证，交付一份可复核的复盘。':
+    'L1 se lleva una tarjeta de requisitos IA y un primer juicio de las 4 preguntas; L2 recorre requisitos → solución → BOM → despliegue → verificación y entrega una retrospectiva comprobable.',
+  'L1 的重点是「看懂并敢判断」：知道有现成方案、知道 AI 能出方案、知道怎么验。L2 的重点是「能交付」：把自己的项目从需求一路做到验证，并留下别人能复核的记录。':
+    'L1 se centra en «entender y atreverse a juzgar»: saber que existen soluciones listas, que la IA puede generarlas y cómo verificarlas. L2 se centra en «poder entregar»: llevar tu propio proyecto de los requisitos a la verificación, dejando registros comprobables por otros.',
+  'L1：仓储、零售、展厅、园区、养老与工业场景的项目负责人与采购决策人':
+    'L1: responsables de proyecto y decisores de compra en almacenes, retail, salas de exposición, parques, residencias y entornos industriales',
+  'L2：解决方案商、系统集成商的售前 / 实施 / 交付工程师':
+    'L2: ingenieros de preventa / implantación / entrega de proveedores de soluciones e integradores de sistemas',
+  'M2 不教配置 Watcher、不部署 WMS、不桥接 MCP 细节，而是带学员走一遍「看现成方案 → 向 AI 提需求 → 亲手验证 → 迁移到自己项目」。讲师的价值在于把 AI 答案里对不上现场的部分指出来。':
+    'M2 no enseña a configurar Watcher, desplegar WMS ni los detalles del puente MCP; lleva al alumnado por «ver soluciones listas → plantear requisitos a la IA → verificar a mano → migrar a tu propio proyecto». El valor del instructor está en señalar dónde las respuestas de la IA no encajan con el sitio.',
+  'SenseCAP Watcher 多模态终端': 'Terminal multimodal SenseCAP Watcher',
+  'SenseCraft Solution 方案门户': 'Portal SenseCraft Solution',
+  'Watcher + 方案门户': 'Watcher + portal de soluciones',
+  'Watcher ↔ 云端版、RK3576 ↔ 数据存本地、Jetson ↔ 完全离线，三种部署一一对应':
+    'Watcher ↔ edición en la nube, RK3576 ↔ datos en local, Jetson ↔ totalmente offline: tres implantaciones en correspondencia uno a uno',
+  'Watcher 语音查库存 → 多模态 AI 能做什么 → 三种部署对比':
+    'Consulta de stock por voz con Watcher → qué puede hacer la IA multimodal → comparación de tres implantaciones',
+  'reComputer J4012（仅作「完全离线档」认知，不实操）':
+    'reComputer J4012 (solo conocimiento del nivel totalmente offline, sin práctica)',
+  'solution-cli 安装、Agent 宿主挂载、人用界面与 AI 用 CLI 的分工、断网降级':
+    'Instalación de solution-cli, montaje del host del Agent, reparto entre la interfaz humana y la CLI de IA, degradación sin conexión',
+  '「完全离线档」的算力参照，只讲不练':
+    'Referencia de potencia del nivel totalmente offline: se explica, no se practica',
+  不承诺对模糊主观多轮逻辑的准确推理:
+    'No se promete razonamiento preciso sobre lógica multi-turno vaga y subjetiva',
+  '不教 Watcher 设备配置、不部署 WMS、不做模型训练与量化':
+    'No se enseña configuración de Watcher, no se despliega WMS, no se entrenan ni cuantizan modelos',
+  '不演示人脸身份识别、不做生物特征追踪；人脸相关能力只作为「数据存本地」档位的方案介绍':
+    'Sin demostraciones de identificación facial ni seguimiento biométrico; la capacidad facial solo se presenta como opción de solución en el nivel de datos en local',
+  '业务系统容器部署、MCP 桥接、verify 退出码与排障上限':
+    'Despliegue en contenedores de sistemas de negocio, puente MCP, códigos de salida de verify y límites de diagnóstico',
+  '业务系统封闭，难以与存量 WMS / ERP 对接':
+    'Sistemas de negocio cerrados, difíciles de integrar con WMS / ERP existentes',
+  '两档共用同一套方案与同一批硬件；差别在 L2 要自己把项目跑通并留下验证记录。':
+    'Ambos niveles comparten una solución y un mismo lote de hardware; la diferencia es que L2 debe recorrer tu propio proyecto y dejar registros de verificación.',
+  '云端、数据存本地、完全离线三种部署，差别不只是价格，还有数据合规、网络条件与运维能力。用现场案例把这四条讲透。':
+    'Las implantaciones en nube, datos en local y totalmente offline difieren no solo en precio sino en cumplimiento de datos, condiciones de red y capacidad de O&M. Casos de sitio aclaran las cuatro dimensiones.',
+  '交付：AI 需求卡、方案与 BOM 核对表、部署验证记录、复盘。不教 Watcher 配置，不部署 WMS，不做模型训练。':
+    'Entrega: tarjeta de requisitos IA, tabla de comprobación de solución y BOM, registro de verificación de despliegue, retrospectiva. Sin enseñanza de configuración Watcher, sin despliegue WMS, sin entrenamiento de modelos.',
+  '产出 AI 需求卡与核对记录、一次 Watcher 语音与视觉体验、每人一份选型 4 问初判。':
+    'Resultados: tarjeta de requisitos IA con registro de comprobación, una experiencia de voz y visión con Watcher, y un primer juicio por persona de las 4 preguntas de selección.',
+  '亲手体验 + 4 问初判': 'Experiencia práctica + primer juicio de 4 preguntas',
+  '亲手体验 · 用真实方案验证 AI 的答案':
+    'Práctica · verificar las respuestas de la IA con soluciones reales',
+  '亲手体验：语音查询 + 视觉触发': 'Práctica: consulta por voz + disparo visual',
+  '亲手提一次需求，拿到 AI 出的方案与设备清单':
+    'Plantea un requisito a la IA una vez y obtén su solución y lista de equipos',
+  '仅「完全离线档」认知 · L1 讲档位、不实操':
+    'Solo conocimiento del nivel totalmente offline · L1 explica el nivel, sin práctica',
+  '关键转折点 · 从「听懂 AI 说什么」到「能验证 AI 给的方案」':
+    'Punto de giro · de «entender lo que dice la IA» a «poder verificar la solución que da»',
+  写清场景与约束: 'Escribir con claridad el escenario y las restricciones',
+  '判断云端 / 数据存本地 / 完全离线三种部署该怎么选':
+    'Juzgar cómo elegir entre implantaciones en nube / datos en local / totalmente offline',
+  变成可落地的方案: 'en una solución desplegable',
+  '另配 Wi-Fi 6 路由器、场地显示器与网线；L2 需要每组一台 RK3576-0864。':
+    'Además router Wi-Fi 6, monitor de sitio y cables Ethernet; L2 necesita un RK3576-0864 por grupo.',
+  '含主线设备、必需配件与可选配件，标注型号、接口、供电与兼容性结论，以及成本量级。':
+    'Cubre equipos de la línea principal, accesorios obligatorios y opcionales, con modelo, interfaz, alimentación y conclusiones de compatibilidad, más magnitud de coste.',
+  '含环境准备、业务系统容器部署、MCP 桥接配置、verify 结果与排障过程。':
+    'Incluye preparación del entorno, despliegue en contenedores de sistemas de negocio, configuración del puente MCP, resultados de verify y diagnóstico.',
+  含结课交付物: 'Incluye entregable de cierre',
+  '哪些结论 AI 给对了、哪些必须人改，以及下次遇到同类现场时的追问清单。':
+    'Qué conclusiones acertó la IA, cuáles debe cambiar una persona, y una lista de preguntas para el próximo sitio similar.',
+  回方案门户逐条核对: 'Comprobar línea a línea en el portal de soluciones',
+  '场景、工况、约束、验收的完整描述，以及四类黄金追问：集中还是分散、有无市电、是否利旧、隐私顾虑':
+    'Descripción completa de escenario, condiciones, restricciones y aceptación, más cuatro preguntas doradas: ¿centralizado o distribuido?, ¿hay red eléctrica?, ¿se reutiliza?, ¿privacidad?',
+  '多模态 AI 能做什么': 'Qué puede hacer la IA multimodal',
+  '完全离线档需要 100 TOPS 级边缘算力，课程只讲档位与边界，不承诺学员能独立部署':
+    'El nivel totalmente offline necesita computación edge de clase 100 TOPS; el curso solo explica el nivel y sus límites, sin prometer que el alumnado pueda desplegarlo solo',
+  '完成部署与验证，并留下可复核的记录':
+    'Completar despliegue y verificación, dejando registros comprobables',
+  对照三种部署判断选型: 'Juzgar la selección frente a las tres implantaciones',
+  '小组用自己的项目走完需求到验证，现场跑通并提交复盘':
+    'Los grupos recorren su propio proyecto de requisitos a verificación, lo hacen funcionar en sitio y entregan una retrospectiva',
+  '工业隔离区语音交互：纯局域网内的语音查询与设备状态播报':
+    'Interacción por voz en zonas de aislamiento industrial: consultas por voz y anuncio de estado de equipos solo dentro de la LAN',
+  '工具链安装与环境 → 需求工程与黄金追问 → 方案探索与工况诊断':
+    'Instalación de la cadena de herramientas y entorno → ingeniería de requisitos y preguntas doradas → exploración de soluciones y diagnóstico de condiciones',
+  工具链认知与环境: 'Conocimiento de la cadena de herramientas y entorno',
+  '开场演示：Watcher 语音查库存': 'Demo inicial: consulta de stock por voz con Watcher',
+  '必需 / 可选配件、物理兼容性评级、成本量级，把「看起来能接」变成「确认能接」':
+    'Accesorios obligatorios / opcionales, calificaciones de compatibilidad física, magnitud de coste: convertir «parece conectable» en «conexión confirmada»',
+  总结答疑与带走: 'Cierre, preguntas y materiales para llevar',
+  '把仓储换成展厅导览、设备巡检或会议室调度，需求卡的写法不变，AI 出的方案会完全不同——这本身就是最好的选型练习。':
+    'Cambia almacenes por guía de salas, inspección de equipos o programación de salas de reuniones: la tarjeta de requisitos se escribe igual pero la solución de la IA sale completamente distinta: ese es el mejor ejercicio de selección.',
+  '把场景、工况、约束、验收写成一页需求；AI 给出的方案与设备清单逐条回官方页核对，留下差异记录。':
+    'Escribir escenario, condiciones, restricciones y aceptación en un requisito de una página; comprobar la solución y lista de equipos de la IA línea a línea en páginas oficiales, dejando registro de diferencias.',
+  '把工况、约束与验收标准写成 AI 能用的需求':
+    'Escribir condiciones de operación, restricciones y criterios de aceptación como requisitos que la IA pueda usar',
+  '把现场需求描述清楚，让 AI 出方案、设备清单与成本量级':
+    'Describir con claridad los requisitos de sitio para que la IA genere solución, lista de equipos y magnitud de coste',
+  '按行业搜方案、看端侧价值、回官方落地页与 GitHub 核验工况可行性':
+    'Buscar soluciones por sector, ver el valor edge y comprobar la viabilidad de condiciones en páginas oficiales y GitHub',
+  换一个现场: 'Cambiar a otro sitio',
+  '提需求 + 档位谱系': 'Plantear requisitos + espectro de niveles',
+  '提需求 → 方案 → 设备 → BOM → 成本量级':
+    'Plantear requisitos → solución → equipos → BOM → magnitud de coste',
+  '故意给一条过时或含糊的需求，看 AI 如何自信地给出错误 BOM，再带学员回产品页逐条推翻。这比讲十遍「要验证」有效。':
+    'Dar a propósito un requisito obsoleto o ambiguo, ver cómo la IA genera con confianza un BOM erróneo y luego llevar al alumnado a las páginas de producto para refutarlo línea a línea. Más eficaz que repetir diez veces «hay que verificar».',
+  '数据放哪是选型决策：云端版、数据存本地（RK3576）、完全离线（Jetson）三种部署对应不同硬件与合规要求；课程讲清怎么选，不教部署 WMS 与桥接细节。':
+    'Dónde viven los datos es una decisión de selección: edición en nube, datos en local (RK3576) y totalmente offline (Jetson) corresponden a hardware y requisitos de cumplimiento distintos; el curso explica cómo elegir, no el despliegue de WMS ni detalles de puente.',
+  '断网时只保证方案检索与预置案例讲解，部署与云端模型调用不可用':
+    'Sin conexión solo se garantizan la búsqueda de soluciones y la explicación de casos predefinidos; el despliegue y las llamadas a modelos en nube no están disponibles',
+  '方案 + BOM + 成本量级（人已逐条核对）':
+    'Solución + BOM + magnitud de coste (comprobado línea a línea por personas)',
+  '方案与 BOM 选型表': 'Tabla de selección de solución y BOM',
+  方案探索与诊断: 'Exploración de soluciones y diagnóstico',
+  方案门户: 'Portal de soluciones',
+  '方案门户主案例：AI 语音仓库管理三种部署对比（云端 / 数据存本地 / 完全离线）':
+    'Caso principal del portal: gestión de almacén por voz con IA, comparación de tres implantaciones (nube / datos en local / totalmente offline)',
+  '模块 0–2': 'Módulos 0–2',
+  '模块 3–5': 'Módulos 3–5',
+  '每组写一张需求卡，讲师逐组投屏让 AI 输出方案、设备与成本量级':
+    'Cada grupo escribe una tarjeta de requisitos; el instructor proyecta cada grupo por turnos mientras la IA genera solución, equipos y magnitud de coste',
+  '每组写需求卡让 AI 出方案 → 对应到 Watcher / RK3576 / Jetson 三种部署':
+    'Cada grupo escribe una tarjeta de requisitos para que la IA genere una solución → correspondencia con las tres implantaciones Watcher / RK3576 / Jetson',
+  '每组用预装应用跑一次语音查询与一次视觉触发，再完成选型 4 问初判':
+    'Cada grupo ejecuta una consulta por voz y un disparo visual con apps preinstaladas y luego completa un primer juicio de las 4 preguntas de selección',
+  '演示 + 认知 + 看方案': 'Demo + conocimiento + ver soluciones',
+  '独立完成 BOM 选型与兼容性核对':
+    'Completar de forma independiente la selección de BOM y la comprobación de compatibilidad',
+  '环节 1–3 · 约 55 min': 'Pasos 1–3 · unos 55 min',
+  '环节 4–5 · 约 45 min': 'Pasos 4–5 · unos 45 min',
+  '环节 6–7 · 约 70 min': 'Pasos 6–7 · unos 70 min',
+  '现场说一句话查库存、录出入库，先让人看到「说话就能办业务」':
+    'En sitio, consultar stock y registrar entradas/salidas con una frase, para ver primero que «hablando se hace negocio»',
+  现成方案浏览: 'Explorar soluciones listas',
+  '用 AI 完成一套可交付的方案': 'Usar la IA para completar una solución entregable',
+  '用 AI 把语音与多模态需求变成可落地的方案':
+    'Usar la IA para convertir requisitos de voz y multimodales en soluciones desplegables',
+  '用 AI 把语音与多模态需求变成可落地的方案：先看现成案例，再让 AI 出方案与设备清单，人逐条验证后亲手体验一次。':
+    'Usar la IA para convertir requisitos de voz y multimodales en soluciones desplegables: primero ver casos listos, luego que la IA genere solución y lista de equipos, verificar línea a línea y experimentarlo una vez.',
+  '用 AI 把需求变成方案': 'Usar la IA para convertir requisitos en soluciones',
+  '看懂能做什么，判断该不该做': 'Entender qué se puede hacer y juzgar si conviene',
+  '看懂语音查询如何经工具调用接到业务系统，判断可行性与边界':
+    'Entender cómo las consultas por voz llegan a los sistemas de negocio mediante llamadas a herramientas, y juzgar viabilidad y límites',
+  '看懂语音查询怎么接到业务系统，知道哪一步必须人来做':
+    'Entender cómo las consultas por voz se conectan a los sistemas de negocio y saber qué paso debe hacer una persona',
+  '看现成方案 + 提一次需求 + 亲手体验终端':
+    'Ver soluciones listas + plantear un requisito + experimentar el terminal',
+  '端侧多模态终端 · 语音与视觉体验入口':
+    'Terminal multimodal edge · punto de entrada a la experiencia de voz y visión',
+  '端侧多模态终端，语音查询与视觉触发的体验载体':
+    'Terminal multimodal edge, soporte de experiencia para consultas por voz y disparos visuales',
+  端到端部署验证记录与复盘:
+    'Registro de verificación de despliegue de extremo a extremo y retrospectiva',
+  '约 3 小时 · 7 个环节 · 看方案、提需求、亲手体验一次':
+    'Unas 3 horas · 7 pasos · ver soluciones, plantear requisitos, experimentar una vez',
+  '给自己的项目做一次 go / no-go 初判': 'Hacer un primer juicio go / no-go para tu propio proyecto',
+  职业院校与应用型本科相关专业师生:
+    'Profesorado y alumnado de especialidades afines en ciclos formativos y grados aplicados',
+  视觉事件触发与自动化任务联动:
+    'Disparos de eventos visuales encadenados con tareas de automatización',
+  视觉触发一次: 'Un disparo visual',
+  '让 AI 出错': 'Dejar que la IA se equivoque',
+  '让 AI 搜方案并出清单': 'Que la IA busque soluciones y genere una lista',
+  讲清三种部署的分界: 'Explicar con claridad los límites entre las tres implantaciones',
+  '设备与平台：档位谱系': 'Equipos y plataformas: el espectro de niveles',
+  语音查询一次: 'Una consulta por voz',
+  '语音查询与视觉触发 → 我的项目选型 4 问 → 总结答疑':
+    'Consulta por voz y disparo visual → 4 preguntas de selección de mi proyecto → cierre y preguntas',
+  '语音识别、视觉感知、Agent 工具调用与业务系统集成；配四个行业案例卡片':
+    'Reconocimiento de voz, percepción visual, llamadas a herramientas de Agent e integración con sistemas de negocio; con cuatro tarjetas de casos sectoriales',
+  '语音识别准确率受现场底噪、口音与行业词库影响，不承诺特定场景的识别准确率':
+    'La precisión del reconocimiento de voz depende del ruido de fondo, acentos y vocabulario sectorial; no se promete precisión en escenas concretas',
+  '说清语音与多模态 AI 能做什么、不能做什么':
+    'Decir qué pueden y qué no pueden la voz y la IA multimodal',
+  '说清语音与多模态 AI 能解决什么问题、边界在哪':
+    'Decir qué problemas resuelven la voz y la IA multimodal, y dónde están los límites',
+  '读懂并验证 AI 给出的方案与 BOM，不直接采信':
+    'Leer y verificar la solución y BOM de la IA; no aceptarlos sin más',
+  '课堂主体是「看方案 + 提需求 + 验产出」，不是 Watcher 配置课，也不是 WMS 部署课。':
+    'El cuerpo de la clase es ver soluciones + plantear requisitos + verificar resultados: no es un curso de configuración Watcher ni de despliegue WMS.',
+  '课堂认准三个载体：看方案的门户、AI 选型的工具链、亲手体验的终端。':
+    'La clase se fija en tres soportes: el portal para ver soluciones, la cadena de herramientas para la selección IA y el terminal para la experiencia práctica.',
+  '边缘业务主机 · 跑 Docker 化业务系统与 MCP 桥接':
+    'Host edge de negocio · ejecuta sistemas de negocio en Docker y puente MCP',
+  '边缘业务主机，运行业务系统与 MCP 桥接':
+    'Host edge de negocio que ejecuta sistemas de negocio y puente MCP',
+  '选型 4 问：我的项目能不能做、还缺什么':
+    '4 preguntas de selección: ¿se puede hacer mi proyecto?, ¿qué falta?',
+  部署与验证: 'Despliegue y verificación',
+  部署与验证记录: 'Registro de despliegue y verificación',
+  '集摄像头、麦克风、扬声器与屏幕于一体，课前预装好应用。学员用它体验「说一句话就办成一件事」，不需要自己配置设备。':
+    'Cámara, micrófono, altavoz y pantalla en una unidad, con apps preinstaladas antes de clase. El alumnado la usa para experimentar «hacer una cosa con una frase», sin configurar equipos por su cuenta.',
+  '需求 → 方案 → BOM → 部署 → 验证，五步走完':
+    'El ciclo completo de requisitos → solución → BOM → despliegue → verificación',
+  需求工程: 'Ingeniería de requisitos',
+  '项目分享、扫码带走学员手册、预告 L2 的交付安排':
+    'Compartir proyectos, escanear para llevar el manual del alumno, anticipo del ciclo de entrega de L2',
+  '项目收尾 + 复盘': 'Cierre del proyecto + retrospectiva',
+  // M4
+  '2–3 天': '2–3 días',
+  '2–3 天 · 单路部署 + 参数热改 + 多路汇聚':
+    '2–3 días · despliegue de un canal + cambio de parámetros en caliente + agregación multicanal',
+  '8GB 版本，PoE 供电同时出 RTSP 流，适合接入边缘主机做多路汇聚。生产部署里最常见的一档。':
+    'Versión de 8 GB: alimentada por PoE y emitiendo flujo RTSP a la vez, ideal para conectar a un host edge y agregar varios canales. El nivel más habitual en despliegues de producción.',
+  'BOM 选型与兼容性防呆 → 单路部署、verify 与排障':
+    'Selección de BOM a prueba de errores de compatibilidad → despliegue de un canal, verify y resolución de fallos',
+  'Day 3（可选）· 4–6h': 'Día 3 (opcional) · 4–6 h',
+  'Docker / TensorRT（多路汇聚）': 'Docker / TensorRT (agregación multicanal)',
+  'Jetson Orin NX 16GB，多路视频汇聚、高帧率与大模型推理的选择。课堂上做档位认知与防呆演示，不做 NVR 录像。':
+    'Jetson Orin NX 16 GB, la opción para agregación de vídeo multicanal, altas tasas de fotogramas e inferencia de modelos grandes. En clase sirve para conocer el nivel y demostraciones de prevención de errores, no para grabación NVR.',
+  'L1 一台相机就能上；L2 要多路才需要 PoE 交换机与边缘主机。':
+    'L1 arranca con una sola cámara; solo el multicanal de L2 necesita switch PoE y host edge.',
+  'L1 只需一台相机 + 笔记本；L2 需要 PoE 交换机与边缘主机才能跑多路。':
+    'L1 solo necesita una cámara + un portátil; L2 necesita switch PoE y host edge para varios canales.',
+  'L1 的目标是「看懂并敢判断」：知道约 40 个现成方案可切换、知道 AI 能出方案、亲手装过一次。L2 的目标是「能交付」：单路部署、参数热改、多路汇聚，并把每一步验证记录下来。':
+    'L1 busca «entender y atreverse a juzgar»: saber que hay unas 40 soluciones listas para alternar, que la IA puede generar una solución, y haber instalado una uno mismo. L2 busca «poder entregar»: despliegue de un canal, cambio de parámetros en caliente, agregación multicanal, registrando cada verificación.',
+  'L1 约 3 小时 / L2 2–3 天': 'L1 ~3 horas / L2 2–3 días',
+  'L1：园区 / 门店 / 工厂 / 仓库 / 养老机构的项目负责人与采购决策人':
+    'L1: responsables de proyecto y decisores de compra en parques / tiendas / fábricas / almacenes / residencias',
+  'RK3576 NPU、8GB 内存、约 6 TOPS，低功耗、预算友好。几路视频汇聚与推理够用，由 solution-cli 完成部署。':
+    'NPU RK3576, 8 GB de RAM, ~6 TOPS: bajo consumo y ajustado al presupuesto. Suficiente para agregar e inferir unos pocos canales; el despliegue lo hace solution-cli.',
+  'RTSP 推流': 'Streaming RTSP',
+  'USB-C 5V2A 供电、支持 PoE、带三脚架螺纹与磁吸。Console 应用画廊里装一个应用就能出结果，是 L1 学员亲手实操的那一台。':
+    'Alimentación USB-C 5V2A, compatible PoE, con rosca de trípode y montaje magnético. Instala una app de la galería Console y obtén resultados: la unidad que los alumnos L1 manejan ellos mismos.',
+  'reCamera 2002 Basic 视觉 AI 一体机': 'Todo-en-uno de visión IA reCamera 2002 Basic',
+  'reCamera 2002 HQ PoE 相机': 'Cámara reCamera 2002 HQ PoE',
+  'reCamera 2002 系列': 'Serie reCamera 2002',
+  'reCamera Console 应用画廊': 'Galería de apps reCamera Console',
+  'reCamera → RTSP / 画廊应用 → 边缘主机': 'reCamera → RTSP / apps de galería → host edge',
+  'reComputer Super J4012 边缘主机': 'Host edge reComputer Super J4012',
+  'reComputer Super J4012（114110314，多路可选）':
+    'reComputer Super J4012 (114110314, opcional multicanal)',
+  'solution-cli 安装、Agent 宿主挂载、人用 App 与 AI 用 CLI 的分工、断网降级':
+    'Instalación de solution-cli, montaje del host del Agent, reparto entre la App humana y la CLI de IA, degradación sin conexión',
+  '一台相机 + 一台主机就能跑通一条视觉链路；不同档位对应不同的路数与算力。':
+    'Una cámara + un host recorren toda una cadena de visión; cada nivel corresponde a distinto número de canales y potencia.',
+  '不做 NVR 录像与长期存储方案': 'Sin grabación NVR ni diseño de almacenamiento a largo plazo',
+  不包含人脸身份识别与生物特征追踪: 'Sin identificación facial ni seguimiento biométrico',
+  '不承诺特定场景下的识别准确率，受光照、距离、遮挡与场景复杂度影响':
+    'No se promete precisión de reconocimiento en escenas concretas; depende de luz, distancia, oclusión y complejidad',
+  不用于毫秒级生命安全制动控制: 'No para control de frenado de seguridad vital en milisegundos',
+  '五步装一个应用 → 我的项目选型 4 问 → 总结答疑':
+    'Instalar una app en cinco pasos → 4 preguntas de selección de mi proyecto → cierre y preguntas',
+  '五步装应用 · 推流进边缘主机': 'Instalación de app en cinco pasos · streaming al host edge',
+  '交付：方案 + BOM + 部署计划、现场验证记录（部署成功或明确定位失败）、复盘。不做人脸识别，不做模型训练与量化。':
+    'Entrega: solución + BOM + plan de despliegue, registro de verificación en sitio (éxito o fallo claramente localizado), retrospectiva. Sin reconocimiento facial, sin entrenamiento ni cuantización de modelos.',
+  '产出 AI 需求卡与核对记录、亲手装好的一个应用、每人一份选型 4 问初判。':
+    'Resultados: tarjeta de requisitos IA con registro de comprobación, una app instalada a mano, y un primer juicio por persona de las 4 preguntas.',
+  '亲手体验：五步装一个应用': 'Práctica: instalar una app en cinco pasos',
+  '亲手在 reCamera 上走通五步，装好一个应用':
+    'Recorre los cinco pasos en un reCamera y termina de instalar una app',
+  '亲手装应用 + 4 问初判': 'Instalar una app a mano + primer juicio de 4 preguntas',
+  '关键转折点 · 从「装一个应用」到「交付一条链路」':
+    'Punto de giro · de «instalar una app» a «entregar una cadena completa»',
+  '判断单点位一体机、轻量边缘主机、高算力主机该怎么选':
+    'Juzgar cómo elegir entre todo-en-uno de un punto, hosts edge ligeros y hosts de alta potencia',
+  '单点位 AI 一体机 · 学员亲手装应用':
+    'Todo-en-uno IA de un punto · los alumnos instalan apps ellos mismos',
+  '单点位 AI 一体机，镜头与算力在同一台设备里':
+    'Todo-en-uno IA de un punto: lente y computación en el mismo equipo',
+  '单点位的目标检测、分类、计数与文字识别':
+    'Detección, clasificación, conteo y reconocimiento de texto en un punto',
+  '单路部署流程、verify_required、退出码与排障上限':
+    'Flujo de despliegue de un canal, verify_required, códigos de salida y límites de diagnóstico',
+  '参数分层、可热改项与必须重启的项，人机分工的护栏':
+    'Capas de parámetros, elementos cambiables en caliente frente a los que requieren reinicio, y barreras humano-máquina',
+  '参数热改与护栏 → 多路 RTSP 汇聚 → 项目收尾与复盘':
+    'Cambio en caliente y barreras → agregación RTSP multicanal → cierre del proyecto y retrospectiva',
+  参数热改与管理: 'Cambio en caliente y gestión de parámetros',
+  '另配 PoE 交换机、千兆路由器、便携显示器与 Cat6 跳线；场景模拟物料包（工件、安全帽标贴、文字卡、二维码）用于搭建检测场景。':
+    'Además switch PoE, router gigabit, monitor portátil y latiguillos Cat6; un kit de simulación de escenas (piezas, pegatinas de casco, tarjetas de texto, códigos QR) monta escenas de detección.',
+  '可选 · 展示产品线算力上限': 'Opcional · muestra el techo de potencia de la línea',
+  '含 Console 装应用步骤、推流参数、verify 结果与排障过程；多路时记录码率与算力占用。':
+    'Incluye pasos de instalación de apps en Console, parámetros de streaming, resultados de verify y diagnóstico; en multicanal, registrar bitrate y uso de computación.',
+  '含相机档位、主机档位、必需配件与可选配件，标注兼容性评级（VERIFIED / REQUIRES_ADAPTER / INCOMPATIBLE）与成本量级。':
+    'Cubre niveles de cámara y de host, accesorios obligatorios y opcionales, con calificaciones de compatibilidad (VERIFIED / REQUIRES_ADAPTER / INCOMPATIBLE) y magnitud de coste.',
+  '固定机位 · 模拟现场高低位视角': 'Montaje fijo · simula puntos de vista altos y bajos de sitio',
+  '在 reCamera 上亲手装好一个应用并看到效果': 'Instalar una app en un reCamera y ver el efecto',
+  '场景、工况、约束、验收的完整描述与黄金追问：室内外、光照、距离、要不要利旧':
+    'Descripción completa de escenario, condiciones de operación, restricciones y aceptación, más preguntas doradas: interior/exterior, luz, distancia, reutilización de equipos',
+  '多机位主力 · PoE 单线供电推流':
+    'Caballo de batalla multicámara · PoE un solo cable para energía y streaming',
+  '多机位主力，PoE 单线供电推流':
+    'Caballo de batalla multicámara, PoE un solo cable para energía y streaming',
+  '多路 RTSP 接入边缘主机、码率与算力取舍，最后提交自己项目的收尾复盘':
+    'RTSP multicanal al host edge, compensaciones de bitrate y computación, y al final una retrospectiva de ciclo cerrado de tu propio proyecto',
+  多路汇聚与项目复盘: 'Agregación multicanal y retrospectiva del proyecto',
+  '多路相机的 RTSP 汇聚与边缘推理': 'Agregación RTSP de varias cámaras e inferencia edge',
+  '完成单路部署与参数热改，并能复现':
+    'Completar despliegue de un canal y cambios en caliente, de forma reproducible',
+  '工具链与环境 → 需求工程与黄金追问 → 方案探索与工况诊断':
+    'Cadena de herramientas y entorno → ingeniería de requisitos y preguntas doradas → exploración de soluciones y diagnóstico de condiciones',
+  应对真实光照与误报: 'Lidiar con luz real y falsas alarmas',
+  '开场演示：镜头前先看效果': 'Demo inicial: ver primero el efecto ante la lente',
+  '必需 / 可选配件、兼容性评级（VERIFIED / REQUIRES_ADAPTER / INCOMPATIBLE）、成本量级':
+    'Accesorios obligatorios / opcionales, calificaciones de compatibilidad (VERIFIED / REQUIRES_ADAPTER / INCOMPATIBLE), magnitud de coste',
+  '把场景、工况、约束、验收写成一页需求；AI 给出的方案与设备清单逐条回方案门户核对，留下差异记录。':
+    'Escribir escenario, condiciones, restricciones y aceptación en un requisito de una página; comprobar la solución y lista de equipos de la IA línea a línea en el portal de soluciones, dejando registro de diferencias.',
+  '把多路相机汇聚到边缘主机，走通 RTSP 接入':
+    'Agregar varias cámaras al host edge y dejar funcionando la ingestión RTSP',
+  '把现场需求写成 AI 能用的需求卡，拿到方案与设备清单':
+    'Escribir los requisitos de sitio en una tarjeta que la IA pueda usar y obtener solución y lista de equipos',
+  '提需求 + 档位': 'Plantear requisitos + niveles',
+  '提需求 → 方案 → BOM → 部署 → 热改':
+    'Plantear requisitos → solución → BOM → despliegue → cambio en caliente',
+  '方案门户约 40 个行业案例 + 选型配置器，先建立「不用从零开发」的认知':
+    'Unos 40 casos sectoriales más un configurador de selección en el portal, para establecer primero la idea de «no hace falta desarrollar desde cero»',
+  核心链路: 'Cadena central',
+  '检测 / 分类 / 文字识别 / 计数，配行业例子与误报边界':
+    'Detección / clasificación / reconocimiento de texto / conteo, con ejemplos sectoriales y límites de falsas alarmas',
+  '模块 3–4': 'Módulos 3–4',
+  '模块 5–6': 'Módulos 5–6',
+  '模型训练、量化部署、源码级改造不在课程内，由 AI 辅助或专业团队承接':
+    'El entrenamiento de modelos, el despliegue cuantizado y la modificación a nivel de código quedan fuera del curso, a cargo de asistencia IA o equipos especializados',
+  '每组一张需求卡，讲师逐组投屏让 AI 输出方案、设备与成本量级':
+    'Una tarjeta de requisitos por grupo; el instructor proyecta cada grupo por turnos mientras la IA genera solución, equipos y magnitud de coste',
+  '每组写需求卡让 AI 出方案 → 一体机 / 轻量主机 / 高算力主机怎么选':
+    'Cada grupo escribe una tarjeta de requisitos para que la IA genere una solución → cómo elegir entre todo-en-uno / host ligero / host de alta potencia',
+  '每组走通登录 → 应用页 → 安装 → 启用 → 调试，再完成选型 4 问初判':
+    'Cada grupo recorre inicio de sesión → página de app → instalar → habilitar → ajustar y luego completa un primer juicio de las 4 preguntas de selección',
+  '现场打开一个已装好的应用，让人先看到「它真的认得出来」':
+    'Abrir en sitio una app ya instalada para que primero se vea que «realmente reconoce»',
+  '用 AI 完成方案检索、BOM 选型与部署验证':
+    'Usar la IA para búsqueda de soluciones, selección de BOM y verificación de despliegue',
+  '用 AI 调方案、选设备、做部署': 'Usar la IA para ajustar soluciones, elegir equipos y desplegar',
+  '用 AI 调方案、选设备、做部署：单点位用 reCamera 一体机即装即用，多路汇聚上边缘主机，每一步产出都由人验证。':
+    'Usar la IA para ajustar soluciones, elegir equipos y desplegar: los puntos únicos usan el todo-en-uno reCamera instalar-y-usar, la agregación multicanal va a un host edge, y cada resultado lo verifica una persona.',
+  画廊装应用并启用: 'Instalar y habilitar apps desde la galería',
+  '登录 Console': 'Iniciar sesión en Console',
+  '看懂视觉 AI，判断该不该做': 'Entender la IA de visión y juzgar si conviene hacerlo',
+  '看现成方案 + 提一次需求 + 亲手装一个应用':
+    'Ver soluciones listas + plantear un requisito + instalar una app',
+  '约 3 小时 · 7 个环节 · 看方案、提需求、亲手装一个应用':
+    'Unas 3 horas · 7 pasos · ver soluciones, plantear requisitos, instalar una app',
+  '给出兼容性核对结论，并留下验证记录':
+    'Dar conclusiones de comprobación de compatibilidad y dejar registros de verificación',
+  '装应用很快，但交付要考虑机位、供电、码率、网络与多路汇聚。哪一步 AI 说得对、哪一步必须到现场看，是这门课真正要教会的东西。':
+    'Instalar una app es rápido, pero la entrega debe considerar ubicación de cámara, energía, bitrate, red y agregación multicanal. Qué pasos acierta la IA y cuáles deben verse en sitio es lo que este curso realmente enseña.',
+  '视觉 AI 能做什么': 'Qué puede hacer la IA de visión',
+  '视觉分析用于辅助决策与事件告警，不用于毫秒级生命安全控制；课堂与交付均不包含人脸身份识别。':
+    'El análisis visual apoya la toma de decisiones y las alarmas de eventos, no el control de seguridad vital en milisegundos; ni la clase ni la entrega incluyen identificación facial.',
+  '设备与平台：旧 / 新、单路 / 多路':
+    'Equipos y plataformas: antiguo / nuevo, un canal / multicanal',
+  '设备管理 API': 'API de gestión de equipos',
+  '说清检测 / 分类 / 识别 / 计数各能解决什么问题':
+    'Decir qué resuelven cada uno de detección / clasificación / reconocimiento / conteo',
+  '说清视觉 AI 能做什么、不能做什么，边界在哪':
+    'Decir qué puede y qué no puede la IA de visión, y dónde están los límites',
+  '读懂 AI 的答案：一体机 / 轻量主机 / 高算力主机的档位与成本量级':
+    'Leer la respuesta de la IA: niveles y magnitud de coste de todo-en-uno / hosts ligeros / hosts de alta potencia',
+  '读懂并验证 AI 给出的方案、BOM 与成本量级':
+    'Leer y verificar la solución, BOM y magnitud de coste de la IA',
+  '调试效果、按需推流': 'Ajustar el efecto, streaming bajo demanda',
+  '轻量边缘主机 · 几路以内汇聚与推理':
+    'Host edge ligero · agregación e inferencia de pocos canales',
+  '轻量边缘主机，几路以内一台搞定': 'Host edge ligero: una unidad cubre pocos canales',
+  '迷你三脚架（114993412）': 'Mini trípode (114993412)',
+  部署交付与多路汇聚: 'Entrega de despliegue y agregación multicanal',
+  部署验证记录与复盘: 'Registro de verificación de despliegue y retrospectiva',
+  '镜头前看效果 → 视觉 AI 能做什么 → 约 40 个案例与选型配置器':
+    'Ver el efecto ante la lente → qué puede hacer la IA de visión → unos 40 casos y un configurador de selección',
+  '门店客流、园区安全、仓储物流、养老看护等场景的事件告警':
+    'Alarmas de eventos para afluencia de tiendas, seguridad de parques, logística de almacenes, cuidado de mayores y escenas similares',
+  '需求 → 方案 → BOM → 部署 → 参数热改 → 验证':
+    'Requisitos → solución → BOM → despliegue → cambio en caliente → verificación',
+  '项目分享、扫码带走学员手册、预告 L2 的部署与验证':
+    'Compartir proyectos, escanear para llevar el manual del alumno, anticipo del despliegue y verificación de L2',
+  '高算力主机 · 多路高帧率可选':
+    'Host de alta potencia · multicanal de alta tasa de fotogramas opcional',
+  '高算力主机，多路高帧率与大模型可选':
+    'Host de alta potencia, con multicanal de alta tasa de fotogramas y modelos grandes opcionales',
+  // M5
+  'Home Assistant（L2 看板）': 'Home Assistant (panel L2)',
+  'L1 · I2C 接 Wio，营内不配 Beginner Kit 整板':
+    'L1 · I2C al Wio; en el campamento no se entrega la placa completa del Beginner Kit',
+  'L1 一块屏就能上；L2 才需要节点、网关与看板三段。':
+    'L1 arranca con una pantalla; solo L2 necesita las tres etapas de nodo, gateway y panel.',
+  'L1 体验档 · 彩色屏 + Wi-Fi，气象站上屏':
+    'Nivel de experiencia L1 · pantalla a color + Wi-Fi, estación meteorológica en pantalla',
+  'L1 体验档：最快看到「测什么 → 数据上屏」':
+    'Nivel de experiencia L1: la vía más rápida para ver «qué medir → datos en pantalla»',
+  'L1 带走 AI 需求卡与选型 4 问初判；L2 交付节点分配表、部署验证记录与告警配置，并提交复盘。':
+    'L1 se lleva una tarjeta de requisitos IA y un primer juicio de las 4 preguntas de selección; L2 entrega tabla de asignación de nodos, registros de verificación de despliegue y configuración de alarmas, más una retrospectiva.',
+  'L1 的目标是「看懂并敢判断」：知道测什么、怎么传、数据去哪，亲手让读数上屏。L2 的目标是「能交付」：把节点接进网关、把数据接出看板、把告警配到能用。':
+    'L1 busca «entender y atreverse a juzgar»: saber qué medir, cómo se transmite y adónde van los datos, y poner las lecturas en pantalla uno mismo. L2 busca «poder entregar»: conectar nodos al gateway, sacar datos a un panel y configurar alarmas hasta que sean útiles.',
+  'L1 约 3 小时 / L2 约 2 天': 'L1 ~3 horas / L2 ~2 días',
+  'L1 走 Wi-Fi 上屏，不需要网关；L2 才进入 LoRaWAN 的节点、网关与平台。':
+    'L1 muestra en pantalla por Wi-Fi, sin gateway; solo L2 entra en nodos, gateways y plataformas LoRaWAN.',
+  'L1：农业园区 / 温室 / 果园 / 仓储 / 市政水务 / 园区运营的项目负责人与采购决策人':
+    'L1: responsables de proyecto y decisores de compra en parques agrícolas / invernaderos / huertos / almacenes / agua municipal / operación de parques',
+  'L2 · 土壤水分 / EC / 温度三合一': 'L2 · humedad de suelo / EC / temperatura 3 en 1',
+  'L2 · 本地 HA 看板与阈值告警': 'L2 · panel HA local y alarmas por umbral',
+  'L2 · 空气温湿度与 CO₂ 节点': 'L2 · nodo de temperatura/humedad de aire y CO₂',
+  'L2 · 节点汇聚与上行': 'L2 · agregación de nodos y enlace ascendente',
+  'L2 主线：土壤水分 / EC / 温度': 'Línea principal L2: humedad de suelo / EC / temperatura',
+  'L2 主线：空气温湿度与 CO₂': 'Línea principal L2: temperatura/humedad de aire y CO₂',
+  'L2：把节点数据汇聚上行': 'L2: agregar datos de nodos y enviarlos por el enlace ascendente',
+  'L2：本地 HA 看板与告警': 'L2: panel HA local y alarmas',
+  'LoRaWAN 传感网': 'Red de sensores LoRaWAN',
+  'LoRaWAN 无线节点，测空气温湿度与 CO₂，电池供电、免布线。课堂上作为「室内环境」那一类点位的主力节点。':
+    'Nodo inalámbrico LoRaWAN que mide temperatura/humedad de aire y CO₂, a pilas y sin cableado. En clase es el nodo principal para puntos de «ambiente interior».',
+  'LoRaWAN 网关是区域中心：节点把数据发给它，它再上行到平台。课堂上看清「节点 → 网关 → 平台 → 看板」这条链。':
+    'El gateway LoRaWAN es el centro regional: los nodos le envían datos y él los sube a la plataforma. En clase se ve clara la cadena «nodo → gateway → plataforma → panel».',
+  'LoRaWAN 节点入网、网关回传与云端解码':
+    'Alta de nodos LoRaWAN, retorno del gateway y decodificación en la nube',
+  'LoRaWAN 链路 + 看板': 'Enlace LoRaWAN + panel',
+  'LoRaWAN 频段（AS923 / EU868 / US915）是采购决策，不可配置互换':
+    'Las bandas LoRaWAN (AS923 / EU868 / US915) son una decisión de compra, no intercambiables por configuración',
+  'Open API 深度集成、模型训练与源码级改造不在课程内':
+    'La integración profunda de Open API, el entrenamiento de modelos y la modificación a nivel de código fuente quedan fuera del curso',
+  'RS485 / 4G / LoRaWAN / Wi-Fi 四条链路对比，各自适合什么点位、数据去哪':
+    'Comparación de los cuatro enlaces RS485 / 4G / LoRaWAN / Wi-Fi: qué puntos conviene a cada uno y adónde van los datos',
+  'SenseCAP M2 LoRaWAN 网关': 'Gateway LoRaWAN SenseCAP M2',
+  'SenseCAP M2 LoRaWAN 网关（L2）': 'Gateway LoRaWAN SenseCAP M2 (L2)',
+  'SenseCAP M2 网关': 'Gateway SenseCAP M2',
+  'SenseCAP S2103 / S2105（L2 主线）': 'SenseCAP S2103 / S2105 (línea principal L2)',
+  'SenseCAP S2103 CO₂ 温湿度节点（L2）': 'Nodo SenseCAP S2103 de CO₂ y temperatura/humedad (L2)',
+  'SenseCAP S2103 环境节点': 'Nodo ambiental SenseCAP S2103',
+  'SenseCAP S2105 土壤三合一节点（L2）': 'Nodo de suelo 3 en 1 SenseCAP S2105 (L2)',
+  'SenseCAP S2105 土壤节点': 'Nodo de suelo SenseCAP S2105',
+  'Wio Terminal + 独立 Grove 模块': 'Wio Terminal + módulos Grove independientes',
+  'Wio Terminal + 独立 Grove 温湿度 / 气压模块（L1）':
+    'Wio Terminal + módulos Grove de temperatura/humedad / presión (L1)',
+  'Wio Terminal 与 Grove 传感器模块': 'Wio Terminal y módulos de sensores Grove',
+  'Wio Terminal 套件是体验与评估载体，工业部署需 S210x 节点加网关链路':
+    'El kit Wio Terminal es un vehículo de experiencia y evaluación; el despliegue industrial necesita nodos S210x más enlace de gateway',
+  'Wio Terminal 自带 2.4 吋彩屏与 Wi-Fi，接上独立的温湿度、气压模块就能在本机显示读数。营内不配 Grove Beginner Kit 整板，只按官方图讲一句。':
+    'El Wio Terminal trae pantalla a color de 2,4 pulgadas y Wi-Fi; con módulos independientes de temperatura/humedad y presión muestra lecturas en el propio equipo. En el campamento no se entrega la placa Grove Beginner Kit completa: solo una frase sobre el diagrama oficial.',
+  'Wio Terminal（L1 体验档）': 'Wio Terminal (nivel de experiencia L1)',
+  'reComputer RK3576-0864（L2 · HA 看板）': 'reComputer RK3576-0864 (L2 · panel HA)',
+  'solution-cli 安装与环境；逐一认识 S2103 / S2105 / M2 网关，建立设备角色表':
+    'Instalación y entorno de solution-cli; conocer uno a uno S2103 / S2105 / gateway M2 y crear una tabla de roles de equipos',
+  '上报间隔与阈值热改；阈值 / 趋势突变 / 设备离线 / 电量低四级告警与通知渠道':
+    'Cambio en caliente del intervalo de reporte y umbrales; cuatro niveles de alarma —umbral / salto de tendencia / equipo offline / batería baja— y canales de notificación',
+  '不做传感器校准实验室级标定，读数按出厂量程使用':
+    'Sin calibración de sensores de grado laboratorio; las lecturas se usan dentro del rango de fábrica',
+  '不包含声音 / 噪声检测': 'Sin detección de sonido / ruido',
+  '不包含烟感 / 烟雾报警与消防合规相关设计':
+    'Sin detección de humo / alarma de humo ni diseño de cumplimiento contra incendios',
+  不包含视频录像与视觉识别: 'Sin grabación de vídeo ni reconocimiento visual',
+  '不承诺在无信号、极端温湿度或强电磁环境下的稳定通信':
+    'No se promete comunicación estable sin señal, con temperatura/humedad extremas o entornos electromagnéticos fuertes',
+  '与 M1 共用同一台底座，跑 Home Assistant 做本地看板与阈值告警。数据留在内网，适合不希望上公网的客户。':
+    'Comparte la misma unidad base con M1, ejecutando Home Assistant para panel local y alarmas por umbral. Los datos quedan en la intranet: ideal para clientes que no quieren la red pública.',
+  '交付：节点分配表、方案与 BOM、部署验证记录、告警配置、复盘。不含声音 / 噪声、烟感、视频录像。':
+    'Entrega: tabla de asignación de nodos, solución y BOM, registro de verificación de despliegue, configuración de alarmas, retrospectiva. Sin sonido / ruido, humo ni grabación de vídeo.',
+  '产出 AI 需求卡与核对记录、亲手搭出的模拟气象站、每人一份选型 4 问初判。':
+    'Resultados: tarjeta de requisitos IA con registro de comprobación, una estación meteorológica simulada montada a mano, y un primer juicio por persona de las 4 preguntas.',
+  '亲手体验：搭一个模拟气象站': 'Práctica: montar una estación meteorológica simulada',
+  '亲手搭 + 4 问初判': 'Montar a mano + primer juicio de 4 preguntas',
+  '亲手搭一个模拟气象站，让温度、湿度、气压上屏':
+    'Monta a mano una estación meteorológica simulada y muestra temperatura, humedad y presión en pantalla',
+  '亲手让模拟气象站显示温度、湿度、气压':
+    'Haz que la estación simulada muestre temperatura, humedad y presión',
+  '体验档一块屏就能看到读数；工业档要节点、网关与看板三段才成一条链路。':
+    'El nivel de experiencia muestra lecturas en una pantalla; el industrial necesita nodo, gateway y panel —tres etapas— para formar una cadena.',
+  '关键转折点 · 从「看到读数」到「能长期跑」':
+    'Punto de giro · de «ver lecturas» a «operar a largo plazo»',
+  '写清监测参数、点位、上报周期、供电联网条件与验收标准；AI 给的方案逐条回方案门户核对。':
+    'Escribir con claridad parámetros de monitoreo, puntos, intervalo de reporte, condiciones de energía/red y criterios de aceptación; comprobar la solución IA línea a línea en el portal.',
+  写清监测参数与点位: 'Escribir con claridad parámetros de monitoreo y puntos',
+  '农业 / 仓储 / 市政 / 工业四类场景，传感器分类与「测什么 → 管什么」；T1000-E 现场演示':
+    'Cuatro familias de escenas —agricultura / almacenes / municipal / industrial—, taxonomía de sensores y «qué medir → qué gestionar»; demo en vivo del T1000-E',
+  '农业园区、温室、仓储、市政水务、园区运营等场景':
+    'Parques agrícolas, invernaderos, almacenes, agua municipal, operación de parques y escenas similares',
+  '判断 RS485 / 4G / LoRaWAN / Wi-Fi 四条链路各自适合什么点位':
+    'Juzgar qué puntos conviene a cada uno de los cuatro enlaces RS485 / 4G / LoRaWAN / Wi-Fi',
+  参数热改与多级告警: 'Cambio de parámetros en caliente y alarmas multinivel',
+  '取独立模块 → 断电接线 → 同伴互查 → 上电上屏 → 制造变化看读数':
+    'Tomar módulos independientes → cablear sin energía → revisión entre pares → encender y mostrar → provocar un cambio y observar lecturas',
+  '另配 USB-C 数据线与 Grove 连接线；T1000-E 按课堂共用 1–2 台做工业节点演示。':
+    'Además cables de datos USB-C y cables Grove; 1–2 unidades T1000-E compartidas por clase demuestran nodos industriales.',
+  '含节点型号、网关、频段、防护等级与配件，标注量程精度与成本量级。':
+    'Cubre modelos de nodo, gateway, banda, grado IP y accesorios, con rango/precisión y magnitud de coste.',
+  告警配置与复盘: 'Configuración de alarmas y retrospectiva',
+  回方案门户核对频段与量程: 'Comprobar banda y rango en el portal de soluciones',
+  '土壤三合一节点，探针插入土层测水分、EC 与温度，IP 防护适合户外长期部署。对应「农业园区」那一类点位。':
+    'Nodo de suelo 3 en 1: la sonda insertada en el suelo mide humedad, EC y temperatura; la protección IP sirve para despliegue exterior prolongado. Corresponde a puntos de «parque agrícola».',
+  '在温室、河道、库房布 LoRaWAN 传感网：节点、网关、看板、告警串成一条线。':
+    'Tender una red de sensores LoRaWAN en invernaderos, cauces y almacenes: nodo, gateway, panel y alarmas en una sola línea.',
+  '在温室、河道、库房布一张 LoRaWAN 传感网：节点 → 网关 → 看板 → 告警，端到端交付。':
+    'Tender una red de sensores LoRaWAN en invernaderos, cauces y almacenes: nodo → gateway → panel → alarmas, entrega de extremo a extremo.',
+  '完成节点入网、网关回传与数据解码':
+    'Completar alta de nodos, retorno del gateway y decodificación de datos',
+  '工具链与设备清点 → 需求工程 → 方案探索 → BOM 选型与频段核对':
+    'Cadena de herramientas e inventario de equipos → ingeniería de requisitos → exploración de soluciones → selección de BOM y comprobación de banda',
+  工具链认知与设备清点: 'Conocimiento de la cadena de herramientas e inventario de equipos',
+  '开场演示：气象站已经在报数': 'Demo inicial: la estación meteorológica ya está reportando',
+  '把 LoRaWAN 节点接进网关，数据上看板并配阈值告警':
+    'Conectar nodos LoRaWAN al gateway, llevar datos a un panel y configurar alarmas por umbral',
+  把数据接出来做看板与多级告警: 'Extraer los datos para paneles y alarmas multinivel',
+  '把自己的点位从需求做到验证，提交节点分配表与复盘':
+    'Llevar tus propios puntos de requisitos a verificación, entregando tabla de asignación de nodos y retrospectiva',
+  接出数据做阈值告警: 'Extraer datos para alarmas por umbral',
+  '接线、上电、上屏、制造变化 → 我的项目选型 4 问 → 总结答疑':
+    'Cablear, encender, mostrar, provocar un cambio → 4 preguntas de selección de mi proyecto → cierre y preguntas',
+  '提需求 + 四条链路': 'Plantear requisitos + cuatro enlaces',
+  '提需求 → 方案 → BOM → 频段与防护核对':
+    'Plantear requisitos → solución → BOM → comprobación de banda y protección',
+  '搜农业环境监测 / 气象 / 定位 / 震动四类方案，看户外、偏远、断网工况下的可行性':
+    'Buscar cuatro familias de soluciones —monitoreo ambiental agrícola / meteorología / posicionamiento / vibración— y ver viabilidad en condiciones exteriores, remotas y sin conexión',
+  '数据接出到看板、阈值与离线告警':
+    'Extracción de datos a paneles, alarmas por umbral y sin conexión',
+  '方案门户走读四个方案：气象站、农业环境监测、室内外定位、震动检测':
+    'Recorrer cuatro soluciones en el portal: estación meteorológica, monitoreo ambiental agrícola, posicionamiento interior/exterior, detección de vibración',
+  '本地 ChirpStack / 自建看板属进阶延伸，不是必做交付':
+    'ChirpStack local / paneles propios son extensiones avanzadas, no entregables obligatorios',
+  '模块 0–3': 'Módulos 0–3',
+  '模块 4–6': 'Módulos 4–6',
+  '每个节点的位置、测量项、上报间隔、入网状态与解码结果，以及 verify 与排障过程。':
+    'Ubicación, elementos de medición, intervalo de reporte, estado de alta y resultados de decodificación de cada nodo, más el proceso de verify y diagnóstico.',
+  '每人完成选型 4 问初判，项目分享，扫码带走学员手册，预告 L2':
+    'Cada persona completa un primer juicio de las 4 preguntas de selección, comparte proyectos, escanea para llevar el manual del alumno y recibe un anticipo de L2',
+  '每组一张需求卡，按「AI 说法 → 官方页面写法 → 结论 → 证据 URL」逐条验真':
+    'Una tarjeta de requisitos por grupo, verificando línea a línea como afirmación IA → redacción oficial → conclusión → URL de evidencia',
+  '每组写需求卡让 AI 出方案 → RS485 / 4G / LoRaWAN / Wi-Fi 怎么选':
+    'Cada grupo escribe una tarjeta de requisitos para que la IA genere una solución → cómo elegir entre RS485 / 4G / LoRaWAN / Wi-Fi',
+  '气象站报数 → 四类场景与传感器 → 四个现成方案':
+    'Reporte de la estación meteorológica → cuatro familias de escenas y sensores → cuatro soluciones listas',
+  '独立 Grove 温湿度 / 气压模块': 'Módulos Grove independientes de temperatura/humedad / presión',
+  环境感知能做什么: 'Qué puede hacer el sensado ambiental',
+  '环境数据用于监测与告警辅助，不用于生命安全控制；涉及烟感、消防的场景不属于本课程范围。':
+    'Los datos ambientales apoyan monitoreo y asistencia de alarmas, no control de seguridad vital; las escenas de humo y protección contra incendios quedan fuera del curso.',
+  '现场打开搭好的模拟气象站，Wio 屏与 HA 面板实时刷新，先看到「数据真的在动」':
+    'Abrir en sitio la estación simulada ya montada, con la pantalla Wio y el panel HA actualizándose en vivo, para ver primero que «los datos realmente se mueven»',
+  '监测场景、点位、工况、约束、验收；四问：测什么参数、多久报一次、供电联网条件、数据给谁看':
+    'Escenario de monitoreo, puntos, condiciones, restricciones, aceptación; cuatro preguntas: qué parámetros, cada cuánto reportar, condiciones de energía/red, quién ve los datos',
+  '看懂环境监测，判断该不该做': 'Entender el monitoreo ambiental y juzgar si conviene hacerlo',
+  '看现成方案 + 提一次需求 + 亲手搭一个气象站':
+    'Ver soluciones listas + plantear un requisito + montar una estación meteorológica',
+  稳稳接进看板: 'Llevarlos con estabilidad al panel',
+  '空气温湿度、CO₂、土壤水分 / EC / 温度等环境参数采集':
+    'Recolección de parámetros ambientales como temperatura/humedad de aire, CO₂, humedad / EC / temperatura de suelo',
+  '约 2 天': 'Unos 2 días',
+  '约 2 天 · 12–16h': 'Unos 2 días · 12–16 h',
+  '约 2 天 · 节点 → 网关 → 看板 → 告警的端到端交付':
+    'Unos 2 días · entrega de extremo a extremo de nodo → gateway → panel → alarmas',
+  '约 3 小时 · 7 个环节 · 看方案、提需求、亲手搭一个气象站':
+    'Unas 3 horas · 7 pasos · ver soluciones, plantear requisitos, montar una estación meteorológica',
+  约2天: 'Unos 2 días',
+  给出频段与防护等级的选型结论: 'Dar conclusiones de selección de banda y grado IP',
+  网关回传与解码: 'Retorno del gateway y decodificación',
+  '节点 OTAA 入网': 'Alta OTAA de nodos',
+  '节点 OTAA 入网 → 网关回传 → 云端解码出数 → 再把数据接出来':
+    'Alta OTAA de nodos → retorno del gateway → decodificación en nube a lecturas → y luego extraer los datos',
+  '节点 → LoRaWAN 网关 → 平台 / HA 看板': 'Nodo → gateway LoRaWAN → panel de plataforma / HA',
+  '节点 → 网关 → 看板 → 告警的端到端交付':
+    'Entrega de extremo a extremo de nodo → gateway → panel → alarmas',
+  '节点与网关选型、频段匹配、防护等级、成本量级；S2100 只作官网图认知':
+    'Selección de nodos y gateways, coincidencia de banda, grado IP, magnitud de coste; S2100 solo como imagen oficial para conocimiento',
+  '节点入网 → 网关 → 解码 → 看板 / 告警':
+    'Alta de nodos → gateway → decodificación → panel / alarmas',
+  '节点入网与解码出数 → 数据接出与看板 → 多级告警 → 项目收尾与复盘':
+    'Alta de nodos y decodificación a lecturas → extracción de datos y panel → alarmas multinivel → cierre del proyecto y retrospectiva',
+  '节点分配表、部署验证记录与复盘':
+    'Tabla de asignación de nodos, registro de verificación de despliegue y retrospectiva',
+  节点分配表与部署验证记录: 'Tabla de asignación de nodos y registro de verificación de despliegue',
+  '设备与链路：四条路怎么选': 'Equipos y enlaces: cómo elegir entre cuatro caminos',
+  '说清传感器测什么、数据怎么到看板':
+    'Decir con claridad qué miden los sensores y cómo llegan los datos al panel',
+  '说清要监测什么参数、多久报一次、数据给谁看':
+    'Decir qué parámetros monitorear, cada cuánto reportar y quién ve los datos',
+  '读数上屏只是第一步。频段对不对、防护等级够不够、电池能撑多久、断网了数据还在不在——这些才是环境监测项目真正会翻车的地方。':
+    'Mostrar lecturas en pantalla es solo el primer paso. Si la banda es correcta, el grado IP suficiente, la batería dura y los datos sobreviven a un corte: ahí es donde los proyectos de monitoreo ambiental realmente fallan.',
+  '部署一张 LoRaWAN 传感器网络': 'Desplegar una red de sensores LoRaWAN',
+  '部署与验证：节点入网到看板': 'Despliegue y verificación: del alta de nodos al panel',
+  '采样周期通常 1–60 分钟，属低频物联，不适合毫秒级实时反馈控制':
+    'El intervalo de muestreo suele ser de 1 a 60 minutos: IoT de baja frecuencia, no apto para control de lazo cerrado en milisegundos',
+  '阈值 / 趋势突变 / 离线 / 低电量四类告警的配置，以及哪些结论 AI 给对了、哪些必须人改。':
+    'Configurar cuatro tipos de alarma —umbral / salto de tendencia / sin conexión / batería baja— y qué conclusiones acertó la IA y cuáles debe cambiar una persona.',
+  项目迁移与复盘: 'Migración del proyecto y retrospectiva',
+
+  // ── levelMeta（两档标签） ──
+  'L1 · 体验与决策': 'L1 · Experiencia y decisión',
+  '半天看懂方案，判断该不该做、要配什么':
+    'Media jornada para entender la solución y juzgar si conviene y qué equipar',
+  'L2 · 实战与交付': 'L2 · Práctica y entrega',
+  亲手部署一套能交付给客户的系统: 'Desplegar por tu cuenta un sistema entregable a un cliente',
+  // ── 2026-12 M6 定稿补译 ──
+  '在桌面机械臂上，从网页直控、主从遥操到手拖示教，最后让 AI 替你看、替你护着去抓取。':
+    'En un brazo robótico de escritorio, pasa del control directo por web y la teleoperación líder–seguidor al guiado manual, y deja que la IA vigile y proteja mientras agarra por ti.',
+  '不教机器人学：先判该用哪一档机械臂，再亲手用三种方式让它动起来，最后让 AI 替你看、替你护着去抓取。':
+    'No es una clase de robótica: primero decide qué nivel de brazo necesitas, luego muévelo tú mismo de tres maneras y al final deja que la IA vigile y proteja mientras agarra por ti.',
+  '让 AI 替你看、替你护着去抓取': 'deja que la IA vigile y proteja mientras agarra por ti',
+  'L1 约 110 分钟 / L2 核心 195 分钟 + 选做 40 分钟':
+    'L1 ~110 min / L2 núcleo 195 min + opcional 40 min',
+  'L1 不要求技术背景，但必须全程遵守安全红线；L2 须课前按环境准备指南装好 Python、uv、rebot-companion 与 TRAE，现场每个通电站点有人守断电开关':
+    'L1 no requiere formación técnica, pero exige respetar las líneas rojas de seguridad en todo momento; en L2 hay que instalar antes de la clase Python, uv, rebot-companion y TRAE según la guía de preparación del entorno, y cada estación energizada debe tener a alguien vigilando su interruptor de corte.',
+  '展厅展位与教学演示：语音/视觉交互迎宾、命名点位巡游演示':
+    'Stands de exposición y demos docentes: bienvenida interactiva por voz/visión y demos de recorrido por poses nombradas',
+  '实训与教研：主从示教采集、模仿学习推理的动手入口':
+    'Prácticas de laboratorio e investigación docente: una entrada práctica a la recogida de demostraciones líder–seguidor y a la inferencia por aprendizaje por imitación',
+  'SenseCraft Solution 方案（rebot_agent_arm）': 'Solución SenseCraft Solution (rebot_agent_arm)',
+  'armd 网页驾驶舱': 'Cabina web armd',
+  'SenseCraft Robotics（主从遥操与云端训练）':
+    'SenseCraft Robotics (teleoperación líder–seguidor y entrenamiento en la nube)',
+  '3D 沙盒 reBot Cyclops': 'Sandbox 3D reBot Cyclops',
+  'rebot-mcp 工具链（TRAE 客户端）': 'Cadena de herramientas rebot-mcp (cliente TRAE)',
+  'reBot Arm B601-DM（6 关节 + 力控夹爪，进阶档）':
+    'reBot Arm B601-DM (6 articulaciones + pinza de control de fuerza, nivel avanzado)',
+  'reCamera 2002 8GB + B4 CAN 底板 + 天线（装在夹爪上）':
+    'reCamera 2002 8GB + placa base B4 CAN + antena (montada en la pinza)',
+  'SO-ARM101 主从臂套装（入门档）': 'Kit de brazos líder–seguidor SO-ARM101 (nivel de entrada)',
+  '24V 成品电源、6 寸 G 字夹 ×2 与独立开关排插':
+    'Fuente de alimentación comercial de 24 V, dos abrazaderas en G de 6 pulgadas y regleta con interruptores independientes',
+  '第 2 个 USB 相机（双视角采数）与 3D 打印相机支架':
+    'Una segunda cámara USB (captura de datos de doble vista) y un soporte de cámara impreso en 3D',
+  '说清入门档与进阶档各能做什么、不能做什么':
+    'Explicar qué puede y qué no puede hacer cada nivel, el de entrada y el avanzado',
+  '用三种方式让机械臂动起来：网页直控、主从遥操、手拖示教':
+    'Mover el brazo de tres maneras: control directo por web, teleoperación líder–seguidor y guiado manual',
+  '把 reCamera 装到夹爪上，开启端侧检测并读懂检测框与 ArUco 位姿':
+    'Montar la reCamera en la pinza, activar la detección en el dispositivo y leer cajas de detección y poses ArUco',
+  '经 MCP 让 AI 控臂，同时知道哪些动作必须人盯着':
+    'Dejar que la IA controle el brazo vía MCP sabiendo qué acciones debe vigilar una persona',
+  '判断自己的工位该买哪一档，以及安全底线在哪':
+    'Decidir qué nivel debe comprar tu propia estación y dónde está el límite mínimo de seguridad',
+  'L1：想知道机械臂能替自己干什么、该买哪一档的创客、教师、方案商与企业决策者':
+    'L1: makers, docentes, integradores y decisores empresariales que quieren saber qué puede hacer un brazo por ellos y qué nivel comprar',
+  'L2：要把机械臂落到具体工位的方案商、工程师与进阶创客':
+    'L2: integradores, ingenieros y makers avanzados que necesitan llevar un brazo a una estación concreta',
+  准备开这门课的导师: 'Mentores que se preparan para impartir este curso',
+  安全红线卡与三种控制方式对比表:
+    'Tarjeta de líneas rojas de seguridad y tabla comparativa de los tres modos de control',
+  '沙盒通关记录与项目 1 页设想':
+    'Registros de superación del sandbox y una idea de proyecto en una página',
+  需求工作单与工位接入验证记录:
+    'Hoja de requisitos y registro de verificación de puesta en marcha de la estación',
+  采数自检表与复盘一页:
+    'Ficha de autoverificación de captura de datos y retrospectiva de una página',
+  让一台机械臂替你干活: 'Deja que un brazo robótico trabaje por ti',
+  '先判该用哪一档，再亲手让它动起来':
+    'Primero decide qué nivel usar y luego muévelo con tus propias manos',
+  '约 110 分钟': '~110 min',
+  '三种控制方式各上手一次：驾驶舱直控、主从遥操、重力补偿手拖':
+    'Probar una vez cada uno de los tres modos de control: control directo de cabina, teleoperación líder–seguidor y guiado manual con compensación de gravedad',
+  '填出两档怎么选，并按上手体验改判开场选的档位':
+    'Completar la elección entre los dos niveles y revisar el nivel elegido al inicio según la experiencia práctica',
+  '复述安全红线：断电开关在哪、首跑限速 0.3、哪台臂没有急停':
+    'Recitar las líneas rojas de seguridad: dónde está el interruptor de corte, el límite de velocidad 0.3 en la primera ejecución y qué brazo no tiene parada de emergencia',
+  把机械臂落到具体工位: 'Llevar el brazo robótico a una estación concreta',
+  '端侧视觉、示教采数与 AI 控臂，落到具体工位':
+    'Visión en el dispositivo, captura de demostraciones y control del brazo por IA, llevados a una estación concreta',
+  '核心 195 分钟 + 选做 40 分钟': 'Núcleo 195 min + opcional 40 min',
+  '开启端侧检测，读懂检测框与 ArUco 位姿':
+    'Activar la detección en el dispositivo y leer cajas de detección y poses ArUco',
+  '采 15–20 条示教，发起云端训练并加载预训模型推理':
+    'Recoger 15–20 demostraciones, lanzar el entrenamiento en la nube y cargar un modelo preentrenado para inferencia',
+  '让 AI 体检部署、设禁入区读回，再完成一次识别与抓放':
+    'Dejar que la IA revise el despliegue, defina una zona prohibida y la lea de vuelta, y luego complete una detección y un agarre-soltado',
+  '约 90 分钟（体验课 · L1 压缩版）': '~90 min (Curso de experiencia · L1 comprimido)',
   核心工具链: 'Cadena de herramientas principal',
-  '六轴从动执行臂 · 含电动夹爪与总线舵机':
-    'Brazo actuador esclavo de seis ejes · incluye garra eléctrica y servos de bus',
-  '主控示教臂 · 1:1主从遥操 · 兼容LeRobot':
-    'Brazo de enseñanza maestro · teleoperación maestro-esclavo 1:1 · compatible con LeRobot',
-  'Jetson Orin NX 16GB · 控制中枢与推理主机':
-    'Jetson Orin NX 16 GB · centro de control y host de inferencia',
-  '奥比中光Gemini 2': 'Orbbec Gemini 2',
-  'RGB-D深度相机 · 3D空间坐标定位':
-    'Cámara de profundidad RGB-D · posicionamiento de coordenadas en espacio 3D',
-  工业级独立急停按钮: 'Botón de parada de emergencia independiente de grado industrial',
-  '常闭硬件回路 · 硬切动力电 · 不接软件':
-    'Circuito de hardware normalmente cerrado · corte físico de energía de motores · sin conexión a software',
-  '本课程以「六轴桌面机械臂 + 多模态感知 + 边缘算力」为核心教具，覆盖从遥操到 3D 抓取的整条流程。':
-    'Este curso emplea como material didáctico central el «brazo robótico de escritorio de seis ejes + percepción multimodal + cómputo en el borde», cubriendo toda la cadena desde la teleoperación hasta la captura 3D.',
-  '6+1自由度开源从动机械臂成品，含电动夹爪与总线舵机':
-    'Brazo robótico esclavo de código abierto terminado de 6+1 grados de libertad, incluye garra eléctrica y servos de bus',
-  '受控从臂，响应指令执行动作与抓取；配 48V/600W 工业级开关电源独立稳压供电，需使用 6 寸 G 字夹物理紧固于实验台防止动作倾倒。':
-    'Brazo seguidor que ejecuta movimientos y agarres; alimentado por fuente industrial estabilizada de 48 V / 600 W, requiriendo fijación al banco con mordaza de 6 pulgadas para evitar vuelcos.',
-  'reBot DevArm B601-RS机械臂': 'Brazo robótico reBot DevArm B601-RS',
-  '6自由度模块化主控示教臂，兼容LeRobot':
-    'Brazo de enseñanza maestro modular de 6 grados de libertad, compatible con LeRobot',
-  '主控示教端，手动引导操作并驱动从臂实时镜像动作，实现 1:1 主从位姿镜像映射；配备 12V/2A 多国插脚电源适配器独立供电，套件自带 XT30 公头线。':
-    'Brazo maestro de teleoperación para guiado manual y reflejo 1:1 de postura en tiempo real hacia el seguidor; alimentado de forma independiente con adaptador de 12 V / 2 A y cable XT30.',
-  'Star Arm 102主控示教臂': 'Brazo de enseñanza maestro Star Arm 102',
-  'Jetson Orin NX 16GB边缘算力主机': 'Host de cómputo en el borde Jetson Orin NX 16 GB',
-  '控制中枢，运行机械臂运动学解算、控制服务与大模型推理；出厂预装JetPack 6.2，需确认SenseCraft Robotics服务与Python（Pinocchio / Motorbridge SDK）运行环境就绪；19V/4.7A大功率电源适配器供电。':
-    'Central de control, ejecuta la resolución cinemática del brazo robótico, servicios de control e inferencia de grandes modelos; JetPack 6.2 preinstalado de fábrica, se requiere confirmar que el entorno de ejecución del servicio SenseCraft Robotics y Python (Pinocchio / Motorbridge SDK) esté listo; alimentado por adaptador de alta potencia de 19V/4.7A.',
-  '双目红外3D深度相机，Type-C接口': 'Cámara de profundidad 3D infrarroja estéreo, interfaz Type-C',
-  '空间三维视觉引导，直接读取物体在空间中的三维物理坐标（X, Y, Z）实现真机空间精准抓取；L3阶段需与机械臂基座坐标系完成手眼标定对齐，确保测出的坐标可被Pinocchio正确换算为关节角度。':
-    'Guía visual tridimensional espacial, lee directamente las coordenadas físicas tridimensionales (X, Y, Z) del objeto en el espacio para lograr la captura de ciclo cerrado espacial; en la etapa L3 se requiere completar la calibración ojo-mano con el sistema de coordenadas de la base del brazo robótico, asegurando que las coordenadas medidas puedan ser convertidas correctamente por Pinocchio en ángulos de articulación.',
-  '奥比中光Gemini 2 3D相机': 'Cámara 3D Orbbec Gemini 2',
-  工位图像采集端: 'Extremo de captura de imágenes en estación de trabajo',
-  '用于机械臂工位物料到位检测、工序事件触发与具身数采视觉输入；配合双机位支架实现前视/俯视多角度采集，在结构化恒定光照环境中提供状态触发信号。':
-    'Utilizado para la detección de llegada de materiales en la estación de trabajo del brazo robótico, activación de eventos de proceso y entrada visual para recolección de datos corporizados; junto con el soporte de doble cámara logra la captura desde múltiples ángulos frontal/superior, proporcionando señales de activación de estado en entornos de iluminación constante estructurada.',
-  'ET-S231广角1080P USB摄像头': 'Cámara USB gran angular 1080P ET-S231',
-  带常闭机械触点的大蘑菇头急停开关:
-    'Interruptor de parada de emergencia de cabeza de hongo grande con contactos mecánicos normalmente cerrados',
-  '安全闸门，串入动力电回路，拍下即刻硬切动力电；为独立硬件常闭回路，不接软件控制，置于操作者触手可及处。':
-    'Compuerta de seguridad, conectada en serie al circuito de alimentación de motores, al presionarlo corta inmediatamente la energía de los motores por hardware; es un circuito independiente de hardware normalmente cerrado, sin conexión a control por software, colocado al alcance del operador.',
-  '另配双机位摄像头支架（100006505）、机械臂数据采集光控箱（100094392）、reSpeaker Flex语音套件（100005504 / 100099135）、屏幕、整体电源设计、路由器等通用配件。':
-    'Se configuran por separado accesorios generales como el soporte de cámara de doble posición (100006505), la caja de control de luz para recolección de datos de brazo robótico (100094392), el kit de voz reSpeaker Flex (100005504 / 100099135), pantalla, diseño de alimentación integrado y router.',
-  '零代码动作编排 · 主从1:1镜像遥操 · 语音指令触发':
-    'Orquestación de acciones sin código · teleoperación espejo maestro-esclavo 1:1 · activación por comandos de voz',
-  开箱连接: 'Conexión inicial',
-  '主从遥操/语音指令': 'Teleoperación maestro-esclavo / comandos de voz',
-  多动作流程编排与安全确认:
-    'Orquestación de flujos de múltiples acciones y confirmación de seguridad',
-  '逆运动学解算 · 真机空间抓取全流程 · 异常处理与安全退回':
-    'Resolución de cinemática inversa · ciclo cerrado de captura espacial en robot real · manejo de anomalías y retorno de seguridad',
-  深度相机3D定位: 'Posicionamiento 3D con cámara de profundidad',
-  Pinocchio逆运动学求解: 'Resolución de cinemática inversa con Pinocchio',
-  Motorbridge驱动真机抓取: 'Captura en robot real conducida por Motorbridge',
-  '动作数据集标准 · 具身大模型 · 数字孪生仿真':
-    'Estándar de conjuntos de datos de acciones · grandes modelos corporizados · simulación de gemelos digitales',
-  遥操动作数据采集: 'Recolección de datos de acciones de teleoperación',
-  VLA模型原理理解: 'Comprensión de los principios del modelo VLA',
-  'Isaac Sim仿真验证': 'Validación por simulación con Isaac Sim',
-  '关键转折点 · 从零代码遥操演示到确定性工程抓取':
-    'Punto de inflexión clave · de la demostración de teleoperación sin código a la captura de ingeniería determinista',
-  'SenseCraft 降低了上手门槛，让学员在第一天就能跑通主从遥操与语音指令夹取；而 Python、Pinocchio 与 Motorbridge 的组合，则让系统具备确定性 3D 空间抓取的工程能力，从舞台演示走向实际工程交付。':
-    'SenseCraft rebaja la curva inicial permitiendo validar la teleoperación y el agarre por voz desde el primer día; la integración con Python, Pinocchio y Motorbridge aporta capacidades de ingeniería para el agarre espacial 3D determinista, pasando de demostraciones de escaparate a proyectos de ingeniería entregables.',
-  '另需HTTP / MQTT消息通知（工位视觉事件触发与跨系统联动）、reSpeaker Flex语音套件（自然语言指令采集与播报）。':
-    'Se requieren además notificaciones de mensajes HTTP / MQTT (activación de eventos visuales de estación de trabajo y vinculación entre sistemas) y el kit de voz reSpeaker Flex (captura y reproducción de comandos en lenguaje natural).',
-  '硬件台架清点、机械臂物理固定与上电自检、安全隔离区布置、控制中枢与网络预置、视觉采集套件与光控箱就绪':
-    'Inventario del banco de hardware, fijación física del brazo robótico y autocomprobación de encendido, disposición de zona de aislamiento de seguridad, preconfiguración del centro de control y red, preparación del kit de captura visual y caja de control de luz',
-  机械臂选型与商业取舍: 'Selección de brazo robótico y compensaciones comerciales',
-  '常见形态（直角坐标/SCARA/Delta/六轴）、速度/精度/负载/安全/成本权衡、六轴通用首选逻辑':
-    'Formas comunes (cartesiano/SCARA/Delta/seis ejes), compensaciones de velocidad/precisión/carga útil/seguridad/costo, lógica de preferencia general por seis ejes',
-  实训安全第一课与急停演练:
-    'Primera lección de seguridad práctica y ejercicio de parada de emergencia',
-  '工作空间边界划定、硬件急停物理断电原理与演练、防碰撞与慢速运行、开关机与安全复位规程':
-    'Delimitación de fronteras del espacio de trabajo, principio y ejercicio de corte físico de energía por parada de emergencia de hardware, prevención de colisiones y operación a velocidad reducida, procedimientos de encendido/apagado y reinicio de seguridad',
-  硬件急停按钮: 'Botón de parada de emergencia de hardware',
-  SenseCraft开箱与主从遥操: 'Inicio de SenseCraft y teleoperación maestro-esclavo',
-  '认识B601关节结构与接口、浏览器访问SenseCraft控制台、设备连接与基础点动、主从臂1:1镜像遥操与轨迹录制':
-    'Reconocimiento de la estructura articular e interfaces del B601, acceso a la consola SenseCraft mediante navegador, conexión de dispositivos y jogging básico, teleoperación espejo 1:1 del brazo maestro-esclavo y grabación de trayectorias',
-  语音指令控制与夹取首验: 'Control por comandos de voz y primera prueba de captura',
-  'reSpeaker麦克风阵列接入、自然语言触发预设夹取动作、阶段交付：语音指令成功触发一次夹取':
-    'Conexión del array de micrófonos reSpeaker, activación de acciones de captura preestablecidas mediante lenguaje natural, entrega de etapa: un comando de voz activa exitosamente una captura',
-  落地场景与节拍核算: 'Escenarios de implementación y cálculo de ciclo',
-  '机械臂适用场景（轻量分拣/上下料/展位互动/定点巡检）、不适用边界（>1件/秒高速量产/超重负载）、工序节拍与产能估算':
-    'Escenarios aplicables del brazo robótico (clasificación ligera/carga y descarga/interacción en stand/inspección en punto fijo), límites no aplicables (>1 pieza/seg de producción de alta velocidad/carga excesiva), cálculo de ciclo de proceso y estimación de capacidad',
-  '3D空间直觉与六轴必要性': 'Intuición espacial 3D y necesidad de seis ejes',
-  '气缸/传送带2D平面局限 vs 机械臂3D空间(X,Y,Z)+旋转姿态、3D界面理解伸展极限与奇异点死区':
-    'Limitaciones del plano 2D de cilindros/cintas transportadoras vs espacio 3D (X,Y,Z) + orientación rotacional del brazo robótico, comprensión de límites de alcance y zonas muertas de singularidad en la interfaz 3D',
-  'SenseCraft 3D预览': 'Vista previa 3D de SenseCraft',
-  动作编排与安全确认机制: 'Mecanismo de orquestación de acciones y confirmación de seguridad',
-  '多点位串联作业流程（移动→张爪→下降→夹紧→抬起→放置）、「生成→3D预览→人工确认→真机执行」确认闸门':
-    'Flujo de trabajo en serie de múltiples puntos (mover → abrir garra → descender → cerrar → levantar → colocar), compuerta de confirmación «generar → vista previa 3D → confirmación humana → ejecución en robot real»',
-  工位视觉数据采集与事件联动:
-    'Recolección de datos visuales de estación de trabajo y vinculación de eventos',
-  '光控箱恒定光照结构化环境、ET-S231摄像头工位图像采集、物料到位检测作为事件触发器、联动抓取流程、分组微场景搭建（连续3次稳定运行）':
-    'Entorno estructurado de iluminación constante en caja de control de luz, captura de imágenes de estación de trabajo con cámara ET-S231, detección de llegada de material como activador de eventos, vinculación con flujo de captura, construcción de microescenarios por grupos (ejecución estable durante 3 veces consecutivas)',
-  'ET-S231 / 光控箱 / SenseCraft': 'ET-S231 / caja de control de luz / SenseCraft',
-  深度相机3D定位与手眼对齐: 'Posicionamiento 3D con cámara de profundidad y calibración ojo-mano',
-  '单目vs深度相机、RGB-D读取物体三维物理坐标(X,Y,Z)、相机坐标系到机械臂基座坐标系手眼标定':
-    'Cámara monocular vs cámara de profundidad, lectura de coordenadas físicas tridimensionales (X,Y,Z) del objeto mediante RGB-D, calibración ojo-mano del sistema de coordenadas de cámara al sistema de coordenadas de la base del brazo robótico',
-  '奥比中光Gemini 2 / Python': 'Orbbec Gemini 2 / Python',
-  'Python调用Pinocchio工具库、输入目标坐标自动计算6关节角度、超出工作范围/解算失败异常报警与安全退回':
-    'Llamada a la librería Pinocchio mediante Python, cálculo automático de ángulos de 6 articulaciones a partir de coordenadas objetivo, alarma de anomalía y retorno de seguridad ante rango de trabajo excedido / fallo de resolución',
-  Motorbridge真机驱动与端到端抓取流程:
-    'Conducción de robot real con Motorbridge y ciclo cerrado de captura de extremo a extremo',
-  'Python调用Motorbridge SDK驱动平滑运动与夹爪控制、整合全流程：深度相机检测→Pinocchio逆解→Motorbridge驱动抓取':
-    'Llamada al SDK Motorbridge mediante Python para conducir movimiento suave y control de garra, integración del flujo completo: detección con cámara de profundidad → cinemática inversa con Pinocchio → captura conducida por Motorbridge',
-  '遥操动作数据集采集（LeRobot）':
-    'Recolección de conjunto de datos de acciones de teleoperación (LeRobot)',
-  '具身大模型数据采集逻辑、光控箱+双机位前视/俯视采集、主从遥操录制关节角度与视觉画面、LeRobot标准格式数据集':
-    'Lógica de recolección de datos para grandes modelos corporizados, captura frontal/superior con caja de control de luz + doble cámara, grabación de ángulos articulares e imágenes visuales mediante teleoperación maestro-esclavo, conjunto de datos en formato estándar LeRobot',
-  'Star Arm 102 / LeRobot / 双机位支架': 'Star Arm 102 / LeRobot / soporte de doble cámara',
-  'VLA具身大模型与Isaac Sim仿真初探':
-    'Primera aproximación a grandes modelos corporizados VLA y simulación con Isaac Sim',
-  'VLA模型输入文本+图像输出动作架构理解、Isaac Sim加载机械臂3D资产、虚拟物理碰撞与仿真控制、「先仿真后真机」开发思路':
-    'Comprensión de la arquitectura del modelo VLA (entrada de texto + imagen, salida de acciones), carga de activos 3D del brazo robótico en Isaac Sim, colisión física virtual y control de simulación, enfoque de desarrollo «primero simulación, luego robot real»',
-  '各组方案演练与配置评审、异常与失败案例复盘、演示线与工业产线工程差距总结（重复定位精度/连续运行可靠性/工业节拍/安全认证）、源码文档配置归档':
-    'Práctica de soluciones y revisión de configuraciones por grupo, revisión de casos de anomalía y fracaso, resumen de brechas de ingeniería entre línea de demostración y línea de producción industrial (precisión de posicionamiento repetible / fiabilidad de operación continua / ciclo industrial / certificación de seguridad), archivado de código fuente, documentación y configuraciones',
-  '体验课（taster）聚焦 L1 选型认知、安全规范与SenseCraft开箱遥操，不含视觉联动与3D抓取开发；实战课（workshop）覆盖 L1+L2 完整场景剖析、动作编排与工位视觉事件触发；交付课（bootcamp）全覆盖 L1+L2+L3，含确定性3D空间精准抓取与具身智能前沿探索。':
-    'El curso de iniciación (taster) se centra en el reconocimiento de selección de L1, normas de seguridad y teleoperación inicial de SenseCraft, sin incluir vinculación visual ni desarrollo de captura 3D; el curso práctico (workshop) cubre el análisis completo de escenarios L1+L2, orquestación de acciones y activación de eventos visuales de estación de trabajo; el curso de entrega (bootcamp) cubre completamente L1+L2+L3, incluyendo el ciclo cerrado de captura determinista en espacio 3D y la exploración de vanguardia en inteligencia corporizada.',
-  '1 天 · 6–8h · L1 展示层 · 聚焦选型认知、安全规范与SenseCraft开箱遥操':
-    '1 día · 6–8 h · capa de demostración L1 · enfocado en reconocimiento de selección, normas de seguridad y teleoperación inicial de SenseCraft',
-  '环境预检 → 机械臂选型与商业取舍 → 实训安全第一课与急停演练':
-    'Verificación de entorno → selección de brazo robótico y compensaciones comerciales → primera lección de seguridad práctica y ejercicio de parada de emergencia',
-  'SenseCraft开箱与主从遥操 → 语音指令夹取首验 → 总结复盘':
-    'Inicio de SenseCraft y teleoperación maestro-esclavo → primera prueba de captura por comando de voz → resumen y revisión',
-  '不含工位视觉联动与3D空间抓取开发。':
-    'No incluye vinculación visual de estación de trabajo ni desarrollo de captura en espacio 3D.',
-  '2–3 天 · 14–20h · L1+L2 · 场景剖析 + 动作编排 + 工位视觉事件触发联动':
-    '2–3 días · 14–20 h · L1+L2 · análisis de escenarios + orquestación de acciones + activación y vinculación de eventos visuales de estación de trabajo',
-  '环境预检 → 选型认知 → 安全急停 → SenseCraft遥操 → 语音夹取首验':
-    'Verificación de entorno → reconocimiento de selección → parada de emergencia de seguridad → teleoperación SenseCraft → primera prueba de captura por voz',
-  '落地场景与节拍核算 → 3D空间直觉 → 动作编排与安全确认 → 工位视觉事件联动':
-    'Escenarios de implementación y cálculo de ciclo → intuición espacial 3D → orquestación de acciones y confirmación de seguridad → vinculación de eventos visuales de estación de trabajo',
-  '实战课交付 1 套由工位视觉触发的微场景作业系统（连续 3 次稳定运行）。学员基础要求：掌握基础网络配置与系统联动概念。':
-    'El curso práctico entrega 1 sistema de trabajo de microescenario activado por visión de estación de trabajo (ejecución estable durante 3 veces consecutivas). Requisito básico de los estudiantes: dominar la configuración básica de red y los conceptos de vinculación de sistemas.',
-  '3–5 天 · 24–35h · L1+L2+L3 · 全覆盖含确定性3D空间精准抓取与具身智能前沿探索':
-    '3–5 días · 24–35 h · L1+L2+L3 · cobertura completa incluyendo ciclo cerrado de captura determinista en espacio 3D y exploración de vanguardia en inteligencia corporizada',
-  'L1+L2 完整内容（选型安全 + 遥操语音 + 场景编排 + 视觉联动）':
-    'Contenido completo L1+L2 (seguridad de selección + teleoperación por voz + orquestación de escenarios + vinculación visual)',
-  '模块 10–12': 'Módulos 10–12',
-  '深度相机3D定位与手眼对齐 → Pinocchio逆运动学求解 → Motorbridge端到端抓取全流程':
-    'Posicionamiento 3D con cámara de profundidad y calibración ojo-mano → resolución de cinemática inversa con Pinocchio → ciclo cerrado de captura de extremo a extremo con Motorbridge',
-  '模块 13–14': 'Módulos 13–14',
-  'LeRobot遥操动作数据集采集 → VLA具身大模型与Isaac Sim仿真初探':
-    'Recolección de conjunto de datos de acciones de teleoperación LeRobot → primera aproximación a grandes modelos corporizados VLA y simulación Isaac Sim',
-  '交付课目标是具备独立交付确定性3D空间抓取工程的能力。学员基础要求：具备基础Python编程与Linux技能，熟悉 L1–L2 能力。':
-    'El objetivo del curso de entrega es contar con la capacidad para entregar de forma independiente proyectos de captura determinista en espacio 3D. Requisito básico de los estudiantes: poseer habilidades básicas de programación Python y Linux, y estar familiarizado con las capacidades L1–L2.',
-  '体验课 1 天上完，不用写代码，做到「机械臂能动、语音能控」为止。适合展会、技术开放日和第一次接触的客户。':
-    'El curso de iniciación dura un día, no requiere programar y llega hasta «el brazo se mueve y la voz lo controla». Es adecuado para ferias, jornadas de puertas abiertas y primeros contactos con un cliente.',
-  '实战课的 Day 3 为可选弹性日：若学员基础较好可压缩为 2 天（Day 2 下午合并复盘）；若需更多微场景联调时间则用满 3 天。':
-    'El Día 3 del curso práctico es un día flexible opcional: si los estudiantes tienen buena base, puede comprimirse a 2 días (la revisión se integra en la tarde del Día 2); si se requiere más tiempo de integración de microescenarios, se utilizan los 3 días completos.',
-  '机械臂为带动力机构，实操过程中必须严格遵守安全规程，禁止将身体部位伸入机械臂运动包络区。急停按钮为独立硬件常闭回路，不接软件控制，置于操作者触手可及处。':
-    'El brazo robótico es un mecanismo con potencia; durante la operación práctica se deben cumplir estrictamente las normas de seguridad, quedando prohibido introducir partes del cuerpo en el envolvente de movimiento del brazo. El botón de parada de emergencia es un circuito independiente de hardware normalmente cerrado, sin conexión a control por software, colocado al alcance del operador.',
-  'reBot DevArm B601-RS使用48V/600W工业级开关电源供电，必须使用6寸G字夹物理紧固于实验台防止动作倾倒。上电前须由讲师确认接线与固定状态。':
-    'El reBot DevArm B601-RS se alimenta mediante una fuente conmutada industrial de 48V/600W; debe fijarse físicamente a la mesa de experimentos mediante una abrazadera en G de 6 pulgadas para evitar volcamientos durante el movimiento. Antes de encender, el instructor debe confirmar el estado del cableado y la fijación.',
-  '控制类场景严禁扩展到高压强电与安全制动系统。本课程不提供ISO 10218/TS 15066工业机器人安全认证背书，不替代法定工业安全认证。':
-    'Queda estrictamente prohibido extender los escenarios de control a alta tensión, fuerza eléctrica y sistemas de frenado de seguridad. Este curso no ofrece respaldo de certificación de seguridad de robots industriales ISO 10218/TS 15066, ni sustituye la certificación de seguridad industrial legalmente requerida.',
-  '体验课不包含工位视觉联动与3D空间抓取开发内容，请勿向客户承诺体验课学员能独立完成空间抓取——那是交付课的交付标准。':
-    'El curso de iniciación no incluye contenido de vinculación visual de estación de trabajo ni desarrollo de captura en espacio 3D; no prometa a los clientes que los estudiantes del curso de iniciación pueden completar de forma independiente la captura espacial — ese es el estándar de entrega del curso de entrega.',
-  '以下为完整版（交付课）交付；实战课交付前 3 项；体验课交付第 1、2 项的精简版。':
-    'Lo siguiente corresponde a la entrega de la versión completa (curso de entrega); el curso práctico entrega los primeros 3 puntos; el curso de iniciación entrega la versión simplificada de los puntos 1 y 2.',
-  '含物理隔离区划定图、急停常闭回路接线确认、G字夹固定检查记录、开关机与安全复位规程执行记录。':
-    'Incluye plano de delimitación de zona de aislamiento físico, confirmación de cableado del circuito normalmente cerrado de parada de emergencia, registro de inspección de fijación con abrazadera en G, registro de ejecución de procedimientos de encendido/apagado y reinicio de seguridad.',
-  '含多动作流程编排配置、「生成→3D预览→人工确认→真机执行」安全确认机制设置、工位视觉事件触发联动流程、微场景系统连续3次运行验证记录。':
-    'Incluye configuración de orquestación de flujos de múltiples acciones, configuración del mecanismo de confirmación de seguridad «generar → vista previa 3D → confirmación humana → ejecución en robot real», flujo de activación y vinculación de eventos visuales de estación de trabajo, registro de validación de ejecución del sistema de microescenario durante 3 veces consecutivas.',
-  '3D空间自动抓取Python工程源码':
-    'Código fuente del proyecto Python de captura automática en espacio 3D',
-  '含深度相机3D坐标读取模块、Pinocchio逆运动学求解与异常处理、Motorbridge SDK真机驱动与夹爪控制、端到端抓取全流程主程序（L3）。':
-    'Incluye módulo de lectura de coordenadas 3D de cámara de profundidad, resolución de cinemática inversa con Pinocchio y manejo de anomalías, conducción de robot real y control de garra mediante Motorbridge SDK, programa principal de ciclo cerrado de captura de extremo a extremo (L3).',
-  '含LeRobot标准格式动作数据集（关节角度+双机位视觉画面）、手眼标定参数记录、方案设计说明与交付验收记录（L3）。':
-    'Incluye conjunto de datos de acciones en formato estándar LeRobot (ángulos articulares + imágenes visuales de doble cámara), registro de parámetros de calibración ojo-mano, descripción de diseño de solución y registro de aceptación de entrega (L3).',
-  机械臂选型与场景节拍评估报告:
-    'Informe de selección de brazo robótico y evaluación de ciclo de escenario',
-  '含目标场景形态匹配分析、速度/精度/负载/安全/成本选型权衡、工序节拍与产能估算、适用与不适用边界判定。':
-    'Incluye análisis de coincidencia de forma del escenario objetivo, compensaciones de selección de velocidad/precisión/carga útil/seguridad/costo, cálculo de ciclo de proceso y estimación de capacidad, determinación de límites aplicables y no aplicables.',
-  硬件台架清单与部署运维指南: 'Lista de banco de hardware y guía de despliegue y operación',
-  '含 19 项设备采购清单与物料明细、台架接线拓扑图、SenseCraft/Pinocchio/Motorbridge 环境配置步骤、日常巡检与转场收纳规范。':
-    'Incluye lista de compra y desglose de materiales de 19 componentes, topología de cableado del banco, guía de instalación de entornos SenseCraft/Pinocchio/Motorbridge y protocolos de inspección y almacenaje.',
-  '把视觉引导与运动学算法，落实到机械臂的每次抓取':
-    'Trasladar el guiado visual y la cinemática a cada agarre real del brazo robótico',
-  把物理执行接进数字系统: 'Conectar la ejecución física al sistema digital',
-  'M6 围绕视觉引导、运动学算法与机械臂执行机构之间的联动展开，课程从零代码主从遥操切入，逐步过渡到 Python 逆运动学编程与具身智能数据集采集，并为讲师配套了完整的安全操作规程与参考工程代码。':
-    'M6 se articula en torno a la sincronización entre visión artificial, cinemática y actuadores robóticos. El temario progresa desde la teleoperación sin código hasta la programación en Python de cinemática inversa y la captura de datasets para IA física, con estrictos protocolos de seguridad y código de referencia.',
-  '模块 09 支持自定义抓取工况。可将分拣对象替换为电子器件、农产品模型或异形零件，引导学员针对不同材质与姿态设计抓取策略。':
-    'La unidad 09 permite personalizar las tareas de manipulación. Es posible sustituir los objetos por componentes electrónicos, piezas agrícolas o piezas irregulares, adaptando la estrategia de agarre según forma y material.',
-  '台架可灵活联动上游光电传感器或 M4 中的目标检测事件，让机械臂根据外部传感器信号自主启动抓取流程。':
-    'La celda robótica puede conectarse con sensores fotoeléctricos o eventos de visión del módulo M4, activando ciclos de agarre de forma autónoma según señales externas.',
-  '讲师在急停回路接线、零点标定偏差修正以及电机负载保护等安全规范上的严格把关，是学员安全开展真机实操的基础保障。':
-    'La supervisión rigurosa de los instructores en el cableado de parada de emergencia, la corrección de desfases en el calibrado cero y la protección contra sobrecarga de motores constituye la garantía para realizar prácticas reales seguras.',
-  '低速监督控制 + 独立硬件急停，不做安全关键系统替代。':
-    'Control supervisado de baja velocidad + parada de emergencia de hardware independiente, no sustituye sistemas críticos de seguridad.',
-  '轻量分拣演示、展位互动、教学实训与低速监督控制场景':
-    'Escenarios de demostración de clasificación ligera, interacción en stand, formación práctica y control supervisado de baja velocidad',
-  '农产品与工业件外观分类抓取、物料移载与按序码放':
-    'Captura y clasificación por apariencia de productos agrícolas y piezas industriales, transferencia de materiales y apilado ordenado',
-  '语音/视觉交互迎宾、轨迹展示与定点巡检摆拍':
-    'Recepción interactiva por voz/visión, exhibición de trayectorias e inspección y fotografía en punto fijo',
-  '基于RGB-D深度相机的确定性3D空间抓取工程开发':
-    'Desarrollo de ingeniería de captura determinista en espacio 3D basada en cámara de profundidad RGB-D',
-  '具身智能算法验证、LeRobot标准动作数据集采集与科研实训':
-    'Validación de algoritmos de inteligencia corporizada, recolección de conjuntos de datos de acciones estándar LeRobot y formación práctica de investigación',
-  '控制类场景严禁扩展到高压强电与安全制动系统。':
-    'Queda estrictamente prohibido extender los escenarios de control a alta tensión, fuerza eléctrica y sistemas de frenado de seguridad.',
-  '不提供ISO 10218/TS 15066工业机器人安全认证背书，本课程不替代法定工业安全认证。':
-    'No se ofrece respaldo de certificación de seguridad de robots industriales ISO 10218/TS 15066; este curso no sustituye la certificación de seguridad industrial legalmente requerida.',
-  '急停为独立硬件常闭回路，不接软件控制，严禁通过软件指令替代硬件急停。':
-    'La parada de emergencia es un circuito independiente de hardware normalmente cerrado, sin conexión a control por software; queda estrictamente prohibido sustituir la parada de emergencia de hardware mediante comandos de software.',
-  '不覆盖高速工业节拍（>1件/秒）、高精度力控装配与7×24无人值守严苛工况':
-    'No cubre ciclos industriales de alta velocidad (>1 pieza/seg), ensamblaje con control de fuerza de alta precisión ni condiciones de operación rigurosas sin supervisión 7×24',
-  '不包含微米级精密装配（如精密销孔插拔）与复杂柔性异形物料抓取':
-    'No incluye ensamblaje de precisión a nivel micrométrico (como inserción y extracción de pasadores y orificios de precisión) ni captura de materiales flexibles y de formas irregulares complejas',
-  '不承诺特定场景的具体抓取成功率（受光照条件、物体材质反光及摆放姿态影响，验收指标以现场实测记录为准）':
-    'No se garantiza una tasa de éxito de captura específica para escenarios determinados (sujeta a condiciones de iluminación, reflectancia del material de los objetos y orientación de colocación; los indicadores de aceptación se basan en registros de medición en sitio)',
-  '机械臂含精密减速器，转场与收纳须使用定制减震箱固定位姿，避免运输冲击损坏关节齿轮':
-    'El brazo robótico contiene reductores de precisión; para el traslado y almacenamiento se debe utilizar una caja de amortiguación personalizada para fijar la pose, evitando que los impactos durante el transporte dañen los engranajes de las articulaciones',
-  '2026 年 5 月，贵阳第八中学，AI 编程硬件体验课。':
-    'Mayo de 2026, Escuela Secundaria n.º 8 de Guiyang: sesión de iniciación a hardware con programación asistida por IA.',
-  '2026 年 5 月，贵州师范学院，研究生工作坊结束后合影。':
-    'Mayo de 2026, Universidad de Educación de Guizhou: foto de grupo tras un taller para estudiantes de posgrado.',
+  'armd / SenseCraft Robotics / rebot-mcp / 3D 沙盒':
+    'armd / SenseCraft Robotics / rebot-mcp / sandbox 3D',
+  '进阶档 · 6 关节 + 力控夹爪；套件不含电源与固定夹':
+    'Nivel avanzado · 6 articulaciones + pinza de control de fuerza; el kit no incluye fuente de alimentación ni abrazaderas de fijación',
+  'reCamera 2002 8GB + B4 CAN 底板 + 天线': 'reCamera 2002 8GB + placa base B4 CAN + antena',
+  '装在夹爪上 · 板上跑 armd 与视觉检测；标准版 2002 无无线，下单确认整机带无线与 B4、天线':
+    'Montada en la pinza · ejecuta armd y detección visual a bordo; la 2002 estándar no tiene inalámbrico, confirma al pedir que la unidad incluya inalámbrico, B4 y antena',
+  'SO-ARM101 主从臂套装': 'Kit de brazos líder–seguidor SO-ARM101',
+  '入门档 · 5 关节 + 夹爪，主从遥操与示教采集；套装只带 1 个 USB 相机':
+    'Nivel de entrada · 5 articulaciones + pinza, teleoperación líder–seguidor y recogida de demostraciones; el kit solo incluye una cámara USB',
+  '24V 成品电源 + 独立开关排插':
+    'Fuente comercial de 24 V + regleta con interruptores independientes',
+  软件急停不能替代物理断电:
+    'La parada de emergencia por software no sustituye el corte físico de alimentación',
+  '6 寸 G 字夹 ×2': 'Abrazaderas en G de 6 pulgadas ×2',
+  把底座夹牢在桌面: 'Sujetar la base firmemente a la mesa',
+  '第 2 个 USB 相机（32×32 mm）': 'Segunda cámara USB (32×32 mm)',
+  '双视角采数必备 · 官方训练指南要求双相机':
+    'Imprescindible para la captura de doble vista · la guía oficial de entrenamiento exige dos cámaras',
+  '3D 打印相机支架（官方 v5）': 'Soporte de cámara impreso en 3D (v5 oficial)',
+  '眼在手上 · 套件装配第 1 步就是打印它':
+    'Ojo en la mano · imprimirlo es el paso 1 del montaje del kit',
+  '教具 + 5 cm ArUco 标记': 'Material didáctico + marcadores ArUco de 5 cm',
+  抓取对象与标定基准: 'Objetos de agarre y referencia de calibración',
+  '两档机械臂硬件 + 一块装在夹爪上的相机，构成「看得见、抓得着」的最小可交付组合。这里的入门档 / 进阶档指硬件，与上面的 L1 / L2 课程档位是两回事。':
+    'Dos niveles de hardware de brazo más una cámara montada en la pinza forman el bucle mínimo que ve y agarra. Entrada / avanzado aquí se refieren al hardware, distinto de los niveles de curso L1 / L2 de arriba.',
+  '进阶档：手拖示教、网页直控、经 MCP 让 AI 控臂':
+    'Nivel avanzado: guiado manual, control directo por web y control del brazo por IA vía MCP',
+  '6 关节 + 力控平行夹爪，支持重力补偿手拖与命名点位。碰撞守卫默认关闭、阈值未在真机标定；租约看门狗 2.5 s，软件急停依赖网络与进程，课上必须有人守在断电开关旁。':
+    '6 articulaciones + pinza paralela de control de fuerza, con guiado manual compensado por gravedad y poses nombradas. La guarda de colisión viene desactivada y su umbral no está calibrado en máquina real; el watchdog de concesión es de 2.5 s y la parada de emergencia por software depende de red y procesos, así que en clase alguien debe vigilar el interruptor de corte.',
+  'reBot Arm B601-DM 机械臂': 'Brazo robótico reBot Arm B601-DM',
+  '入门档：主从遥操与示教采集':
+    'Nivel de entrada: teleoperación líder–seguidor y recogida de demostraciones',
+  '5 关节 + 1 夹爪的总线舵机方案，主臂动、从臂跟。无重力补偿、无机械零位校验、无物理急停——安全条款按这一档写。':
+    'Diseño de servos de bus con 5 articulaciones + 1 pinza: el líder se mueve y el seguidor lo sigue. Sin compensación de gravedad, sin calibración de cero mecánico, sin parada de emergencia física: las cláusulas de seguridad se redactan para este nivel.',
+  'SO-ARM101 主从机械臂': 'Brazos robóticos líder–seguidor SO-ARM101',
+  'reCamera 2002 装在夹爪上': 'reCamera 2002 montada en la pinza',
+  '眼在手上：检测从「看见」变成「抓走」':
+    'Ojo en la mano: la detección pasa de ver a agarrar y llevar',
+  '同一块 reCamera，在 M4 里看场景，在 M6 里装到夹爪上，板上跑 armd 与视觉检测。YOLO 权重不随安装包来，设备无模型时只剩 ArUco 可用。':
+    'La misma reCamera observa escenas en M4 y se monta en la pinza en M6, ejecutando armd y detección visual a bordo. Los pesos YOLO no vienen con el instalador; sin modelo en el dispositivo solo queda ArUco.',
+  'reCamera 2002 视觉相机': 'Cámara de visión reCamera 2002',
+  '另配 24V 成品电源（官方建议 24V 14.6A）、6 寸 G 字夹 ×2、独立开关排插、第 2 个 USB 相机、纸杯 / 积木 / 料盒与 A4 打印的 5 cm ArUco 标记。B601-DM 与 reCamera 是两件独立商品，不按「一套机器人」下单。':
+    'Prepara además una fuente comercial de 24 V (recomendación oficial 24 V 14.6 A), dos abrazaderas en G de 6 pulgadas, regleta con interruptores, una segunda cámara USB, vasos de papel / bloques / cajas y marcadores ArUco de 5 cm impresos en A4. B601-DM y reCamera son dos productos independientes; no los pidas como un kit de robot.',
+  '驾驶舱 + 遥操': 'Cabina + teleoperación',
+  '网页直控 · 主从遥操 · 手拖示教':
+    'Control directo por web · teleoperación líder–seguidor · guiado manual',
+  连上驾驶舱认点位: 'Conectar a la cabina y reconocer las poses',
+  主从遥操走一遍: 'Recorrer una vez la teleoperación líder–seguidor',
+  '重力补偿手拖存 3 个命名点位':
+    'Guiar a mano con compensación de gravedad y guardar 3 poses nombradas',
+  '视觉 + MCP 控臂': 'Visión + control del brazo por MCP',
+  '端侧检测 · AI 调工具控臂':
+    'Detección en el dispositivo · la IA llama herramientas para mover el brazo',
+  '相机装到夹爪上（眼在手上）': 'Montar la cámara en la pinza (ojo en la mano)',
+  '开启检测读懂框与 ArUco 位姿': 'Activar la detección y leer cajas y poses ArUco',
+  '经 MCP 让 AI 体检、设禁入区再抓放':
+    'Vía MCP, dejar que la IA revise, defina una zona prohibida y luego agarre y suelte',
+  '关键转折点 · 从「它能动」到「它敢让它动」':
+    'Punto de inflexión · de puede moverse a atreverse a dejarlo moverse',
+  '机械臂动起来很容易，难的是知道什么动作可以让 AI 发起、什么必须人按下去。碰撞守卫默认关闭、没有物理急停的那一档，边界写不清就会出事。':
+    'Mover el brazo es fácil; lo difícil es saber qué acciones puede iniciar la IA y cuáles debe pulsar una persona. En el nivel cuya guarda de colisión viene desactivada y sin parada de emergencia física, unos límites poco claros provocan accidentes.',
+  '安装与部署都在课前完成，课堂不留安装时间；断网时沙盒与大模型演示走录屏兜底。':
+    'La instalación y el despliegue se completan antes de la clase; no se reserva tiempo de clase para instalar. Sin conexión, el sandbox y las demos del modelo grande recurren a grabaciones de pantalla.',
+  '安全红线 + 先判一档': 'Líneas rojas de seguridad + elegir primero un nivel',
+  '断电开关、首跑限速 0.3、哪台臂没有急停；看 1 分钟语音抓取案例，写下今天想让它干什么':
+    'Interruptor de corte, límite de velocidad 0.3 en la primera ejecución, qué brazo no tiene parada de emergencia; ver un caso de preensão por voz de 1 minuto y escribir qué quieres que haga hoy',
+  '机械臂在干什么：案例 + 沙盒 + AI 出方案':
+    'Qué hace el brazo: casos + sandbox + la IA propone un plan',
+  '沙盒通关 level1_coffee 与 level6_so101，记 5 轴 / 6 轴一句差别；看讲师向 AI 提纸杯分拣工位，对照方案与护栏':
+    'Superar los niveles level1_coffee y level6_so101 del sandbox y anotar en una frase la diferencia entre 5 y 6 ejes; ver al instructor pedir a la IA una estación de clasificación de vasos y comparar el plan y las barreras',
+  '3D 沙盒 + solution-cli': 'Sandbox 3D + solution-cli',
+  网页驾驶舱直控: 'Control directo desde la cabina web',
+  '关节滑块 → 笛卡尔 XYZ / RPY → 虚拟摇杆；沙盒模式跑通 PASS 后走「部署到真机」向导四步，首跑 ≤ 0.30×':
+    'Deslizadores de articulaciones → XYZ / RPY cartesiano → joystick virtual; tras un PASS en modo sandbox, recorrer el asistente de cuatro pasos de despliegue a robot real, primera ejecución ≤ 0.30×',
+  主从臂遥操: 'Teleoperación líder–seguidor',
+  '端口绑定、标定确认，手操主臂让从臂抓放积木 ≥ 1 次':
+    'Vinculación de puertos y confirmación de calibración; mover el líder a mano para que el seguidor agarre y suelte bloques al menos una vez',
+  '重力补偿手拖 + 点位巡游': 'Guiado manual con compensación de gravedad + recorrido de poses',
+  '拖到 3 个位置存为命名点位，在 Poses 抽屉以 speed_scale ≤ 0.3 逐个巡游':
+    'Arrastrar a 3 posiciones y guardarlas como poses nombradas, luego recorrerlas una a una desde el cajón Poses con speed_scale ≤ 0.3',
+  '收束：两档怎么选 + 改判': 'Cierre: cómo elegir entre los dos niveles + revisar la decisión',
+  '填三种控制方式对比表与两档选型表，回到开场改判并写原因':
+    'Completar la tabla comparativa de los tres modos de control y la hoja de selección de nivel, luego revisar la elección inicial y escribir el motivo del cambio',
+  'L2 · 视觉抓取': 'L2 · agarre por visión',
+  '开启端侧检测叠加，读懂检测框与 ArUco 位姿；点框抓取与 CONFIG 分拣待真机走查后再定是否进判据':
+    'Activar la superposición de detección en el dispositivo y leer cajas y poses ArUco; el agarre por caja y la clasificación CONFIG entrarán en los criterios solo tras la revisión en robot real',
+  'L2 · 主从臂采集与训练': 'L2 · recogida y entrenamiento líder–seguidor',
+  '标定 + 采 15–20 条示教 + 发起云端训练 + 加载预训模型推理；双视角采数按自检表核对':
+    'Calibración + recoger 15–20 demostraciones + lanzar entrenamiento en la nube + cargar un modelo preentrenado para inferencia; verificar la captura de doble vista con la ficha de autoverificación',
+  'SO-ARM101 + 双相机': 'SO-ARM101 + dos cámaras',
+  'L2 · 用 AI 体检部署、配护栏、再控臂':
+    'L2 · que la IA revise el despliegue, configure barreras y luego controle el brazo',
+  '手机关扭矩放手让 AI 体检（get_state / describe_safety），设 1 个禁入区并读回，再自然语言完成一次识别与抓放，判读返回值':
+    'Apagar el par desde el móvil y soltar para que la IA revise (get_state / describe_safety), definir una zona prohibida y leerla de vuelta, luego completar una detección y un agarre-soltado en lenguaje natural, interpretando los valores devueltos',
+  'L2 · 复盘与互评': 'L2 · retrospectiva y evaluación entre pares',
+  '每组 2 分钟讲最大的 1 个坑，回答「AI 做的，你怎么验证」':
+    'Cada grupo dedica 2 minutos a su mayor tropiezo y responde: lo hizo la IA, ¿cómo lo verificas?',
+  'L2 · 从仿真到真机（选做）': 'L2 · de la simulación al robot real (opcional)',
+  '沙盒 / MuJoCo 备策略 + 预检 + 真机迁移；不计入必做判据':
+    'Preparar una política en el sandbox / MuJoCo + comprobaciones previas + transferencia al robot real; no cuenta en los criterios obligatorios',
+  'rebot-sim（讲师机）': 'rebot-sim (máquina del instructor)',
+  '点框抓取、轨迹回放、手眼标定官方只在仿真验证，真机走查通过前不进必做判据；YOLO 权重不随安装包来，无模型时只剩 ArUco。站上不写价格与开课时间。':
+    'El agarre por caja, la reproducción de trayectorias y la calibración ojo-mano solo están validados oficialmente en simulación; no entran en los criterios obligatorios hasta superar la revisión en robot real. Los pesos YOLO no vienen con el instalador; sin modelo solo queda ArUco. El sitio no publica precios ni fechas de inicio.',
+  '约 110 分钟（压缩版 90 分钟）': '~110 min (versión comprimida de 90 min)',
+  约110min: '~110min',
+  约195min: '~195min',
+  '约 110 分钟 · 6 个环节（0–5）· 讲师开口 ≤ 20 min':
+    '~110 min · 6 segmentos (0–5) · intervención del instructor ≤ 20 min',
+  '环节 0–1 · 约 30 min': 'Segmentos 0–1 · ~30 min',
+  '安全红线 + 沙盒与 AI 出方案': 'Líneas rojas de seguridad + sandbox y plan de la IA',
+  '断电开关与先判一档 → 案例 + 沙盒两关 + 讲师向 AI 提需求':
+    'Interruptor de corte y elegir nivel primero → caso + dos niveles de sandbox + el instructor pide un plan a la IA',
+  '环节 2–4 · 70 min 轮换': 'Segmentos 2–4 · rotación de 70 min',
+  三站点各上手一次: 'Una vez de práctica en cada una de las tres estaciones',
+  '驾驶舱直控 → 主从遥操 → 重力补偿手拖 + 命名点位巡游':
+    'Control directo de cabina → teleoperación líder–seguidor → guiado manual con compensación de gravedad + recorrido de poses nombradas',
+  '环节 5 · 约 10 min': 'Segmento 5 · ~10 min',
+  '两档怎么选 + 改判': 'Cómo elegir entre los dos niveles + revisar la decisión',
+  '对比表与选型表填完，回到开场改判并写原因':
+    'Completar las tablas comparativa y de selección, luego revisar la elección inicial y escribir el motivo',
+  '产出安全红线卡、三种控制方式对比表、沙盒通关记录与项目 1 页设想。':
+    'Produce la tarjeta de líneas rojas, la tabla comparativa de los tres modos de control, los registros del sandbox y una idea de proyecto en una página.',
+  '核心 195 分钟 + 选做 40 分钟 · 6 组 · 讲师开口 ≤ 30 min':
+    'Núcleo 195 min + opcional 40 min · 6 grupos · intervención del instructor ≤ 30 min',
+  '模块 1 · 50 min': 'Módulo 1 · 50 min',
+  视觉抓取: 'Agarre por visión',
+  '开启端侧检测叠加，读懂检测框与 ArUco 位姿':
+    'Activar la superposición de detección en el dispositivo y leer cajas y poses ArUco',
+  '模块 2 · 65 min': 'Módulo 2 · 65 min',
+  采集与训练: 'Recogida y entrenamiento',
+  '双视角采 15–20 条示教 → 发起云端训练 → 加载预训模型推理':
+    'Recoger 15–20 demostraciones desde dos vistas → lanzar entrenamiento en la nube → cargar un modelo preentrenado para inferencia',
+  '模块 3 · 45 min': 'Módulo 3 · 45 min',
+  'AI 控臂': 'Control del brazo por IA',
+  'AI 体检部署 → 设禁入区并读回 → 自然语言识别与抓放，判读返回值':
+    'La IA revisa el despliegue → define una zona prohibida y la lee de vuelta → detección y agarre-soltado en lenguaje natural, interpretando los valores devueltos',
+  '模块 4 · 15 min + 4A 选做 40 min': 'Módulo 4 · 15 min + 4A opcional 40 min',
+  '复盘 / 仿真到真机': 'Retrospectiva / de la simulación al robot real',
+  '三种指导方式的边界与「AI 做的，你怎么验证」；4A 不计入必做':
+    'Los límites de los tres modos de guía y lo hizo la IA, ¿cómo lo verificas?; 4A no es obligatorio',
+  '交付：需求工作单、工位接入验证记录、采数自检表、复盘一页。每 2–4 人一组，L2 按 6 组规划。':
+    'Entregables: hoja de requisitos, registro de verificación de la estación, ficha de autoverificación de captura y retrospectiva de una página. Grupos de 2–4 personas; L2 se planifica con 6 grupos.',
+  'L1 一场不超过 12 人；只配 1 套 B601-DM 时直控与手拖同机串行轮换。安装与部署课前完成，课堂不留安装时间。':
+    'L1 admite como máximo 12 personas por sesión; con un solo kit B601-DM, el control directo y el guiado manual rotan en serie sobre el mismo brazo. La instalación y el despliegue terminan antes de la clase; no se reserva tiempo de clase para instalar.',
+  'L1 带走安全红线卡、三种控制方式对比表与项目 1 页设想；L2 交付需求工作单、工位接入验证记录、采数自检表与复盘。':
+    'L1 se lleva la tarjeta de líneas rojas, la tabla comparativa de los tres modos de control y una idea de proyecto en una página; L2 entrega la hoja de requisitos, el registro de verificación de la estación, la ficha de autoverificación de captura y la retrospectiva.',
+  '断电开关位置、夹持范围、人的站位；网页直控 / 主从遥操 / 手拖示教各自适合什么场景。':
+    'Ubicación del interruptor de corte, alcance de la pinza y posición de las personas; qué escenarios convienen a control directo por web, teleoperación líder–seguidor y guiado manual.',
+  '工位尺寸、抓取对象、节拍要求与验收标准；夹持方式、命名点位与接入验证结果。':
+    'Dimensiones de la estación, objetos de agarre, requisitos de ciclo y criterios de aceptación; método de agarre, poses nombradas y resultados de verificación de la puesta en marcha.',
+  采数自检表: 'Ficha de autoverificación de captura de datos',
+  '双视角位置、光照、轨迹完整性与失败样本记录，供后续训练或复盘使用。':
+    'Posiciones de doble vista, iluminación, integridad de trayectorias y registro de muestras fallidas, para entrenamiento o retrospectiva posteriores.',
+  复盘一页: 'Retrospectiva de una página',
+  '哪些动作 AI 可以发起、哪些必须人按下去，以及这次工位接入踩到的坑。':
+    'Qué acciones puede iniciar la IA, cuáles debe pulsar una persona y los tropiezos de esta puesta en marcha de la estación.',
+  '把安全边界与验证判据，落实到机械臂的每次抓取':
+    'Llevar los límites de seguridad y los criterios de verificación a cada agarre del brazo',
+  落实到机械臂的每次抓取: 'a cada agarre del brazo',
+  'M6 学员不写代码：课程用 SenseCraft Solution 的现成方案 rebot_agent_arm，从三种控制方式上手，到端侧检测、示教采数与经 MCP 让 AI 控臂。讲师开口上限 L1 20 min、L2 30 min，配套安全告知书、课前预演检查与录屏兜底。':
+    'En M6 los alumnos no escriben código: el curso usa el diseño listo de SenseCraft Solution rebot_agent_arm, desde la práctica con los tres modos de control hasta la detección en el dispositivo, la recogida de demostraciones y el control del brazo por IA vía MCP. La intervención del instructor se limita a 20 min en L1 y 30 min en L2, con aviso de seguridad, lista de ensayo previo y grabaciones de respaldo.',
+  '把沙盒与课堂的纸杯分拣工位换成自己的对象：纸杯、积木、料盒尺寸统一，抓取参数才不漂移；引导学员按材质与姿态改判档位。':
+    'Sustituir la estación de clasificación de vasos del sandbox y de la clase por objetos propios: mantener vasos, bloques y cajas de tamaño uniforme para que los parámetros de agarre no deriven; guiar a los alumnos a revisar su nivel según material y pose.',
+  守住真机资格: 'Mantener la cualificación para el robot real',
+  '上真机前先在自己电脑的沙盒模式跑通 PASS，再走「部署到真机」向导四步；首跑限速 0.3，每个通电站点有人守断电开关。':
+    'Antes de tocar el robot real, obtener un PASS en modo sandbox en tu propio ordenador y luego recorrer el asistente de cuatro pasos de despliegue a robot real; primera ejecución limitada a 0.3 y cada estación energizada con alguien vigilando su interruptor de corte.',
+  把验证留在课上: 'Dejar la verificación en clase',
+  'L2 模块 3 让学员判读 describe_safety 与 detect 的返回值，回答「AI 做的，你怎么验证」；课后还原禁入区与点位。':
+    'En el módulo 3 de L2 los alumnos interpretan los valores devueltos de describe_safety y detect y responden: lo hizo la IA, ¿cómo lo verificas? Restaurar zonas prohibidas y poses después de la clase.',
+  '安全条款按能力最弱的入门档写：无重力补偿、无机械零位校验、无物理急停，因此每个通电站点旁必须有人守着断电开关。':
+    'Las cláusulas de seguridad se redactan para el nivel más débil, el de entrada: sin compensación de gravedad, sin calibración de cero mecánico, sin parada de emergencia física; por eso cada estación energizada debe tener a alguien vigilando su interruptor de corte.',
+  '两条臂都靠断电来停：屏幕急停是软件急停，依赖网络与进程；断电时不在停车位的臂可能失力下坠。':
+    'Ambos brazos se detienen cortando la alimentación: la parada de emergencia en pantalla es por software y depende de red y procesos; al cortar, un brazo fuera de su pose de reposo puede perder fuerza y caer.',
+  '首跑任何新动作限速 speed_scale ≤ 0.3；先沙盒模式跑通 PASS，再走部署到真机向导四步。':
+    'La primera ejecución de cualquier movimiento nuevo se limita a speed_scale ≤ 0.3; primero un PASS en modo sandbox y luego el asistente de cuatro pasos de despliegue a robot real.',
+  '桌面级机械臂的遥操、示教采集与网页直控':
+    'Teleoperación, recogida de demostraciones y control directo por web de brazos de escritorio',
+  夹爪上的端侧视觉检测与抓取触发:
+    'Detección visual en el dispositivo sobre la pinza y disparo de agarre',
+  '经 MCP 让 AI 发起受限动作': 'Dejar que la IA inicie acciones restringidas vía MCP',
+  '创客、教师、方案商的选型判断与工位预演':
+    'Decisión de nivel y ensayo de estación para makers, docentes e integradores',
+  '点框抓取、轨迹回放、手眼标定官方只在仿真验证，课堂不承诺真机跑通':
+    'El agarre por caja, la reproducción de trayectorias y la calibración ojo-mano solo están validados oficialmente en simulación; la clase no promete que funcionen en robot real',
+  '碰撞守卫默认关闭且阈值未在真机标定，不承诺碰撞保护':
+    'La guarda de colisión viene desactivada y su umbral no está calibrado en máquina real; no se promete protección contra colisiones',
+  'YOLO 权重不随安装包来；设备无模型时只剩 ArUco 可用':
+    'Los pesos YOLO no vienen con el instalador; sin modelo en el dispositivo solo queda ArUco',
+  '云端训练不承诺现场收敛；大模型与沙盒都要联网，断网走录屏':
+    'El entrenamiento en la nube no promete convergencia in situ; el modelo grande y el sandbox requieren conexión, y sin red se recurre a grabaciones',
+  '相机热点与外网不可兼得；同一网络内任何人都能控臂（API 无鉴权），须用课堂专用 SSID':
+    'El hotspot de la cámara y el internet externo no pueden coexistir; cualquiera en la misma red puede mover el brazo (la API no tiene autenticación), así que se requiere un SSID dedicado a la clase',
+  '不替代工业机器人所需的安全围栏、光栅与急停回路':
+    'No sustituye las vallas de seguridad, cortinas de luz y circuitos de parada de emergencia que exigen los robots industriales',
+  不承诺在有人进入工作半径时的自动停机:
+    'No se promete parada automática cuando alguien entra en el radio de trabajo',
+  '本地 LeRobot 录制与策略路径不作兜底；兜底只有预训模型与录屏':
+    'La grabación local con LeRobot y las rutas de política no son respaldo; los únicos respaldos son modelos preentrenados y grabaciones de pantalla',
+  'M0 不按 L1/L2 分级，而是三条硬件平台路线：A 感知（Grove × Codecraft）/ B 交互（Wio Terminal × BMAD）/ C 视觉（XIAO ESP32S3 Sense），各约 1 天。':
+    'M0 no se divide en niveles L1/L2, sino en tres rutas de plataforma de hardware: A percepción (Grove × Codecraft) / B interacción (Wio Terminal × BMAD) / C visión (XIAO ESP32S3 Sense), alrededor de un día cada una.',
+  // ── M0 上课现场：真实课堂证据链 ──
+  '从基地车全国巡游，到先锋官与基地在地开课。这里不看“活动办过没有”，只看学生做出了什么、怎样修改，以及课程能否在本地继续开下去。':
+    'Del recorrido nacional del Vehículo Base Móvil a las clases locales de Pioneros y bases asociadas. No se trata de celebrar un evento, sino de ver qué crea el alumnado, cómo lo mejora y si el curso puede continuar en su localidad.',
+  '从公益工作坊到本地开课，课程在真实场景中迭代':
+    'De talleres de interés social a clases locales periódicas: el curso evoluciona en contextos reales',
+  '工作坊覆盖教育、社区、科普与产业场景，含国际 Fab 合作；Codecraft 氛围编程聚焦零基础自然语言控制硬件。':
+    'Los talleres abarcan educación, comunidad, divulgación científica e industria, incluidas colaboraciones Fab internacionales. Codecraft vibe coding ayuda a principiantes a controlar hardware con lenguaje natural.',
+  '108 场': '108',
+  公益工作坊: 'Talleres de interés social',
+  '89 场': '89',
+  'Codecraft 氛围编程': 'Talleres de Codecraft vibe coding',
+  参与人次: 'Participaciones acumuladas',
+  '教育 54 场': 'Educación · 54',
+  '社区 28 场': 'Comunidad · 28',
+  '科普 20 场': 'Divulgación científica · 20',
+  '产业/其他 6 场': 'Industria / otros · 6',
+  '相关背景：柴火基地车完整旅程': 'Contexto: recorrido completo del Vehículo Base Móvil',
+  '贵阳 WEBB LAB 课堂上，学员双手操作 Wio Terminal，屏幕显示自己完成的作品。':
+    'En una clase de WEBB LAB en Guiyang, un estudiante maneja una Wio Terminal que muestra su propio proyecto.',
+  '先锋官在地开课 · 职业院校': 'Clase local de un Pionero · Formación profesional',
+  '59 名中职学生，不写一行代码，让硬件按自己的想法运行':
+    '59 estudiantes de formación profesional hacen realidad sus ideas en hardware sin escribir una línea de código',
+  '2026.09.23 · 贵阳市女子职业学校 · WEBB LAB 陆志荣':
+    '23 sep 2026 · Escuela de Formación Profesional Femenina de Guiyang · Lu Zhirong, WEBB LAB',
+  '学生描述需求、观察运行、反馈修改。有人做小游戏与屏幕动画，有人体验图像识别，有人读取传感器数据。':
+    'El alumnado describe requisitos, observa el resultado y pide cambios. Unos crean juegos y animaciones, otros prueban el reconocimiento de imágenes o leen datos de sensores.',
+  '59 名学员': '59 participantes',
+  本地先锋官授课: 'Impartida por un Pionero local',
+  了解先锋官计划: 'Conocer el programa de Pioneros',
+  'CRADLE-X 课堂上，一名学生手持 Wio Terminal 测试自己的作品。':
+    'En CRADLE-X, un estudiante sostiene una Wio Terminal mientras prueba su proyecto.',
+  '基地常态化开课 · K12': 'Clases periódicas en una base · K12',
+  '50 名六年级学生，完成自己的第一件交互作品':
+    '50 estudiantes de sexto grado completan su primer proyecto interactivo',
+  '2026.09.11 · 华阳中学附属学校 · CRADLE-X':
+    '11 sep 2026 · Escuela Adscrita a Huayang Middle School · CRADLE-X',
+  '从连接设备、描述需求，到按键计数、切换画面，再尝试加入自己的玩法。':
+    'Desde conectar el dispositivo y describir requisitos hasta contar pulsaciones, cambiar pantallas y añadir sus propias ideas.',
+  '50 名学员': '50 participantes',
+  '图像 + 按键 + 文字': 'Imágenes + botones + texto',
+  了解基地计划: 'Conocer el programa de bases',
+  '深圳大学工业设计系训练营的真实课堂，以及学生完成的番茄钟和互动硬件原型。':
+    'Una clase real de Diseño Industrial en la Universidad de Shenzhen y prototipos de temporizadores Pomodoro y hardware interactivo creados por el alumnado.',
+  '完整项目训练 · 高校': 'Proyecto completo · Educación superior',
+  '从零基础到完整项目，不只是“跑通一次”':
+    'De principiante a proyecto completo: mucho más que una demostración aislada',
+  '2026.03–04 · 深圳大学工业设计系 · 两轮训练营':
+    'Mar–abr 2026 · Diseño Industrial, Universidad de Shenzhen · Dos bootcamps',
+  '设计系学生从想法出发，做出智能番茄钟、老人智能提醒装置、创意互动感应灯等交互原型，并完成演示。':
+    'Estudiantes de diseño convierten ideas en prototipos interactivos, como un temporizador Pomodoro inteligente, un recordatorio para personas mayores y una lámpara con sensor, y después los presentan.',
+  '10 人小班 → 30 人大班': 'Grupo piloto de 10 → clase de 30',
+  '原型 + 演示': 'Prototipo + presentación',
+  查看深大试点先导课: 'Ver la introducción del piloto de la Universidad de Shenzhen',
 };

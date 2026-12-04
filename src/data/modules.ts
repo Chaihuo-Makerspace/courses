@@ -1,10 +1,12 @@
 export type ModuleId = 'm0' | 'm1' | 'm2' | 'm3' | 'm4' | 'm5' | 'm6';
-export type LevelId = 'L1' | 'L2' | 'L3';
+export type LevelId = 'L1' | 'L2';
 
 export interface ModuleCell {
   title: string;
   subtitle: string;
-  durationDays: number;
+  durationDays?: number;
+  /** 覆盖矩阵里的时长显示（如「约 3 小时」），缺省时按 durationDays 渲染。 */
+  durationLabel?: string;
   outcomes: string[];
   comingSoon?: boolean;
 }
@@ -123,6 +125,32 @@ export interface TeacherNotes {
   openings: { no: string; title: string; body: string }[];
 }
 
+export interface CourseFieldLink {
+  label: string;
+  href: string; // 站内路径或完整外部 URL
+}
+
+export interface CourseFieldCase {
+  image: string; // 仓库 public/illustrations 路径或绝对 URL
+  alt: string; // 具体描述真实课堂或作品画面
+  eyebrow: string; // 交付形态 + 学段
+  title: string; // 以学员成果为核心，而非活动名称
+  meta: string; // 时间 + 地点 + 授课主体
+  description: string;
+  outcomes: string[]; // 可核验的硬件、人数、成果或交付方式
+  link: CourseFieldLink;
+}
+
+export interface CourseFieldEvidence {
+  intro: string;
+  impactTitle: string;
+  impactText: string;
+  impactStats: { value: string; label: string }[];
+  impactBreakdown: string[]; // 108 场公益工作坊的场景分布，合计须等于总场次
+  backgroundLink: CourseFieldLink; // 仅作项目背景，不作为工作坊统计的来源链接
+  cases: CourseFieldCase[];
+}
+
 export interface Module {
   id: ModuleId;
   slug: string;
@@ -148,7 +176,10 @@ export interface Module {
   deliverables: string[];
   /** 仅面向海外交付（M3：套件只有海外无线频段）。矩阵与模块列表据此打标。 */
   overseasOnly?: boolean;
-  cells: Record<LevelId, ModuleCell>;
+  /** 可选：M0 / M3 这类不按 L1/L2 分级的模块留空，用 matrixNote 说明。 */
+  cells?: Partial<Record<LevelId, ModuleCell>>;
+  /** 矩阵中整行说明（当模块不套用两档时使用）。 */
+  matrixNote?: string;
 
   // ── 以下为可选深度内容 ─────────────────────────────────────────
   // 目前只有 M0 提供。字段缺席时 /courses/[slug] 直接跳过对应区块，
@@ -171,15 +202,21 @@ export interface Module {
   /** 10 模块骨架 × 排课形态矩阵。与 `formats` 成对出现。 */
   curriculum?: { items: CurriculumItem[]; callout?: string };
   /** 排课形态定义 + 分层详情。 */
-  formats?: { items: Format[]; tiers: Tier[]; callouts?: string[]; warnings?: string[] };
+  formats?: {
+    items: Format[];
+    tiers: Tier[];
+    callouts?: string[];
+    warnings?: string[];
+    note?: string;
+  };
   /** 交付物长文版。存在时取代 `deliverables` 的短语渲染。 */
   deliverableCards?: Deliverable[];
   /** 交付物区块的前言。 */
   deliverablesIntro?: string;
   /** 写给老师。 */
   teacherNotes?: TeacherNotes;
-  /** 上课现场的真实照片。图片放在文件服务器上，不进仓库；每张的说明只陈述时间、地点和事件。 */
-  fieldPhotos?: { src: string; caption: string }[];
+  /** 上课现场：真实课堂、学员成果和在地交付链接组成证据链。案例图随仓库 public/illustrations，不依赖外部上传进度。 */
+  fieldEvidence?: CourseFieldEvidence;
   /** 能力边界与合规约束。 */
   complianceBoundary?: {
     principles?: string[];
@@ -230,39 +267,9 @@ export const modules: Module[] = [
       '一个有结构的完整项目（如智能番茄钟）',
       '边缘 AI 图像分类 demo',
     ],
-    // M0 按硬件平台分层（A: Grove / B: Wio Terminal / C: XIAO），映射到矩阵的 L1/L2/L3 三行。
-    cells: {
-      L1: {
-        title: 'A · 感知',
-        subtitle: 'Grove × Codecraft',
-        durationDays: 1,
-        outcomes: [
-          '用 Grove 套件在 Codecraft 完成第一个可运行原型',
-          '建立「感知→逻辑→输出」心智模型',
-          '掌握 AI 辅助编程 5 大法则',
-        ],
-      },
-      L2: {
-        title: 'B · 交互',
-        subtitle: 'Wio Terminal × BMAD',
-        durationDays: 1,
-        outcomes: [
-          '用 Wio Terminal 彩屏实现人机交互界面',
-          '以 BMAD 五角色工作流完成有结构的完整项目',
-          '交付如智能番茄钟等可演示作品',
-        ],
-      },
-      L3: {
-        title: 'C · 视觉',
-        subtitle: 'XIAO ESP32S3 Sense',
-        durationDays: 1,
-        outcomes: [
-          '用 XIAO 摄像头实现图像分类与边缘 AI 推理',
-          '体验 SenseCraft AI 无代码模型部署',
-          '理解边缘视觉的基本流程',
-        ],
-      },
-    },
+    // M0 不按 L1/L2 分级：按硬件平台分 A/B/C 三条路线，老师可据公开仓库自行裁剪成所需形态。
+    matrixNote:
+      'M0 不按 L1/L2 分级，而是三条硬件平台路线：A 感知（Grove × Codecraft）/ B 交互（Wio Terminal × BMAD）/ C 视觉（XIAO ESP32S3 Sense），各约 1 天。',
 
     facts: [
       { label: '难度', value: '入门' },
@@ -662,18 +669,59 @@ export const modules: Module[] = [
       { title: '结课证书', body: '柴火创客学园 M0 结业认证（体验课为参与证明）。' },
     ],
 
-    // 出处：飞书《基地车出差纪要｜2026.05.05–05.07 贵阳三日》。两场都是基地车带 M0 内容做的体验课 / 工作坊，
-    // 不是完整版课程。owner 2026-10-03 同意先放，有肖像或授权问题时移除。
-    fieldPhotos: [
-      {
-        src: 'https://files.seeedstudio.com/wiki/solution/images/chaihuo-m0-workshop-guiyang-no8-middle-school-202605.jpg',
-        caption: '2026 年 5 月，贵阳第八中学，AI 编程硬件体验课。',
-      },
-      {
-        src: 'https://files.seeedstudio.com/wiki/solution/images/chaihuo-m0-workshop-guizhou-education-university-202605.jpg',
-        caption: '2026 年 5 月，贵州师范学院，研究生工作坊结束后合影。',
-      },
-    ],
+    // 案例事实：先锋官活动提交表（WEBB LAB、CRADLE-X）与《AI时代科创课程的实践与思考》（深大）。
+    // 工作坊规模与场景分布采用用户 2026-12-03 提供的统计图；MCV 链接仅作项目背景。
+    fieldEvidence: {
+      intro:
+        '从基地车全国巡游，到先锋官与基地在地开课。这里不看“活动办过没有”，只看学生做出了什么、怎样修改，以及课程能否在本地继续开下去。',
+      impactTitle: '从公益工作坊到本地开课，课程在真实场景中迭代',
+      impactText:
+        '工作坊覆盖教育、社区、科普与产业场景，含国际 Fab 合作；Codecraft 氛围编程聚焦零基础自然语言控制硬件。',
+      impactStats: [
+        { value: '108 场', label: '公益工作坊' },
+        { value: '89 场', label: 'Codecraft 氛围编程' },
+        { value: '2,116', label: '参与人次' },
+      ],
+      impactBreakdown: ['教育 54 场', '社区 28 场', '科普 20 场', '产业/其他 6 场'],
+      backgroundLink: { label: '相关背景：柴火基地车完整旅程', href: 'https://mcv.chaihuo.org' },
+      cases: [
+        {
+          image: '/illustrations/m0-case-webb-lab.jpg',
+          alt: '贵阳 WEBB LAB 课堂上，学员双手操作 Wio Terminal，屏幕显示自己完成的作品。',
+          eyebrow: '先锋官在地开课 · 职业院校',
+          title: '59 名中职学生，不写一行代码，让硬件按自己的想法运行',
+          meta: '2026.09.23 · 贵阳市女子职业学校 · WEBB LAB 陆志荣',
+          description:
+            '学生描述需求、观察运行、反馈修改。有人做小游戏与屏幕动画，有人体验图像识别，有人读取传感器数据。',
+          outcomes: ['Grove / Wio Terminal / XIAO', '59 名学员', '本地先锋官授课'],
+          link: { label: '了解先锋官计划', href: '/pioneer' },
+        },
+        {
+          image: '/illustrations/m0-case-cradle-x.jpg',
+          alt: 'CRADLE-X 课堂上，一名学生手持 Wio Terminal 测试自己的作品。',
+          eyebrow: '基地常态化开课 · K12',
+          title: '50 名六年级学生，完成自己的第一件交互作品',
+          meta: '2026.09.11 · 华阳中学附属学校 · CRADLE-X',
+          description: '从连接设备、描述需求，到按键计数、切换画面，再尝试加入自己的玩法。',
+          outcomes: ['Wio Terminal', '50 名学员', '图像 + 按键 + 文字'],
+          link: { label: '了解基地计划', href: '/base' },
+        },
+        {
+          image: '/illustrations/m0-case-szu.jpg',
+          alt: '深圳大学工业设计系训练营的真实课堂，以及学生完成的番茄钟和互动硬件原型。',
+          eyebrow: '完整项目训练 · 高校',
+          title: '从零基础到完整项目，不只是“跑通一次”',
+          meta: '2026.03–04 · 深圳大学工业设计系 · 两轮训练营',
+          description:
+            '设计系学生从想法出发，做出智能番茄钟、老人智能提醒装置、创意互动感应灯等交互原型，并完成演示。',
+          outcomes: ['10 人小班 → 30 人大班', '零编程基础', '原型 + 演示'],
+          link: {
+            label: '查看深大试点先导课',
+            href: 'https://docs.google.com/presentation/d/1xUgMwToGPJl51eXItfxX7kskIHICg-GJ3q0o184Seck/edit?usp=sharing',
+          },
+        },
+      ],
+    },
     teacherNotes: {
       heading: '我们希望你把它改成我们认不出来的样子',
       emphasis: '我们认不出来的样子',
@@ -703,51 +751,43 @@ export const modules: Module[] = [
     slug: 'm1',
     code: 'M1',
     title: '设备互联与智能管控',
-    subtitle: '把不同品牌的空调、照明、电表接进一个本地平台，看清每条回路用了多少电。',
+    subtitle: '把现场温湿度表和信号灯接进本地平台，读数上墙、阈值联动，数据不出内网。',
     oneLiner:
-      '基于 Home Assistant 与 ESPHome，在局域网内统一接入多协议设备，实现能耗监控与自动化联动。',
-    oneLinerEmphasis: '统一接入多协议设备',
+      '用 RK3576 + Home Assistant 把现场 RS485 设备接进本地中枢，E1003 电子纸做触控看板，数据不出内网，断网仍可看可控。',
+    oneLinerEmphasis: '本地中枢',
     realProblem:
-      '商业楼宇、老旧设施、酒店公寓与工厂辅助车间里，空调、照明、安防常年各跑各的，运维人员要在不同平台间来回切换，数据互不相通。没有回路级计量，通常只能看到总表账单，查不出哪台设备在耗电、哪个时段在空跑。传统 BA 系统采用封闭协议，后期增改设备全依赖原厂，改造成本高且周期长。',
+      '商业楼宇、老旧设施、酒店公寓与工厂辅助车间里，空调、照明、安防常年各跑各的，运维人员要在不同平台间来回切换，数据互不相通。现场的温湿度、信号灯、继电器多是 RS485 老设备，协议封闭，想多接一台、多加一条联动规则都得找原厂，改造成本高、周期长。',
     illustration: '/illustrations/m1.svg',
     heroImage: '/illustrations/m1-indicator-d1s.png',
     difficulty: '入门',
-    duration: 'L1 1 天 / L2 2–3 天 / L3 3–5 天',
+    duration: 'L1 约 3 小时 / L2 1–2 天',
     prerequisite: '无',
     scenarios: [
-      '商业楼宇与办公园区智能化增量改造',
-      '老旧设施电气与环境监测利旧升级',
-      '酒店、公寓与公共空间的统一环境管控与能耗审计',
-      '工厂辅助车间温湿度监视与用电回路计量',
-      '园区配电回路能耗分项计量与异常告警',
+      '商业楼宇与办公园区的设备增量改造',
+      '老旧设施的 RS485 设备利旧升级',
+      '酒店、公寓与公共空间的环境状态上墙',
+      '工厂辅助车间的温湿度监视与灯语告警',
+      '多门店统一看板与远程巡检',
     ],
     painPoints: [
       '多子系统割裂，数据互不相通',
-      '能耗流向不明，缺乏回路级计量',
-      '专有协议锁定，扩展改造成本高',
+      '现场老设备协议封闭，多见一个数都要找原厂',
+      '改造依赖公网云平台，断网即失能',
     ],
-    techStack: [
-      'Home Assistant OS',
-      'ESPHome',
-      'Node-RED',
-      'Modbus RTU/TCP',
-      'MQTT',
-      'Wi-Fi / Zigbee',
-      'YAML',
-    ],
+    techStack: ['Home Assistant OS', 'ESPHome', 'Modbus RTU', 'RS485', 'Wi-Fi', 'MQTT'],
     coreHardware: [
-      'reComputer R1125 / R1225 工业物联网网关',
-      'XIAO ESP32-C6 开发板',
-      'DDSU666 单相导轨式智能电表',
-      'XY-MD02 工业温湿度变送器',
-      'XIAO RS485 扩展板',
+      'reComputer RK3576-0864 边缘主机',
+      'reTerminal E1003 电子纸触控看板',
+      'XIAO ESP32C6 + RS485 扩展板',
+      'XY-MD02 温湿度变送器',
+      'DN-100R3 RS485 三色信号灯',
     ],
     capabilities: [
-      '多协议设备统一接入与管理',
-      '回路级能耗计量与监控看板搭建',
-      '基于 YAML 与 Node-RED 的跨设备自动化编排',
-      '第三方系统 API / MQTT 对接',
-      '系统备份与灾难恢复',
+      '把现场 RS485 设备接进本地 HA，读数上墙、状态可视',
+      '在 HA 里配阈值联动，让三色灯随现场状态变化',
+      '用 ESPHome 把 XIAO 配成现场总线桥，按地址规划接多台设备',
+      '用 Solution CLI 生成方案与 BOM，再回官方页面逐条验真',
+      '留下可复核的接入验证记录，交给下一个人接手',
     ],
     audience: [
       '方案顾问与商务销售',
@@ -756,417 +796,390 @@ export const modules: Module[] = [
       '企业运维与智能化改造工程师',
     ],
     deliverables: [
-      '系统部署拓扑与网络配置说明',
-      '接入设备清单与 Modbus 寄存器映射表',
-      '能耗看板与自动化 YAML / Node-RED 流程配置文件',
-      '系统备份恢复与日常运维指南',
+      '需求工作单',
+      'BOM 验证表',
+      '设备接入验证记录（地址规划 + 寄存器映射 + 实测读数）',
+      '复盘（现场卡点与下次改进）',
     ],
     cells: {
       L1: {
-        title: '平台初识与基础设备接入',
-        subtitle: '在一个面板里看到各品牌设备的状态',
-        durationDays: 1,
+        title: '方案认知与亲手接入',
+        subtitle: '看懂一套已经在跑的本地系统，亲手控制一次',
+        durationLabel: '约 3 小时',
         outcomes: [
-          '理解 Home Assistant 基础架构与核心概念（实体、服务、状态、自动化）',
-          '掌握ESPHome固件配置与XIAO ESP32-C6传感器接入流程',
-          '能在Lovelace仪表盘中配置卡片并监控设备状态',
+          '说清本地中枢、实体与自动化的关系，知道数据为什么不走云',
+          '亲手在 HA 与 E1003 上各控制一次，看到双向同步',
+          '用 AI 搜出一个官方方案并生成 BOM，再回官方页核对',
         ],
-        comingSoon: false,
       },
       L2: {
-        title: '工业总线对接与场景联动',
-        subtitle: '接入 Modbus 电表与变送器，做出能耗看板和跨设备联动',
-        durationDays: 3,
+        title: '部署交付与双设备联动',
+        subtitle: '两台现场 RS485 设备进本地 HA，读数上墙、阈值联动',
+        durationLabel: '1–2 天',
         outcomes: [
-          '掌握 Modbus RTU 协议接线、调试与 YAML 寄存器配置',
-          '独立搭建完整的能耗计量与监控看板',
-          '掌握多条件自动化编排与异常告警配置',
+          '独立把温湿度变送器与三色灯接进同一条 485 总线',
+          '完成地址规划、寄存器读写与带回差的自动化',
+          '留下别人能照着复核的设备接入验证记录',
         ],
-        comingSoon: false,
-      },
-      L3: {
-        title: '业务集成与系统运维',
-        subtitle: '对接外部系统，做好备份与运维，数据留在本地',
-        durationDays: 5,
-        outcomes: [
-          '掌握 HA 与外部管理系统的数据集成方法（REST API / MQTT / Webhook）',
-          '能够使用 Node-RED 编排复杂业务流',
-          '具备独立交付可维护系统与实施灾难备份的能力',
-        ],
-        comingSoon: false,
       },
     },
-
     facts: [
-      { label: '难度', value: '入门' },
-      { label: '时长', value: 'L1 1 天 / L2 2–3 天 / L3 3–5 天' },
-      { label: '最短形态', value: '1 天（体验课 · L1）' },
-      { label: '排课形态', value: '3 层：体验 / 实战 / 交付' },
-      { label: '核心协议', value: 'Modbus RTU / MQTT / Wi-Fi / Zigbee' },
+      { label: '难度', value: '入门到进阶' },
+      { label: '时长', value: 'L1 约 3 小时 / L2 1–2 天' },
+      { label: '最短形态', value: '约 3 小时（体验课 · L1）' },
+      { label: '排课形态', value: '2 档：体验 / 实战' },
+      {
+        label: '核心协议',
+        value: 'RS485 / Modbus RTU / Wi-Fi / ESPHome / Home Assistant',
+      },
     ],
-
     hardwareList: [
-      { key: 'GW', name: 'reComputer R1125 / R1225', note: '工业物联网网关 · HA中枢主机' },
-      { key: 'MCU', name: 'XIAO ESP32-C6', note: 'Wi-Fi 6 + BLE 5 微控制器 · 传感器/执行器节点' },
-      { key: 'RS485', name: 'XIAO RS485 扩展板', note: '工业总线桥接 · Modbus RTU' },
-      { key: 'METER', name: 'DDSU666 智能电表', note: '单相导轨式 · 回路级能耗计量' },
-      { key: 'SENSOR', name: 'XY-MD02 温湿度变送器', note: '工业级 · Modbus RTU 环境传感' },
+      {
+        key: 'EDGE',
+        name: 'reComputer RK3576-0864（100094701）',
+        note: '本地中枢 · 跑 Home Assistant，数据不出内网',
+      },
+      {
+        key: 'HMI',
+        name: 'reTerminal E1003（100090602）',
+        note: '10.3 吋电子纸触控看板 · 墙上的状态与控制终端',
+      },
+      {
+        key: 'MCU',
+        name: 'XIAO ESP32C6（102010636）',
+        note: '现场 485 总线桥 · 跑 ESPHome，Wi-Fi 接 HA；已焊接排针版，勿与 C5（100010048）混淆',
+      },
+      {
+        key: 'SHIELD',
+        name: 'XIAO RS485 扩展板（113991354）',
+        note: '转 A/B 差分 · Modbus RTU 读写',
+      },
+      { key: 'SENSOR', name: 'XY-MD02 温湿度变送器', note: '一读：环境温湿度，出厂地址 01' },
+      { key: 'LAMP', name: 'DN-100R3 三色信号灯', note: '一写：红绿蓝常亮与闪烁 · 12V' },
     ],
-
     hardwareIntro: {
-      subtitle: '本课程的教学核心设备，围绕「统一管控中枢 + 多协议接入」构建。',
+      subtitle: '本课程的教学核心设备，围绕「本地中枢 + 现场总线接入 + 触控看板」构建。',
       items: [
         {
-          name: 'reComputer R1125 / R1225 工业物联网网关',
-          note: '现场中枢主机，运行Home Assistant平台与能耗看板',
+          name: 'reComputer RK3576-0864 边缘主机',
+          note: '本地中枢主机，运行 Home Assistant',
           description:
-            '国内版为 R1125，海外带 LoRa 版为 R1225。作为局域网边缘中枢，统一接入多协议设备，运行能耗监控与自动化联动。',
-          image: '/illustrations/m1-recomputer-r1225.png',
-          imageAlt: 'reComputer R1125 / R1225 工业物联网网关',
+            '8GB / 64GB 的 RK3576 边缘计算机，作为局域网本地中枢承载 Home Assistant、Modbus 采集、实体与自动化。数据不出内网，断网仍可看可控。',
+          image: '/illustrations/m4-recomputer-rk3576.png',
+          imageAlt: 'reComputer RK3576-0864 边缘主机',
         },
         {
-          name: 'XIAO ESP32-C6 开发板',
-          note: '双频Wi-Fi 6 + BLE 5微控制器主控',
+          name: 'reTerminal E1003 电子纸触控看板',
+          note: '10.3 吋墨水屏，墙上的状态与控制终端',
           description:
-            '分别用于灯带控制节点、RS485通信节点与备用节点。通过ESPHome固件配置实现传感器采集与执行器控制，支持OTA管理。',
-          image: '/illustrations/m1-xiao-esp32-c5.png',
-          imageAlt: 'XIAO ESP32-C6 开发板',
+            '10.3 吋单色电子纸触控屏，通过 ESPHome 与 HA 通信，显示温湿度、灯状态并提供触控按钮。刷新慢、适合状态与数值，不做视频与高频曲线。',
+          image: '/illustrations/m1-reterminal-e1003.png',
+          imageAlt: 'reTerminal E1003 电子纸触控看板',
+        },
+        {
+          name: 'XIAO ESP32C6 现场总线桥',
+          note: '跑 ESPHome，把 RS485 设备接进 Wi-Fi',
+          description:
+            '作为现场 RS485 总线桥而不是网关：XIAO 上跑 ESPHome，经 RS485 扩展板接温湿度表与三色灯，再通过 Wi-Fi 把数据交给 Home Assistant。',
+          image: '/illustrations/m1-xiao-esp32c6.png',
+          imageAlt: 'XIAO ESP32C6 开发板',
         },
         {
           name: 'XIAO RS485 扩展板',
-          note: '为XIAO开发板扩展工业RS485接口',
+          note: '为 XIAO 扩展工业 RS485 接口',
           description:
-            '连接温湿度变送器与电表，支持 Modbus RTU 寄存器读取，是消费级主控连接工业总线的桥接硬件。',
+            '把 XIAO 的串口转成 A/B 差分 RS485，支持 Modbus RTU 读写。是消费级主控连接工业总线的桥接硬件，接线时 GND 必须与 12V 负极共地。',
           image: '/illustrations/m1-rs485-breakout.png',
           imageAlt: 'XIAO RS485 扩展板',
         },
         {
-          name: 'XIAO W5500 以太网开发套件（PoE 蓝牙代理网关）',
-          note: '免布线蓝牙网关，接收BLE设备广播并接入平台',
+          name: 'XY-MD02 温湿度变送器',
+          note: '现场环境读数，一读：Modbus RTU 输入',
           description:
-            '基于 PoE 供电的有线网络蓝牙代理网关，采集米家蓝牙温湿度计等 BLE 广播设备数据，通过有线网络回传给 Home Assistant，解决蓝牙信号覆盖受限的问题。',
-          image: '/illustrations/m1-xiao-ethernet-adapter.png',
-          imageAlt: 'XIAO W5500 以太网开发套件',
+            '工业级温湿度变送器，RS485 / Modbus RTU，出厂地址 01。课堂上作为「读」的那台设备，与三色灯共用一路 12V 电源、同一条总线。',
+          image: '/illustrations/m1-xy-md02.png',
+          imageAlt: 'XY-MD02 温湿度变送器',
         },
         {
-          name: 'SenseCAP Indicator 4英寸 RGB 触控屏',
-          note: '桌面触控中枢，展示环境参数与设备快捷控制',
+          name: 'DN-100R3 RS485 三色信号灯',
+          note: '现场执行，一写：HA 直控红绿蓝',
           description:
-            '4英寸RGB触控显示屏，作为本地人机交互界面，实时展示环境参数与设备状态，并提供快捷控制入口，适用于无需外接显示器的轻量部署场景。',
-          image: '/illustrations/m1-indicator-d1s.png',
-          imageAlt: 'SenseCAP Indicator 4英寸 RGB 触控屏',
-        },
-        {
-          name: '60GHz 毫米波人体存在与跌倒检测模块',
-          note: '人体微动感知与跌倒监测，联动报警自动化',
-          description:
-            '60GHz 毫米波雷达模块（MR60FDA2），可检测人体存在、微动与跌倒姿态，不采集图像保护隐私，通过 ESPHome 接入 HA 后触发人员在位联动与异常告警。',
-          image: '/illustrations/m1-60ghz-mmwave-fall.png',
-          imageAlt: '60GHz 毫米波人体存在与跌倒检测模块',
+            '12V 三色信号灯，红 / 绿 / 蓝常亮与闪烁。出厂地址也是 01，课上必须改为 02，否则两台设备地址冲突会表现为「两个都不正常」。',
+          image: '/illustrations/m1-dn-100r3.png',
+          imageAlt: 'DN-100R3 RS485 三色信号灯',
         },
       ],
-      note: '另配 DDSU666 单相导轨式智能电表、XY-MD02 工业温湿度变送器、屏幕、整体电源箱与工业路由器等实训配件。',
+      note: '另配 1 个 12V/1A 电源与「二进四出」接线端子：传感器与灯共用这一个电源、分两路供电；RS485 扩展板不外供 12V，其 GND 须与电源负极共地。另配 Cat6 网线与场地路由器；RS485 继电器与 DDSU666 电表为 L2 可选件。',
     },
-
     toolchain: {
       stages: [
         {
-          name: 'ESPHome + HA OS',
-          meta: '固件配置 + 统一平台 · YAML 驱动',
-          steps: ['设备固件烧录', '多协议接入', '看板与基础自动化'],
+          name: 'Solution CLI / Agent',
+          meta: '找方案 + 出 BOM · 人核对官方页',
+          steps: ['描述现场需求', '搜官方可部署方案', '生成 BOM 并逐条核对'],
           highlight: true,
         },
         {
-          name: 'Node-RED + API/MQTT',
-          meta: '可视化流程编排 · 第三方系统对接',
-          steps: ['REST API/MQTT 对接', '复杂业务流编排', '备份与灾难恢复'],
+          name: 'Home Assistant + ESPHome',
+          meta: '本地部署 · 总线接入 · 看板与自动化',
+          steps: ['部署 HA 并配置集成', 'XIAO + RS485 接现场设备', 'E1003 上屏与阈值自动化'],
         },
       ],
       hinge: {
-        title: '关键转折点 · 从平台内自动化到跨系统业务编排',
-        body: 'HA 内置的自动化适合处理「条件满足即触发」的单平台联动；Node-RED 则带来跨系统、多分支和定时轮询的复杂编排能力，让联动真正贴合现场的实际业务流程。',
+        title: '关键转折点 · 从照着方案部署，到回现场适配',
+        body: '官方方案跑通只是起点。真正交付时，地址要按现场重排、供电要共地、点位要按客户回路命名，还要留下可复核的接入验证记录——这些都是 AI 替代不了、必须人到现场做的部分。',
       },
-      note: '另需 EMQX / Mosquitto MQTT Broker（承载多节点异步报文）、HACS（社区集成与前端主题扩展）。',
+      note: '全流程不依赖云平台：HA 与 E1003 都在局域网内，断网仍可看可控。',
     },
-
     curriculum: {
       items: [
         {
           no: '01',
-          title: '课前准备与环境预检',
-          detail: '硬件台架清点、网络环境配置、网关固件预置、教学资料下发',
-          tool: '—',
-          coverage: { taster: 'full', workshop: 'full', bootcamp: 'full' },
+          title: '开场：先判一档，再看 HA 已经在控制',
+          detail:
+            '盲选 go / 先验证 / 暂不上；现场看 HA 点灯、E1003 同步刷新，先建立「这套东西已经在跑」的直觉',
+          tool: 'HA + E1003',
+          coverage: { l1: 'full', l2: 'full' },
         },
         {
           no: '02',
-          title: 'HA平台架构与核心概念',
+          title: 'HA 是什么：本地中枢 / 实体 / 自动化',
           detail:
-            '实体（Entity）、服务（Service）、状态（State）、自动化（Automation）与 Lovelace 仪表盘基础配置',
-          tool: 'Home Assistant OS',
-          coverage: { taster: 'full', workshop: 'full', bootcamp: 'full' },
+            '看懂 HA 网页里的设备、实体、自动化三层结构，理解「数据留在内网」对客户意味着什么',
+          tool: 'Home Assistant',
+          coverage: { l1: 'full', l2: 'full' },
         },
         {
           no: '03',
-          title: '消费级智能硬件接入',
-          detail: '标准 Wi-Fi / Zigbee 智能插座与照明设备接入流程，设备状态同步与手动控制',
-          tool: 'Home Assistant',
-          coverage: { taster: 'full', workshop: 'full', bootcamp: 'full' },
+          title: '登录 HA + 双向控制',
+          detail: '每人在电脑和手机上登录，HA 与 E1003 各控制一次，留下双向同步的证据',
+          tool: 'HA 前端 / App',
+          coverage: { l1: 'full', l2: 'full' },
         },
         {
           no: '04',
-          title: 'XIAO ESP32 + ESPHome传感器节点',
-          detail: '用 ESPHome 编写温湿度采集配置、在线编译与烧录固件，完成 HA 自动发现与实体映射',
-          tool: 'ESPHome',
-          coverage: { taster: 'full', workshop: 'full', bootcamp: 'full' },
+          title: 'E1003：HA 的墙上终端',
+          detail: '看面板布局、实体映射与电子纸刷新机制，明确它不是独立系统，而是 HA 的一块屏',
+          tool: 'reTerminal E1003',
+          coverage: { l1: 'full', l2: 'full' },
         },
         {
           no: '05',
-          title: 'HA Energy 能耗看板初识',
-          detail: '能源看板配置结构与数据流向，了解能耗监控的基本框架',
-          tool: 'HA Energy',
-          coverage: { taster: 'part', workshop: 'full', bootcamp: 'full' },
+          title: '现场设备怎么变成 HA 实体',
+          detail: '「485 是路，Modbus 是规则」：从 XIAO + RS485 扩展板到温度实体的完整链路',
+          tool: 'XIAO ESP32C6 + RS485',
+          coverage: { l1: 'full', l2: 'full' },
         },
         {
           no: '06',
-          title: 'Modbus RTU 协议与 RS485 接线',
-          detail: 'RS485差分总线接线规范、波特率/数据位/校验位/从机地址配置、寄存器类型与数据解析',
-          tool: 'ESPHome Modbus',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+          title: 'AI / CLI：搜方案 + 出 BOM',
+          detail: '用 Agent 搜官方 ePaper 方案、生成 BOM，再回官方页逐条核对型号、接口与供电',
+          tool: 'Solution CLI / Agent',
+          coverage: { l1: 'full', l2: 'full' },
         },
         {
           no: '07',
-          title: '工业传感器与电表接入',
-          detail:
-            '使用 XIAO RS485 扩展板读取 XY-MD02 温湿度变送器，接入 DDSU666 电表读取电压、电流、功率与累计电量',
-          tool: 'ESPHome + RS485',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+          title: '项目 4 问 + 改判 + 收束',
+          detail: '写清给谁做、解决什么、边界在哪、怎么验收；对照开场的判断留一份改判记录',
+          tool: '—',
+          coverage: { l1: 'full', l2: 'part' },
         },
         {
           no: '08',
-          title: '能源监控看板搭建',
-          detail: '在 HA Energy 模块中绑定电表累计电量实体，生成实时功率曲线与分时能耗统计',
-          tool: 'HA Energy',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+          title: '角色、架构与安全边界',
+          detail: '方案交付顾问的角色定位、本地中枢架构、四件套交付要求与不可逾越的安全边界',
+          tool: '—',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '09',
-          title: '场景自动化策略配置',
-          detail: '多条件联动规则：温度超限启动风扇、光照低于阈值开灯、非工作时间异常功耗告警',
-          tool: 'HA Automation / YAML',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+          title: 'HA 进阶：网络、容器、备份与集成',
+          detail: '局域网与容器部署、备份恢复策略、集成方式的选择，为现场交付打底',
+          tool: 'Home Assistant',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '10',
-          title: '第三方系统 API / MQTT 对接',
+          title: 'Modbus RTU 实操：温湿度进 HA',
           detail:
-            'HA REST API 与 WebSocket 鉴权（Long-Lived Access Token）、MQTT 发布订阅（EMQX Broker）与 Webhook 外部触发',
-          tool: 'REST API / MQTT',
-          coverage: { taster: 'none', workshop: 'none', bootcamp: 'full' },
+            'XIAO 烧 ESPHome，经 RS485 扩展板读 XY-MD02 寄存器，把温湿度变成实体并留寄存器记录',
+          tool: 'ESPHome + Modbus RTU',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '11',
-          title: 'Node-RED 业务逻辑开发',
-          detail: '安装配置 Node-RED Add-on，编排复杂分支逻辑、定时轮询与外部系统数据转发',
-          tool: 'Node-RED',
-          coverage: { taster: 'none', workshop: 'none', bootcamp: 'full' },
+          title: '三色灯：第二个 485 设备',
+          detail: '改地址避冲突、写线圈控红绿蓝、两台设备同一条总线共用 12V，留地址规划记录',
+          tool: 'DN-100R3 + Modbus',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '12',
-          title: '系统备份与灾难恢复',
-          detail: '自动化备份策略配置（本地备份与网络挂载）、灾难恢复流程验证与系统迁移演练',
-          tool: 'HA Backup',
-          coverage: { taster: 'none', workshop: 'part', bootcamp: 'full' },
+          title: 'E1003 面板：ESPHome 烧录与双向控制',
+          detail: '烧录电子纸面板固件，显示状态与数值、放按钮，验证面板与中枢的双向控制',
+          tool: 'ESPHome + E1003',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '13',
-          title: '方案复盘与交付总结',
-          detail: '各组项目方案演练与配置评审、现场总线稳定性与网络拓扑复盘、交付文档与配置归档',
+          title: '自动化与控制：阈值 / 回差',
+          detail: '按温湿度阈值驱动三色灯，加回差避免临界点抖动，至少跑通一条完整联动',
+          tool: 'HA 自动化',
+          coverage: { l1: 'none', l2: 'full' },
+        },
+        {
+          no: '14',
+          title: 'AI 工具链复核 + AI 护栏',
+          detail: '让 AI 出需求与 BOM，人逐条验真；明确哪些结论必须回官方文档核对，不能直接采信',
+          tool: 'Solution CLI / Agent',
+          coverage: { l1: 'none', l2: 'full' },
+        },
+        {
+          no: '15',
+          title: '独立复核 + 复盘演示',
+          detail: '按验收清单独立复核一遍，演示四件套并说明这套方案的能力边界',
           tool: '—',
-          coverage: { taster: 'part', workshop: 'full', bootcamp: 'full' },
+          coverage: { l1: 'none', l2: 'full' },
+        },
+        {
+          no: '16',
+          title: 'Lab（可选）：网关与边缘工作台',
+          detail: '多协议网关控制台与边缘命令工作台：看点位规模、MQTT 回执与 API 验收口径',
+          tool: 'RK3576 + Docker',
+          coverage: { l1: 'none', l2: 'part' },
         },
       ],
       callout:
-        '体验课（taster）聚焦 L1 平台接入与传感器节点，不含工业总线与业务集成；实战课（workshop）覆盖 L1+L2 完整工业总线与能耗看板；交付课（bootcamp）全覆盖 L1+L2+L3。',
+        'L1 用半天建立判断：这套系统能不能解决我的问题、要配什么、边界在哪。L2 用 1–2 天把判断变成可交付的部署——两台现场 485 设备进本地 HA、读数上墙、阈值联动跑通，并留下四件套。',
     },
-
     formats: {
       items: [
         {
-          id: 'taster',
-          name: '体验课 · L1展示层',
-          meta: '1 天 · 6–8h',
+          id: 'l1',
+          name: '体验课 · L1',
+          meta: '约 3 小时 · 半天',
           shortName: '体验',
-          shortMeta: '1天',
+          shortMeta: '约3h',
         },
         {
-          id: 'workshop',
-          name: '实战课 · L1+L2',
-          meta: '2–3 天 · 14–20h',
+          id: 'l2',
+          name: '实战课 · L2',
+          meta: '1–2 天 · 8–14h',
           shortName: '实战',
-          shortMeta: '2–3天',
-        },
-        {
-          id: 'bootcamp',
-          name: '交付课 · L1+L2+L3',
-          meta: '3–5 天 · 24–35h',
-          shortName: '交付',
-          shortMeta: '3–5天',
+          shortMeta: '1–2天',
         },
       ],
       tiers: [
         {
-          title: '体验课',
-          finalProject: { label: '不含结课项目', included: false },
-          summary: '1 天 · 6–8h · L1 展示层 · 聚焦平台接入与传感器节点',
+          title: 'L1 体验与决策',
+          finalProject: { label: '不含结课交付物', included: false },
+          summary: '约 3 小时 · 7 个环节 · 看懂一套已经跑通的系统，判断该不该做',
           rows: [
             {
-              title: 'Day 1 上午',
-              meta: '模块 01 + 02 + 03',
-              body: '环境预检 → HA架构概念 → 消费级设备接入',
+              title: '环节 0–2 · 约 80 min',
+              meta: '判断 + HA + 双向控制',
+              body: '先判一档 → HA 是什么 → 每人登录并控制一次',
             },
             {
-              title: 'Day 1 下午',
-              meta: '模块 04 + 05 + 13(精简)',
-              body: 'XIAO传感器节点 → 能耗看板初识 → 总结复盘',
-            },
-          ],
-          footnote: '不含工业总线与业务集成。',
-        },
-        {
-          title: '实战课',
-          finalProject: { label: '含结课项目', included: true },
-          summary: '2–3 天 · 14–20h · L1+L2 · 工业总线对接 + 能耗看板 + 自动化联动',
-          rows: [
-            {
-              title: 'Day 1',
-              meta: '模块 01–05',
-              body: '环境预检 → HA架构 → 消费级接入 → XIAO节点 → 能耗看板初识',
+              title: '环节 3–5 · 约 70 min',
+              meta: '看板 + 实体链路 + AI 搜方案',
+              body: 'E1003 上墙终端 → 485/Modbus 怎么变成实体 → Agent 搜方案出 BOM',
             },
             {
-              title: 'Day 2',
-              meta: '模块 06–09',
-              body: 'Modbus协议接线 → 工业传感器电表接入 → 能源看板搭建 → 自动化策略配置',
-            },
-            {
-              title: 'Day 3（可选）',
-              meta: '模块 12(精简) + 13',
-              body: '系统备份基础 → 方案复盘与交付总结',
+              title: '环节 6 · 约 25 min',
+              meta: '4 问 + 改判',
+              body: '写项目 4 问，对照开场判断做改判记录',
             },
           ],
           footnote:
-            '实战课交付 1 个 Modbus 设备/电表接入、1 个实时能耗看板、至少 2 套自动化联动规则。学员基础要求：能读懂 YAML 配置文件。',
+            '产出 HA 认知卡、每人登录与 HA↔E1003 双向控制证据、AI 方案与 BOM 要点、项目 4 问初判。',
         },
         {
-          title: '交付课',
-          finalProject: { label: '含结课项目', included: true },
-          summary: '3–5 天 · 24–35h · L1+L2+L3 · 全覆盖含跨系统集成与灾难恢复',
+          title: 'L2 实战与交付',
+          finalProject: { label: '含结课交付物（四件套）', included: true },
+          summary: '1–2 天 · 两台现场 485 设备进本地 HA + 读数上墙 + 阈值联动',
           rows: [
             {
-              title: 'Day 1–2',
-              meta: '模块 01–09',
-              body: 'L1+L2 完整内容（平台接入 + 工业总线 + 能耗看板 + 自动化）',
+              title: 'Day 1 · 6–8h',
+              meta: '模块 0–6',
+              body: '角色架构与安全边界 → HA 进阶（网络/容器/备份）→ Modbus RTU 读温湿度 → 三色灯改址写线圈 → E1003 面板 → 阈值与回差自动化 → AI 复核与复盘',
             },
             {
-              title: 'Day 3',
-              meta: '模块 10',
-              body: '第三方系统 API/MQTT 对接实操',
-            },
-            {
-              title: 'Day 4',
-              meta: '模块 11',
-              body: 'Node-RED 复杂业务流开发',
-            },
-            {
-              title: 'Day 5',
-              meta: '模块 12 + 13',
-              body: '系统备份与灾难恢复演练 → 方案复盘与交付归档',
+              title: 'Day 2（可选）· 方案 Lab',
+              meta: '模块 8–10',
+              body: '多协议工业网关：Docker / MQTT / 点位规模 → 边缘命令工作台：API 验收与白名单',
             },
           ],
           footnote:
-            '交付课目标是具备独立交付可维护系统的能力。学员基础要求：有 YAML/Node-RED 与网络基础，熟悉 L1–L2 能力。',
+            '交付四件套：需求工作单、BOM 验证表、设备接入验证记录、复盘。学员基础要求：能看懂网页后台与命令行，不要求会写代码。',
         },
       ],
-      callouts: [
-        '体验课 1 天上完，不用做工业接线，做到「设备能接入、数据能看见」为止。适合展会、技术开放日和第一次接触的客户。',
-        '实战课的 Day 3 为可选弹性日：若学员基础较好可压缩为 2 天（Day 2 下午合并备份与复盘）；若需更多自动化调优时间则用满 3 天。',
-      ],
-      warnings: [
-        'DDSU666 电表接线涉及 AC 220V 强电回路，必须由讲师或持证电工完成进线与负载接线，学员仅操作 RS485 通信侧。严禁学员自行插拔强电端子。',
-        'RS485 总线接线需注意 A/B 线序与终端电阻匹配，总线长度超过 10 米时建议在末端加装 120Ω 终端电阻，否则可能出现通信丢包或寄存器读取失败。',
-        '体验课不包含工业总线内容，请勿向客户承诺体验课学员能独立完成 Modbus 设备接入——那是实战课的交付标准。',
-      ],
+      note: '两档同一套硬件与同一套方案，差别在「看一遍」还是「自己部署一遍并留下可复核的记录」。',
     },
-
     deliverablesIntro:
-      '以下为完整版（交付课）交付；实战课交付前 4 项；体验课交付第 1、2 项的精简版。',
+      'L1 带走认知与判断依据，L2 带走一套别人能复核的交付记录；每一步都要求人先验证 AI 的产出。',
     deliverableCards: [
       {
-        title: '系统部署拓扑与网络配置说明',
-        body: '含现场局域网拓扑图、IP 地址分配表、VLAN/隔离策略、网关与路由器配置参数。',
+        title: '需求工作单',
+        body: '场景、工况、约束与验收标准的完整描述，以及 AI 追问后补齐的信息，作为后续选型与部署的依据。',
       },
       {
-        title: '接入设备清单与 Modbus 寄存器映射表',
-        body: '含所有接入设备型号、从机地址（Slave ID）、寄存器地址、数据类型与缩放系数。',
+        title: 'BOM 验证表',
+        body: '逐条记录「AI 说法 → 官方页面写法 → 结论 → 证据链接」，含物理兼容性判定与成本量级。',
       },
       {
-        title: '能耗看板与自动化 YAML / Node-RED 流程配置文件',
-        body: '含 HA Energy 配置、Lovelace 仪表盘卡片配置、自动化规则 YAML 及 Node-RED 流程 JSON（L3）。',
+        title: '设备接入验证记录',
+        body: '温湿度读取的原始帧与解析值、三色灯写控制的回执、E1003 面板与中枢的双向控制证据。',
       },
       {
-        title: '系统备份恢复与日常运维指南',
-        body: '含自动化备份策略配置、灾难恢复步骤、系统迁移流程与日常巡检清单。',
-      },
-      {
-        title: 'XIAO 传感器节点 ESPHome 固件配置工程',
-        body: '含各节点 YAML 配置文件、固件编译与 OTA 升级操作记录。',
-      },
-      {
-        title: '跨系统 API/MQTT 对接验证记录',
-        body: '含 REST API 调用示例、MQTT 主题规划、Webhook 配置与联调测试结果（L3）。',
+        title: '项目复盘',
+        body: '哪些结论 AI 给对了、哪些必须人改、失败定位到哪一步，以及迁移到自己项目的下一步动作。',
       },
     ],
 
     teacherNotes: {
-      heading: '以标准化方法打通多品牌、多协议存量设备的统一接入',
-      emphasis: '存量设备的统一接入',
+      heading: '先让 AI 出方案，再用真机验证每一步',
+      emphasis: '人验证 AI 的产出',
       intro:
-        'M1 并不是让学员重复配置智能家居，而是针对楼宇与辅助车间中多品牌、多协议设备相互割裂的实际情况，建立跨协议本地管控的工程能力。课程提供从台架接线、协议转换到看板搭建的完整技术链路，讲师可根据实际教学目标灵活剪裁与扩展。',
+        'M1 不是让学员重复配置智能家居，而是走完「AI 出方案 → 人核对 → 真机部署 → 留下证据」全过程。两台现场 RS485 设备（一读一写）构成最小可交付链路，讲师可按现场工况替换场景，但验证环节不能省。',
       openings: [
         {
           no: '切入点 01',
           title: '结合现场工况',
-          body: '模块 09 的联动规则支持自由替换。讲师可将实训场景延伸至机房温控、冷链仓储或车间环境监管，引导学员根据实际业务阈值编写联动策略。',
+          body: '联动规则支持自由替换。讲师可把实训场景延伸到机房温控、冷链仓储或车间环境监管，让学员按自己的业务阈值改判定条件，再现场看灯与看板是否跟着变。',
         },
         {
           no: '切入点 02',
           title: '接入自有仪表',
-          body: '实训台架支持在模块 06 之后接入合作企业或校内现有的 RS485 与 Modbus 仪表，让学员面对真实设备完成点位映射与调试。',
+          body: '台架支持在设备接入环节之后，接入合作企业或校内现有的 RS485 与 Modbus 仪表，让学员面对真实设备完成地址规划、点位映射与调试。',
         },
         {
           no: '切入点 03',
-          title: '融入工程经验',
-          body: '讲师在强弱电隔离、总线拓扑布线、常见通信丢包排查等现场交付经验上的补充，能帮学员避开很多实际施工中才会踩到的坑。',
+          title: '守住电气与预演底线',
+          body: '地址规划固定传感器 01、灯 02；灯出厂也是 01，不改址必然冲突。扩展板 GND 须与 12V 负极共地，学员不碰强电。讲师课前必须完成真机预演，未预演前 L2 内容按设计稿口径介绍。',
         },
       ],
     },
 
     complianceBoundary: {
-      principles: ['仅做单向状态监视，不执行反向控制。'],
+      principles: [
+        '本地优先：数据不出内网，断网仍可看、可控。',
+        '只做辅助监控与低风险控制，不替代安全 PLC 与法定安全系统。',
+      ],
       applicable: [
-        '跨品牌设备状态聚合与统一监控看板',
-        '回路级能耗计量与分时能耗统计',
-        '环境参数（温湿度、光照、人体存在）监视与阈值告警',
-        '非安全关键系统的自动化联动（照明、风扇、插座等低压执行器）',
-        '第三方系统数据对接（REST API / MQTT / Webhook 单向数据透传）',
+        '把现场 RS485 设备（温湿度变送器、三色信号灯，可选继电器与电表）接入本地 HA，统一读数与状态',
+        '在 HA 里配阈值判定与联动：越限即改变三色灯状态，并把结果推到 E1003 看板',
+        '在局域网内做面板与中枢的双向控制：E1003 触控 → HA 实体 → 现场设备',
+        '用 Solution CLI / Agent 生成方案与 BOM，再回官方页面逐条核对',
+        '把地址规划、寄存器映射、接入验证记录整理成可交接的交付件',
       ],
       notApplicable: [
-        '严禁介入消防、电梯控制、高压配电等安全关键生命系统',
-        '严禁扩展到高压强电回路的直接通断控制与安全制动系统',
-        '不替代法定消防系统与电梯安全保护系统',
-        '不承诺特定场景的具体节电百分比（节能效果受现场设备、使用习惯与气候条件影响）',
-        '不包含长周期驻场代运维服务',
-        '控制类场景仅限低压直流执行器（LED 灯带、5V / 12V 继电器模块等），严禁通过本系统控制 AC 220V 及以上强电负载',
+        '不替代消防、电梯、门禁强制联动等安全关键系统，不做安全级控制',
+        '不承诺毫秒级实时控制回路；学员不碰强电，不接 AC 220V 及以上回路',
+        '不依赖云平台：主线全本地，公网只用于装依赖与远程维护',
+        'E1003 是电子纸看板，只做状态、数值与按钮，不做视频与高频曲线',
+        '不包含现场电气施工（RS485 布线、12V 供电按现场规范由持证方完成）与长周期驻场运维',
+        '不承诺固件与 HA 版本的长期兼容，版本以现场预演为准',
       ],
     },
   },
@@ -1176,497 +1189,389 @@ export const modules: Module[] = [
     code: 'M2',
     title: '多模态 AI 交互',
     subtitle: '对着终端说话就能查库存、录出入库、控设备；也可以整套跑在本地，断网可用。',
-    oneLiner: '基于物理 AI 终端，融合边缘视觉、语音与业务系统 API，实现多模态空间交互。',
-    oneLinerEmphasis: '多模态空间交互',
+    oneLiner:
+      '用 AI 把语音与多模态需求变成可落地的方案：先看现成案例，再让 AI 出方案与设备清单，人逐条验证后亲手体验一次。',
+    oneLinerEmphasis: '用 AI 把需求变成方案',
     realProblem:
       '仓储管理、展厅导览、智能前台等场景中，现场人员要查业务数据，需停下手头操作，在手机或电脑键盘上手动检索，效率受限。传统交互终端缺乏视觉上下文，无法主动感知人员靠近或异常动作。智能终端多为封闭生态，难以与存量 WMS、ERP、CRM 系统对接；部分工业与政企场景禁止音频与业务数据上传公网。',
     illustration: '/illustrations/m2.svg',
     heroImage: '/illustrations/m2-sensecap-watcher.png',
-    difficulty: '进阶',
-    duration: 'L1 1 天 / L2 2–3 天 / L3 3–5 天',
-    prerequisite:
-      'L1 适合零基础或首次接触边缘 AI 交互设备；L2 需具备 Docker 基础与 REST API 调用经验；L3 需具备 Linux、PyTorch / Jetson 基础与 Shell 操作能力',
+    difficulty: '入门到进阶',
+    duration: 'L1 约 3 小时 / L2 1–2 天',
+    prerequisite: 'L1 不要求技术背景；L2 需具备基本系统与网络基础，会看网页后台与命令行即可',
     scenarios: [
       '智慧仓储与车间管理：免手动查库存、语音录入出入库、异常物料视觉提醒',
       '展厅与公共导览：主动人员识别、多语种语音讲解、展位联动控制',
       '智能前台与会议空间：访客接待、空间设备语音控制、日程自动化查询',
       '辅助看护与空间服务：特定行为感知告警、语音求助与远程联动',
-      '工业隔离区语音交互：纯局域网离线语音查询与设备状态播报',
+      '工业隔离区语音交互：纯局域网内的语音查询与设备状态播报',
     ],
     painPoints: [
       '现场查询交互繁琐，需停下手工操作',
       '固定终端缺乏空间感知与视觉上下文',
-      '业务系统封闭，难以与存量WMS/ERP对接',
+      '业务系统封闭，难以与存量 WMS / ERP 对接',
       '隐私与离网诉求，数据禁止出域',
     ],
     techStack: [
-      'SenseCraft AI',
+      'SenseCraft Solution 方案门户',
+      'solution-cli + AI Agent',
       'SenseCAP Watcher',
       'MCP 协议（Model Context Protocol）',
       'Docker',
       'REST API',
-      'OpenClaw',
-      'VAD（Silero VAD）',
-      'ASR（Whisper / FunASR）',
-      'LLM（Qwen2.5-7B-Instruct 4-bit量化）',
-      'TTS（ChatTTS / Piper）',
-      'Jetson Orin NX',
     ],
     coreHardware: [
-      'SenseCAP Watcher（小智英文版）',
-      'reComputer RK3588-40 边缘智能控制器',
-      'reTerminal D1001 8 英寸智能触控屏',
-      'reComputer J4012（Jetson Orin NX 16GB）',
+      'SenseCAP Watcher（100051523）',
+      'reComputer RK3576-0864（100094701）',
+      'reComputer J4012（仅作「完全离线档」认知，不实操）',
     ],
     capabilities: [
-      '端侧视觉目标检测与事件触发',
-      '自然语言语音查询与 Agent 角色配置',
-      '基于 MCP 协议的业务系统工具调用',
-      '本地 WMS 系统 Docker 部署与 API 集成',
-      '纯本地离线语音 AI 管线部署（VAD → ASR → LLM → TTS）',
+      '说清语音与多模态 AI 能解决什么问题、边界在哪',
+      '把现场需求描述清楚，让 AI 出方案、设备清单与成本量级',
+      '读懂并验证 AI 给出的方案与 BOM，不直接采信',
+      '看懂语音查询怎么接到业务系统，知道哪一步必须人来做',
+      '判断云端 / 数据存本地 / 完全离线三种部署该怎么选',
     ],
     audience: [
-      '方案顾问与商务销售',
-      '实训讲师与教研团队',
-      '企业信息化与智能化工程师',
-      '职业院校与应用型本科师生',
+      'L1：仓储、零售、展厅、园区、养老与工业场景的项目负责人与采购决策人',
+      'L2：解决方案商、系统集成商的售前 / 实施 / 交付工程师',
+      '职业院校与应用型本科相关专业师生',
     ],
     deliverables: [
-      'Watcher 硬件配置与视觉模型参数说明书',
-      '多模态 Agent 角色提示词与记忆策略配置文件',
-      '本地业务系统与 MCP 桥接服务部署指南',
-      'OpenClaw 自动化工具配置脚本',
-      '本地离线语音 AI 管线部署与调优手册（L3）',
+      'AI 需求卡与 AI 产出核对记录',
+      '选型 4 问：我的项目能不能做、还缺什么',
+      '方案 + BOM + 成本量级（人已逐条核对）',
+      '端到端部署验证记录与复盘',
     ],
     cells: {
       L1: {
-        title: '多模态交互能力体验',
-        subtitle: '用语音向 Watcher 查询数据、控制设备',
-        durationDays: 1,
+        title: '看懂能做什么，判断该不该做',
+        subtitle: '看现成方案 + 提一次需求 + 亲手体验终端',
+        durationLabel: '约 3 小时',
         outcomes: [
-          '理解边缘视觉与大模型 Agent 结合的技术架构',
-          '掌握 MCP 协议在端侧 AI 与业务系统对接中的核心作用',
-          '掌握云端协同与本地部署在不同业务场景下的选型依据',
+          '说清语音与多模态 AI 能做什么、不能做什么',
+          '亲手提一次需求，拿到 AI 出的方案与设备清单',
+          '给自己的项目做一次 go / no-go 初判',
         ],
-        comingSoon: false,
       },
       L2: {
-        title: '业务系统集成与联动配置',
-        subtitle: '通过 MCP 把语音接到仓储等业务系统',
-        durationDays: 3,
+        title: '用 AI 完成一套可交付的方案',
+        subtitle: '需求 → 方案 → BOM → 部署 → 验证，五步走完',
+        durationLabel: '1–2 天',
         outcomes: [
-          '独立配置 Watcher 视觉与语音 Agent 参数',
-          '掌握基于 Docker 的本地业务系统与 MCP 桥接服务部署',
-          '掌握基于 MCP 协议扩展新业务 API 的方法',
+          '把工况、约束与验收标准写成 AI 能用的需求',
+          '独立完成 BOM 选型与兼容性核对',
+          '完成部署与验证，并留下可复核的记录',
         ],
-        comingSoon: false,
-      },
-      L3: {
-        title: '端到端本地离线语音AI管线部署',
-        subtitle: '语音管线全部跑在本地，断网可用，数据不出内网',
-        durationDays: 5,
-        outcomes: [
-          '掌握 VAD → ASR → LLM → TTS 完整本地端到端语音管线架构',
-          '掌握在 Jetson 边缘计算硬件上量化与部署优化大模型的方法',
-          '具备在强隐私与工业隔离网环境下交付 AI 交互方案的能力',
-        ],
-        comingSoon: false,
       },
     },
 
     facts: [
-      { label: '难度', value: '进阶' },
-      { label: '时长', value: 'L1 1 天 / L2 2–3 天 / L3 3–5 天' },
-      { label: '最短形态', value: '1 天（体验课 · L1）' },
-      { label: '排课形态', value: '3 层：体验 / 实战 / 交付' },
+      { label: '难度', value: '入门到进阶' },
+      { label: '时长', value: 'L1 约 3 小时 / L2 1–2 天' },
+      { label: '最短形态', value: '约 3 小时（体验课 · L1）' },
+      { label: '排课形态', value: '2 档：体验 / 实战' },
       { label: '核心协议', value: 'MCP / REST API / Wi-Fi' },
-      { label: 'L3 离线算力', value: '100 TOPS（Jetson Orin NX 16GB）' },
     ],
 
     hardwareList: [
       {
         key: 'WATCHER',
-        name: 'SenseCAP Watcher（小智英文版）',
-        note: '端侧多模态交互终端 · 语音采集与视觉识别入口',
+        name: 'SenseCAP Watcher（100051523）',
+        note: '端侧多模态终端 · 语音与视觉体验入口',
       },
-      { key: 'GW', name: 'reComputer RK3588-40', note: '边缘智能控制器 · 业务系统与 MCP 桥接主机' },
-      { key: 'HMI', name: 'reTerminal D1001', note: '8 英寸工业智能触控屏 · 工位人机界面' },
+      {
+        key: 'GW',
+        name: 'reComputer RK3576-0864（100094701）',
+        note: '边缘业务主机 · 跑 Docker 化业务系统与 MCP 桥接',
+      },
       {
         key: 'GPU',
-        name: 'reComputer J4012 (Jetson Orin NX 16GB)',
-        note: 'L3 进阶算力主机 · 纯本地离线语音管线',
+        name: 'reComputer J4012（Jetson Orin NX）',
+        note: '仅「完全离线档」认知 · L1 讲档位、不实操',
       },
     ],
 
     hardwareIntro: {
-      subtitle: '本课程以「看得见的 AI 终端 + 本地推理算力」为核心教具。',
+      subtitle: '课堂认准三个载体：看方案的门户、AI 选型的工具链、亲手体验的终端。',
       items: [
         {
-          name: 'SenseCAP Watcher（小智英文版）',
-          note: '端侧多模态交互终端，语音采集与视觉识别入口',
+          name: 'SenseCAP Watcher',
+          note: '端侧多模态终端，语音查询与视觉触发的体验载体',
           description:
-            '集成音视频采集与屏幕显示，支持目标检测、人员靠近感知与自然语言语音交互，通过 Wi-Fi 接入 SenseCraft AI 平台，每组标准配置 2 台。',
+            '集摄像头、麦克风、扬声器与屏幕于一体，课前预装好应用。学员用它体验「说一句话就办成一件事」，不需要自己配置设备。',
           image: '/illustrations/m2-sensecap-watcher.png',
-          imageAlt: 'SenseCAP Watcher（小智英文版）',
+          imageAlt: 'SenseCAP Watcher 多模态终端',
         },
         {
-          name: 'reComputer RK3588-40 边缘智能控制器',
-          note: '运行业务系统与 MCP 桥接服务的边缘主机',
+          name: 'reComputer RK3576-0864',
+          note: '边缘业务主机，运行业务系统与 MCP 桥接',
           description:
-            '配备 16GB 内存与 6 TOPS 算力，运行 Docker 容器化 WMS 仓储系统与 MCP Bridge 桥接服务，实现局域网业务数据与大模型工具调用的对接，配独立电源适配器。',
-          image: '/illustrations/m2-recomputer-rk3588.png',
-          imageAlt: 'reComputer RK3588-40 边缘智能控制器',
+            '8GB / 64GB 的 RK3576 边缘计算机，跑 Docker 化的业务系统与 MCP 桥接服务，让库存与工单数据留在局域网内。L2 学员实操，L1 只做演示。',
+          image: '/illustrations/m4-recomputer-rk3576.png',
+          imageAlt: 'reComputer RK3576-0864 边缘主机',
         },
         {
-          name: 'reTerminal D1001 8 英寸智能触控屏',
-          note: '工位人机界面，仓管业务数据录入与状态监视',
+          name: 'reComputer J4012（Jetson Orin NX）',
+          note: '「完全离线档」的算力参照，只讲不练',
           description:
-            '8 英寸工业智能触控终端，集成摄像头与双麦克风。作为工位人机交互界面，用于仓管数据录入与状态监视，可直连主机展示 WMS 管理控制台与交互日志。',
-          image: '/illustrations/m2-reterminal-d1001.png',
-          imageAlt: 'reTerminal D1001 8 英寸智能触控屏',
-        },
-        {
-          name: 'reComputer J4012（Jetson Orin NX 16GB）',
-          note: 'L3 进阶边缘算力主机，部署纯本地离线语音管线',
-          description:
-            '具备 100 TOPS 级端侧算力，预置完整 JetPack、CUDA 与 TensorRT 环境，部署纯本地离线语音 AI 管线，断网环境下依然稳定可用。',
+            '100 TOPS 级端侧算力，用于理解三种部署中最贵的一种。课程不要求学员部署离线语音管线，只要求能说清什么场景才值得上这一档。',
           image: '/illustrations/m2-recomputer-j4012.png',
-          imageAlt: 'reComputer J4012 Jetson Orin NX 16GB',
+          imageAlt: 'reComputer J4012 Jetson Orin NX',
         },
       ],
-      note: '另配便携式现场显示器（13.3" 1080P）、CUDY AX3000 Wi-Fi 6路由器、供电排插、六类千兆网线、智能仓管WMS实操模拟物料包（条码标贴/货位标签/实体样本盒）、Watcher桌面支架等通用配件。',
+      note: '另配 Wi-Fi 6 路由器、场地显示器与网线；L2 需要每组一台 RK3576-0864。',
     },
 
     toolchain: {
       stages: [
         {
-          name: 'SenseCraft AI + Watcher',
-          meta: '云端大模型 + 端侧多模态终端 · 零代码配置',
-          steps: ['Watcher配网绑定', '视觉模型与Agent角色配置', '语音查询与MCP工具调用体验'],
+          name: 'Solution CLI + Agent',
+          meta: '提需求 → 方案 → 设备 → BOM → 成本量级',
+          steps: ['写清场景与约束', '让 AI 搜方案并出清单', '回方案门户逐条核对'],
           highlight: true,
         },
         {
-          name: 'MCP Bridge + Docker + OpenClaw',
-          meta: '标准协议桥接 · 局域网业务数据不出内网',
-          steps: ['本地WMS Docker部署', 'MCP桥接config.yml配置', 'OpenClaw自动化工具注册与联调'],
-        },
-        {
-          name: 'Jetson Orin NX + 离线语音管线',
-          meta: 'VAD → ASR → LLM → TTS 纯本地全流程 · 零公网依赖',
-          steps: ['JetPack环境验证', '量化模型部署与显存调优', '断网联调与延迟优化'],
+          name: 'Watcher + 方案门户',
+          meta: '亲手体验 · 用真实方案验证 AI 的答案',
+          steps: ['语音查询一次', '视觉触发一次', '对照三种部署判断选型'],
         },
       ],
       hinge: {
-        title: '关键转折点 · 从云端协同到本地离线私有化部署',
-        body: 'SenseCraft AI 云端方案适合前期快速打通原型；MCP 桥接让库存与业务数据留在局域网内流转，不向外网泄露；Jetson 离线管线则彻底切断公网依赖，在严苛的隔离网和高保密环境下实现纯本地语音交互。',
+        title: '关键转折点 · 从「听懂 AI 说什么」到「能验证 AI 给的方案」',
+        body: 'AI 能很快给出一套方案和 BOM，但型号是否停产、接口是否够用、成本量级是否离谱，只有回官方方案页与产品页逐条核对才知道。这一步人不能省。',
       },
-      note: 'L1/L2 依赖互联网连接大模型服务；L3 需 100 TOPS 级别边缘算力（Jetson Orin NX 16GB），RK3588-40（6 TOPS）无法承载本地大模型推理。',
+      note: '课堂主体是「看方案 + 提需求 + 验产出」，不是 Watcher 配置课，也不是 WMS 部署课。',
     },
 
     curriculum: {
       items: [
         {
           no: '01',
-          title: '课前准备与环境预检',
-          detail:
-            '硬件台架清点、网络连通性测试、Watcher 固件预检与平台账号初始化、RK3588-40 Docker 环境与 WMS 镜像预置、J4012 JetPack 环境预载与教学物料准备',
-          tool: '—',
-          coverage: { taster: 'full', workshop: 'full', bootcamp: 'full' },
+          title: '开场演示：Watcher 语音查库存',
+          detail: '现场说一句话查库存、录出入库，先让人看到「说话就能办业务」',
+          tool: 'SenseCAP Watcher',
+          coverage: { l1: 'full', l2: 'part' },
         },
         {
           no: '02',
-          title: '多模态交互架构与核心概念',
-          detail:
-            '边缘视觉、语音 Agent、MCP 协议与云边协同架构解析；云端协同与本地离线两种部署形态的技术差异与选型依据',
-          tool: 'SenseCraft AI',
-          coverage: { taster: 'full', workshop: 'full', bootcamp: 'full' },
+          title: '多模态 AI 能做什么',
+          detail: '语音识别、视觉感知、Agent 工具调用与业务系统集成；配四个行业案例卡片',
+          tool: '—',
+          coverage: { l1: 'full', l2: 'part' },
         },
         {
           no: '03',
-          title: '端侧轻量视觉推理体验',
-          detail:
-            'Watcher 目标检测模型体验（物料识别、人员靠近、特定动作感知）、SenseCraft AI 零代码视觉模型适配、UART 与网络数据输出格式解析',
-          tool: 'SenseCAP Watcher',
-          coverage: { taster: 'full', workshop: 'full', bootcamp: 'full' },
+          title: '现成方案浏览',
+          detail: '方案门户主案例：AI 语音仓库管理三种部署对比（云端 / 数据存本地 / 完全离线）',
+          tool: '方案门户',
+          coverage: { l1: 'full', l2: 'full' },
         },
         {
           no: '04',
-          title: '场景化语音问答与Agent机制',
-          detail:
-            '仓储与零售场景自然语言实时查询演示、语音输入 → 推理 → 语音合成播报全链路体验、Agent 提示词与角色设定、对话记忆机制对比（无记忆 / 短期 / 长期）',
-          tool: 'SenseCraft AI Agent',
-          coverage: { taster: 'full', workshop: 'full', bootcamp: 'full' },
+          title: 'AI 现场选型：每组写需求卡',
+          detail: '每组写一张需求卡，讲师逐组投屏让 AI 输出方案、设备与成本量级',
+          tool: 'solution-cli + Agent',
+          coverage: { l1: 'full', l2: 'full' },
         },
         {
           no: '05',
-          title: 'MCP 工具调用与业务集成演示',
-          detail:
-            '基于 MCP 协议的外部工具调用演示（实时查询仓储数据库）、智慧仓管全链路演示（语音查库存 / 入库 / 出库）、OpenClaw 桌面自动化联动演示',
-          tool: 'MCP / OpenClaw',
-          coverage: { taster: 'full', workshop: 'full', bootcamp: 'full' },
+          title: '设备与平台：档位谱系',
+          detail: 'Watcher ↔ 云端版、RK3576 ↔ 数据存本地、Jetson ↔ 完全离线，三种部署一一对应',
+          tool: '—',
+          coverage: { l1: 'full', l2: 'full' },
         },
         {
           no: '06',
-          title: 'Watcher 视觉 AI 与端侧网络配置',
-          detail:
-            'Watcher 联网配置与 SenseCraft 平台绑定、视觉模型选择与置信度 / 触发阈值参数调优、事件上报规则配置（目标出现、区域检测）',
-          tool: 'SenseCraft AI / Watcher',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+          title: '亲手体验：语音查询 + 视觉触发',
+          detail: '每组用预装应用跑一次语音查询与一次视觉触发，再完成选型 4 问初判',
+          tool: 'SenseCAP Watcher',
+          coverage: { l1: 'full', l2: 'part' },
         },
         {
           no: '07',
-          title: '语音 Agent 与角色提示词配置',
-          detail:
-            '定义 Agent 角色（仓管助手 / 展厅讲解员）、配置 System Prompt 与交互风格、记忆模式切换与效果验证',
-          tool: 'SenseCraft AI Agent',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+          title: '总结答疑与带走',
+          detail: '项目分享、扫码带走学员手册、预告 L2 的交付安排',
+          tool: '—',
+          coverage: { l1: 'full', l2: 'none' },
         },
         {
           no: '08',
-          title: '本地业务管理系统 Docker 部署',
-          detail:
-            '使用 Docker 与 Git 在 RK3588-40 上部署示例 WMS（suharvest/warehouse_system）、访问管理控制台完成管理员初始化与 API Key 生成、导入演示物料与库位数据',
-          tool: 'Docker / WMS',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+          title: '工具链认知与环境',
+          detail: 'solution-cli 安装、Agent 宿主挂载、人用界面与 AI 用 CLI 的分工、断网降级',
+          tool: 'solution-cli / doctor',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '09',
-          title: 'MCP 桥接服务配置与联调',
+          title: '需求工程',
           detail:
-            '获取 Watcher MCP 接入端点与鉴权信息、编辑 config.yml 配置本地业务系统 API 地址与 API Key、启动 MCP Bridge 服务并验证端点握手状态',
-          tool: 'MCP Bridge',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+            '场景、工况、约束、验收的完整描述，以及四类黄金追问：集中还是分散、有无市电、是否利旧、隐私顾虑',
+          tool: 'DISCOVERY / CONSULT',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '10',
-          title: 'OpenClaw 自动化任务联动',
-          detail:
-            '部署 OpenClaw 自动化工具环境、将自动化脚本注册为 MCP 可调用工具、配置语音指令触发自动化查询与定时任务',
-          tool: 'OpenClaw',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+          title: '方案探索与诊断',
+          detail: '按行业搜方案、看端侧价值、回官方落地页与 GitHub 核验工况可行性',
+          tool: 'hub search --json',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '11',
-          title: '全链路整合联调与故障排查',
-          detail:
-            '执行典型业务指令联调（库存查询、入库提交、物流追踪）、常见网络超时 / API 鉴权失效 / 端口冲突排查',
-          tool: '—',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+          title: 'BOM 选型与防呆',
+          detail: '必需 / 可选配件、物理兼容性评级、成本量级，把「看起来能接」变成「确认能接」',
+          tool: 'product query / accessories',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '12',
-          title: '本地离线语音管线架构解析',
-          detail:
-            'VAD / ASR / LLM / TTS 各模块职责与数据流转时延分析、离线方案与云端方案指标对比（端到端延迟、并发限制、显存占用与隐私合规）',
-          tool: '—',
-          coverage: { taster: 'none', workshop: 'none', bootcamp: 'full' },
+          title: '部署与验证',
+          detail: '业务系统容器部署、MCP 桥接、verify 退出码与排障上限',
+          tool: 'sensecraft-engine deploy / status / logs',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '13',
-          title: 'Jetson 运行环境与模型部署调优',
-          detail:
-            '验证 JetPack / CUDA / TensorRT / PyTorch 运行环境、部署 ASR 语音识别模型（Whisper / FunASR）、部署 4-bit 量化本地 LLM（Qwen2.5-7B-Instruct）与 TTS 引擎（ChatTTS / Piper）、将 Watcher 音频流定向至本地服务端口',
-          tool: 'Jetson Orin NX',
-          coverage: { taster: 'none', workshop: 'none', bootcamp: 'full' },
-        },
-        {
-          no: '14',
-          title: '断网联调与延迟优化',
-          detail:
-            '物理断开外网连接验证局域网独立运行、测试各环节耗时、调优模型上下文长度与采样参数',
+          title: '项目收尾 + 复盘',
+          detail: '小组用自己的项目走完需求到验证，现场跑通并提交复盘',
           tool: '—',
-          coverage: { taster: 'none', workshop: 'none', bootcamp: 'full' },
-        },
-        {
-          no: '15',
-          title: '方案复盘与交付总结',
-          detail:
-            '各组成果展示与业务场景适配答辩、云端 SaaS 架构与本地边缘计算架构成本选型复盘、业务系统 API 扩展规范与标准化交付文档归档',
-          tool: '—',
-          coverage: { taster: 'part', workshop: 'full', bootcamp: 'full' },
+          coverage: { l1: 'none', l2: 'part' },
         },
       ],
       callout:
-        '体验课（taster）聚焦 L1 端侧体验与 MCP 工具调用演示，不含本地业务系统部署与离线管线；实战课（workshop）覆盖 L1+L2 完整 Watcher 配置、WMS 部署与 MCP 桥接；交付课（bootcamp）全覆盖 L1+L2+L3，含 Jetson 离线语音管线部署。',
+        'L1 的重点是「看懂并敢判断」：知道有现成方案、知道 AI 能出方案、知道怎么验。L2 的重点是「能交付」：把自己的项目从需求一路做到验证，并留下别人能复核的记录。',
     },
 
     formats: {
       items: [
         {
-          id: 'taster',
-          name: '体验课 · L1展示层',
-          meta: '1 天 · 6–8h',
+          id: 'l1',
+          name: '体验课 · L1',
+          meta: '约 3 小时 · 半天',
           shortName: '体验',
-          shortMeta: '1天',
+          shortMeta: '约3h',
         },
         {
-          id: 'workshop',
-          name: '实战课 · L1+L2',
-          meta: '2–3 天 · 14–20h',
+          id: 'l2',
+          name: '实战课 · L2',
+          meta: '1–2 天 · 8–14h',
           shortName: '实战',
-          shortMeta: '2–3天',
-        },
-        {
-          id: 'bootcamp',
-          name: '交付课 · L1+L2+L3',
-          meta: '3–5 天 · 24–35h',
-          shortName: '交付',
-          shortMeta: '3–5天',
+          shortMeta: '1–2天',
         },
       ],
       tiers: [
         {
-          title: '体验课',
-          finalProject: { label: '不含结课项目', included: false },
-          summary: '1 天 · 6–8h · L1 展示层 · 聚焦端侧体验与 MCP 工具调用演示',
+          title: 'L1 体验与决策',
+          finalProject: { label: '不含结课交付物', included: false },
+          summary: '约 3 小时 · 7 个环节 · 看方案、提需求、亲手体验一次',
           rows: [
             {
-              title: 'Day 1 上午',
-              meta: '模块 01 + 02 + 03',
-              body: '环境预检 → 多模态架构概念 → 端侧视觉推理体验',
+              title: '环节 1–3 · 约 55 min',
+              meta: '演示 + 认知 + 看方案',
+              body: 'Watcher 语音查库存 → 多模态 AI 能做什么 → 三种部署对比',
             },
             {
-              title: 'Day 1 下午',
-              meta: '模块 04 + 05 + 15(精简)',
-              body: '语音问答与 Agent 机制 → MCP 工具调用与业务集成演示 → 总结复盘',
-            },
-          ],
-          footnote: '不含本地业务系统部署与离线语音管线。',
-        },
-        {
-          title: '实战课',
-          finalProject: { label: '含结课项目', included: true },
-          summary: '2–3 天 · 14–20h · L1+L2 · Watcher 配置 + 本地 WMS 部署 + MCP 桥接 + 自动化联动',
-          rows: [
-            {
-              title: 'Day 1',
-              meta: '模块 01–05',
-              body: '环境预检 → 多模态架构 → 端侧视觉 → 语音Agent → MCP工具调用演示',
+              title: '环节 4–5 · 约 45 min',
+              meta: '提需求 + 档位谱系',
+              body: '每组写需求卡让 AI 出方案 → 对应到 Watcher / RK3576 / Jetson 三种部署',
             },
             {
-              title: 'Day 2',
-              meta: '模块 06–09',
-              body: 'Watcher 视觉配置 → Agent 角色提示词 → WMS Docker 部署 → MCP 桥接联调',
-            },
-            {
-              title: 'Day 3（可选）',
-              meta: '模块 10 + 11 + 15',
-              body: 'OpenClaw自动化联动 → 全链路整合联调 → 方案复盘与交付总结',
+              title: '环节 6–7 · 约 70 min',
+              meta: '亲手体验 + 4 问初判',
+              body: '语音查询与视觉触发 → 我的项目选型 4 问 → 总结答疑',
             },
           ],
           footnote:
-            '实战课交付 1 套包含视觉感知、语音 Agent、本地 WMS 与自动化工具的完整多模态系统联调。学员基础要求：具备 Docker 基础与 REST API 调用经验。',
+            '产出 AI 需求卡与核对记录、一次 Watcher 语音与视觉体验、每人一份选型 4 问初判。',
         },
         {
-          title: '交付课',
-          finalProject: { label: '含结课项目', included: true },
-          summary: '3–5 天 · 24–35h · L1+L2+L3 · 全覆盖含 Jetson 离线语音管线部署与断网验证',
+          title: 'L2 实战与交付',
+          finalProject: { label: '含结课交付物', included: true },
+          summary: '1–2 天 · 用 AI 走完需求 → 方案 → BOM → 部署 → 验证',
           rows: [
             {
-              title: 'Day 1–2',
-              meta: '模块 01–11',
-              body: 'L1+L2 完整内容（端侧体验 + Watcher配置 + WMS部署 + MCP桥接 + 全链路联调）',
+              title: 'Day 1 · 6–8h',
+              meta: '模块 0–2',
+              body: '工具链安装与环境 → 需求工程与黄金追问 → 方案探索与工况诊断',
             },
             {
-              title: 'Day 3',
-              meta: '模块 12',
-              body: '本地离线语音管线架构解析',
-            },
-            {
-              title: 'Day 4',
-              meta: '模块 13',
-              body: 'Jetson运行环境与ASR/LLM/TTS模型部署调优',
-            },
-            {
-              title: 'Day 5',
-              meta: '模块 14 + 15',
-              body: '断网联调与延迟优化 → 方案复盘与交付归档',
+              title: 'Day 2（可选）· 4–6h',
+              meta: '模块 3–5',
+              body: 'BOM 选型与兼容性核对 → 部署与 MCP 桥接 → 项目收尾与复盘',
             },
           ],
           footnote:
-            '交付课目标是具备在强隐私与工业隔离网环境下交付 AI 交互方案的能力。学员基础要求：具备 Linux、PyTorch / Jetson 基础与 Shell 操作能力，熟悉 L1–L2 能力。',
+            '交付：AI 需求卡、方案与 BOM 核对表、部署验证记录、复盘。不教 Watcher 配置，不部署 WMS，不做模型训练。',
         },
       ],
-      callouts: [
-        '体验课 1 天上完，不用部署业务系统，做到「语音能查询、视觉能触发」为止。适合展会、技术开放日和第一次接触的客户。',
-        '实战课的 Day 3 为可选弹性日：若学员基础较好可压缩为 2 天（Day 2 下午合并 OpenClaw 与全链路联调）；若需更多 MCP 桥接调优时间则用满 3 天。',
-      ],
-      warnings: [
-        'L1/L2 云端协同方案要求现场具备稳定上行互联网带宽，用于 SenseCraft AI 平台与大模型服务调用；无外网环境下 L1/L2 无法运行，需切换至 L3 离线方案。',
-        '语音识别准确率受现场环境底噪、方言口音及专业行业词库影响，高噪声工业现场需配置定向收音设备，不承诺远场盲收效果。',
-        'L3 纯本地方案依赖 100 TOPS 级别边缘 GPU 硬件（Jetson Orin NX 16GB 及以上），6 TOPS 的 RK3588-40 无法承载本地大模型推理。',
-        '体验课不包含本地业务系统部署与离线语音管线，请勿向客户承诺体验课学员能独立完成 WMS 部署或离线管线搭建——那是实战课与交付课的交付标准。',
-      ],
+      note: '两档共用同一套方案与同一批硬件；差别在 L2 要自己把项目跑通并留下验证记录。',
     },
-
     deliverablesIntro:
-      '以下为完整版（交付课）交付；实战课交付前 4 项；体验课交付第 1、2 项的精简版。',
+      'L1 带走 AI 需求卡与选型 4 问初判；L2 走完需求 → 方案 → BOM → 部署 → 验证，交付一份可复核的复盘。',
     deliverableCards: [
       {
-        title: 'Watcher 硬件配置与视觉模型参数说明书',
-        body: '含Watcher设备配网记录、视觉模型选择与置信度/触发阈值参数、事件上报规则配置清单。',
+        title: 'AI 需求卡与产出核对记录',
+        body: '把场景、工况、约束、验收写成一页需求；AI 给出的方案与设备清单逐条回官方页核对，留下差异记录。',
       },
       {
-        title: '多模态 Agent 角色提示词与记忆策略配置文件',
-        body: '含Agent角色System Prompt、交互风格设定、对话记忆模式（无记忆/短期/长期）配置与效果验证记录。',
+        title: '方案与 BOM 选型表',
+        body: '含主线设备、必需配件与可选配件，标注型号、接口、供电与兼容性结论，以及成本量级。',
       },
       {
-        title: '本地业务系统与 MCP 桥接服务部署指南',
-        body: '含Docker Compose部署文件、WMS管理控制台初始化步骤、MCP Bridge config.yml配置模板与API Key管理规范。',
+        title: '部署与验证记录',
+        body: '含环境准备、业务系统容器部署、MCP 桥接配置、verify 结果与排障过程。',
       },
       {
-        title: 'OpenClaw 自动化工具配置脚本',
-        body: '含OpenClaw环境部署步骤、自动化脚本注册为MCP可调用工具的配置、语音指令触发自动化查询与定时任务的配置示例。',
-      },
-      {
-        title: '本地离线语音 AI 管线部署与调优手册（L3）',
-        body: '含VAD→ASR→LLM→TTS各模块部署步骤、Jetson显存分配与量化模型优化参数、断网联调测试记录与端到端延迟测试报告。',
+        title: '项目复盘',
+        body: '哪些结论 AI 给对了、哪些必须人改，以及下次遇到同类现场时的追问清单。',
       },
     ],
 
     teacherNotes: {
-      heading: '打通物理端侧交互与企业存量业务逻辑',
-      emphasis: '物理端侧交互与企业存量业务逻辑',
+      heading: '用 AI 把语音与多模态需求变成可落地的方案',
+      emphasis: '变成可落地的方案',
       intro:
-        'M2 聚焦于把视觉感知、语音交互与企业存量业务系统（如 WMS、ERP）深层串联。课程带着学员完成物理终端接入、MCP 工具调用以及纯局域网离线部署，为讲师提供全套开箱即可验证的软硬件环境。',
+        'M2 不教配置 Watcher、不部署 WMS、不桥接 MCP 细节，而是带学员走一遍「看现成方案 → 向 AI 提需求 → 亲手验证 → 迁移到自己项目」。讲师的价值在于把 AI 答案里对不上现场的部分指出来。',
       openings: [
         {
           no: '切入点 01',
-          title: '结合现场工况',
-          body: '模块 04 的语音查询内容支持自由定制。讲师可将仓储盘点替换为展厅导览、设备状态巡检或会议室调度，引导学员根据实际业务语义设计多轮对话策略。',
+          title: '换一个现场',
+          body: '把仓储换成展厅导览、设备巡检或会议室调度，需求卡的写法不变，AI 出的方案会完全不同——这本身就是最好的选型练习。',
         },
         {
           no: '切入点 02',
-          title: '接系统',
-          body: '在模块 08 之后，讲师可将示例库存系统替换为实验库房系统或企业现有业务 API，实操通过自然语音查询与更新真实业务数据。',
+          title: '让 AI 出错',
+          body: '故意给一条过时或含糊的需求，看 AI 如何自信地给出错误 BOM，再带学员回产品页逐条推翻。这比讲十遍「要验证」有效。',
         },
         {
           no: '切入点 03',
-          title: '融入工程经验',
-          body: '把现场底噪、远场拾音限制以及大模型工具调用时的幻觉防护等工程细节讲透，让学员明白真实环境和实验室 demo 的差别。',
+          title: '讲清三种部署的分界',
+          body: '云端、数据存本地、完全离线三种部署，差别不只是价格，还有数据合规、网络条件与运维能力。用现场案例把这四条讲透。',
         },
       ],
     },
 
     complianceBoundary: {
       principles: [
-        'L1/L2业务数据经本地MCP桥接在局域网内流转，核心数据不出域；L3纯本地离线运行，零公网依赖。',
+        '数据放哪是选型决策：云端版、数据存本地（RK3576）、完全离线（Jetson）三种部署对应不同硬件与合规要求；课程讲清怎么选，不教部署 WMS 与桥接细节。',
       ],
       applicable: [
         '现场目标感知与结构化业务语音问答',
-        '基于MCP协议的WMS/ERP/CRM系统工具调用',
-        '边缘视觉事件触发与自动化任务联动',
+        '看懂语音查询如何经工具调用接到业务系统，判断可行性与边界',
+        '视觉事件触发与自动化任务联动',
         '智慧仓储、展厅导览、智能前台等场景的多模态交互',
-        '强隐私与工业隔离网环境下的纯本地离线语音交互（L3）',
       ],
       notApplicable: [
         '不替代高并发、长链路的专用人工客服系统',
-        '不承诺对模糊主观多轮逻辑的 100% 准确推理',
+        '不承诺对模糊主观多轮逻辑的准确推理',
         '不包含对客户未开放 API 的封闭旧系统的反向破解开发',
         '不适用于高噪声工业现场的远场盲收（需配置定向收音）',
-        'L1/L2 方案依赖互联网连接大模型服务，无外网环境须切换至 L3 离线方案',
-        'L3 离线方案需 100 TOPS 级别边缘算力（Jetson Orin NX 16GB 及以上），RK3588-40（6 TOPS）无法承载本地大模型推理',
-        '语音识别准确率受现场环境底噪、方言口音及专业行业词库影响，不承诺特定场景下的识别准确率指标',
+        '不教 Watcher 设备配置、不部署 WMS、不做模型训练与量化',
+        '不演示人脸身份识别、不做生物特征追踪；人脸相关能力只作为「数据存本地」档位的方案介绍',
+        '断网时只保证方案检索与预置案例讲解，部署与云端模型调用不可用',
+        '完全离线档需要 100 TOPS 级边缘算力，课程只讲档位与边界，不承诺学员能独立部署',
+        '语音识别准确率受现场底噪、口音与行业词库影响，不承诺特定场景的识别准确率',
       ],
     },
   },
@@ -1685,9 +1590,9 @@ export const modules: Module[] = [
     illustration: '/illustrations/m3.svg',
     heroImage: '/illustrations/m3-mission-pack.png',
     difficulty: '进阶',
-    duration: 'L1 1 天 / L2 2–3 天 / L3 3–5 天',
+    duration: 'L1 1 天 / L2 2–3 天',
     prerequisite:
-      'L1 适合会使用智能手机与蓝牙配对、了解基础物联网概念的学员；L2 需具备 Node-RED 或 MQTT 基础，能配置网络与 Broker；L3 需熟悉 C/C++ 与 PlatformIO，能阅读并修改开源固件源码',
+      'L1 适合会使用智能手机与蓝牙配对、了解基础物联网概念的学员；L2 需具备 Node-RED 或 MQTT 基础，能配置网络与 Broker；固件定制部分要求熟悉 C/C++ 与 PlatformIO',
     scenarios: [
       '野外勘探与户外赛事：队员位置实时追踪、分组文字通信、SOS 告警广播',
       '应急搜救与抢险救灾：受灾失联区域多跳中继搭建、前线搜救态势标绘',
@@ -1732,7 +1637,7 @@ export const modules: Module[] = [
       'LoRa Mesh 应急通信网络规划与拓扑图',
       '设备快速配网与信道加密操作手册',
       'LoRa-MQTT 网关固件配置与 Node-RED 监控流程文件',
-      '离网传感定制固件源码与编译工程（L3）',
+      '离网传感定制固件源码与编译工程',
     ],
     cells: {
       L1: {
@@ -1741,11 +1646,9 @@ export const modules: Module[] = [
         durationDays: 1,
         outcomes: [
           '理解 LoRa 物理特性与 Meshtastic 路由拓扑原理',
-          '熟练配置节点角色（Client / Repeater / Router）与信道加密（256 位 AES PSK）',
-          '掌握离网环境下终端通信与地图定位实操',
-          '完成至少 3 节点现场组网，实现点对点、群组广播及位置共享',
+          '配置节点角色（Client / Repeater / Router）与信道加密',
+          '完成至少 3 节点现场组网，实现点对点、群组广播与位置共享',
         ],
-        comingSoon: false,
       },
       L2: {
         title: '状态监控与 MQTT 桥接',
@@ -1753,34 +1656,20 @@ export const modules: Module[] = [
         durationDays: 3,
         outcomes: [
           '掌握 LoRa Mesh 与局域网或公网的 MQTT 桥接方法',
-          '掌握基于 Node-RED 的 Mesh 遥测数据解析与自动化流编排',
-          '具备搭建全网通信态势监控看板的能力',
-          '完成 1 套 LoRa-MQTT 网关上线，看板实时显示节点坐标与电量状态',
+          '掌握基于 Node-RED 的遥测解析与自动化流编排',
+          '完成 1 套 LoRa-MQTT 网关上线，看板实时显示节点坐标与电量',
         ],
-        comingSoon: false,
-      },
-      L3: {
-        title: '离网传感集成与固件定制',
-        subtitle: '改 Meshtastic 固件，给节点接上环境传感器',
-        durationDays: 5,
-        outcomes: [
-          '掌握 Meshtastic 开源固件架构与 C++ 源码定制流程',
-          '掌握基于 PlatformIO 的嵌入式编译与固件烧录',
-          '具备独立设计与构建离网环境监测节点的能力',
-          '完成集成 BME280 环境传感器的 Wio Tracker L1 Pro 定制固件编译与实机验证',
-        ],
-        comingSoon: false,
       },
     },
-
+    matrixNote:
+      'M3 仅海外交付，不参与国内 L1/L2 两档排期；详情页里的课型只描述海外交付的三层深度。',
     facts: [
       { label: '难度', value: '进阶' },
-      { label: '时长', value: 'L1 1 天 / L2 2–3 天 / L3 3–5 天' },
+      { label: '时长', value: 'L1 1 天 / L2 2–3 天' },
       { label: '最短形态', value: '1 天（体验课 · L1）' },
-      { label: '排课形态', value: '3 层：体验 / 实战 / 交付' },
+      { label: '排课形态', value: '2 档：体验 / 实战（仅海外）' },
       { label: '核心协议', value: 'LoRa / Meshtastic Mesh / MQTT' },
     ],
-
     hardwareList: [
       {
         key: 'MP',
@@ -1812,7 +1701,7 @@ export const modules: Module[] = [
           name: 'Wio 追踪器开发板 L1 Pro (114993649)',
           note: '带屏手持开发终端，支持位置追踪与固件定制',
           description:
-            '带 1.3" OLED 屏幕的手持开发终端，内置 GPS 与 2000mAh 电池。适用于 L3 端侧固件定制开发，支持屏幕 UI 自定义与 I2C/UART 传感器扩展。基于 PlatformIO 编译 Meshtastic 源码，目标板型为 seeed_wio_tracker_L1。',
+            '带 1.3" OLED 屏幕的手持开发终端，内置 GPS 与 2000mAh 电池。适用于端侧固件定制开发，支持屏幕 UI 自定义与 I2C/UART 传感器扩展。基于 PlatformIO 编译 Meshtastic 源码，目标板型为 seeed_wio_tracker_L1。',
           image: '/illustrations/m3-wio-tracker-l1-pro.png',
           imageAlt: 'Wio 追踪器开发板 L1 Pro',
         },
@@ -1836,7 +1725,7 @@ export const modules: Module[] = [
           name: 'Grove BME280 环境传感器 (101020193)',
           note: '高精度温湿度与气压测量传感器',
           description:
-            '通过 Grove I2C 接口连接至 Wio Tracker L1 Pro，采集温湿度与气压数据。作为自定义遥测数据注入 Mesh 网络，适用于 L3 离网环境监测节点开发。',
+            '通过 Grove I2C 接口连接至 Wio Tracker L1 Pro，采集温湿度与气压数据。作为自定义遥测数据注入 Mesh 网络，适用于离网环境监测节点开发。',
           image: '/illustrations/m3-bme280.png',
           imageAlt: 'Grove BME280 环境传感器',
         },
@@ -1976,28 +1865,28 @@ export const modules: Module[] = [
         },
       ],
       callout:
-        '体验课（taster）聚焦 L1 基础组网与离线通信，不含 MQTT 桥接与固件定制；实战课（workshop）覆盖 L1+L2 完整网关搭建与态势监控；交付课（bootcamp）全覆盖 L1+L2+L3。',
+        '体验课聚焦基础组网与离线通信，不含 MQTT 桥接与固件定制；实战课覆盖完整网关搭建与态势监控；交付课在此之上加固件定制与传感集成。',
     },
 
     formats: {
       items: [
         {
           id: 'taster',
-          name: '体验课 · L1展示层',
+          name: '体验课（海外）',
           meta: '1 天 · 6–8h',
           shortName: '体验',
           shortMeta: '1天',
         },
         {
           id: 'workshop',
-          name: '实战课 · L1+L2',
+          name: '实战课（海外）',
           meta: '2–3 天 · 14–20h',
           shortName: '实战',
           shortMeta: '2–3天',
         },
         {
           id: 'bootcamp',
-          name: '交付课 · L1+L2+L3',
+          name: '交付课（海外 · 含固件定制）',
           meta: '3–5 天 · 24–35h',
           shortName: '交付',
           shortMeta: '3–5天',
@@ -2007,7 +1896,7 @@ export const modules: Module[] = [
         {
           title: '体验课',
           finalProject: { label: '不含结课项目', included: false },
-          summary: '1 天 · 6–8h · L1 展示层 · 聚焦 Meshtastic 组网与离线通信',
+          summary: '1 天 · 6–8h · 聚焦 Meshtastic 组网与离线通信',
           rows: [
             {
               title: 'Day 1 上午',
@@ -2025,7 +1914,7 @@ export const modules: Module[] = [
         {
           title: '实战课',
           finalProject: { label: '含结课项目', included: true },
-          summary: '2–3 天 · 14–20h · L1+L2 · Mesh 组网 + MQTT 桥接 + 态势监控',
+          summary: '2–3 天 · 14–20h · Mesh 组网 + MQTT 桥接 + 态势监控',
           rows: [
             {
               title: 'Day 1',
@@ -2049,12 +1938,12 @@ export const modules: Module[] = [
         {
           title: '交付课',
           finalProject: { label: '含结课项目', included: true },
-          summary: '3–5 天 · 24–35h · L1+L2+L3 · 全覆盖含固件定制与传感集成',
+          summary: '3–5 天 · 24–35h · 全覆盖含固件定制与传感集成',
           rows: [
             {
               title: 'Day 1–2',
               meta: '模块 01–08',
-              body: 'L1+L2 完整内容（组网 + MQTT 桥接 + 态势监控）',
+              body: '完整内容（组网 + MQTT 桥接 + 态势监控）',
             },
             {
               title: 'Day 3',
@@ -2108,7 +1997,7 @@ export const modules: Module[] = [
       },
       {
         title: '离网传感定制固件源码与编译工程',
-        body: '含 Meshtastic 源码修改记录、platformio.ini 配置、BME280 传感器集成代码与编译产物（L3）。',
+        body: '含 Meshtastic 源码修改记录、platformio.ini 配置、BME280 传感器集成代码与编译产物。',
       },
       {
         title: '应急通信网络部署与运维指南',
@@ -2148,7 +2037,7 @@ export const modules: Module[] = [
         '轻量传感器遥测数据（温湿度、气压等）的多跳回传',
         '去中心化多跳中继网络规划与部署',
         'LoRa Mesh 与公网 MQTT 的桥接与数据可视化（L2）',
-        '基于 Meshtastic 开源固件的端侧定制开发（L3）',
+        '基于 Meshtastic 开源固件的端侧定制开发（交付课）',
       ],
       notApplicable: [
         '严禁用于国内无线频段应用，当前套件频段为 433 / 868 / 915 MHz（Meshtastic 社区频段），仅面向海外市场交付',
@@ -2167,16 +2056,15 @@ export const modules: Module[] = [
     title: '边缘视觉 AI',
     subtitle: '让摄像头在事件发生时就告警：目标检测、区域入侵、联动声光。不做人脸识别。',
     oneLiner:
-      '基于轻量边缘摄像头与工业级多路 AI 计算主机，构建目标检测、区域入侵告警与自动化联动的边缘视觉方案。',
-    oneLinerEmphasis: '目标检测、区域入侵告警与自动化联动',
+      '用 AI 调方案、选设备、做部署：单点位用 reCamera 一体机即装即用，多路汇聚上边缘主机，每一步产出都由人验证。',
+    oneLinerEmphasis: '用 AI 调方案、选设备、做部署',
     realProblem:
       '传统监控大多只能事后调录像回溯，风险发生的当下给不出结构化告警；普通移动侦测又受光线变化、雨雪晃动干扰严重，误报率高。视觉 AI 定制开发周期长，往往需要专门算法工程师与专用服务机架，方案商很难在单点嵌入式设备与多路集中服务器之间权衡性能与成本。',
     illustration: '/illustrations/m4.svg',
     heroImage: '/illustrations/m4-recamera-poe.png',
-    difficulty: '高级',
-    duration: 'L1 1 天 / L2 2–3 天 / L3 3–5 天',
-    prerequisite:
-      'L1 具备基础网络与浏览器操作经验，能连接 Wi-Fi 与访问 Web 界面；L2 理解 IP 网络、Docker 与 MQTT 基础，能编辑 YAML 配置文件；L3 具备 Python 与 Linux 命令行基础，了解目标检测基本原理',
+    difficulty: '入门到进阶',
+    duration: 'L1 约 3 小时 / L2 2–3 天',
+    prerequisite: 'L1 不要求技术背景；L2 需具备基本系统与网络基础，会看网页后台与命令行即可',
     scenarios: [
       '物业与园区安防：周界防范、人员越界告警、夜间异常驻留检测',
       '工业制造与安全生产：未佩戴安全帽/反光衣检测、危险区域人员闯入、输送带状态监控',
@@ -2191,465 +2079,341 @@ export const modules: Module[] = [
       '边缘算力适配困难，单点与多路选型难',
     ],
     techStack: [
-      'reCamera',
-      'Jetson Orin NX',
-      'Frigate NVR',
-      'Home Assistant',
-      'Node-RED',
-      'YOLO',
-      'TensorRT',
-      'MQTT',
-      'RTSP',
-      'InfluxDB',
-      'Grafana',
+      'SenseCraft Solution 方案门户',
+      'solution-cli + AI Agent',
+      'reCamera 2002 系列',
+      'reCamera Console 应用画廊',
+      'RTSP 推流',
+      'Docker / TensorRT（多路汇聚）',
     ],
     coreHardware: [
-      'reComputer RK3576-30 (100052518)',
-      'reCamera 2002w/2002 (102991896/102991894)',
-      'reCamera 2002 HQ PoE 8GB (100029708)',
-      'reServer Industrial J4012 (Jetson Orin NX 16GB, 114110247)',
-      '8+2 口千兆 PoE 工业交换机 (802.3af/at)',
-      'CUDY AX3000 Wi-Fi 6 千兆路由器',
+      'reCamera 2002 Basic（102991894 / 102991896）',
+      'reCamera 2002 HQ PoE 8GB（100029708）',
+      'reComputer RK3576-0864（100094701）',
+      'reComputer Super J4012（114110314，多路可选）',
     ],
     capabilities: [
-      '配置 reCamera 端侧目标检测与 RTSP 推流',
-      '编排 Node-RED 视觉事件与声光告警联动',
-      '搭建 Frigate 多路 RTSP 汇聚与 NVR 录像管理',
-      '配置检测区域（Zones）与置信度阈值调优',
-      '集成 Home Assistant 跨系统自动化联动',
-      '训练 YOLO 自定义模型并完成 TensorRT / cvimodel 量化部署',
+      '说清视觉 AI 能做什么、不能做什么，边界在哪',
+      '把现场需求写成 AI 能用的需求卡，拿到方案与设备清单',
+      '读懂并验证 AI 给出的方案、BOM 与成本量级',
+      '在 reCamera 上亲手装好一个应用并看到效果',
+      '判断单点位一体机、轻量边缘主机、高算力主机该怎么选',
     ],
     audience: [
-      '物业园区安防与运维工程师',
-      '工业制造安全生产管理人员',
-      '智慧商业与客流分析从业者',
-      '农业与户外监控系统集成商',
-      'AIoT 与计算机视觉开发工程师',
-      '职业院校与应用型本科师生',
+      'L1：园区 / 门店 / 工厂 / 仓库 / 养老机构的项目负责人与采购决策人',
+      'L2：解决方案商、系统集成商的售前 / 实施 / 交付工程师',
+      '职业院校与应用型本科相关专业师生',
     ],
     deliverables: [
-      '视觉系统架构设计图与网络拓扑说明',
-      'reCamera Node-RED 联动流程配置文件',
-      'Frigate 配置文件（frigate.yml）与 HA 自动化脚本',
-      '误报率调优前后测试对比记录表',
-      '自定义数据集、训练配置与量化后模型文件（L3）',
+      'AI 需求卡与 AI 产出核对记录',
+      '选型 4 问：我的项目能不能做、还缺什么',
+      '方案 + BOM + 成本量级（人已逐条核对）',
+      '部署验证记录与复盘',
     ],
     cells: {
       L1: {
-        title: '双线体验与基础配置',
-        subtitle: '配好一台 reCamera，划定区域并识别目标',
-        durationDays: 1,
+        title: '看懂视觉 AI，判断该不该做',
+        subtitle: '看现成方案 + 提一次需求 + 亲手装一个应用',
+        durationLabel: '约 3 小时',
         outcomes: [
-          '理解帧率、分辨率、置信度阈值与 IoU 等视觉核心概念',
-          '独立完成 reCamera 设备的网络配置与视频流输出',
-          '掌握轻节点与强节点方案的适用边界与选型依据',
-          '完成 1 台 reCamera 节点的网络配置与基础目标识别验证',
+          '说清检测 / 分类 / 识别 / 计数各能解决什么问题',
+          '亲手在 reCamera 上走通五步，装好一个应用',
+          '给自己的项目做一次 go / no-go 初判',
         ],
-        comingSoon: false,
       },
       L2: {
-        title: '双线场景联动与多路汇聚',
-        subtitle: '多路摄像头接入 Frigate，调低误报并联动声光告警',
-        durationDays: 3,
+        title: '部署交付与多路汇聚',
+        subtitle: '需求 → 方案 → BOM → 部署 → 参数热改 → 验证',
+        durationLabel: '2–3 天',
         outcomes: [
-          '掌握在 reCamera 上使用 Node-RED 实现边缘事件的本地联动',
-          '掌握 Frigate frigate.yml 的多路配置、区域绘制与参数调优',
-          '掌握 Frigate 与 Home Assistant 联动配置与跨系统事件驱动逻辑',
-          '完成 1 套包含 2 路以上 RTSP 接入、Frigate 检测、HA 联动与误报调优的完整系统',
+          '完成单路部署与参数热改，并能复现',
+          '把多路相机汇聚到边缘主机，走通 RTSP 接入',
+          '给出兼容性核对结论，并留下验证记录',
         ],
-        comingSoon: false,
-      },
-      L3: {
-        title: '模型定制与边缘部署优化',
-        subtitle: '训练自己的检测模型并部署到边缘硬件',
-        durationDays: 5,
-        outcomes: [
-          '掌握视觉 AI 从数据标注、模型训练到边缘部署的完整工程流程',
-          '掌握 TensorRT 与嵌入式模型量化转换的关键工具链',
-          '具备独立设计和交付垂直行业视觉识别方案的能力',
-          '交付 1 套自定义训练的目标检测模型，并在硬件上完成实跑验证',
-        ],
-        comingSoon: false,
       },
     },
-
     facts: [
-      { label: '难度', value: '高级' },
-      { label: '时长', value: 'L1 1 天 / L2 2–3 天 / L3 3–5 天' },
-      { label: '最短形态', value: '1 天（体验课 · L1）' },
-      { label: '排课形态', value: '3 层：体验 / 实战 / 交付' },
-      { label: '双硬件主线', value: 'reCamera（轻节点）+ Jetson Orin NX（强节点）' },
-      { label: '核心协议', value: 'RTSP / MQTT / PoE 802.3af/at / REST API' },
+      { label: '难度', value: '入门到进阶' },
+      { label: '时长', value: 'L1 约 3 小时 / L2 2–3 天' },
+      { label: '最短形态', value: '约 3 小时（体验课 · L1）' },
+      { label: '排课形态', value: '2 档：体验 / 实战' },
+      { label: '核心链路', value: 'reCamera → RTSP / 画廊应用 → 边缘主机' },
     ],
-
     hardwareList: [
-      { key: 'CAM-L', name: 'reCamera 2002w/2002', note: '轻量边缘节点 · 端侧NPU推理 · RTSP推流' },
-      { key: 'CAM-H', name: 'reCamera 2002 HQ PoE 8GB', note: 'PoE主力机位 · 多路NVR汇聚' },
+      {
+        key: 'CAM',
+        name: 'reCamera 2002 Basic（102991894 / 102991896）',
+        note: '单点位 AI 一体机 · 学员亲手装应用',
+      },
+      {
+        key: 'POE',
+        name: 'reCamera 2002 HQ PoE 8GB（100029708）',
+        note: '多机位主力 · PoE 单线供电推流',
+      },
       {
         key: 'EDGE',
-        name: 'reComputer RK3576-30',
-        note: '轻量推理主机 · 6 TOPS NPU · Node-RED联动',
+        name: 'reComputer RK3576-0864（100094701）',
+        note: '轻量边缘主机 · 几路以内汇聚与推理',
       },
       {
-        key: 'NVR',
-        name: 'reServer Industrial J4012',
-        note: 'Jetson Orin NX 16GB · Frigate多路汇聚 · TensorRT',
+        key: 'GPU',
+        name: 'reComputer Super J4012（114110314）',
+        note: '高算力主机 · 多路高帧率可选',
       },
-      { key: 'NET', name: '8+2口千兆PoE交换机', note: '802.3af/at · PoE供电与流量汇聚' },
+      { key: 'PRO', name: 'reCamera Pro（100092895）', note: '可选 · 展示产品线算力上限' },
+      { key: 'TRIPOD', name: '迷你三脚架（114993412）', note: '固定机位 · 模拟现场高低位视角' },
     ],
-
     hardwareIntro: {
-      subtitle:
-        '本课程以「开源 AI 相机 + 边缘推理盒子」为核心教具，覆盖从采集、推理到告警的整条流程。',
+      subtitle: '一台相机 + 一台主机就能跑通一条视觉链路；不同档位对应不同的路数与算力。',
       items: [
         {
-          name: 'reComputer RK3576-30 (100052518)',
-          note: '轻量视觉推理主机，8GB 内存，6 TOPS 算力',
+          name: 'reCamera 2002 Basic',
+          note: '单点位 AI 一体机，镜头与算力在同一台设备里',
           description:
-            '运行事件联动与轻量视频监控看板的边缘智能控制器。配备 8GB 内存与 6 TOPS NPU 算力，适用于 L1/L2 阶段的轻量视觉推理与 Node-RED 事件联动。可作为 Frigate 与 Home Assistant 的轻量部署主机。',
-          image: '/illustrations/m4-recomputer-rk3576.png',
-          imageAlt: 'reComputer RK3576-30 边缘 AI 盒子',
-        },
-        {
-          name: 'reCamera 2002w/2002 (102991896/102991894)',
-          note: '单机位视觉节点，端侧轻量目标检测与 RTSP 推流',
-          description:
-            '模块化开源 AI 相机，2002w 支持 Wi-Fi/AP 模式，2002 支持百兆有线以太网。内置 NPU 推理与 Node-RED 零代码编排，即插即用，适用于 L1 单点轻量节点体验与 L2 端侧自动化联动。支持 RTSP 视频流输出（554 端口）。',
+            'USB-C 5V2A 供电、支持 PoE、带三脚架螺纹与磁吸。Console 应用画廊里装一个应用就能出结果，是 L1 学员亲手实操的那一台。',
           image: '/illustrations/m4-recamera-2002w.png',
-          imageAlt: 'reCamera 2002w/2002 开源 AI 相机',
+          imageAlt: 'reCamera 2002 Basic 视觉 AI 一体机',
         },
         {
-          name: 'reCamera 2002 HQ PoE 8GB (100029708)',
-          note: '多机位主力相机，PoE 单线供电推流',
+          name: 'reCamera 2002 HQ PoE 8GB',
+          note: '多机位主力，PoE 单线供电推流',
           description:
-            '模块化开源 AI 相机，支持 PoE 交换机单线供电与视频推流。8GB 内存配置，适用于多路 NVR 汇聚分析的主力机位。通过 RTSP 接入 Frigate，支持检测区域与置信度阈值配置。',
+            '8GB 版本，PoE 供电同时出 RTSP 流，适合接入边缘主机做多路汇聚。生产部署里最常见的一档。',
           image: '/illustrations/m4-recamera-poe.png',
-          imageAlt: 'reCamera 2002 HQ PoE 8GB 开源 AI 相机',
+          imageAlt: 'reCamera 2002 HQ PoE 相机',
         },
         {
-          name: 'reCamera Pro AI 相机 (100092895)',
-          note: '高性能开源 AI 视觉相机，进阶视觉开发与更高算力模型验证',
+          name: 'reComputer RK3576-0864',
+          note: '轻量边缘主机，几路以内一台搞定',
           description:
-            '可选扩展设备，reCamera 系列高性能型号，适用于进阶视觉开发与更高算力模型验证。可承担更复杂的端侧推理任务与多模型并行验证，作为 L2/L3 阶段的进阶算力选项。',
-          image: '/illustrations/m4-recamera-pro.png',
-          imageAlt: 'reCamera Pro AI 相机',
+            'RK3576 NPU、8GB 内存、约 6 TOPS，低功耗、预算友好。几路视频汇聚与推理够用，由 solution-cli 完成部署。',
+          image: '/illustrations/m4-recomputer-rk3576.png',
+          imageAlt: 'reComputer RK3576-0864 边缘主机',
         },
         {
-          name: 'reServer Industrial J4012 (Jetson Orin NX 16GB, 114110247)',
-          note: '高性能视频中枢，工业级 Jetson 边缘服务器',
+          name: 'reComputer Super J4012',
+          note: '高算力主机，多路高帧率与大模型可选',
           description:
-            '工业级 Jetson Orin NX 16GB 边缘计算服务器，运行 Frigate NVR 汇聚多路检测。支持 GPU 硬件解码与 TensorRT 量化加速，适用于 L2 多路视频流汇聚与 L3 自定义模型推理部署。需刷写 JetPack 镜像并配置 Docker --runtime nvidia，Frigate 使用 stable-tensorrt-jp6 镜像。',
-          image: '/illustrations/m4-reserver-j4012.png',
-          imageAlt: 'reServer Industrial J4012 Jetson Orin NX 16GB',
-        },
-        {
-          name: '8+2 口千兆 PoE 工业交换机 (802.3af/at)',
-          note: '集中供电与高速组网',
-          description:
-            '8+2 口千兆 PoE 交换机，符合 802.3af/at 标准。为 PoE 相机供电并汇聚局域网流量，适用于多路 reCamera HQ PoE 集中部署与 Frigate NVR 汇聚场景。',
-          image: '/illustrations/m4-poe-switch.png',
-          imageAlt: '8+2 口千兆 PoE 工业交换机',
+            'Jetson Orin NX 16GB，多路视频汇聚、高帧率与大模型推理的选择。课堂上做档位认知与防呆演示，不做 NVR 录像。',
+          image: '/illustrations/m2-recomputer-j4012.png',
+          imageAlt: 'reComputer Super J4012 边缘主机',
         },
       ],
-      note: '另配 CUDY AX3000 Wi-Fi 6 千兆路由器、迷你三脚架 × 3（114993412）、便携式 13.3" 1080P 现场显示器（含 mini HDMI 与 Type-C 线）、六类千兆网线 × 4（1m）、公牛 3 位五孔 + 3×USB 供电排插、场景模拟物料包（安全帽 / 反光背心标贴、测试工件模型）。',
+      note: '另配 PoE 交换机、千兆路由器、便携显示器与 Cat6 跳线；场景模拟物料包（工件、安全帽标贴、文字卡、二维码）用于搭建检测场景。',
     },
-
     toolchain: {
       stages: [
         {
-          name: 'reCamera + Node-RED',
-          meta: '端侧 NPU 推理 + 零代码编排 · RTSP / MQTT',
-          steps: ['设备上电联网', 'RTSP视频流输出', '预置模型目标检测', 'Node-RED事件联动'],
+          name: 'Solution CLI + Agent',
+          meta: '提需求 → 方案 → BOM → 部署 → 热改',
+          steps: ['写清场景与约束', '让 AI 搜方案并出清单', '回方案门户逐条核对'],
           highlight: true,
         },
         {
-          name: 'Frigate NVR + Home Assistant',
-          meta: '多路 RTSP 硬件解码 + 区域检测 + MQTT 告警',
-          steps: ['多路RTSP接入', 'Zones/Masks配置', '置信度阈值调优', 'HA自动化联动'],
-        },
-        {
-          name: 'YOLO + TensorRT / cvimodel',
-          meta: '数据标注 + 迁移学习 + 量化部署',
-          steps: [
-            '数据集采集标注',
-            'YOLO迁移训练',
-            'ONNX导出',
-            'TensorRT/cvimodel量化',
-            '边缘端实跑',
-          ],
+          name: 'reCamera Console + RTSP',
+          meta: '五步装应用 · 推流进边缘主机',
+          steps: ['登录 Console', '画廊装应用并启用', '调试效果、按需推流'],
         },
       ],
       hinge: {
-        title: '关键转折点 · 从单点端侧推理到多路集中 NVR 汇聚',
-        body: 'reCamera 负责单点位即插即用的端侧检测与就地联动；Frigate 与 Jetson 则提供多路视频流汇聚、统一区域规则设定与跨系统告警输出，从单点感知走向多路集中分析。',
+        title: '关键转折点 · 从「装一个应用」到「交付一条链路」',
+        body: '装应用很快，但交付要考虑机位、供电、码率、网络与多路汇聚。哪一步 AI 说得对、哪一步必须到现场看，是这门课真正要教会的东西。',
       },
-      note: '另需 Mosquitto MQTT Broker（承载结构化告警事件，1883 端口）、InfluxDB + Grafana（L3 检测统计与时序看板）、CVAT / Roboflow（L3 数据集标注平台）。',
+      note: 'L1 只需一台相机 + 笔记本；L2 需要 PoE 交换机与边缘主机才能跑多路。',
     },
-
     curriculum: {
       items: [
         {
           no: '01',
-          title: '课前准备与环境预检',
-          detail:
-            '硬件台架清点、网络环境配置、reCamera固件预置与Node-RED/SSCMA插件验证、Frigate容器部署与GPU直通配置、教学资料下发',
-          tool: '—',
-          coverage: { taster: 'full', workshop: 'full', bootcamp: 'full' },
+          title: '开场演示：镜头前先看效果',
+          detail: '现场打开一个已装好的应用，让人先看到「它真的认得出来」',
+          tool: 'reCamera',
+          coverage: { l1: 'full', l2: 'part' },
         },
         {
           no: '02',
-          title: '视觉 AI 核心概念与双主线架构',
-          detail:
-            '帧率FPS、分辨率、置信度阈值、IoU交并比；reCamera轻节点与Jetson强节点技术指标、成本与适用边界对比',
+          title: '视觉 AI 能做什么',
+          detail: '检测 / 分类 / 文字识别 / 计数，配行业例子与误报边界',
           tool: '—',
-          coverage: { taster: 'full', workshop: 'full', bootcamp: 'full' },
+          coverage: { l1: 'full', l2: 'part' },
         },
         {
           no: '03',
-          title: 'reCamera 单点轻节点配置',
-          detail:
-            '上电联网（2002w Wi-Fi/AP、2002百兆有线、HQ PoE交换机供电）、Web界面访问、RTSP视频流验证（554端口）、预置模型切换',
-          tool: 'reCamera Web UI',
-          coverage: { taster: 'full', workshop: 'full', bootcamp: 'full' },
+          title: '现成方案浏览',
+          detail: '方案门户约 40 个行业案例 + 选型配置器，先建立「不用从零开发」的认知',
+          tool: '方案门户',
+          coverage: { l1: 'full', l2: 'full' },
         },
         {
           no: '04',
-          title: '基础入侵检测与区域绘制',
-          detail: '绘制基础检测框、观察目标进入触发事件、端侧NPU推理帧率与置信度变化观察',
-          tool: 'reCamera / SSCMA',
-          coverage: { taster: 'full', workshop: 'full', bootcamp: 'full' },
+          title: 'AI 现场选型：每组写需求卡',
+          detail: '每组一张需求卡，讲师逐组投屏让 AI 输出方案、设备与成本量级',
+          tool: 'solution-cli + Agent',
+          coverage: { l1: 'full', l2: 'full' },
         },
         {
           no: '05',
-          title: 'Jetson 多路 NVR 架构演示',
-          detail:
-            'Frigate多路RTSP接入与GPU硬件解码展示、目标检测与录像管理、检测到入侵→MQTT推送→声光报警联动演示',
-          tool: 'Frigate NVR',
-          coverage: { taster: 'part', workshop: 'full', bootcamp: 'full' },
+          title: '设备与平台：旧 / 新、单路 / 多路',
+          detail: '读懂 AI 的答案：一体机 / 轻量主机 / 高算力主机的档位与成本量级',
+          tool: '—',
+          coverage: { l1: 'full', l2: 'full' },
         },
         {
           no: '06',
-          title: 'Node-RED 视觉事件编排',
-          detail:
-            'SSCMA模型节点配置、置信度过滤与目标类型过滤、Dashboard实时画面与告警状态仪表盘搭建',
-          tool: 'Node-RED / SSCMA',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+          title: '亲手体验：五步装一个应用',
+          detail: '每组走通登录 → 应用页 → 安装 → 启用 → 调试，再完成选型 4 问初判',
+          tool: 'reCamera Console',
+          coverage: { l1: 'full', l2: 'part' },
         },
         {
           no: '07',
-          title: '多通道告警联动',
-          detail: 'MQTT消息发布驱动智能灯泡变色与蜂鸣器鸣响、Webhook节点推送告警至企业微信群机器人',
-          tool: 'Node-RED / MQTT',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+          title: '总结答疑与带走',
+          detail: '项目分享、扫码带走学员手册、预告 L2 的部署与验证',
+          tool: '—',
+          coverage: { l1: 'full', l2: 'none' },
         },
         {
           no: '08',
-          title: 'Frigate 多路摄像头配置',
-          detail:
-            'frigate.yml配置结构解析、多台reCamera RTSP地址添加、检测帧率配置（5–10FPS）、Zones与Masks定义',
-          tool: 'Frigate / YAML',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+          title: '工具链认知与环境',
+          detail: 'solution-cli 安装、Agent 宿主挂载、人用 App 与 AI 用 CLI 的分工、断网降级',
+          tool: 'install / status / doctor',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '09',
-          title: 'Home Assistant 深度集成',
-          detail:
-            'Frigate HA集成插件安装配置、摄像头实体与传感器状态映射、基于时间段与区域入侵的自动化YAML脚本编写',
-          tool: 'Home Assistant / YAML',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+          title: '需求工程',
+          detail: '场景、工况、约束、验收的完整描述与黄金追问：室内外、光照、距离、要不要利旧',
+          tool: 'DISCOVERY / CONSULT',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '10',
-          title: '误报率调优实操',
-          detail:
-            '置信度阈值调整（Min Score/Threshold）、Zones坐标优化排除树枝晃动/反光/背景杂物、调优前后误报数据对比记录',
-          tool: 'Frigate',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+          title: '方案探索与诊断',
+          detail: '按行业搜方案、看端侧价值、回官方落地页与 GitHub 核验工况可行性',
+          tool: 'hub search --json',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '11',
-          title: '数据集采集与标注',
+          title: 'BOM 选型与防呆',
           detail:
-            '现场数据采集策略（光照变化/角度多源/正负样本平衡）、CVAT或Roboflow目标检测框标注、数据集划分7:2:1与数据增强',
-          tool: 'CVAT / Roboflow',
-          coverage: { taster: 'none', workshop: 'none', bootcamp: 'full' },
+            '必需 / 可选配件、兼容性评级（VERIFIED / REQUIRES_ADAPTER / INCOMPATIBLE）、成本量级',
+          tool: 'product query / accessories',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '12',
-          title: 'YOLO 模型迁移学习',
-          detail:
-            'YOLO目标检测原理与骨干网络解析、PyTorch训练环境与预训练权重配置、Loss收敛曲线与mAP@0.5指标监控',
-          tool: 'YOLO / PyTorch',
-          coverage: { taster: 'none', workshop: 'none', bootcamp: 'full' },
+          title: '部署与验证',
+          detail: '单路部署流程、verify_required、退出码与排障上限',
+          tool: 'sensecraft-engine deploy / status / logs',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '13',
-          title: '边缘端模型转换与部署',
-          detail:
-            'ONNX格式导出、Jetson TensorRT Engine转换、reCamera TPU-MLIR INT8量化转cvimodel、端侧推理延迟/FPS/显存实测',
-          tool: 'TensorRT / TPU-MLIR',
-          coverage: { taster: 'none', workshop: 'none', bootcamp: 'full' },
+          title: '参数热改与管理',
+          detail: '参数分层、可热改项与必须重启的项，人机分工的护栏',
+          tool: '设备管理 API',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '14',
-          title: '结构化数据汇聚与看板',
-          detail:
-            '目标检测统计数据写入InfluxDB时序数据库、Grafana告警频次统计/区域热度/合规率趋势看板搭建',
-          tool: 'InfluxDB / Grafana',
-          coverage: { taster: 'none', workshop: 'none', bootcamp: 'full' },
-        },
-        {
-          no: '15',
-          title: '方案复盘与交付总结',
-          detail:
-            '各组项目方案演练与误报调优效果答辩、边缘算力开销与网络带宽占用复盘、交付物与配置文件归档',
-          tool: '—',
-          coverage: { taster: 'part', workshop: 'full', bootcamp: 'full' },
+          title: '多路汇聚与项目复盘',
+          detail: '多路 RTSP 接入边缘主机、码率与算力取舍，最后提交自己项目的收尾复盘',
+          tool: 'RTSP / Docker',
+          coverage: { l1: 'none', l2: 'part' },
         },
       ],
       callout:
-        '体验课（taster）聚焦 L1 双线体验与基础配置，Jetson NVR 为演示观摩不含实操；实战课（workshop）覆盖 L1+L2 完整 Node-RED 联动与 Frigate 多路汇聚；交付课（bootcamp）全覆盖 L1+L2+L3 含自定义模型训练与边缘部署。',
+        'L1 的目标是「看懂并敢判断」：知道约 40 个现成方案可切换、知道 AI 能出方案、亲手装过一次。L2 的目标是「能交付」：单路部署、参数热改、多路汇聚，并把每一步验证记录下来。',
     },
-
     formats: {
       items: [
         {
-          id: 'taster',
-          name: '体验课 · L1展示层',
-          meta: '1 天 · 6–8h',
+          id: 'l1',
+          name: '体验课 · L1',
+          meta: '约 3 小时 · 半天',
           shortName: '体验',
-          shortMeta: '1天',
+          shortMeta: '约3h',
         },
         {
-          id: 'workshop',
-          name: '实战课 · L1+L2',
+          id: 'l2',
+          name: '实战课 · L2',
           meta: '2–3 天 · 14–20h',
           shortName: '实战',
           shortMeta: '2–3天',
         },
-        {
-          id: 'bootcamp',
-          name: '交付课 · L1+L2+L3',
-          meta: '3–5 天 · 24–35h',
-          shortName: '交付',
-          shortMeta: '3–5天',
-        },
       ],
       tiers: [
         {
-          title: '体验课',
-          finalProject: { label: '不含结课项目', included: false },
-          summary: '1 天 · 6–8h · L1 展示层 · 聚焦 reCamera 单点配置与双主线架构认知',
+          title: 'L1 体验与决策',
+          finalProject: { label: '不含结课交付物', included: false },
+          summary: '约 3 小时 · 7 个环节 · 看方案、提需求、亲手装一个应用',
           rows: [
             {
-              title: 'Day 1 上午',
-              meta: '模块 01 + 02 + 03',
-              body: '环境预检 → 视觉 AI 核心概念 → reCamera 单点轻节点配置',
+              title: '环节 1–3 · 约 55 min',
+              meta: '演示 + 认知 + 看方案',
+              body: '镜头前看效果 → 视觉 AI 能做什么 → 约 40 个案例与选型配置器',
             },
             {
-              title: 'Day 1 下午',
-              meta: '模块 04 + 05(演示) + 15(精简)',
-              body: '基础入侵检测 → Jetson NVR 架构演示 → 总结复盘',
+              title: '环节 4–5 · 约 45 min',
+              meta: '提需求 + 档位',
+              body: '每组写需求卡让 AI 出方案 → 一体机 / 轻量主机 / 高算力主机怎么选',
+            },
+            {
+              title: '环节 6–7 · 约 70 min',
+              meta: '亲手装应用 + 4 问初判',
+              body: '五步装一个应用 → 我的项目选型 4 问 → 总结答疑',
             },
           ],
-          footnote: 'Jetson 多路 NVR 为观摩演示，不含实操。',
+          footnote: '产出 AI 需求卡与核对记录、亲手装好的一个应用、每人一份选型 4 问初判。',
         },
         {
-          title: '实战课',
-          finalProject: { label: '含结课项目', included: true },
-          summary:
-            '2–3 天 · 14–20h · L1+L2 · Node-RED 告警联动 + Frigate 多路汇聚 + HA 自动化 + 误报调优',
+          title: 'L2 实战与交付',
+          finalProject: { label: '含结课交付物', included: true },
+          summary: '2–3 天 · 单路部署 + 参数热改 + 多路汇聚',
           rows: [
             {
-              title: 'Day 1',
-              meta: '模块 01–05',
-              body: '环境预检 → 视觉概念 → reCamera 配置 → 基础检测 → Jetson NVR 演示',
+              title: 'Day 1 · 6–8h',
+              meta: '模块 0–2',
+              body: '工具链与环境 → 需求工程与黄金追问 → 方案探索与工况诊断',
             },
             {
-              title: 'Day 2',
-              meta: '模块 06–08',
-              body: 'Node-RED 视觉事件编排 → 多通道告警联动 → Frigate 多路摄像头配置',
+              title: 'Day 2 · 6–8h',
+              meta: '模块 3–4',
+              body: 'BOM 选型与兼容性防呆 → 单路部署、verify 与排障',
             },
             {
-              title: 'Day 3（可选）',
-              meta: '模块 09 + 10 + 15',
-              body: 'HA 深度集成 → 误报率调优实操 → 方案复盘与交付总结',
+              title: 'Day 3（可选）· 4–6h',
+              meta: '模块 5–6',
+              body: '参数热改与护栏 → 多路 RTSP 汇聚 → 项目收尾与复盘',
             },
           ],
           footnote:
-            '实战课交付 1 套包含 2 路以上 RTSP 接入、Frigate 检测、HA 联动与误报调优的完整系统。学员基础要求：理解 IP 网络、Docker 与 MQTT 基础，能编辑 YAML 配置文件。',
-        },
-        {
-          title: '交付课',
-          finalProject: { label: '含结课项目', included: true },
-          summary: '3–5 天 · 24–35h · L1+L2+L3 · 全覆盖含自定义模型训练与边缘部署优化',
-          rows: [
-            {
-              title: 'Day 1–2',
-              meta: '模块 01–10',
-              body: 'L1+L2 完整内容（reCamera 配置 + Node-RED 联动 + Frigate 多路汇聚 + HA 集成 + 误报调优）',
-            },
-            {
-              title: 'Day 3',
-              meta: '模块 11 + 12',
-              body: '数据集采集与标注 → YOLO 模型迁移学习',
-            },
-            {
-              title: 'Day 4',
-              meta: '模块 13 + 14',
-              body: '边缘端模型转换与部署 → 结构化数据汇聚与看板搭建',
-            },
-            {
-              title: 'Day 5',
-              meta: '模块 15',
-              body: '方案复盘与交付归档',
-            },
-          ],
-          footnote:
-            '交付课目标是具备独立设计和交付垂直行业视觉识别方案的能力。学员基础要求：具备 Python 与 Linux 命令行基础，了解目标检测基本原理，熟悉 L1–L2 能力。',
+            '交付：方案 + BOM + 部署计划、现场验证记录（部署成功或明确定位失败）、复盘。不做人脸识别，不做模型训练与量化。',
         },
       ],
-      callouts: [
-        '体验课 1 天上完，不涉及模型训练，做到「摄像头能出流、目标能检测、告警能触发」为止。适合展会、技术开放日和第一次接触的客户。',
-        '实战课的 Day 3 为可选弹性日：若学员基础较好可压缩为 2 天（Day 2 下午合并 HA 集成与误报调优）；若需更多 Frigate 配置调优时间则用满 3 天。',
-      ],
-      warnings: [
-        'PoE 交换机与 reCamera HQ PoE 接线需确认交换机端口支持 802.3af/at 标准，非标准 PoE 注入器可能损坏相机网口。严禁将非 PoE 端口误接为 PoE 供电。',
-        'Jetson reServer J4012 需刷写 JetPack 镜像并配置 Docker --runtime nvidia，Frigate 必须使用 stable-tensorrt-jp6 镜像，普通 CPU 镜像无法启用 GPU 硬件解码与 TensorRT 加速。',
-        '体验课不包含 Frigate 多路配置与 Node-RED 实操，请勿向客户承诺体验课学员能独立完成多路 NVR 汇聚——那是实战课的交付标准。',
-        '合规红线：本课程所有检测模型与场景均限于物体/行为/区域检测，严禁人脸身份识别与生物特征追踪。项目交付前须与客户书面确认检测边界。',
-      ],
+      note: 'L1 一台相机就能上；L2 要多路才需要 PoE 交换机与边缘主机。',
     },
-
     deliverablesIntro:
-      '以下为完整版（交付课）交付；实战课交付前 4 项；体验课交付第 1、2 项的精简版。',
+      'L1 带走 AI 需求卡与选型 4 问初判；L2 走完需求 → 方案 → BOM → 部署 → 验证，交付一份可复核的复盘。',
     deliverableCards: [
       {
-        title: '视觉系统架构设计图与网络拓扑说明',
-        body: '含双硬件主线拓扑图、现场局域网IP地址规划表、PoE供电方案、RTSP流地址与端口分配（554/5000/8123/1883）。',
+        title: 'AI 需求卡与产出核对记录',
+        body: '把场景、工况、约束、验收写成一页需求；AI 给出的方案与设备清单逐条回方案门户核对，留下差异记录。',
       },
       {
-        title: 'reCamera Node-RED 联动流程配置文件',
-        body: '含 SSCMA 模型节点配置、置信度与目标类型过滤规则、MQTT 发布节点、Webhook 告警推送流程 JSON。',
+        title: '方案与 BOM 选型表',
+        body: '含相机档位、主机档位、必需配件与可选配件，标注兼容性评级（VERIFIED / REQUIRES_ADAPTER / INCOMPATIBLE）与成本量级。',
       },
       {
-        title: 'Frigate 配置文件（frigate.yml）与 HA 自动化脚本',
-        body: '含多路 RTSP 摄像头配置、Zones/Masks 区域定义、检测帧率与置信度阈值、Home Assistant 自动化 YAML 规则。',
+        title: '部署与验证记录',
+        body: '含 Console 装应用步骤、推流参数、verify 结果与排障过程；多路时记录码率与算力占用。',
       },
       {
-        title: '误报率调优前后测试对比记录表',
-        body: '含调优前误报频次统计、置信度阈值与 Zones 调整记录、调优后误报率对比数据、光照与遮挡条件备注。',
-      },
-      {
-        title: '自定义数据集、训练配置与量化后模型文件（L3）',
-        body: '含标注数据集（Train/Val/Test 7:2:1）、YOLO 训练配置与权重、ONNX 导出文件、TensorRT Engine（Jetson）与 cvimodel（reCamera）量化模型、推理延迟与 FPS 基准测试报告。',
-      },
-      {
-        title: 'InfluxDB 时序数据与 Grafana 看板配置（L3）',
-        body: '含检测统计数据表结构、Grafana 告警频次/区域热度/合规率趋势看板配置 JSON。',
+        title: '项目复盘',
+        body: '哪些结论 AI 给对了、哪些必须人改，以及下次遇到同类现场时的追问清单。',
       },
     ],
-
     teacherNotes: {
       heading: '让视觉模型走出实验室，去应对真实光照与误报',
       emphasis: '应对真实光照与误报',
@@ -2675,22 +2439,21 @@ export const modules: Module[] = [
     },
 
     complianceBoundary: {
-      principles: ['仅做物体/行为/区域检测与事件告警，严禁人脸身份识别与生物特征追踪。'],
+      principles: [
+        '视觉分析用于辅助决策与事件告警，不用于毫秒级生命安全控制；课堂与交付均不包含人脸身份识别。',
+      ],
       applicable: [
-        '通用与特定目标检测（人/车/安全帽/反光衣/工件等物体类别）',
-        '区域入侵与越界检测、夜间异常驻留检测',
-        '多路 RTSP 视频流汇聚分析与 NVR 录像管理',
-        '结构化检测事件通过 MQTT/Webhook 推送至声光告警与第三方系统',
-        '区域人流计数与驻留时长统计（匿名聚合，不关联个人身份）',
-        '自定义目标检测模型训练与边缘端量化部署（L3）',
+        '单点位的目标检测、分类、计数与文字识别',
+        '多路相机的 RTSP 汇聚与边缘推理',
+        '门店客流、园区安全、仓储物流、养老看护等场景的事件告警',
+        '用 AI 完成方案检索、BOM 选型与部署验证',
       ],
       notApplicable: [
-        '严禁人脸身份识别与生物特征追踪（合规红线），全文所有模型与场景均限于物体/行为/区域检测',
-        '严禁用于毫秒级生命安全制动控制（如自动驾驶、医疗诊断、工业安全联锁）',
-        '不替代法定安防监控系统与消防报警系统',
-        '不承诺在极端恶劣天气（暴雨、大雾、强逆光）下的 100% 识别率',
-        '不包含长周期驻场代运维服务',
-        'reCamera 单机为单摄像头轻量方案，支持 1 路 1080P 实时推理；多路并发需部署边缘主机（RK3576 / J4012）并合理规划检测分辨率与抽帧率（通常 5–10 FPS）',
+        '不包含人脸身份识别与生物特征追踪',
+        '不用于毫秒级生命安全制动控制',
+        '模型训练、量化部署、源码级改造不在课程内，由 AI 辅助或专业团队承接',
+        '不承诺特定场景下的识别准确率，受光照、距离、遮挡与场景复杂度影响',
+        '不做 NVR 录像与长期存储方案',
       ],
     },
   },
@@ -2699,17 +2462,16 @@ export const modules: Module[] = [
     slug: 'm5',
     code: 'M5',
     title: '环境感知与数据采集',
-    subtitle:
-      '在温室、河道、库房里装上工业传感器，数据直接进手机。4G 或 LoRaWAN 两种接法，不用布线。',
-    oneLiner: '工业级传感器与4G/LoRaWAN双链路，实现广域场景低功耗环境监测与数据采集。',
-    oneLinerEmphasis: '工业级传感器与4G/LoRaWAN双链路',
+    subtitle: '在温室、河道、库房布 LoRaWAN 传感网：节点、网关、看板、告警串成一条线。',
+    oneLiner: '在温室、河道、库房布一张 LoRaWAN 传感网：节点 → 网关 → 看板 → 告警，端到端交付。',
+    oneLinerEmphasis: 'LoRaWAN 传感网',
     realProblem:
       '面向连栋温室大棚、设施园艺、河道水质监测、城市内涝点与工业仓储等广域分散场景，偏远点位布线取电成本高，野外山地与河流断面上百米至数公里铺设线缆工程量巨大。现场多厂商传感器各自定义私有协议，二次开发与协议适配周期长；霜冻、水质恶化、土壤干旱等异常依赖人工定期巡检，故障发现晚且耗费人力；采集到的环境数据停留在云端大屏或手机 App，无法与既有灌溉、风机等执行机构联动，也无法对接第三方业务系统。',
     illustration: '/illustrations/m5.svg',
     heroImage: '/illustrations/m5-4g-soil-moisture.png',
-    difficulty: '入门',
-    duration: 'L1 1 天 / L2 2–3 天 / L3 3–5 天',
-    prerequisite: '无',
+    difficulty: '入门到进阶',
+    duration: 'L1 约 3 小时 / L2 约 2 天',
+    prerequisite: 'L1 不要求技术背景；L2 需具备基本系统与网络基础，会看网页后台与命令行即可',
     scenarios: [
       '智慧农业与设施园艺：土壤温湿度/EC监测、温室CO2浓度调控、精准水肥灌溉联动',
       '水质与生态环境监测：河道断面与养殖水体pH值监测、户外微型气象站',
@@ -2724,444 +2486,355 @@ export const modules: Module[] = [
       '缺乏标准化自动化与第三方对接能力',
     ],
     techStack: [
-      'Modbus RTU',
-      'RS485',
-      'LoRaWAN',
-      '4G全网通',
-      'SenseCraft Data',
-      'Node-RED',
-      'SenseCAP Open API',
-      'Grafana',
-      'InfluxDB',
+      'SenseCraft Solution 方案门户',
+      'solution-cli + AI Agent',
+      'Wio Terminal（L1 体验档）',
+      'SenseCAP S2103 / S2105（L2 主线）',
+      'SenseCAP M2 LoRaWAN 网关',
+      'LoRaWAN / MQTT',
+      'Home Assistant（L2 看板）',
     ],
     coreHardware: [
-      '4G多通道数据采集器（114992169）',
-      '七合一气象环境传感器（101991050）',
-      '耘小果多要素农业监测仪（114993122）',
-      '4G土壤墒情监测仪（114993646）',
-      '叶面温湿度传感器（314990737）',
-      'reComputer R1025-10（113991274）',
+      'Wio Terminal + 独立 Grove 温湿度 / 气压模块（L1）',
+      'SenseCAP S2103 CO₂ 温湿度节点（L2）',
+      'SenseCAP S2105 土壤三合一节点（L2）',
+      'SenseCAP M2 LoRaWAN 网关（L2）',
+      'reComputer RK3576-0864（L2 · HA 看板）',
     ],
     capabilities: [
-      '多环境要素采集（土壤 / 气象 / 气体 / 水质）',
-      '无线广域传输（4G 蜂窝直连 / LoRaWAN）',
-      '云端报表与多条件告警配置',
-      'SenseCAP Open API 数据对接与提取',
-      'Node-RED 本地阈值联动控制编排',
-      '时序数据库存储与 Grafana 私有化看板',
+      '说清要监测什么参数、多久报一次、数据给谁看',
+      '判断 RS485 / 4G / LoRaWAN / Wi-Fi 四条链路各自适合什么点位',
+      '把现场需求写成 AI 能用的需求卡，拿到方案与设备清单',
+      '亲手搭一个模拟气象站，让温度、湿度、气压上屏',
+      '把 LoRaWAN 节点接进网关，数据上看板并配阈值告警',
     ],
     audience: [
-      '方案顾问与商务销售',
-      '教研团队与实训讲师',
-      '农业、环保、市政工程技术人员',
-      '合作院校与政企实训学员',
+      'L1：农业园区 / 温室 / 果园 / 仓储 / 市政水务 / 园区运营的项目负责人与采购决策人',
+      'L2：解决方案商、系统集成商的售前 / 实施 / 交付工程师',
+      '职业院校与应用型本科相关专业师生',
     ],
     deliverables: [
-      '传感器网络部署图与电气接线定义表',
-      'Modbus RTU 从机地址与寄存器映射字典',
-      'SenseCraft Data告警策略配置清单',
-      'Node-RED 自动化流程文件（.json）与 API 集成调用示例代码（L3）',
-      'Grafana 监控大屏配置文件（L3）',
+      'AI 需求卡与 AI 产出核对记录',
+      '选型 4 问：我的项目能不能做、还缺什么',
+      '方案 + BOM + 成本量级（人已逐条核对）',
+      '节点分配表、部署验证记录与复盘',
     ],
     cells: {
       L1: {
-        title: '环境感知网络架构与数据监视',
-        subtitle: '设备上电后，在网页和 App 上看到环境数据',
-        durationDays: 1,
+        title: '看懂环境监测，判断该不该做',
+        subtitle: '看现成方案 + 提一次需求 + 亲手搭一个气象站',
+        durationLabel: '约 3 小时',
         outcomes: [
-          '理解 4G DTU 与 LoRaWAN 网关在物联网数据采集中的不同拓扑结构与适用条件',
-          '熟练使用 SenseCraft Data 网页端与移动端 App 查看多维度环境参数与历史趋势曲线',
-          '了解土壤、水质、气象等典型工业传感器的测量原理与部署注意事项',
+          '说清传感器测什么、数据怎么到看板',
+          '亲手让模拟气象站显示温度、湿度、气压',
+          '给自己的项目做一次 go / no-go 初判',
         ],
-        comingSoon: false,
       },
       L2: {
-        title: '传感器接线、Modbus配置与规则告警',
-        subtitle: '接好 RS485 传感器，配置轮询与三类以上告警',
-        durationDays: 3,
+        title: '部署一张 LoRaWAN 传感器网络',
+        subtitle: '节点 → 网关 → 看板 → 告警的端到端交付',
+        durationLabel: '约 2 天',
         outcomes: [
-          '掌握 RS485 差分接线、5V / 12V 电源分配与 Modbus RTU 寄存器寻址配置',
-          '熟练完成 4G 数据采集器（或 LoRaWAN 网关）的设备绑定与轮询周期设置',
-          '配置 3 类以上业务告警策略（温度上限报警、土壤水分过低告警、设备离线通知）',
+          '完成节点入网、网关回传与数据解码',
+          '把数据接出来做看板与多级告警',
+          '给出频段与防护等级的选型结论',
         ],
-        comingSoon: false,
-      },
-      L3: {
-        title: 'API数据集成与本地边缘自动化',
-        subtitle: '用 Open API 取数，接入 Grafana 与本地自动化',
-        durationDays: 5,
-        outcomes: [
-          '掌握 SenseCAP Open API 鉴权（Access ID / Access Key，HTTP Basic Auth）与遥测数据提取接口调用',
-          '在 reComputer R1025 上部署 Node-RED 编排本地自动化控制流，根据传感器数值触发执行机构',
-          '将环境时序数据接入 InfluxDB 与 Grafana，设计私有化数据监控大屏',
-        ],
-        comingSoon: false,
       },
     },
-
     facts: [
-      { label: '难度', value: '入门' },
-      { label: '时长', value: 'L1 1 天 / L2 2–3 天 / L3 3–5 天' },
-      { label: '最短形态', value: '1 天（体验课 · L1）' },
-      { label: '排课形态', value: '3 层：体验 / 实战 / 交付' },
-      { label: '核心协议', value: 'Modbus RTU / RS485 / LoRaWAN / 4G 全网通' },
-      { label: '双通信路线', value: '4G 蜂窝直连版（国内）/ LoRaWAN 广域版（海外免布线）' },
+      { label: '难度', value: '入门到进阶' },
+      { label: '时长', value: 'L1 约 3 小时 / L2 约 2 天' },
+      { label: '最短形态', value: '约 3 小时（体验课 · L1）' },
+      { label: '排课形态', value: '2 档：体验 / 实战' },
+      { label: '核心链路', value: '节点 → LoRaWAN 网关 → 平台 / HA 看板' },
     ],
-
     hardwareList: [
       {
-        key: 'DTU',
-        name: '4G多通道数据采集器（114992169）',
-        note: '4路RS485工业数采仪 · 4G蜂窝上报',
+        key: 'WIO',
+        name: 'Wio Terminal（102991192）',
+        note: 'L1 体验档 · 彩色屏 + Wi-Fi，气象站上屏',
       },
       {
-        key: 'WEATHER',
-        name: '七合一气象环境传感器（101991050）',
-        note: '超声波风速风向/雷达雨量 · RS485',
+        key: 'GROVE',
+        name: '独立 Grove 温湿度 / 气压模块',
+        note: 'L1 · I2C 接 Wio，营内不配 Beginner Kit 整板',
       },
       {
-        key: 'AGRI',
-        name: '耘小果多要素农业监测仪（114993122）',
-        note: '温湿度/光照/CO2一体化 · RS485',
+        key: 'S2103',
+        name: 'SenseCAP S2103',
+        note: 'L2 · 空气温湿度与 CO₂ 节点',
       },
-      { key: 'SOIL', name: '4G土壤墒情监测仪（114993646）', note: '管式多层土壤监测 · 4G+太阳能' },
+      {
+        key: 'S2105',
+        name: 'SenseCAP S2105',
+        note: 'L2 · 土壤水分 / EC / 温度三合一',
+      },
+      {
+        key: 'GW',
+        name: 'SenseCAP M2 LoRaWAN 网关',
+        note: 'L2 · 节点汇聚与上行',
+      },
       {
         key: 'EDGE',
-        name: 'reComputer R1025-10（113991274）',
-        note: '边缘自动化主机 · Node-RED/API',
+        name: 'reComputer RK3576-0864',
+        note: 'L2 · 本地 HA 看板与阈值告警',
       },
     ],
-
     hardwareIntro: {
-      subtitle:
-        '本课程以「4G 数据采集 + 多类传感终端」为核心教具，覆盖农田、气象到园区的感知采集。',
+      subtitle: '体验档一块屏就能看到读数；工业档要节点、网关与看板三段才成一条链路。',
       items: [
         {
-          name: '4G多通道数据采集器（114992169）',
-          note: '4路RS485工业数采仪，经4G上报云平台',
+          name: 'Wio Terminal + 独立 Grove 模块',
+          note: 'L1 体验档：最快看到「测什么 → 数据上屏」',
           description:
-            '数采中枢，支持4路RS485通道，可经分线器扩展至最多32个传感器；4G蜂窝全网通直连，插卡即用，标准Modbus RTU协议，12V/2A电源适配器供电。',
-          image: '/illustrations/m5-4g-multi-channel-logger.png',
-          imageAlt: '4G多通道数据采集器',
+            'Wio Terminal 自带 2.4 吋彩屏与 Wi-Fi，接上独立的温湿度、气压模块就能在本机显示读数。营内不配 Grove Beginner Kit 整板，只按官方图讲一句。',
+          image: '/illustrations/m5-wio-terminal.png',
+          imageAlt: 'Wio Terminal 与 Grove 传感器模块',
         },
         {
-          name: '七合一气象环境传感器（101991050）',
-          note: '工业七合一气象站，RS485/SDI-12输出',
+          name: 'SenseCAP S2103',
+          note: 'L2 主线：空气温湿度与 CO₂',
           description:
-            '集成超声波风速风向、雷达雨量、光照、温湿压与太阳总辐射；12~24V DC供电，IP66一体式防护，用于气象多参数总线解析实操。',
-          image: '/illustrations/m5-s700-weather-station.png',
-          imageAlt: '七合一气象环境传感器',
+            'LoRaWAN 无线节点，测空气温湿度与 CO₂，电池供电、免布线。课堂上作为「室内环境」那一类点位的主力节点。',
+          image: '/illustrations/m5-s2103.png',
+          imageAlt: 'SenseCAP S2103 环境节点',
         },
         {
-          name: '耘小果多要素农业监测仪（114993122）',
-          note: '一体化微气象农业监测仪，RS485输出',
+          name: 'SenseCAP S2105',
+          note: 'L2 主线：土壤水分 / EC / 温度',
           description:
-            '集成空气温湿度、光照度、CO2紧凑型一体化监测；12V DC供电，农业室外防护等级，用于农业多要素采集教学对比与扩展测试。',
-          image: '/illustrations/m5-yunxiaoguo-monitor.png',
-          imageAlt: '耘小果多要素农业监测仪',
+            '土壤三合一节点，探针插入土层测水分、EC 与温度，IP 防护适合户外长期部署。对应「农业园区」那一类点位。',
+          image: '/illustrations/m5-s2105.png',
+          imageAlt: 'SenseCAP S2105 土壤节点',
         },
         {
-          name: '4G土壤墒情监测仪（114993646）',
-          note: '管式土壤多层监测仪，内置4G与太阳能',
+          name: 'SenseCAP M2 网关',
+          note: 'L2：把节点数据汇聚上行',
           description:
-            '免布线深层土壤水分与温度连续监测；太阳能+锂电自供电，IP68防护，4G全网通无线直发，适用于野外无人值守土壤墒情监测。',
-          image: '/illustrations/m5-4g-soil-moisture.png',
-          imageAlt: '4G土壤墒情监测仪',
+            'LoRaWAN 网关是区域中心：节点把数据发给它，它再上行到平台。课堂上看清「节点 → 网关 → 平台 → 看板」这条链。',
+          image: '/illustrations/m5-m2-gateway.png',
+          imageAlt: 'SenseCAP M2 LoRaWAN 网关',
         },
         {
-          name: '叶面温湿度传感器（314990737）',
-          note: '仿生叶片表面温湿度监测探头，RS485接口',
+          name: 'reComputer RK3576-0864',
+          note: 'L2：本地 HA 看板与告警',
           description:
-            '监测叶面温湿度与叶面结露时长；5~24V DC供电，IP67防护，用于作物叶面微气候监测与病害预警实验。',
-          image: '/illustrations/m5-leaf-wetness.png',
-          imageAlt: '叶面温湿度传感器',
-        },
-        {
-          name: 'reComputer R1025-10（113991274）',
-          note: '本地自动化主机，运行Node-RED与API对接',
-          description:
-            '带隔离RS485与双网口的边缘智能控制器；通过官方安装脚本部署Node-RED，访问http://[设备IP]:1880完成本地自动化编排，实现阈值判断与执行机构联动；12V/2A独立供电。',
-          image: '/illustrations/m5-recomputer-r1025.png',
-          imageAlt: 'reComputer R1025-10',
+            '与 M1 共用同一台底座，跑 Home Assistant 做本地看板与阈值告警。数据留在内网，适合不希望上公网的客户。',
+          image: '/illustrations/m4-recomputer-rk3576.png',
+          imageAlt: 'reComputer RK3576-0864 边缘主机',
         },
       ],
-      note: '另配SenseCAP Outdoor Gateway（114992982）、SenseCAP S2100 Data Logger（114992872）、SenseCAP S2105土壤传感器（114992871）、SenseCAP S2103 CO2/温湿度传感器（114992869）等LoRaWAN路线硬件（待补图），以及4G物联网SIM卡、屏幕、整体电源设计、路由器等通用配件。',
+      note: '另配 USB-C 数据线与 Grove 连接线；T1000-E 按课堂共用 1–2 台做工业节点演示。',
     },
-
     toolchain: {
       stages: [
         {
-          name: 'SenseCAP 传感器 + SenseCraft Data',
-          meta: '工业传感器开箱接入 · 云端SaaS看板',
-          steps: ['传感器接线', '4G采集器/网关绑定', '云端实时数据与报表'],
+          name: 'Solution CLI + Agent',
+          meta: '提需求 → 方案 → BOM → 频段与防护核对',
+          steps: ['写清监测参数与点位', '让 AI 搜方案并出清单', '回方案门户核对频段与量程'],
           highlight: true,
         },
         {
-          name: 'Modbus RTU + RS485 总线',
-          meta: '寄存器映射配置 · 多传感器并联与告警编排',
-          steps: ['RS485差分接线', '从机地址与寄存器配置', '多级阈值告警策略'],
-        },
-        {
-          name: 'SenseCAP Open API + Node-RED + Grafana',
-          meta: 'REST API数据提取 · 本地阈值联动 · 私有化看板',
-          steps: ['Open API鉴权与遥测提取', 'Node-RED本地自动化编排', 'InfluxDB+Grafana私有化大屏'],
+          name: 'LoRaWAN 链路 + 看板',
+          meta: '节点入网 → 网关 → 解码 → 看板 / 告警',
+          steps: ['节点 OTAA 入网', '网关回传与解码', '接出数据做阈值告警'],
         },
       ],
       hinge: {
-        title: '关键转折点 · 从云端数据监视到本地边缘联动控制',
-        body: 'SenseCraft Data 云端打通了数据监视与告警推送；SenseCAP Open API 为系统提供跨平台数据提取能力，配合 reComputer 边缘端运行的 Node-RED，实现本地阈值判断与执行机构联动，从环境监测走向数据集成与自动化控制。',
+        title: '关键转折点 · 从「看到读数」到「能长期跑」',
+        body: '读数上屏只是第一步。频段对不对、防护等级够不够、电池能撑多久、断网了数据还在不在——这些才是环境监测项目真正会翻车的地方。',
       },
-      note: '另需 4G 物联网 SIM 卡（承载蜂窝数据回传）、SenseCraft App（移动端设备绑定与告警推送）、InfluxDB 时序数据库（L3 私有化数据存储）。',
+      note: 'L1 走 Wi-Fi 上屏，不需要网关；L2 才进入 LoRaWAN 的节点、网关与平台。',
     },
-
     curriculum: {
       items: [
         {
           no: '01',
-          title: '课前准备与环境预检',
-          detail:
-            '硬件台架清点（4G采集器/传感器/R1025）、物联网SIM卡激活、SenseCraft Data账号初始化、教学资料下发',
-          tool: '—',
-          coverage: { taster: 'full', workshop: 'full', bootcamp: 'full' },
+          title: '开场演示：气象站已经在报数',
+          detail: '现场打开搭好的模拟气象站，Wio 屏与 HA 面板实时刷新，先看到「数据真的在动」',
+          tool: 'Wio Terminal',
+          coverage: { l1: 'full', l2: 'part' },
         },
         {
           no: '02',
-          title: '环境感知网络架构解析',
+          title: '环境感知能做什么',
           detail:
-            '4G直连架构（RS485传感器→4G采集器→云平台）与LoRaWAN架构（无线节点→户外网关→云平台→边缘主机）双拓扑对比与选型依据',
-          tool: 'SenseCraft Data',
-          coverage: { taster: 'full', workshop: 'full', bootcamp: 'full' },
+            '农业 / 仓储 / 市政 / 工业四类场景，传感器分类与「测什么 → 管什么」；T1000-E 现场演示',
+          tool: 'T1000-E',
+          coverage: { l1: 'full', l2: 'part' },
         },
         {
           no: '03',
-          title: '传感器测量原理与典型场景',
-          detail:
-            '土壤水分/温度/EC测量原理及墒情监测；七合一气象站构造；农业多要素传感与叶面温湿度探头部署要点',
-          tool: '—',
-          coverage: { taster: 'full', workshop: 'full', bootcamp: 'full' },
+          title: '现成方案浏览',
+          detail: '方案门户走读四个方案：气象站、农业环境监测、室内外定位、震动检测',
+          tool: '方案门户',
+          coverage: { l1: 'full', l2: 'full' },
         },
         {
           no: '04',
-          title: 'SenseCraft Data平台数据监控',
-          detail:
-            '网页端控制台：设备管理、实时数据卡片、历史趋势折线图与空间地理点位标绘；移动端SenseCraft App扫码绑定设备并查看状态与实时数据',
-          tool: 'SenseCraft Data / App',
-          coverage: { taster: 'full', workshop: 'full', bootcamp: 'full' },
+          title: 'AI 现场选型：每组写需求卡',
+          detail: '每组一张需求卡，按「AI 说法 → 官方页面写法 → 结论 → 证据 URL」逐条验真',
+          tool: 'solution-cli + Agent',
+          coverage: { l1: 'full', l2: 'full' },
         },
         {
           no: '05',
-          title: '数据报表导出与移动端操作',
-          detail: '按小时/天/月聚合数据导出（CSV/Excel格式）与历史归档；移动端告警消息中心操作演示',
-          tool: 'SenseCraft Data',
-          coverage: { taster: 'part', workshop: 'full', bootcamp: 'full' },
+          title: '设备与链路：四条路怎么选',
+          detail: 'RS485 / 4G / LoRaWAN / Wi-Fi 四条链路对比，各自适合什么点位、数据去哪',
+          tool: '—',
+          coverage: { l1: 'full', l2: 'full' },
         },
         {
           no: '06',
-          title: 'RS485传感器接线实操',
-          detail:
-            '航空插头引脚定义（VCC/GND/RS485-A/RS485-B）、传感器电源供电匹配（5V/12V DC）、多传感器并联（RS485分线器）与从机地址（Slave ID）防冲突设置',
-          tool: 'RS485 / 接线工具',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+          title: '亲手体验：搭一个模拟气象站',
+          detail: '取独立模块 → 断电接线 → 同伴互查 → 上电上屏 → 制造变化看读数',
+          tool: 'Wio + Grove',
+          coverage: { l1: 'full', l2: 'part' },
         },
         {
           no: '07',
-          title: '数据采集器配置与平台绑定',
-          detail:
-            '4G采集器设备EUI与Key绑定、通道命名、采样间隔与上传周期设置；LoRaWAN网关入网与节点绑定流程',
-          tool: '4G采集器 / SenseCraft Data',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+          title: '总结答疑与带走',
+          detail: '每人完成选型 4 问初判，项目分享，扫码带走学员手册，预告 L2',
+          tool: '—',
+          coverage: { l1: 'full', l2: 'none' },
         },
         {
           no: '08',
-          title: 'Modbus RTU寄存器映射配置',
-          detail:
-            '采集器与传感器Modbus寄存器映射表配置（起始地址、读取长度、数据类型解析与缩放系数）；寄存器读取调试与数据校验',
-          tool: 'Modbus RTU',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+          title: '工具链认知与设备清点',
+          detail: 'solution-cli 安装与环境；逐一认识 S2103 / S2105 / M2 网关，建立设备角色表',
+          tool: 'install / status / doctor',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '09',
-          title: '多级业务告警规则配置',
+          title: '需求工程',
           detail:
-            '阈值告警（土壤温度<5°C霜冻预警、环境温度>35°C高温通风预警）；突变与趋势告警；设备运行状态告警（采集器离线/传感器掉线/电池低电量）；通知渠道配置（App推送/邮件/Webhook）',
-          tool: 'SenseCraft Data 告警',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+            '监测场景、点位、工况、约束、验收；四问：测什么参数、多久报一次、供电联网条件、数据给谁看',
+          tool: 'DISCOVERY / CONSULT',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '10',
-          title: 'SenseCAP Open API调用',
-          detail:
-            '在SenseCraft Data平台创建Access ID与Access Key，HTTP Basic Auth鉴权；编写HTTP请求获取最新遥测数据、历史时序数据与设备在线状态；JSON报文字段解析与数据清洗',
-          tool: 'SenseCAP Open API',
-          coverage: { taster: 'none', workshop: 'none', bootcamp: 'full' },
+          title: '方案探索与诊断',
+          detail: '搜农业环境监测 / 气象 / 定位 / 震动四类方案，看户外、偏远、断网工况下的可行性',
+          tool: 'hub search --json',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '11',
-          title: 'reComputer R1025本地自动化编排',
-          detail:
-            '官方安装脚本在R1025上部署Node-RED；编写自动化流：定时轮询/HTTP请求拉取云端数据，判断环境阈值；经RS485通道下发控制指令（触发继电器/开启灌溉水阀）',
-          tool: 'Node-RED / reComputer R1025',
-          coverage: { taster: 'none', workshop: 'none', bootcamp: 'full' },
+          title: 'BOM 选型与防呆',
+          detail: '节点与网关选型、频段匹配、防护等级、成本量级；S2100 只作官网图认知',
+          tool: 'product query / accessories',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '12',
-          title: '时序数据库与Grafana看板对接',
-          detail:
-            '将环境感知数据写入InfluxDB时序数据库；导入Grafana仪表盘模板，配置多区域环境对比大屏与私有化数据监控',
-          tool: 'InfluxDB / Grafana',
-          coverage: { taster: 'none', workshop: 'none', bootcamp: 'full' },
+          title: '部署与验证：节点入网到看板',
+          detail: '节点 OTAA 入网 → 网关回传 → 云端解码出数 → 再把数据接出来',
+          tool: 'sensecraft-engine deploy / status / logs',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '13',
-          title: '方案复盘与交付总结',
-          detail:
-            '现场传感器布设抗干扰/防水等级（IP66/IP68）与防雷规范复盘；功耗预算计算（太阳能板瓦数与电池容量配比）；方案交付物与API接口说明文档归档',
+          title: '参数热改与多级告警',
+          detail: '上报间隔与阈值热改；阈值 / 趋势突变 / 设备离线 / 电量低四级告警与通知渠道',
+          tool: '设备管理 API',
+          coverage: { l1: 'none', l2: 'full' },
+        },
+        {
+          no: '14',
+          title: '项目迁移与复盘',
+          detail: '把自己的点位从需求做到验证，提交节点分配表与复盘',
           tool: '—',
-          coverage: { taster: 'part', workshop: 'full', bootcamp: 'full' },
+          coverage: { l1: 'none', l2: 'part' },
         },
       ],
       callout:
-        '体验课（taster）聚焦 L1 平台架构认知与云端数据监视，不含RS485接线与API集成；实战课（workshop）覆盖 L1+L2 完整传感器接线、Modbus配置与告警编排；交付课（bootcamp）全覆盖 L1+L2+L3，含SenseCAP Open API对接与Node-RED本地自动化。',
+        'L1 的目标是「看懂并敢判断」：知道测什么、怎么传、数据去哪，亲手让读数上屏。L2 的目标是「能交付」：把节点接进网关、把数据接出看板、把告警配到能用。',
     },
-
     formats: {
       items: [
         {
-          id: 'taster',
-          name: '体验课 · L1展示层',
-          meta: '1 天 · 6–8h',
+          id: 'l1',
+          name: '体验课 · L1',
+          meta: '约 3 小时 · 半天',
           shortName: '体验',
-          shortMeta: '1天',
+          shortMeta: '约3h',
         },
         {
-          id: 'workshop',
-          name: '实战课 · L1+L2',
-          meta: '2–3 天 · 14–20h',
+          id: 'l2',
+          name: '实战课 · L2',
+          meta: '约 2 天 · 12–16h',
           shortName: '实战',
-          shortMeta: '2–3天',
-        },
-        {
-          id: 'bootcamp',
-          name: '交付课 · L1+L2+L3',
-          meta: '3–5 天 · 24–35h',
-          shortName: '交付',
-          shortMeta: '3–5天',
+          shortMeta: '约2天',
         },
       ],
       tiers: [
         {
-          title: '体验课',
-          finalProject: { label: '不含结课项目', included: false },
-          summary: '1 天 · 6–8h · L1 展示层 · 聚焦双通信架构认知与云端数据监视',
+          title: 'L1 体验与决策',
+          finalProject: { label: '不含结课交付物', included: false },
+          summary: '约 3 小时 · 7 个环节 · 看方案、提需求、亲手搭一个气象站',
           rows: [
             {
-              title: 'Day 1 上午',
-              meta: '模块 01 + 02 + 03',
-              body: '环境预检 → 双通信架构解析 → 传感器测量原理与场景',
+              title: '环节 1–3 · 约 55 min',
+              meta: '演示 + 认知 + 看方案',
+              body: '气象站报数 → 四类场景与传感器 → 四个现成方案',
             },
             {
-              title: 'Day 1 下午',
-              meta: '模块 04 + 05 + 13(精简)',
-              body: 'SenseCraft Data平台监控 → 报表导出与移动端操作 → 总结复盘',
+              title: '环节 4–5 · 约 45 min',
+              meta: '提需求 + 四条链路',
+              body: '每组写需求卡让 AI 出方案 → RS485 / 4G / LoRaWAN / Wi-Fi 怎么选',
+            },
+            {
+              title: '环节 6–7 · 约 70 min',
+              meta: '亲手搭 + 4 问初判',
+              body: '接线、上电、上屏、制造变化 → 我的项目选型 4 问 → 总结答疑',
             },
           ],
-          footnote: '不含RS485接线、Modbus配置与API集成。',
+          footnote: '产出 AI 需求卡与核对记录、亲手搭出的模拟气象站、每人一份选型 4 问初判。',
         },
         {
-          title: '实战课',
-          finalProject: { label: '含结课项目', included: true },
-          summary: '2–3 天 · 14–20h · L1+L2 · 传感器接线 + Modbus配置 + 多级告警编排',
+          title: 'L2 实战与交付',
+          finalProject: { label: '含结课交付物', included: true },
+          summary: '约 2 天 · 节点 → 网关 → 看板 → 告警的端到端交付',
           rows: [
             {
-              title: 'Day 1',
-              meta: '模块 01–05',
-              body: '环境预检 → 双通信架构 → 传感器原理 → 云端数据监控 → 报表导出',
+              title: 'Day 1 · 6–8h',
+              meta: '模块 0–3',
+              body: '工具链与设备清点 → 需求工程 → 方案探索 → BOM 选型与频段核对',
             },
             {
-              title: 'Day 2',
-              meta: '模块 06–09',
-              body: 'RS485接线实操 → 采集器配置与绑定 → Modbus寄存器映射 → 多级告警规则配置',
-            },
-            {
-              title: 'Day 3（可选）',
-              meta: '模块 13',
-              body: '方案复盘与交付总结（含布设规范与功耗预算）',
+              title: 'Day 2 · 6–8h',
+              meta: '模块 4–6',
+              body: '节点入网与解码出数 → 数据接出与看板 → 多级告警 → 项目收尾与复盘',
             },
           ],
           footnote:
-            '实战课交付 1 套含2种以上传感器的RS485物理接线、1 份Modbus寄存器映射表、至少 3 类业务告警策略。学员基础要求：能读懂传感器接线图，具备RS485/Modbus或电子接线基础。',
-        },
-        {
-          title: '交付课',
-          finalProject: { label: '含结课项目', included: true },
-          summary: '3–5 天 · 24–35h · L1+L2+L3 · 全覆盖含SenseCAP Open API对接与Node-RED本地自动化',
-          rows: [
-            {
-              title: 'Day 1–2',
-              meta: '模块 01–09',
-              body: 'L1+L2 完整内容（架构认知 + 云端监视 + RS485接线 + Modbus配置 + 告警编排）',
-            },
-            {
-              title: 'Day 3',
-              meta: '模块 10',
-              body: 'SenseCAP Open API鉴权与遥测数据提取实操',
-            },
-            {
-              title: 'Day 4',
-              meta: '模块 11',
-              body: 'reComputer R1025上Node-RED本地自动化控制流开发',
-            },
-            {
-              title: 'Day 5',
-              meta: '模块 12 + 13',
-              body: 'InfluxDB+Grafana私有化看板 → 方案复盘与交付归档',
-            },
-          ],
-          footnote:
-            '交付课目标是具备独立交付环境监测系统与API数据集成的能力。学员基础要求：有HTTP API调用、JSON解析与Linux命令行基础，熟悉 L1–L2 能力。',
+            '交付：节点分配表、方案与 BOM、部署验证记录、告警配置、复盘。不含声音 / 噪声、烟感、视频录像。',
         },
       ],
-      callouts: [
-        '体验课 1 天上完，不用接线，做到「传感器能接入、数据能上云、看板能看见」为止。适合展会、技术开放日和第一次接触的客户。',
-        '实战课的 Day 3 为可选弹性日：若学员基础较好可压缩为 2 天（Day 2 下午合并复盘与交付总结）；若需更多告警策略调优与接线排障时间则用满 3 天。',
-      ],
-      warnings: [
-        '4G采集器与传感器供电涉及12V/24V DC直流回路，必须确认电源适配器规格与传感器供电要求匹配（5V/12V/24V DC），避免过压损坏传感器或欠压导致读数异常。学员操作前需由讲师确认接线无误后方可通电。',
-        'RS485总线接线需注意A/B线序与终端电阻匹配，多传感器并联时通过分线器扩展并设置唯一从机地址（Slave ID）防止冲突；总线长度超过10米时建议在末端加装120Ω终端电阻，否则可能出现通信丢包或寄存器读取失败。',
-        '4G版需确认现场蜂窝信号强度，地下室或深山场景需外接高增益天线；每台采集器需插入有效物联网流量SIM卡。LoRaWAN版需评估网关与节点间的视距覆盖范围，野外长期节点需配套太阳能板与高低温环境电池。',
-        '体验课不包含RS485接线与Modbus配置内容，请勿向客户承诺体验课学员能独立完成传感器物理接线——那是实战课的交付标准。',
-      ],
+      note: 'L1 一块屏就能上；L2 才需要节点、网关与看板三段。',
     },
-
     deliverablesIntro:
-      '以下为完整版（交付课）交付；实战课交付前 4 项；体验课交付第 1、2 项的精简版。',
+      'L1 带走 AI 需求卡与选型 4 问初判；L2 交付节点分配表、部署验证记录与告警配置，并提交复盘。',
     deliverableCards: [
       {
-        title: '传感器网络部署图与电气接线定义表',
-        body: '含现场传感器布点拓扑图、RS485总线接线图、航空插头引脚定义表（VCC/GND/RS485-A/RS485-B）、电源分配方案与从机地址（Slave ID）分配表。',
+        title: 'AI 需求卡与产出核对记录',
+        body: '写清监测参数、点位、上报周期、供电联网条件与验收标准；AI 给的方案逐条回方案门户核对。',
       },
       {
-        title: 'Modbus RTU 从机地址与寄存器映射字典',
-        body: '含所有接入传感器型号、从机地址、寄存器起始地址、读取长度、数据类型、缩放系数与物理量换算公式。',
+        title: '方案与 BOM 选型表',
+        body: '含节点型号、网关、频段、防护等级与配件，标注量程精度与成本量级。',
       },
       {
-        title: 'SenseCraft Data告警策略配置清单',
-        body: '含阈值告警（上下限绝对阈值）、突变与趋势告警、设备运行状态告警（离线/掉线/低电量）的完整配置参数与通知渠道（App推送/邮件/Webhook）设置记录。',
+        title: '节点分配表与部署验证记录',
+        body: '每个节点的位置、测量项、上报间隔、入网状态与解码结果，以及 verify 与排障过程。',
       },
       {
-        title: '数据报表与平台操作手册',
-        body: '含SenseCraft Data网页端与移动端App操作指南、数据报表导出流程（CSV/Excel）、历史数据归档方法与设备绑定步骤。',
-      },
-      {
-        title: 'Node-RED 自动化流程文件（.json）与 API 集成调用示例代码（L3）',
-        body: '含SenseCAP Open API鉴权配置（Access ID/Access Key，HTTP Basic Auth）、遥测数据提取HTTP请求示例、Node-RED阈值联动控制流JSON文件与RS485控制指令下发逻辑。',
-      },
-      {
-        title: 'Grafana 监控大屏配置文件（L3）',
-        body: '含InfluxDB时序数据库写入配置、Grafana数据源连接设置、多区域环境对比大屏仪表盘模板（JSON）与私有化部署说明。',
+        title: '告警配置与复盘',
+        body: '阈值 / 趋势突变 / 离线 / 低电量四类告警的配置，以及哪些结论 AI 给对了、哪些必须人改。',
       },
     ],
-
     teacherNotes: {
       heading: '把分散在田间和管网的传感器稳稳接进看板',
       emphasis: '稳稳接进看板',
@@ -3188,26 +2861,25 @@ export const modules: Module[] = [
 
     complianceBoundary: {
       principles: [
-        '4G与LoRaWAN为两条独立交付路线，硬件不混用；环境数据属低频物联监测，不做毫秒级实时控制。',
+        '环境数据用于监测与告警辅助，不用于生命安全控制；涉及烟感、消防的场景不属于本课程范围。',
       ],
       applicable: [
-        '多环境要素采集（土壤温湿度/EC、气象七参数、CO2、叶面温湿度、水质pH等）与广域分散点位监测',
-        '4G蜂窝直连（国内）与LoRaWAN广域无线（海外/免布线）两种通信架构的选型、部署与数据回传',
-        'SenseCraft Data云端实时看板、历史趋势分析、数据报表导出（CSV/Excel）与多条件阈值告警配置',
-        'SenseCAP Open API数据提取（HTTP Basic Auth，Access ID/Access Key鉴权）与第三方业务系统单向数据对接',
-        'reComputer R1025边缘端Node-RED本地阈值联动控制（经RS485下发继电器/灌溉阀等低压执行器指令）',
-        'InfluxDB时序数据库存储与Grafana私有化数据监控大屏部署',
+        '空气温湿度、CO₂、土壤水分 / EC / 温度等环境参数采集',
+        'LoRaWAN 节点入网、网关回传与云端解码',
+        '数据接出到看板、阈值与离线告警',
+        '农业园区、温室、仓储、市政水务、园区运营等场景',
       ],
       notApplicable: [
-        '4G 与 LoRaWAN 硬件不混用：两条路线为独立交付套件，4G 采集器与 LoRaWAN 网关 / S210x 节点分属不同通信协议栈，不得在同一套教学台架中混合组网或交叉替换硬件。',
-        '数据主权与私有化部署边界：SenseCraft Data为云端SaaS平台，环境数据默认存储于Seeed云端；L3通过Open API提取数据至本地InfluxDB实现私有化存储，但原始数据仍先经云端中转，不提供纯离线/断网可用的本地化数据采集服务。私有化部署仅覆盖L3阶段的API拉取数据，不包含云端平台本身的私有化部署',
-        '不适用于毫秒级实时运动控制：环境传感采样周期通常为1~60分钟（视现场功耗与电池策略配置），属于低频物联监测，不做高频伺服振动监测，不适用于毫秒级实时伺服系统',
-        '严禁介入消防、电梯控制、高压配电等安全关键生命系统的监测与控制',
-        '不包含大面积土木施工与高空防雷工程实施',
-        '不包含对未开放协议的第三方老旧传感器的协议破解服务',
-        '不承诺由于极端自然灾害（淹没、雷击）导致的传感器硬件不可抗力损坏免责',
-        '控制类场景仅限经RS485下发的低压直流执行器（继电器模块、灌溉水阀电磁阀等），严禁通过本系统直接控制AC 220V及以上强电负载',
-        '传感器测量精度受安装深度、土壤紧实度、电极表面洁净度等物理环境影响，需定期维护与校准，不承诺特定场景下的绝对测量精度',
+        '不包含声音 / 噪声检测',
+        '不包含烟感 / 烟雾报警与消防合规相关设计',
+        '不包含视频录像与视觉识别',
+        '不做传感器校准实验室级标定，读数按出厂量程使用',
+        '本地 ChirpStack / 自建看板属进阶延伸，不是必做交付',
+        '不承诺在无信号、极端温湿度或强电磁环境下的稳定通信',
+        'LoRaWAN 频段（AS923 / EU868 / US915）是采购决策，不可配置互换',
+        '采样周期通常 1–60 分钟，属低频物联，不适合毫秒级实时反馈控制',
+        'Open API 深度集成、模型训练与源码级改造不在课程内',
+        'Wio Terminal 套件是体验与评估载体，工业部署需 S210x 节点加网关链路',
       ],
     },
   },
@@ -3216,23 +2888,24 @@ export const modules: Module[] = [
     slug: 'm6',
     code: 'M6',
     title: '机器人控制与具身智能',
-    subtitle: '在六轴桌面机械臂上，从主从遥操作一路做到按 3D 视觉结果抓取。',
-    oneLiner: '六轴桌面机械臂加多模态感知，实现主从遥操到3D空间精准抓取与具身智能开发。',
-    oneLinerEmphasis: '主从遥操到3D空间精准抓取',
+    subtitle: '在桌面机械臂上，从网页直控、主从遥操到手拖示教，最后让 AI 替你看、替你护着去抓取。',
+    oneLiner:
+      '不教机器人学：先判该用哪一档机械臂，再亲手用三种方式让它动起来，最后让 AI 替你看、替你护着去抓取。',
+    oneLinerEmphasis: '让 AI 替你看、替你护着去抓取',
     realProblem:
       '面向农产品外观分拣、轻量自动化产线辅助上下料、展厅展位迎宾演示与辅助作业工位等场景，传统机械臂教学多从运动学推导与电机控制讲起，应用侧人员上手周期长。大语言模型多局限于文本生成，缺乏接入物理执行机构的标准路径；从零搭建分拣与搬运演示需联调视觉识别、运动规划与抓取时序，多系统集成难度大；新手操作带动力机械臂，存在碰撞、误入工作空间等物理安全风险。',
     illustration: '/illustrations/m6.png',
     heroImage: '/illustrations/m6-rebot-devarm-b601.png',
-    difficulty: '入门',
-    duration: 'L1 1 天 / L2 2–3 天 / L3 3–5 天',
+    difficulty: '入门到进阶',
+    duration: 'L1 约 110 分钟 / L2 核心 195 分钟 + 选做 40 分钟',
     prerequisite:
-      'L1无（零基础，具备基本电脑操作技能）；L2掌握基础网络配置与系统联动概念；L3具备基础Python编程与Linux技能',
+      'L1 不要求技术背景，但必须全程遵守安全红线；L2 须课前按环境准备指南装好 Python、uv、rebot-companion 与 TRAE，现场每个通电站点有人守断电开关',
     scenarios: [
       '农产品与工业件外观分拣：合格品、瑕疵品与疑似品分类抓取',
       '轻量自动化产线辅助：物料移载、工件推送、按序码放',
-      '展厅展位与教学演示：语音/视觉交互迎宾、轨迹展示',
+      '展厅展位与教学演示：语音/视觉交互迎宾、命名点位巡游演示',
       '辅助作业与自动化工位：定时定点巡检摆拍、轻量协作抓取',
-      '科研与实训：具身智能算法验证、机器人运动学教学实验',
+      '实训与教研：主从示教采集、模仿学习推理的动手入口',
     ],
     painPoints: [
       '底层控制与算法门槛高',
@@ -3241,504 +2914,394 @@ export const modules: Module[] = [
       '现场运行安全风险',
     ],
     techStack: [
-      'SenseCraft Robotics',
-      'Pinocchio（Python刚体运动学解算库）',
-      'Motorbridge SDK（总线伺服舵机驱动）',
-      'HTTP / MQTT消息通知',
-      'Python',
-      'LeRobot（动作数据集标准）',
-      'Isaac Sim（数字孪生仿真，L3选修）',
+      'SenseCraft Solution 方案（rebot_agent_arm）',
+      'solution-cli + AI Agent',
+      'armd 网页驾驶舱',
+      'SenseCraft Robotics（主从遥操与云端训练）',
+      '3D 沙盒 reBot Cyclops',
+      'rebot-mcp 工具链（TRAE 客户端）',
     ],
     coreHardware: [
-      'reBot DevArm B601-RS机械臂（100019336）',
-      'Star Arm 102主控示教臂（100004723）',
-      'reComputer Super J4012（114110314）',
-      '奥比中光Gemini 2 3D相机（101090144）',
-      'ET-S231广角1080P USB摄像头（100035502）',
-      '双机位摄像头支架（100006505）',
-      '机械臂数据采集光控箱（100094392）',
-      'reSpeaker Flex语音套件（100005504 / 100099135）',
-      '工业级独立急停按钮（100091373）',
+      'reBot Arm B601-DM（6 关节 + 力控夹爪，进阶档）',
+      'reCamera 2002 8GB + B4 CAN 底板 + 天线（装在夹爪上）',
+      'SO-ARM101 主从臂套装（入门档）',
+      '24V 成品电源、6 寸 G 字夹 ×2 与独立开关排插',
+      '第 2 个 USB 相机（双视角采数）与 3D 打印相机支架',
     ],
     capabilities: [
-      '机械臂选型与商业取舍判断',
-      '硬件急停与工作空间安全规范操作',
-      '主从臂遥操与语音指令控制',
-      '多动作流程编排与安全确认机制配置',
-      '工位视觉事件触发与微场景联调',
-      'RGB-D 深度相机 3D 定位与手眼对齐',
-      'Pinocchio逆运动学求解与异常处理',
-      'Motorbridge 驱动真机空间抓取流程',
-      '遥操动作数据集采集（LeRobot 标准）',
-      'VLA 具身大模型与 Isaac Sim 数字孪生初探',
+      '说清入门档与进阶档各能做什么、不能做什么',
+      '用三种方式让机械臂动起来：网页直控、主从遥操、手拖示教',
+      '把 reCamera 装到夹爪上，开启端侧检测并读懂检测框与 ArUco 位姿',
+      '经 MCP 让 AI 控臂，同时知道哪些动作必须人盯着',
+      '判断自己的工位该买哪一档，以及安全底线在哪',
     ],
     audience: [
-      '方案顾问与商务销售',
-      '教研团队与实训讲师',
-      '机器人与自动化工程技术人员',
-      '合作院校与政企实训学员',
+      'L1：想知道机械臂能替自己干什么、该买哪一档的创客、教师、方案商与企业决策者',
+      'L2：要把机械臂落到具体工位的方案商、工程师与进阶创客',
+      '准备开这门课的导师',
     ],
     deliverables: [
-      '机械臂工作空间布置与安全操作记录',
-      'SenseCraft 动作流程配置与工位视觉联动演示系统',
-      '3D 空间自动抓取 Python 工程源码（深度相机 + Pinocchio + Motorbridge）',
-      '遥操动作数据集样本与方案设计交付文档',
+      '安全红线卡与三种控制方式对比表',
+      '沙盒通关记录与项目 1 页设想',
+      '需求工作单与工位接入验证记录',
+      '采数自检表与复盘一页',
     ],
     cells: {
       L1: {
-        title: '选型认知、安全规范与开箱上手',
-        subtitle: '遥操六轴机械臂，实时同步多自由度动作',
-        durationDays: 1,
+        title: '让一台机械臂替你干活',
+        subtitle: '先判该用哪一档，再亲手让它动起来',
+        durationLabel: '约 110 分钟',
         outcomes: [
-          '理解工业机械臂分类（直角坐标滑台、SCARA、Delta、六轴关节）与速度 / 精度 / 负载 / 安全 / 成本的商业选型权衡',
-          '掌握机械臂物理工作空间边界、硬件急停使用与安全操作规程',
-          '掌握 SenseCraft 平台开箱连接，跑通主从遥操与语音指令夹取',
+          '三种控制方式各上手一次：驾驶舱直控、主从遥操、重力补偿手拖',
+          '填出两档怎么选，并按上手体验改判开场选的档位',
+          '复述安全红线：断电开关在哪、首跑限速 0.3、哪台臂没有急停',
         ],
-        comingSoon: false,
       },
       L2: {
-        title: '场景剖析、空间直觉与多模态编排',
-        subtitle: '编排多步动作，按视觉事件触发抓取',
-        durationDays: 3,
+        title: '把机械臂落到具体工位',
+        subtitle: '端侧视觉、示教采数与 AI 控臂，落到具体工位',
+        durationLabel: '核心 195 分钟 + 选做 40 分钟',
         outcomes: [
-          '能向客户清晰阐述 3D 场景为什么需要六轴机械臂及其选型边界',
-          '掌握 SenseCraft 多动作流程编排与「生成 → 3D 预览 → 人工确认 → 真机执行」安全确认机制',
-          '掌握基于工位视觉的事件触发与微场景搭建，连续 3 次稳定运行',
+          '开启端侧检测，读懂检测框与 ArUco 位姿',
+          '采 15–20 条示教，发起云端训练并加载预训模型推理',
+          '让 AI 体检部署、设禁入区读回，再完成一次识别与抓放',
         ],
-        comingSoon: false,
-      },
-      L3: {
-        title: '3D 空间抓取全流程与具身智能前瞻',
-        subtitle: '用深度相机取 3D 坐标，Python 驱动真机抓取',
-        durationDays: 5,
-        outcomes: [
-          '使用 RGB-D 深度相机获取目标 3D 物理坐标，通过 Python 调用 Pinocchio 完成电机角度自动换算，利用 Motorbridge 驱动真机完成空间抓取与异常处理',
-          '掌握主从遥操动作数据集采集流程（LeRobot 标准格式），理解 VLA 具身大模型与 Isaac Sim 数字孪生仿真基本原理',
-          '交付完整 Python 抓取工程源码、遥操数据集与方案设计文档',
-        ],
-        comingSoon: false,
       },
     },
-
     facts: [
-      { label: '难度', value: '入门' },
-      { label: '时长', value: 'L1 1 天 / L2 2–3 天 / L3 3–5 天' },
-      { label: '最短形态', value: '1 天（体验课 · L1）' },
-      { label: '排课形态', value: '3 层：体验 / 实战 / 交付' },
-      { label: '核心执行器', value: 'reBot DevArm B601-RS 六轴机械臂' },
-      { label: '核心工具链', value: 'SenseCraft Robotics / Pinocchio / Motorbridge SDK / LeRobot' },
-    ],
-
-    hardwareList: [
-      { key: 'ARM', name: 'reBot DevArm B601-RS', note: '六轴从动执行臂 · 含电动夹爪与总线舵机' },
-      { key: 'MASTER', name: 'Star Arm 102', note: '主控示教臂 · 1:1主从遥操 · 兼容LeRobot' },
+      { label: '难度', value: '入门到进阶' },
+      { label: '时长', value: 'L1 约 110 分钟 / L2 核心 195 分钟 + 选做 40 分钟' },
+      { label: '最短形态', value: '约 90 分钟（体验课 · L1 压缩版）' },
+      { label: '排课形态', value: '2 档：体验 / 实战' },
       {
-        key: 'EDGE',
-        name: 'reComputer Super J4012',
-        note: 'Jetson Orin NX 16GB · 控制中枢与推理主机',
+        label: '核心工具链',
+        value: 'armd / SenseCraft Robotics / rebot-mcp / 3D 沙盒',
       },
-      { key: 'DEPTH', name: '奥比中光Gemini 2', note: 'RGB-D深度相机 · 3D空间坐标定位' },
-      { key: 'ESTOP', name: '工业级独立急停按钮', note: '常闭硬件回路 · 硬切动力电 · 不接软件' },
     ],
-
+    hardwareList: [
+      {
+        key: 'ARM',
+        name: 'reBot Arm B601-DM',
+        note: '进阶档 · 6 关节 + 力控夹爪；套件不含电源与固定夹',
+      },
+      {
+        key: 'CAM',
+        name: 'reCamera 2002 8GB + B4 CAN 底板 + 天线',
+        note: '装在夹爪上 · 板上跑 armd 与视觉检测；标准版 2002 无无线，下单确认整机带无线与 B4、天线',
+      },
+      {
+        key: 'SO',
+        name: 'SO-ARM101 主从臂套装',
+        note: '入门档 · 5 关节 + 夹爪，主从遥操与示教采集；套装只带 1 个 USB 相机',
+      },
+      {
+        key: 'PWR',
+        name: '24V 成品电源 + 独立开关排插',
+        note: '软件急停不能替代物理断电',
+      },
+      { key: 'CLAMP', name: '6 寸 G 字夹 ×2', note: '把底座夹牢在桌面' },
+      {
+        key: 'CAM2',
+        name: '第 2 个 USB 相机（32×32 mm）',
+        note: '双视角采数必备 · 官方训练指南要求双相机',
+      },
+      {
+        key: 'MOUNT',
+        name: '3D 打印相机支架（官方 v5）',
+        note: '眼在手上 · 套件装配第 1 步就是打印它',
+      },
+      { key: 'PROP', name: '教具 + 5 cm ArUco 标记', note: '抓取对象与标定基准' },
+    ],
     hardwareIntro: {
       subtitle:
-        '本课程以「六轴桌面机械臂 + 多模态感知 + 边缘算力」为核心教具，覆盖从遥操到 3D 抓取的整条流程。',
+        '两档机械臂硬件 + 一块装在夹爪上的相机，构成「看得见、抓得着」的最小可交付组合。这里的入门档 / 进阶档指硬件，与上面的 L1 / L2 课程档位是两回事。',
       items: [
         {
-          name: 'reBot DevArm B601-RS机械臂（100019336）',
-          note: '6+1自由度开源从动机械臂成品，含电动夹爪与总线舵机',
+          name: 'reBot Arm B601-DM',
+          note: '进阶档：手拖示教、网页直控、经 MCP 让 AI 控臂',
           description:
-            '受控从臂，响应指令执行动作与抓取；配 48V/600W 工业级开关电源独立稳压供电，需使用 6 寸 G 字夹物理紧固于实验台防止动作倾倒。',
+            '6 关节 + 力控平行夹爪，支持重力补偿手拖与命名点位。碰撞守卫默认关闭、阈值未在真机标定；租约看门狗 2.5 s，软件急停依赖网络与进程，课上必须有人守在断电开关旁。',
           image: '/illustrations/m6-rebot-devarm-b601.png',
-          imageAlt: 'reBot DevArm B601-RS机械臂',
+          imageAlt: 'reBot Arm B601-DM 机械臂',
         },
         {
-          name: 'Star Arm 102主控示教臂（100004723）',
-          note: '6自由度模块化主控示教臂，兼容LeRobot',
+          name: 'SO-ARM101 主从臂套装',
+          note: '入门档：主从遥操与示教采集',
           description:
-            '主控示教端，手动引导操作并驱动从臂实时镜像动作，实现 1:1 主从位姿镜像映射；配备 12V/2A 多国插脚电源适配器独立供电，套件自带 XT30 公头线。',
-          image: '/illustrations/m6-star-arm-102.png',
-          imageAlt: 'Star Arm 102主控示教臂',
+            '5 关节 + 1 夹爪的总线舵机方案，主臂动、从臂跟。无重力补偿、无机械零位校验、无物理急停——安全条款按这一档写。',
+          image: '/illustrations/m6-so-arm101.png',
+          imageAlt: 'SO-ARM101 主从机械臂',
         },
         {
-          name: 'reComputer Super J4012（114110314）',
-          note: 'Jetson Orin NX 16GB边缘算力主机',
+          name: 'reCamera 2002 装在夹爪上',
+          note: '眼在手上：检测从「看见」变成「抓走」',
           description:
-            '控制中枢，运行机械臂运动学解算、控制服务与大模型推理；出厂预装JetPack 6.2，需确认SenseCraft Robotics服务与Python（Pinocchio / Motorbridge SDK）运行环境就绪；19V/4.7A大功率电源适配器供电。',
-          image: '/illustrations/m6-recomputer-super-j4012.png',
-          imageAlt: 'reComputer Super J4012',
-        },
-        {
-          name: '奥比中光Gemini 2 3D相机（101090144）',
-          note: '双目红外3D深度相机，Type-C接口',
-          description:
-            '空间三维视觉引导，直接读取物体在空间中的三维物理坐标（X, Y, Z）实现真机空间精准抓取；L3阶段需与机械臂基座坐标系完成手眼标定对齐，确保测出的坐标可被Pinocchio正确换算为关节角度。',
-          image: '/illustrations/m6-gemini-2-depth-camera.png',
-          imageAlt: '奥比中光Gemini 2 3D相机',
-        },
-        {
-          name: 'ET-S231广角1080P USB摄像头（100035502）',
-          note: '工位图像采集端',
-          description:
-            '用于机械臂工位物料到位检测、工序事件触发与具身数采视觉输入；配合双机位支架实现前视/俯视多角度采集，在结构化恒定光照环境中提供状态触发信号。',
-          image: '/illustrations/m6-et-s231-usb-camera.png',
-          imageAlt: 'ET-S231广角1080P USB摄像头',
-        },
-        {
-          name: '工业级独立急停按钮（100091373）',
-          note: '带常闭机械触点的大蘑菇头急停开关',
-          description:
-            '安全闸门，串入动力电回路，拍下即刻硬切动力电；为独立硬件常闭回路，不接软件控制，置于操作者触手可及处。',
-          image: '/illustrations/m6-emergency-stop-button.png',
-          imageAlt: '工业级独立急停按钮',
+            '同一块 reCamera，在 M4 里看场景，在 M6 里装到夹爪上，板上跑 armd 与视觉检测。YOLO 权重不随安装包来，设备无模型时只剩 ArUco 可用。',
+          image: '/illustrations/m4-recamera-2002w.png',
+          imageAlt: 'reCamera 2002 视觉相机',
         },
       ],
-      note: '另配双机位摄像头支架（100006505）、机械臂数据采集光控箱（100094392）、reSpeaker Flex语音套件（100005504 / 100099135）、屏幕、整体电源设计、路由器等通用配件。',
+      note: '另配 24V 成品电源（官方建议 24V 14.6A）、6 寸 G 字夹 ×2、独立开关排插、第 2 个 USB 相机、纸杯 / 积木 / 料盒与 A4 打印的 5 cm ArUco 标记。B601-DM 与 reCamera 是两件独立商品，不按「一套机器人」下单。',
     },
-
     toolchain: {
       stages: [
         {
-          name: 'SenseCraft Robotics + Master Arm',
-          meta: '零代码动作编排 · 主从1:1镜像遥操 · 语音指令触发',
-          steps: ['开箱连接', '主从遥操/语音指令', '多动作流程编排与安全确认'],
+          name: '驾驶舱 + 遥操',
+          meta: '网页直控 · 主从遥操 · 手拖示教',
+          steps: ['连上驾驶舱认点位', '主从遥操走一遍', '重力补偿手拖存 3 个命名点位'],
           highlight: true,
         },
         {
-          name: 'Python + Pinocchio + Motorbridge SDK',
-          meta: '逆运动学解算 · 真机空间抓取全流程 · 异常处理与安全退回',
-          steps: ['深度相机3D定位', 'Pinocchio逆运动学求解', 'Motorbridge驱动真机抓取'],
-          highlight: true,
-        },
-        {
-          name: 'LeRobot + VLA + Isaac Sim',
-          meta: '动作数据集标准 · 具身大模型 · 数字孪生仿真',
-          steps: ['遥操动作数据采集', 'VLA模型原理理解', 'Isaac Sim仿真验证'],
+          name: '视觉 + MCP 控臂',
+          meta: '端侧检测 · AI 调工具控臂',
+          steps: [
+            '相机装到夹爪上（眼在手上）',
+            '开启检测读懂框与 ArUco 位姿',
+            '经 MCP 让 AI 体检、设禁入区再抓放',
+          ],
         },
       ],
       hinge: {
-        title: '关键转折点 · 从零代码遥操演示到确定性工程抓取',
-        body: 'SenseCraft 降低了上手门槛，让学员在第一天就能跑通主从遥操与语音指令夹取；而 Python、Pinocchio 与 Motorbridge 的组合，则让系统具备确定性 3D 空间抓取的工程能力，从舞台演示走向实际工程交付。',
+        title: '关键转折点 · 从「它能动」到「它敢让它动」',
+        body: '机械臂动起来很容易，难的是知道什么动作可以让 AI 发起、什么必须人按下去。碰撞守卫默认关闭、没有物理急停的那一档，边界写不清就会出事。',
       },
-      note: '另需HTTP / MQTT消息通知（工位视觉事件触发与跨系统联动）、reSpeaker Flex语音套件（自然语言指令采集与播报）。',
+      note: '安装与部署都在课前完成，课堂不留安装时间；断网时沙盒与大模型演示走录屏兜底。',
     },
-
     curriculum: {
       items: [
         {
           no: '01',
-          title: '课前准备与环境预检',
+          title: '安全红线 + 先判一档',
           detail:
-            '硬件台架清点、机械臂物理固定与上电自检、安全隔离区布置、控制中枢与网络预置、视觉采集套件与光控箱就绪',
+            '断电开关、首跑限速 0.3、哪台臂没有急停；看 1 分钟语音抓取案例，写下今天想让它干什么',
           tool: '—',
-          coverage: { taster: 'full', workshop: 'full', bootcamp: 'full' },
+          coverage: { l1: 'full', l2: 'part' },
         },
         {
           no: '02',
-          title: '机械臂选型与商业取舍',
+          title: '机械臂在干什么：案例 + 沙盒 + AI 出方案',
           detail:
-            '常见形态（直角坐标/SCARA/Delta/六轴）、速度/精度/负载/安全/成本权衡、六轴通用首选逻辑',
-          tool: '—',
-          coverage: { taster: 'full', workshop: 'full', bootcamp: 'full' },
+            '沙盒通关 level1_coffee 与 level6_so101，记 5 轴 / 6 轴一句差别；看讲师向 AI 提纸杯分拣工位，对照方案与护栏',
+          tool: '3D 沙盒 + solution-cli',
+          coverage: { l1: 'full', l2: 'none' },
         },
         {
           no: '03',
-          title: '实训安全第一课与急停演练',
+          title: '网页驾驶舱直控',
           detail:
-            '工作空间边界划定、硬件急停物理断电原理与演练、防碰撞与慢速运行、开关机与安全复位规程',
-          tool: '硬件急停按钮',
-          coverage: { taster: 'full', workshop: 'full', bootcamp: 'full' },
+            '关节滑块 → 笛卡尔 XYZ / RPY → 虚拟摇杆；沙盒模式跑通 PASS 后走「部署到真机」向导四步，首跑 ≤ 0.30×',
+          tool: 'B601-DM + armd',
+          coverage: { l1: 'full', l2: 'part' },
         },
         {
           no: '04',
-          title: 'SenseCraft开箱与主从遥操',
-          detail:
-            '认识B601关节结构与接口、浏览器访问SenseCraft控制台、设备连接与基础点动、主从臂1:1镜像遥操与轨迹录制',
-          tool: 'SenseCraft Robotics / Star Arm 102',
-          coverage: { taster: 'full', workshop: 'full', bootcamp: 'full' },
+          title: '主从臂遥操',
+          detail: '端口绑定、标定确认，手操主臂让从臂抓放积木 ≥ 1 次',
+          tool: 'SO-ARM101 + SenseCraft Robotics',
+          coverage: { l1: 'full', l2: 'part' },
         },
         {
           no: '05',
-          title: '语音指令控制与夹取首验',
-          detail:
-            'reSpeaker麦克风阵列接入、自然语言触发预设夹取动作、阶段交付：语音指令成功触发一次夹取',
-          tool: 'reSpeaker Flex / SenseCraft',
-          coverage: { taster: 'full', workshop: 'full', bootcamp: 'full' },
+          title: '重力补偿手拖 + 点位巡游',
+          detail: '拖到 3 个位置存为命名点位，在 Poses 抽屉以 speed_scale ≤ 0.3 逐个巡游',
+          tool: 'B601-DM + armd',
+          coverage: { l1: 'full', l2: 'part' },
         },
         {
           no: '06',
-          title: '落地场景与节拍核算',
-          detail:
-            '机械臂适用场景（轻量分拣/上下料/展位互动/定点巡检）、不适用边界（>1件/秒高速量产/超重负载）、工序节拍与产能估算',
+          title: '收束：两档怎么选 + 改判',
+          detail: '填三种控制方式对比表与两档选型表，回到开场改判并写原因',
           tool: '—',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+          coverage: { l1: 'full', l2: 'none' },
         },
         {
           no: '07',
-          title: '3D空间直觉与六轴必要性',
+          title: 'L2 · 视觉抓取',
           detail:
-            '气缸/传送带2D平面局限 vs 机械臂3D空间(X,Y,Z)+旋转姿态、3D界面理解伸展极限与奇异点死区',
-          tool: 'SenseCraft 3D预览',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+            '开启端侧检测叠加，读懂检测框与 ArUco 位姿；点框抓取与 CONFIG 分拣待真机走查后再定是否进判据',
+          tool: 'reCamera + rebot-vision',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '08',
-          title: '动作编排与安全确认机制',
+          title: 'L2 · 主从臂采集与训练',
           detail:
-            '多点位串联作业流程（移动→张爪→下降→夹紧→抬起→放置）、「生成→3D预览→人工确认→真机执行」确认闸门',
-          tool: 'SenseCraft Robotics',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+            '标定 + 采 15–20 条示教 + 发起云端训练 + 加载预训模型推理；双视角采数按自检表核对',
+          tool: 'SO-ARM101 + 双相机',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '09',
-          title: '工位视觉数据采集与事件联动',
+          title: 'L2 · 用 AI 体检部署、配护栏、再控臂',
           detail:
-            '光控箱恒定光照结构化环境、ET-S231摄像头工位图像采集、物料到位检测作为事件触发器、联动抓取流程、分组微场景搭建（连续3次稳定运行）',
-          tool: 'ET-S231 / 光控箱 / SenseCraft',
-          coverage: { taster: 'none', workshop: 'full', bootcamp: 'full' },
+            '手机关扭矩放手让 AI 体检（get_state / describe_safety），设 1 个禁入区并读回，再自然语言完成一次识别与抓放，判读返回值',
+          tool: 'rebot-mcp + TRAE',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '10',
-          title: '深度相机3D定位与手眼对齐',
-          detail:
-            '单目vs深度相机、RGB-D读取物体三维物理坐标(X,Y,Z)、相机坐标系到机械臂基座坐标系手眼标定',
-          tool: '奥比中光Gemini 2 / Python',
-          coverage: { taster: 'none', workshop: 'none', bootcamp: 'full' },
+          title: 'L2 · 复盘与互评',
+          detail: '每组 2 分钟讲最大的 1 个坑，回答「AI 做的，你怎么验证」',
+          tool: '—',
+          coverage: { l1: 'none', l2: 'full' },
         },
         {
           no: '11',
-          title: 'Pinocchio逆运动学求解与异常处理',
-          detail:
-            'Python调用Pinocchio工具库、输入目标坐标自动计算6关节角度、超出工作范围/解算失败异常报警与安全退回',
-          tool: 'Python / Pinocchio',
-          coverage: { taster: 'none', workshop: 'none', bootcamp: 'full' },
-        },
-        {
-          no: '12',
-          title: 'Motorbridge真机驱动与端到端抓取流程',
-          detail:
-            'Python调用Motorbridge SDK驱动平滑运动与夹爪控制、整合全流程：深度相机检测→Pinocchio逆解→Motorbridge驱动抓取',
-          tool: 'Python / Motorbridge SDK',
-          coverage: { taster: 'none', workshop: 'none', bootcamp: 'full' },
-        },
-        {
-          no: '13',
-          title: '遥操动作数据集采集（LeRobot）',
-          detail:
-            '具身大模型数据采集逻辑、光控箱+双机位前视/俯视采集、主从遥操录制关节角度与视觉画面、LeRobot标准格式数据集',
-          tool: 'Star Arm 102 / LeRobot / 双机位支架',
-          coverage: { taster: 'none', workshop: 'none', bootcamp: 'part' },
-        },
-        {
-          no: '14',
-          title: 'VLA具身大模型与Isaac Sim仿真初探',
-          detail:
-            'VLA模型输入文本+图像输出动作架构理解、Isaac Sim加载机械臂3D资产、虚拟物理碰撞与仿真控制、「先仿真后真机」开发思路',
-          tool: 'VLA / Isaac Sim',
-          coverage: { taster: 'none', workshop: 'none', bootcamp: 'part' },
-        },
-        {
-          no: '15',
-          title: '方案复盘与交付总结',
-          detail:
-            '各组方案演练与配置评审、异常与失败案例复盘、演示线与工业产线工程差距总结（重复定位精度/连续运行可靠性/工业节拍/安全认证）、源码文档配置归档',
-          tool: '—',
-          coverage: { taster: 'part', workshop: 'full', bootcamp: 'full' },
+          title: 'L2 · 从仿真到真机（选做）',
+          detail: '沙盒 / MuJoCo 备策略 + 预检 + 真机迁移；不计入必做判据',
+          tool: 'rebot-sim（讲师机）',
+          coverage: { l1: 'none', l2: 'part' },
         },
       ],
       callout:
-        '体验课（taster）聚焦 L1 选型认知、安全规范与SenseCraft开箱遥操，不含视觉联动与3D抓取开发；实战课（workshop）覆盖 L1+L2 完整场景剖析、动作编排与工位视觉事件触发；交付课（bootcamp）全覆盖 L1+L2+L3，含确定性3D空间精准抓取与具身智能前沿探索。',
+        '点框抓取、轨迹回放、手眼标定官方只在仿真验证，真机走查通过前不进必做判据；YOLO 权重不随安装包来，无模型时只剩 ArUco。站上不写价格与开课时间。',
     },
-
     formats: {
       items: [
         {
-          id: 'taster',
-          name: '体验课 · L1展示层',
-          meta: '1 天 · 6–8h',
+          id: 'l1',
+          name: '体验课 · L1',
+          meta: '约 110 分钟（压缩版 90 分钟）',
           shortName: '体验',
-          shortMeta: '1天',
+          shortMeta: '约110min',
         },
         {
-          id: 'workshop',
-          name: '实战课 · L1+L2',
-          meta: '2–3 天 · 14–20h',
+          id: 'l2',
+          name: '实战课 · L2',
+          meta: '核心 195 分钟 + 选做 40 分钟',
           shortName: '实战',
-          shortMeta: '2–3天',
-        },
-        {
-          id: 'bootcamp',
-          name: '交付课 · L1+L2+L3',
-          meta: '3–5 天 · 24–35h',
-          shortName: '交付',
-          shortMeta: '3–5天',
+          shortMeta: '约195min',
         },
       ],
       tiers: [
         {
-          title: '体验课',
-          finalProject: { label: '不含结课项目', included: false },
-          summary: '1 天 · 6–8h · L1 展示层 · 聚焦选型认知、安全规范与SenseCraft开箱遥操',
+          title: 'L1 体验与决策',
+          finalProject: { label: '不含结课交付物', included: false },
+          summary: '约 110 分钟 · 6 个环节（0–5）· 讲师开口 ≤ 20 min',
           rows: [
             {
-              title: 'Day 1 上午',
-              meta: '模块 01 + 02 + 03',
-              body: '环境预检 → 机械臂选型与商业取舍 → 实训安全第一课与急停演练',
+              title: '环节 0–1 · 约 30 min',
+              meta: '安全红线 + 沙盒与 AI 出方案',
+              body: '断电开关与先判一档 → 案例 + 沙盒两关 + 讲师向 AI 提需求',
             },
             {
-              title: 'Day 1 下午',
-              meta: '模块 04 + 05 + 15(精简)',
-              body: 'SenseCraft开箱与主从遥操 → 语音指令夹取首验 → 总结复盘',
+              title: '环节 2–4 · 70 min 轮换',
+              meta: '三站点各上手一次',
+              body: '驾驶舱直控 → 主从遥操 → 重力补偿手拖 + 命名点位巡游',
+            },
+            {
+              title: '环节 5 · 约 10 min',
+              meta: '两档怎么选 + 改判',
+              body: '对比表与选型表填完，回到开场改判并写原因',
             },
           ],
-          footnote: '不含工位视觉联动与3D空间抓取开发。',
+          footnote: '产出安全红线卡、三种控制方式对比表、沙盒通关记录与项目 1 页设想。',
         },
         {
-          title: '实战课',
-          finalProject: { label: '含结课项目', included: true },
-          summary: '2–3 天 · 14–20h · L1+L2 · 场景剖析 + 动作编排 + 工位视觉事件触发联动',
+          title: 'L2 实战与交付',
+          finalProject: { label: '含结课交付物', included: true },
+          summary: '核心 195 分钟 + 选做 40 分钟 · 6 组 · 讲师开口 ≤ 30 min',
           rows: [
             {
-              title: 'Day 1',
-              meta: '模块 01–05',
-              body: '环境预检 → 选型认知 → 安全急停 → SenseCraft遥操 → 语音夹取首验',
+              title: '模块 1 · 50 min',
+              meta: '视觉抓取',
+              body: '开启端侧检测叠加，读懂检测框与 ArUco 位姿',
             },
             {
-              title: 'Day 2',
-              meta: '模块 06–09',
-              body: '落地场景与节拍核算 → 3D空间直觉 → 动作编排与安全确认 → 工位视觉事件联动',
+              title: '模块 2 · 65 min',
+              meta: '采集与训练',
+              body: '双视角采 15–20 条示教 → 发起云端训练 → 加载预训模型推理',
             },
             {
-              title: 'Day 3（可选）',
-              meta: '模块 15',
-              body: '方案复盘与交付总结',
+              title: '模块 3 · 45 min',
+              meta: 'AI 控臂',
+              body: 'AI 体检部署 → 设禁入区并读回 → 自然语言识别与抓放，判读返回值',
+            },
+            {
+              title: '模块 4 · 15 min + 4A 选做 40 min',
+              meta: '复盘 / 仿真到真机',
+              body: '三种指导方式的边界与「AI 做的，你怎么验证」；4A 不计入必做',
             },
           ],
           footnote:
-            '实战课交付 1 套由工位视觉触发的微场景作业系统（连续 3 次稳定运行）。学员基础要求：掌握基础网络配置与系统联动概念。',
-        },
-        {
-          title: '交付课',
-          finalProject: { label: '含结课项目', included: true },
-          summary: '3–5 天 · 24–35h · L1+L2+L3 · 全覆盖含确定性3D空间精准抓取与具身智能前沿探索',
-          rows: [
-            {
-              title: 'Day 1–2',
-              meta: '模块 01–09',
-              body: 'L1+L2 完整内容（选型安全 + 遥操语音 + 场景编排 + 视觉联动）',
-            },
-            {
-              title: 'Day 3',
-              meta: '模块 10–12',
-              body: '深度相机3D定位与手眼对齐 → Pinocchio逆运动学求解 → Motorbridge端到端抓取全流程',
-            },
-            {
-              title: 'Day 4',
-              meta: '模块 13–14',
-              body: 'LeRobot遥操动作数据集采集 → VLA具身大模型与Isaac Sim仿真初探',
-            },
-            {
-              title: 'Day 5',
-              meta: '模块 15',
-              body: '方案复盘与交付归档',
-            },
-          ],
-          footnote:
-            '交付课目标是具备独立交付确定性3D空间抓取工程的能力。学员基础要求：具备基础Python编程与Linux技能，熟悉 L1–L2 能力。',
+            '交付：需求工作单、工位接入验证记录、采数自检表、复盘一页。每 2–4 人一组，L2 按 6 组规划。',
         },
       ],
-      callouts: [
-        '体验课 1 天上完，不用写代码，做到「机械臂能动、语音能控」为止。适合展会、技术开放日和第一次接触的客户。',
-        '实战课的 Day 3 为可选弹性日：若学员基础较好可压缩为 2 天（Day 2 下午合并复盘）；若需更多微场景联调时间则用满 3 天。',
-      ],
-      warnings: [
-        '机械臂为带动力机构，实操过程中必须严格遵守安全规程，禁止将身体部位伸入机械臂运动包络区。急停按钮为独立硬件常闭回路，不接软件控制，置于操作者触手可及处。',
-        'reBot DevArm B601-RS使用48V/600W工业级开关电源供电，必须使用6寸G字夹物理紧固于实验台防止动作倾倒。上电前须由讲师确认接线与固定状态。',
-        '控制类场景严禁扩展到高压强电与安全制动系统。本课程不提供ISO 10218/TS 15066工业机器人安全认证背书，不替代法定工业安全认证。',
-        '体验课不包含工位视觉联动与3D空间抓取开发内容，请勿向客户承诺体验课学员能独立完成空间抓取——那是交付课的交付标准。',
-      ],
+      note: 'L1 一场不超过 12 人；只配 1 套 B601-DM 时直控与手拖同机串行轮换。安装与部署课前完成，课堂不留安装时间。',
     },
-
     deliverablesIntro:
-      '以下为完整版（交付课）交付；实战课交付前 3 项；体验课交付第 1、2 项的精简版。',
+      'L1 带走安全红线卡、三种控制方式对比表与项目 1 页设想；L2 交付需求工作单、工位接入验证记录、采数自检表与复盘。',
     deliverableCards: [
       {
-        title: '机械臂工作空间布置与安全操作记录',
-        body: '含物理隔离区划定图、急停常闭回路接线确认、G字夹固定检查记录、开关机与安全复位规程执行记录。',
+        title: '安全红线卡与三种控制方式对比表',
+        body: '断电开关位置、夹持范围、人的站位；网页直控 / 主从遥操 / 手拖示教各自适合什么场景。',
       },
       {
-        title: 'SenseCraft 动作流程配置与工位视觉联动演示系统',
-        body: '含多动作流程编排配置、「生成→3D预览→人工确认→真机执行」安全确认机制设置、工位视觉事件触发联动流程、微场景系统连续3次运行验证记录。',
+        title: '需求工作单与工位接入验证记录',
+        body: '工位尺寸、抓取对象、节拍要求与验收标准；夹持方式、命名点位与接入验证结果。',
       },
       {
-        title: '3D空间自动抓取Python工程源码',
-        body: '含深度相机3D坐标读取模块、Pinocchio逆运动学求解与异常处理、Motorbridge SDK真机驱动与夹爪控制、端到端抓取全流程主程序（L3）。',
+        title: '采数自检表',
+        body: '双视角位置、光照、轨迹完整性与失败样本记录，供后续训练或复盘使用。',
       },
       {
-        title: '遥操动作数据集样本与方案设计交付文档',
-        body: '含LeRobot标准格式动作数据集（关节角度+双机位视觉画面）、手眼标定参数记录、方案设计说明与交付验收记录（L3）。',
-      },
-      {
-        title: '机械臂选型与场景节拍评估报告',
-        body: '含目标场景形态匹配分析、速度/精度/负载/安全/成本选型权衡、工序节拍与产能估算、适用与不适用边界判定。',
-      },
-      {
-        title: '硬件台架清单与部署运维指南',
-        body: '含 19 项设备采购清单与物料明细、台架接线拓扑图、SenseCraft/Pinocchio/Motorbridge 环境配置步骤、日常巡检与转场收纳规范。',
+        title: '复盘一页',
+        body: '哪些动作 AI 可以发起、哪些必须人按下去，以及这次工位接入踩到的坑。',
       },
     ],
-
     teacherNotes: {
-      heading: '把视觉引导与运动学算法，落实到机械臂的每次抓取',
+      heading: '把安全边界与验证判据，落实到机械臂的每次抓取',
       emphasis: '落实到机械臂的每次抓取',
       intro:
-        'M6 围绕视觉引导、运动学算法与机械臂执行机构之间的联动展开，课程从零代码主从遥操切入，逐步过渡到 Python 逆运动学编程与具身智能数据集采集，并为讲师配套了完整的安全操作规程与参考工程代码。',
+        'M6 学员不写代码：课程用 SenseCraft Solution 的现成方案 rebot_agent_arm，从三种控制方式上手，到端侧检测、示教采数与经 MCP 让 AI 控臂。讲师开口上限 L1 20 min、L2 30 min，配套安全告知书、课前预演检查与录屏兜底。',
       openings: [
         {
           no: '切入点 01',
           title: '结合现场工况',
-          body: '模块 09 支持自定义抓取工况。可将分拣对象替换为电子器件、农产品模型或异形零件，引导学员针对不同材质与姿态设计抓取策略。',
+          body: '把沙盒与课堂的纸杯分拣工位换成自己的对象：纸杯、积木、料盒尺寸统一，抓取参数才不漂移；引导学员按材质与姿态改判档位。',
         },
         {
           no: '切入点 02',
-          title: '接入自有仪表',
-          body: '台架可灵活联动上游光电传感器或 M4 中的目标检测事件，让机械臂根据外部传感器信号自主启动抓取流程。',
+          title: '守住真机资格',
+          body: '上真机前先在自己电脑的沙盒模式跑通 PASS，再走「部署到真机」向导四步；首跑限速 0.3，每个通电站点有人守断电开关。',
         },
         {
           no: '切入点 03',
-          title: '融入工程经验',
-          body: '讲师在急停回路接线、零点标定偏差修正以及电机负载保护等安全规范上的严格把关，是学员安全开展真机实操的基础保障。',
+          title: '把验证留在课上',
+          body: 'L2 模块 3 让学员判读 describe_safety 与 detect 的返回值，回答「AI 做的，你怎么验证」；课后还原禁入区与点位。',
         },
       ],
     },
 
     complianceBoundary: {
-      principles: ['低速监督控制 + 独立硬件急停，不做安全关键系统替代。'],
+      principles: [
+        '安全条款按能力最弱的入门档写：无重力补偿、无机械零位校验、无物理急停，因此每个通电站点旁必须有人守着断电开关。',
+        '两条臂都靠断电来停：屏幕急停是软件急停，依赖网络与进程；断电时不在停车位的臂可能失力下坠。',
+        '首跑任何新动作限速 speed_scale ≤ 0.3；先沙盒模式跑通 PASS，再走部署到真机向导四步。',
+      ],
       applicable: [
-        '轻量分拣演示、展位互动、教学实训与低速监督控制场景',
-        '农产品与工业件外观分类抓取、物料移载与按序码放',
-        '语音/视觉交互迎宾、轨迹展示与定点巡检摆拍',
-        '基于RGB-D深度相机的确定性3D空间抓取工程开发',
-        '具身智能算法验证、LeRobot标准动作数据集采集与科研实训',
+        '桌面级机械臂的遥操、示教采集与网页直控',
+        '夹爪上的端侧视觉检测与抓取触发',
+        '经 MCP 让 AI 发起受限动作',
+        '创客、教师、方案商的选型判断与工位预演',
       ],
       notApplicable: [
-        '控制类场景严禁扩展到高压强电与安全制动系统。',
-        '不提供ISO 10218/TS 15066工业机器人安全认证背书，本课程不替代法定工业安全认证。',
-        '急停为独立硬件常闭回路，不接软件控制，严禁通过软件指令替代硬件急停。',
-        '不覆盖高速工业节拍（>1件/秒）、高精度力控装配与7×24无人值守严苛工况',
-        '不包含微米级精密装配（如精密销孔插拔）与复杂柔性异形物料抓取',
-        '不承诺特定场景的具体抓取成功率（受光照条件、物体材质反光及摆放姿态影响，验收指标以现场实测记录为准）',
-        '机械臂含精密减速器，转场与收纳须使用定制减震箱固定位姿，避免运输冲击损坏关节齿轮',
+        '点框抓取、轨迹回放、手眼标定官方只在仿真验证，课堂不承诺真机跑通',
+        '碰撞守卫默认关闭且阈值未在真机标定，不承诺碰撞保护',
+        'YOLO 权重不随安装包来；设备无模型时只剩 ArUco 可用',
+        '云端训练不承诺现场收敛；大模型与沙盒都要联网，断网走录屏',
+        '相机热点与外网不可兼得；同一网络内任何人都能控臂（API 无鉴权），须用课堂专用 SSID',
+        '不替代工业机器人所需的安全围栏、光栅与急停回路',
+        '不承诺在有人进入工作半径时的自动停机',
+        '本地 LeRobot 录制与策略路径不作兜底；兜底只有预训模型与录屏',
       ],
     },
   },
 ];
 
-export const levels: LevelId[] = ['L1', 'L2', 'L3'];
+export const levels: LevelId[] = ['L1', 'L2'];
 
 export const levelMeta: Record<LevelId, { label: string; description: string }> = {
-  L1: { label: 'L1 · 展示层', description: '看得懂、讲得清、能当场演示' },
-  L2: { label: 'L2 · 顾问层', description: '能独立配出一套可用系统' },
-  L3: { label: 'L3 · 设计层', description: '能做业务集成与定制：API 对接、模型训练、私有化部署' },
+  L1: { label: 'L1 · 体验与决策', description: '半天看懂方案，判断该不该做、要配什么' },
+  L2: { label: 'L2 · 实战与交付', description: '亲手部署一套能交付给客户的系统' },
 };

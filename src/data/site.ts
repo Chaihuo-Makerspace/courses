@@ -87,9 +87,9 @@ export const homeFinalCta: SiteCta = {
 
 export const coursesFinalCta: SiteCta = {
   id: 'courses',
-  title: '定了模块和深度，就可以谈怎么开课。',
+  title: '定了模块和档位，就可以谈怎么开课。',
   description:
-    '课程根据开课人数、模块深度与所需硬件套件核算预算。发邮件说明你的机构类型、选定模块与计划排期，教研团队在 3 个工作日内回复合作建议与清单。',
+    '课程根据开课人数、档位与所需硬件套件核算预算。发邮件说明你的机构类型、选定模块与计划排期，教研团队在 3 个工作日内回复合作建议与清单。',
   primary: 'contact',
   secondary: 'about',
 };
@@ -99,7 +99,7 @@ export const moduleFinalCta: SiteCta = {
   id: 'module',
   title: '把 {code} 排进你的课表',
   description:
-    '开课预算根据学员规模与硬件套件核算。发邮件说明预期人数与目标深度，我们在 3 个工作日内提供详细排课与配置方案。',
+    '开课预算根据学员规模与硬件套件核算。发邮件说明预期人数与目标档位，我们在 3 个工作日内提供详细排课与配置方案。',
   primary: 'contact',
   secondary: 'courses',
 };
@@ -126,7 +126,7 @@ export const aboutFacts: FactItem[] = [
     value: '{modules}',
     unit: '门课',
     description:
-      'M0 零基础入门，M1–M6 各对应一类现场问题。每门课分三档深度，套件、教材和实验手册随课配齐。',
+      'M0 零基础入门，M1–M6 各对应一类现场问题。每门课分 L1 体验与 L2 实战两档，套件、教材和实验手册随课配齐。',
   },
   {
     id: 'pioneers',
@@ -177,9 +177,9 @@ export const contactFaqs: FaqItem[] = [
   },
   {
     key: 'q5',
-    question: '可以只引入某一个模块或某一档深度吗？',
+    question: '可以只引入某一个模块或某一档吗？',
     answer:
-      '可以。M0–M6 每个模块都能单独开课，L1 / L2 / L3 也可以只上其中一档。我们会按你的目标建议最小的组合。',
+      '可以。M0–M6 每个模块都能单独开课，L1 / L2 也可以只上其中一档。我们会按你的目标建议最小的组合。',
   },
   {
     key: 'q2',
